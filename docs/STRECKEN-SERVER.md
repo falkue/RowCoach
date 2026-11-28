@@ -1,4 +1,4 @@
-# Strecken vom Server (Stand 26.11.2026, Staging auf Firebase Hosting in Betrieb)
+# Strecken vom Server (Stand 28.11.2026: Cloudflare R2 unter courses.rowcoach.uk)
 
 Ziel (Falk, 26.11.): Nicht alle Strecken mit der App ausliefern. Standard sind **Rhein Basel** (`rhein-basel`) und
 **Spree Berlin-Mitte** (`berlin-spree-mitte`), festgelegt in `courses/bundled.json`. Alle anderen Strecken erscheinen in
@@ -41,7 +41,21 @@ Die Geodaten der Strecken stehen unter offenen Lizenzen mit Namensnennung (cours
 öffentlich auf einem Server liegen, die Bedingungen je Quelle prüfen (Weitergabe der abgeleiteten Szenen). Das
 entscheidet Falk.
 
-## Staging (seit 26.11.2026)
+## Cloudflare R2 (seit 28.11.2026, Falk)
+Grund: Firebase Hosting kostet im Blaze-Tarif rund 0,15 $ je GB Download (Spark gratis nur ca. 360 MB/Tag); ein Nutzer,
+der alle Strecken lädt, zieht 4–5 GB. R2 berechnet keinen Download, nur Speicher (ca. 0,015 $/GB und Monat, 10 GB frei).
+- Bucket `rowcoach-courses` in Falks Cloudflare-Konto, öffentlich nur über die eigene Domain https://courses.rowcoach.uk
+  (r2.dev-Adresse aus). Eingerichtet über die QNAP-Session (Cloudflare-Änderungen nur mit Falks Ja).
+- Zugang zum Hochladen: rclone-Remote `r2-rowcoach` in `~/.config/rclone/rclone.conf` auf der Spark (chmod 600; Token
+  „rowcoach-courses-upload“, nur Object Read & Write auf diesen Bucket). Nie ins Repo.
+- Veröffentlichen: `cd tools/coursebuilder && python3 publish_catalog.py`, dann `tools/coursebuilder/upload_r2.sh`
+  (lädt Neues, Katalog zuletzt; `--prune` löscht Verwaistes; `--dry-run`). Cache-Control: Dateien/Vorschauen 1 Tag,
+  Katalog/Manifeste 5 min.
+- App: `CourseDownloads.defaultServer` = https://courses.rowcoach.uk (volle Fassung, Debug und Release); Basis-Fassung
+  lädt nichts. Entwicklereinstellungen (`courseServerURL`) überschreiben die Adresse, z. B. zurück auf Firebase.
+- Ein späteres bezahltes Strecken-Paket liesse sich mit zeitlich begrenzten Links (Worker + signierte URLs) schützen.
+
+## Staging auf Firebase (26.–28.11.2026, abgelöst durch R2)
 - Firebase Hosting im Projekt `rowcoach-dev`: https://rowcoach-dev.web.app/catalog.json (öffentlich, kein Konto).
 - Testversionen der App (DEBUG) laden standardmässig von dort (`CourseDownloads.defaultServer`); die Store-Version
   zeigt erst auf `rowcoach-prod`, wenn dort Hosting (Blaze-Tarif) eingerichtet ist. Entwicklereinstellungen

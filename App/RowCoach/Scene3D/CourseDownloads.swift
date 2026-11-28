@@ -17,16 +17,11 @@ final class CourseDownloads {
 
     static let serverKey = "courseServerURL"
 
-    /// Standard-Server ohne Eintrag in den Entwicklereinstellungen: Testversionen laden vom Staging auf
-    /// Firebase Hosting (rowcoach-dev), die Store-Version später von rowcoach-prod (noch nicht eingerichtet).
-    /// Öffentliche statische Dateien, kein Konto nötig (docs/STRECKEN-SERVER.md).
-    static let defaultServer: URL? = {
-        #if DEBUG
-        return URL(string: "https://rowcoach-dev.web.app")
-        #else
-        return nil
-        #endif
-    }()
+    /// Standard-Server ohne Eintrag in den Entwicklereinstellungen: Cloudflare R2 (Bucket rowcoach-courses) unter
+    /// courses.rowcoach.uk – Download ohne Übertragungskosten (Falk 28.11.2026; vorher Firebase Hosting rowcoach-dev).
+    /// Öffentliche statische Dateien, kein Konto nötig (docs/STRECKEN-SERVER.md). Die Basis-Fassung fragt nie
+    /// (AppEdition.courseDownloadsEnabled).
+    static let defaultServer: URL? = URL(string: "https://courses.rowcoach.uk")
 
     private(set) var states: [String: State] = [:]
     private(set) var catalogError: String?
