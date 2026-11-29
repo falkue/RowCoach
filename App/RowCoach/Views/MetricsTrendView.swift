@@ -375,7 +375,7 @@ private struct FreshnessCard: View {
                     MetricsDivider()
                     MetricsRow(label: String(localized: "Anstieg Trainingsstand"), value: rampText(today))
                 }
-                if result.rampNotice {
+                if result.rampHint != nil {
                     Label {
                         Text("Dein Trainingsstand steigt seit zwei Wochen schneller als üblich. Das ist oft gewollt; plane bald eine leichtere Woche ein, damit dein Körper nachkommt.")
                             .fixedSize(horizontal: false, vertical: true)
@@ -407,8 +407,8 @@ private struct FreshnessCard: View {
 
     private func rampText(_ today: FitnessPoint) -> String {
         guard let r = result.rampLastWeek else { return "–" }
-        let limit = today.fitness < MetricsTrend.rampLowFitness ? MetricsTrend.rampNoticeLimitLowFitness
-            : MetricsTrend.rampNoticeLimit
+        let limit = result.rampHint?.limit ?? (today.fitness < MetricsTrend.rampLowFitness
+            ? MetricsTrend.rampHintLimitLowFitness : MetricsTrend.rampHintLimit)
         let rampStr = MetricsFormat.signed(r, digits: 1)
         let label: String
         if r < 0 {

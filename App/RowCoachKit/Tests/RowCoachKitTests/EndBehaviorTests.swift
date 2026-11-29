@@ -210,4 +210,29 @@ final class EndBehaviorTests: XCTestCase {
         XCTAssertNotNil(p)
         if let p { XCTAssertEqual(p.course, 180, accuracy: 3) }
     }
+
+    /// Schmale Strecke (Versatz 0, Radius 6 wie Amsterdam): Wende auf der Stelle, stetig, Richtung dreht nur in eine
+    /// Richtung (keine Schlangenlinie), Gesamtdrehung 180° je Wende
+    func testSpotTurnOnNarrowCourse() {
+        let laps = LapTrack(course: oneWay(1000, offset: 0, radius: 6, behavior: .turn))
+        XCTAssertTrue(laps.track.usesSpotTurn)
+        assertContinuous(laps, laps: 2)
+        let h = laps.turnHalf, L = laps.track.oneWayLength
+        for center in [L, laps.lapLength] {
+            var prev = laps.pose(atDistance: center - h).heading
+            var total = 0.0
+            var d = center - h + 0.5
+            while d <= center + h {
+                let cur = laps.pose(atDistance: d).heading
+                let step = angle(cur, prev)
+                total += step
+                XCTAssertGreaterThanOrEqual(step * (total == 0 ? 1 : (total > 0 ? 1 : -1)), -1e-6, "Richtung kehrt um bei \(d) m")
+                prev = cur
+                d += 0.5
+            }
+            XCTAssertEqual(abs(total), .pi, accuracy: 0.02)
+        }
+        // breite Strecke mit Halbkreis bleibt bei der Kehre
+        XCTAssertFalse(LapTrack(course: oneWay(1000, offset: 12, radius: 6, behavior: .turn)).track.usesSpotTurn)
+    }
 }

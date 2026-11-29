@@ -417,6 +417,24 @@ public struct CourseTrack: Sendable {
         turnHalf = hasTurn ? min(max(half(r), Self.minTurnHalf), L) : 0
     }
 
+    /// Wenden auf der Stelle statt Birnenkehre (Falk 29.11.2026: die Kehre mit kleinem Radius wirkte wie
+    /// Schlangenlinien bzw. Kreisen). Gilt auf schmalen Strecken: Rückfahrt auf (fast) derselben Linie
+    /// (`return_offset_m` unter 4 m, z. B. Grachten) und eine Birnenkehre wäre nötig. Breite Gewässer behalten die Kehre.
+    public var usesSpotTurn: Bool { hasTurn && turnAlpha > 1e-6 && abs(returnOffset) < Self.spotTurnMaxOffset }
+    public static let spotTurnMaxOffset = 4.0
+
+    /// Wende auf der Stelle, u = 0…1 über die Wendelänge 2·half (Ruderdistanz). Lokales System am Wendebeginn:
+    /// a entlang der Fahrtrichtung, l zur Rückfahrtseite, psi = Drehwinkel der Fahrtrichtung zur Rückfahrtseite.
+    /// Das Boot gleitet aus (Geschwindigkeit stetig 1 → 0), dreht in der Mitte fast auf der Stelle um 180° und
+    /// fährt auf der Rückfahrtlinie wieder an (0 → 1); Lage und Richtung sind an beiden Enden stetig.
+    public static func spotTurn(u rawU: Double, half: Double, offset: Double) -> (a: Double, l: Double, psi: Double) {
+        let u = min(max(rawU, 0), 1)
+        let a = 2 * half * u * (1 - u)                 // da/dd = (1 − 2u) → 1 am Anfang, −1 am Ende
+        let sm = u * u * (3 - 2 * u)
+        let psi = Double.pi * u * u * u * (u * (6 * u - 15) + 10)   // smootherstep: Drehung ruhig an- und auslaufend
+        return (a, offset * sm, psi)
+    }
+
     /// halbe Wendelänge (m Ruderdistanz): Wende = [L − h, L + h]; 0 ohne Wende
     public var turnHalfLength: Double { turnHalf }
     /// Winkel α der Birnenkehre (rad): erster und letzter Bogen, aus Versatz und Radius
@@ -472,6 +490,12 @@ public struct CourseTrack: Sendable {
         let s0 = sample(L - turnHalf)
         let n0 = returnSide(s0.t)
         let R = turnRadius, al = turnAlpha
+        if usesSpotTurn {
+            let k = Self.spotTurn(u: (dd - (L - turnHalf)) / (2 * turnHalf), half: turnHalf, offset: D)
+            let p = V(x: s0.p.x + k.a * s0.t.x + k.l * n0.x, z: s0.p.z + k.a * s0.t.z + k.l * n0.z)
+            let dir = V(x: cos(k.psi) * s0.t.x + sin(k.psi) * n0.x, z: cos(k.psi) * s0.t.z + sin(k.psi) * n0.z)
+            return (p, dir)
+        }
         let arcLen = R * (Double.pi + 4 * al)
         let q = (dd - (L - turnHalf)) / (2 * turnHalf) * arcLen
         let a: Double, l: Double, psi: Double

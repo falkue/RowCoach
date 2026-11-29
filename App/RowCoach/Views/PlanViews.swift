@@ -389,8 +389,8 @@ struct PlanDetailView: View {
     @Environment(HomeModel.self) private var home
     @Environment(CourseLibrary.self) private var library
     @Environment(DeviceManager.self) private var devices
-    @State private var showHealth = false
-    @State private var pendingCourseId: String?
+    /// gewählte Hitze-Variante (öffnet deren Detailansicht)
+    @State private var heatPlan: WorkoutPlan?
 
     init(plan: WorkoutPlan, course: Course? = nil) {
         self.plan = plan
@@ -419,15 +419,7 @@ struct PlanDetailView: View {
         }
         .dsPageBackground()
         .safeAreaInset(edge: .bottom) { actions }
-        .sheet(isPresented: $showHealth) {
-            HealthScreenSheet(screen: ThresholdStore.shared.profile.healthScreen) { answers in
-                ThresholdStore.shared.setHealthScreen(answers)
-                if let c = pendingCourseId, !(answers?.blocksMaximalTests ?? true) {
-                    launch?.callAsFunction(.plan(planId: plan.id, courseId: c))
-                }
-                pendingCourseId = nil
-            }
-        }
+        .navigationDestination(item: $heatPlan) { PlanDetailView(plan: $0, course: course) }
         .navigationTitle(plan.shortName)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -471,6 +463,8 @@ struct PlanDetailView: View {
             PhaseBar(plan: plan, best2k: best2k, height: 40)
                 .padding(.top, DS.Space.xs)
             PhaseLegend()
+            // Sommerhalbjahr: Hitze-Variante ähnlicher Dauer (nur bei lockeren bzw. puls-geführten Programmen)
+            HeatVariantOption(plan: plan, best2k: best2k) { heatPlan = $0 }
             // Schwellentests: Sicherheit, Pulsgurt, „Ziele aus Schwelle …“ (docs/schwelle/SPEC.md 6, 9)
             if plan.test != nil || TrainingProgramEngine.isTestPlan(plan.id) {
                 ThresholdTestNotice(plan: plan)
@@ -487,13 +481,12 @@ struct PlanDetailView: View {
                           strapConnected: devices.strapState == .connected || devices.simulatorActive)
     }
 
-    /// Start mit Prüfung: vor dem ersten maximalen Test die Gesundheitsfragen
+    /// Start mit Prüfung: Gesundheitsfragen, Tagesbefinden und Pulsgurt-Hinweis stellt der Start selbst
+    /// (`RootView.nextStartGate`); hier nur die Sperren der Tests (Pulsgurt beim Stufentest, Gewöhnung)
     private func startTest(courseId: String) {
         let gate = testGate
-        if gate.needsHealthScreen {
-            pendingCourseId = courseId
-            showHealth = true
-        } else if gate.blockReason == nil || !(plan.test != nil || TrainingProgramEngine.isTestPlan(plan.id)) {
+        if gate.needsHealthScreen || gate.blockReason == nil
+            || !(plan.test != nil || TrainingProgramEngine.isTestPlan(plan.id)) {
             launch?.callAsFunction(.plan(planId: plan.id, courseId: courseId))
         }
     }

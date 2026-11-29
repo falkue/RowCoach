@@ -15,7 +15,7 @@ import Foundation
 /// Verdichtete Fahrt für die Auswertung über Zeiträume
 public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
     /// Bei Änderungen der Berechnung erhöhen; ältere Digests baut die App dann neu
-    public static let currentFormatVersion = 2
+    public static let currentFormatVersion = 3
     /// Breite der Klassen des Leistungshistogramms (W)
     public static let powerBinWidth: Double = 10
     /// Zahl der Klassen (0 … 1500 W; höhere Werte in der letzten Klasse)
@@ -64,6 +64,9 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
     /// Pausen (ab Version 2; nur Phasen mit hartem Ziel, weil der Digest ohne Schwelle gerechnet wird)
     public var recoveryPassiveDrop: Double?
     public var recoveryActiveDrop: Double?
+    /// true = Puls der Fahrt unplausibel (`WorkoutRecord.heartRateIsUnreliable`, ab Version 3): Puls-Werte sind dann
+    /// entfernt, die Fahrt zählt nicht für Leistung je Herzschlag und Puls-Drift
+    public var heartRateUnreliable: Bool?
 
     public init(id: UUID, date: Date, countsInStats: Bool = true, workoutPlanId: String? = nil, activeSeconds: Double,
                 distance: Double = 0, averagePower: Double, weightedPower: Double?, averageHeartRate: Double? = nil,
@@ -134,6 +137,10 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
                   intervalFadePercent: m.intervals.value?.fadePercent,
                   recoveryPassiveDrop: recovery?.meanPassiveDrop,
                   recoveryActiveDrop: active.isEmpty ? nil : active.reduce(0) { $0 + $1.drop } / Double(active.count))
+        if record.heartRateIsUnreliable() {
+            self = withoutHeartRate()
+            heartRateUnreliable = true
+        }
     }
 
     /// Leistung je Herzschlag (J)
@@ -298,6 +305,20 @@ public struct PeriodBests: Codable, Equatable, Sendable {
     public var maxWeekLoad: WeekMetrics?
 }
 
+/// Hinweis zur Rampenrate (docs/design/metriken-medizin-review.md, Befund 3): Der Trainingsstand steigt zwei Wochen
+/// hintereinander um mehr als 5 Punkte pro Woche, bei einem Trainingsstand unter 45 schon um mehr als 3.
+/// Vorgeschlagener Text (weich, ohne „Verletzungsrisiko“): „Deine Fitness steigt seit zwei Wochen schneller als
+/// üblich. Das ist oft gewollt; plane bald eine leichtere Woche ein, damit dein Körper nachkommt.“
+public struct RampHint: Codable, Equatable, Sendable {
+    /// Anstieg des Trainingsstands in den letzten 7 Tagen bzw. in den 7 Tagen davor (Punkte pro Woche)
+    public var lastWeek: Double
+    public var weekBefore: Double
+    /// geltende Grenze (5 bzw. 3 Punkte pro Woche)
+    public var limit: Double
+    /// heutiger Trainingsstand
+    public var fitness: Double
+}
+
 /// Ergebnis der Auswertung über einen Zeitraum
 public struct MetricsTrendResult: Codable, Equatable, Sendable {
     public var range: MetricsRange
@@ -319,6 +340,8 @@ public struct MetricsTrendResult: Codable, Equatable, Sendable {
     public var fitnessReliable: Bool
     /// Rampenrate: Anstieg des Trainingsstands je Woche über die letzten 4 Wochen (nil unter 28 Tagen Verlauf)
     public var rampPerWeek: Double?
+    /// Hinweis „Fitness steigt schnell“ (nil = kein Hinweis); fehlt in älteren Zwischenspeichern
+    public var rampHint: RampHint?
     /// Meter pro Schlag je Schlagzahlklasse und Fahrt (Schlagzahl-Tempo-Profil, kein Technikmass)
     public var distancePerStroke: [StrokeRateClass: [TrendPoint]]
     /// Arbeit pro Schlag je Schlagzahlklasse und Fahrt
@@ -334,9 +357,6 @@ public struct MetricsTrendResult: Codable, Equatable, Sendable {
     /// Verlauf)
     public var rampLastWeek: Double?
     public var rampPreviousWeek: Double?
-    /// Hinweis „Trainingsstand steigt schnell“ (Medizin-Review Befund 3): zwei Wochen in Folge mehr als 5 Punkte pro
-    /// Woche, bei einem Trainingsstand unter 45 mehr als 3
-    public var rampNotice: Bool = false
     /// Steigung der Puls-Drift (Prozentpunkte je Woche); nil unter 3 Einheiten
     public var decouplingSlopePerWeek: Double?
     /// Änderung der Leistung je Herzschlag über den Zeitraum laut Regressionsgerade (%); nil unter
@@ -359,9 +379,10 @@ public enum MetricsTrend {
     /// Mindestzahl vergleichbarer Fahrten, ab der der Trend der Leistung je Herzschlag gewertet wird (Medizin-Review
     /// Befund 5)
     public static let minEfficiencyTrendRides = 6
-    /// Grenzen des Rampenhinweises (Punkte je Woche) und Trainingsstand, unter dem die tiefere Grenze gilt
-    public static let rampNoticeLimit: Double = 5
-    public static let rampNoticeLimitLowFitness: Double = 3
+    /// Rampen-Hinweis: Anstieg pro Woche, zwei Wochen in Folge (Punkte pro Woche) …
+    public static let rampHintLimit: Double = 5
+    /// … bzw. bei einem Trainingsstand unter `rampLowFitness`
+    public static let rampHintLimitLowFitness: Double = 3
     public static let rampLowFitness: Double = 45
 
     /// - Parameters:
@@ -412,17 +433,13 @@ public enum MetricsTrend {
         let yearAgoEnd = calendar.date(byAdding: .year, value: -1, to: now) ?? now
         let previousYear = PowerCurve.best(counted.filter { $0.date >= yearAgoStart && $0.date <= yearAgoEnd }
             .map(\.powerCurve))
-        let currentFitness = fit.points.last?.fitness ?? 0
-        let limit = currentFitness < rampLowFitness ? rampNoticeLimitLowFitness : rampNoticeLimit
-        let notice: Bool = {
-            guard let a = fit.weekRamps.last, let b = fit.weekRamps.previous else { return false }
-            return a > limit && b > limit
-        }()
 
         var result = MetricsTrendResult(range: range, start: start, end: now, rides: inRange.count, efficiency: efficiency,
                                   efficiencySlopePerWeek: slopePerWeek(slopeInput), decoupling: decoupling,
                                   weeks: weeks, fitness: fit.points, fitnessReliable: fit.historyDays >= Int(fitnessDays),
-                                  rampPerWeek: fit.ramp, distancePerStroke: dps, workPerStroke: wps,
+                                  rampPerWeek: fit.ramp,
+                                  rampHint: rampHint(fitnessByDay: fit.history, today: today, calendar: calendar),
+                                  distancePerStroke: dps, workPerStroke: wps,
                                   intensityAreas: areas,
                                   bests: bests(inRange, weeks: weeks, efficiency: slopeInput, decoupling: decoupling,
                                                exponent: exponent, threshold: threshold),
@@ -430,7 +447,6 @@ public enum MetricsTrend {
         result.previousYearPowerCurve = previousYear
         result.rampLastWeek = fit.weekRamps.last
         result.rampPreviousWeek = fit.weekRamps.previous
-        result.rampNotice = notice
         result.decouplingSlopePerWeek = slopePerWeek(decoupling)
         result.efficiencyChangePercent = efficiencyChange(slopeInput)
         return result
@@ -570,6 +586,19 @@ public enum MetricsTrend {
         if days >= 7, let w1 = back(7) { lastWeek = fitness - w1 }
         if days >= 14, let w1 = back(7), let w2 = back(14) { previousWeek = w1 - w2 }
         return (points, history, days, ramp, (lastWeek, previousWeek))
+    }
+
+    /// Rampen-Hinweis aus dem Trainingsstand je Tag: heute gegen vor 7 Tagen und vor 7 gegen vor 14 Tagen; beide
+    /// Anstiege über der Grenze (5, bzw. 3 bei Trainingsstand < 45). nil ohne 14 Tage Verlauf.
+    public static func rampHint(fitnessByDay: [Date: Double], today: Date, calendar: Calendar) -> RampHint? {
+        let day = calendar.startOfDay(for: today)
+        guard let d7 = calendar.date(byAdding: .day, value: -7, to: day),
+              let d14 = calendar.date(byAdding: .day, value: -14, to: day),
+              let now = fitnessByDay[day], let f7 = fitnessByDay[d7], let f14 = fitnessByDay[d14] else { return nil }
+        let limit = now < rampLowFitness ? rampHintLimitLowFitness : rampHintLimit
+        let last = now - f7, before = f7 - f14
+        guard last > limit, before > limit else { return nil }
+        return RampHint(lastWeek: last, weekBefore: before, limit: limit, fitness: now)
     }
 
     // MARK: Bestwerte und Steigung

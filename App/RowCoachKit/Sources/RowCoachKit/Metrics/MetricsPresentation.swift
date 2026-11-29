@@ -54,10 +54,10 @@ extension IntensityAreas {
 // MARK: - Puls-Kennzahlen ausschalten (pulssenkende Medikamente, Medizin-Review Befund 9)
 
 extension AdvancedMetricsResult {
-    /// Dieselben Kennzahlen ohne alles, was auf dem Puls beruht (Grund `heartRateDisabled`)
-    public func withoutHeartRate() -> AdvancedMetricsResult {
+    /// Dieselben Kennzahlen ohne alles, was auf dem Puls beruht (Grund `heartRateDisabled` bzw.
+    /// `heartRateUnreliable`)
+    public func withoutHeartRate(reason off: MetricUnavailable = .heartRateDisabled) -> AdvancedMetricsResult {
         var r = self
-        let off = MetricUnavailable.heartRateDisabled
         r.averageHeartRate = nil
         r.heartRateCoverage = 0
         r.efficiency = .unavailable(off)

@@ -25,10 +25,15 @@ struct RideMetricsModel: Sendable {
     var heartRateAreas: IntensityAreas?
     var zonesApproximate: Bool
     var heartRateOff: Bool
+    /// Puls dieser Fahrt unplausibel (`WorkoutRecord.heartRateIsUnreliable`): Puls-Kennzahlen ausgeblendet
+    var heartRateUnreliable: Bool
+
+    /// Keine Puls-Werte zeigen (ausgeschaltet oder unplausibel)
+    var hidesHeartRate: Bool { heartRateOff || heartRateUnreliable }
 
     static func make(record: WorkoutRecord, plan: WorkoutPlan?, threshold: Double?, zones: HeartRateZones,
                      zonesApproximate: Bool, history: [RideMetricsDigest], best2k: Double,
-                     heartRateOff: Bool) -> RideMetricsModel {
+                     heartRateOff: Bool, heartRateUnreliable: Bool) -> RideMetricsModel {
         var m = AdvancedMetrics.compute(record: record, threshold: threshold, zones: zones, plan: plan)
         var own = RideMetricsDigest(record: record, zones: zones, plan: plan)
         var hist = history.filter { $0.id != record.id }
@@ -36,6 +41,10 @@ struct RideMetricsModel: Sendable {
             m = m.withoutHeartRate()
             own = own.withoutHeartRate()
             hist = hist.map { $0.withoutHeartRate() }
+        } else if heartRateUnreliable {
+            // nur diese Fahrt; frühere Fahrten mit plausiblem Puls bleiben der eigene Schnitt
+            m = m.withoutHeartRate(reason: .heartRateUnreliable)
+            own = own.withoutHeartRate()
         }
         let baseline = MetricsTrend.efficiencyBaseline(of: own, history: hist) { _ in threshold }
         let rows = IntervalEvaluation.evaluate(record: record, plan: plan, best2k: best2k).filter { $0.kind == .work }
@@ -64,7 +73,7 @@ struct RideMetricsModel: Sendable {
         return RideMetricsModel(metrics: m, threshold: threshold, baseline: baseline, lights: lights,
                                 intervalHistory: history, recoveryMean: recoveryMean, headline: head.headline,
                                 detail: head.detail, heartRateAreas: hrAreas, zonesApproximate: zonesApproximate,
-                                heartRateOff: heartRateOff)
+                                heartRateOff: heartRateOff, heartRateUnreliable: heartRateUnreliable && !heartRateOff)
     }
 }
 
@@ -156,7 +165,7 @@ struct AdvancedMetricsView: View {
             let paceStr = Format.pace(s.averagePace)
             parts.append(String(localized: "Ø \(wattStr) W (\(paceStr) /500 m)"))
         }
-        if !heartRateOff, let hr = s.averageHeartRate {
+        if !heartRateOff, model?.hidesHeartRate != true, let hr = s.averageHeartRate {
             let hrStr = "\(hr)"
             parts.append(String(localized: "Puls Ø \(hrStr)"))
         }
@@ -174,9 +183,13 @@ struct AdvancedMetricsView: View {
         let hist = store.all
         let b = best2k
         let off = heartRateOff
+        let heart = ThresholdStore.shared.heart
+        let unreliable = rec.heartRateIsUnreliable(maxHR: heart.isMaxHRKnown ? heart.maxHR : nil,
+                                                   estimatedMaxHR: heart.isMaxHRKnown ? nil : heart.maxHR,
+                                                   thresholdW: t)
         let result = await Task.detached(priority: .userInitiated) {
             RideMetricsModel.make(record: rec, plan: p, threshold: t, zones: z.zones, zonesApproximate: approx,
-                                  history: hist, best2k: b, heartRateOff: off)
+                                  history: hist, best2k: b, heartRateOff: off, heartRateUnreliable: unreliable)
         }.value
         model = result
         if !refreshed {
@@ -316,6 +329,9 @@ private struct SteadyMetricsContent: View {
         VStack(alignment: .leading, spacing: 12) {
             MetricsLeadCard(text: RideHeadlineText.main(model.headline),
                             detail: model.detail.map { RideHeadlineText.detail($0) })
+            if model.heartRateUnreliable {
+                MetricsNote(text: MetricsText.unreliableNote)
+            }
             MetricsColumns(columns: layout.columns(3)) {
                 LoadTile(model: model, activeSeconds: model.metrics.activeSeconds) { info = .load }
                 EfficiencyTile(model: model) { info = .workPerHeartbeat }
@@ -399,7 +415,7 @@ private struct PowerHeartRateCard: View {
     @ScaledMetric(relativeTo: .body) private var chartHeight: CGFloat = 220
 
     private var points: [MinuteStrokePoint] { model.metrics.strokes.value?.perMinute ?? [] }
-    private var showHR: Bool { !model.heartRateOff && points.contains { $0.heartRate != nil } }
+    private var showHR: Bool { !model.hidesHeartRate && points.contains { $0.heartRate != nil } }
     private var decoupling: DecouplingResult? { model.metrics.decoupling.value }
 
     var body: some View {
@@ -664,6 +680,9 @@ private struct IntervalMetricsContent: View {
         VStack(alignment: .leading, spacing: 12) {
             MetricsLeadCard(text: RideHeadlineText.main(model.headline),
                             detail: model.detail.map { RideHeadlineText.detail($0) })
+            if model.heartRateUnreliable {
+                MetricsNote(text: MetricsText.unreliableNote)
+            }
             MetricsColumns(columns: layout.columns(3)) {
                 LoadTile(model: model, activeSeconds: model.metrics.activeSeconds) { info = .load }
                 FadeTile(model: model) { info = .fade }
@@ -763,7 +782,7 @@ private struct RepsCard: View {
     let model: RideMetricsModel
 
     private var reps: [IntervalRep] { model.metrics.intervals.value?.reps ?? [] }
-    private var showHR: Bool { !model.heartRateOff && reps.contains { $0.peakHeartRate != nil } }
+    private var showHR: Bool { !model.hidesHeartRate && reps.contains { $0.peakHeartRate != nil } }
     private var hasTargets: Bool { reps.contains { (model.lights[$0.index]?.overallLight ?? .none) != .none } }
 
     var body: some View {

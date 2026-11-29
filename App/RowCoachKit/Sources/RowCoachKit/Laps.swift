@@ -204,6 +204,17 @@ public struct LapTrack: Sendable {
 
     /// Pose in der Startwende; q = 0…2·turnHalf Meter ab Wendebeginn auf der Rückfahrtlinie.
     private func startTurn(q rowQ: Double, lap: Int, s: Double) -> TrackPose {
+        if track.usesSpotTurn {
+            // auf der Stelle wenden wie am Ende der Hinfahrt (CourseTrack.spotTurn), von der Rückfahrt- auf die Hinfahrtlinie
+            let k = CourseTrack.spotTurn(u: rowQ / (2 * turnHalf), half: turnHalf, offset: abs(track.returnOffset))
+            let x = startX + k.a * tx + k.l * nx
+            let z = startZ + k.a * tz + k.l * nz
+            let dx = cos(k.psi) * tx + sin(k.psi) * nx
+            let dz = cos(k.psi) * tz + sin(k.psi) * nz
+            let L2 = lapLength
+            return TrackPose(x: x, z: z, heading: atan2(-dx, -dz), leg: rowQ < turnHalf ? 1 : 0,
+                             progress: L2 > 0 ? s / L2 : 0, remaining: max(L2 - s, 0), finished: false)
+        }
         let R = radius, al = alpha
         let arcLen = R * (Double.pi + 4 * al)
         let q = min(max(rowQ, 0), 2 * turnHalf) / (2 * turnHalf) * arcLen

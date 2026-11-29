@@ -41,6 +41,8 @@ public enum MetricUnavailable: String, Codable, Sendable, Equatable, CaseIterabl
     case noIntervals
     /// Puls-Kennzahlen in den Einstellungen ausgeschaltet (pulssenkende Medikamente, Medizin-Review Nr. 9)
     case heartRateDisabled
+    /// Puls unplausibel (Uhr misst evtl. die Schlagzahl; `WorkoutRecord.heartRateIsUnreliable`)
+    case heartRateUnreliable
 }
 
 /// Wert einer Kennzahl oder der Grund, warum sie fehlt

@@ -27,7 +27,7 @@
    },
    "minutesPerWeek": {
     "min": 70,
-    "max": 90
+    "max": 95
    },
    "season": null,
    "prerequisites": {
@@ -226,7 +226,7 @@
    },
    "minutesPerWeek": {
     "min": 60,
-    "max": 140
+    "max": 145
    },
    "season": null,
    "prerequisites": {
@@ -607,7 +607,7 @@
    },
    "minutesPerWeek": {
     "min": 70,
-    "max": 150
+    "max": 160
    },
    "season": null,
    "prerequisites": {
@@ -1133,8 +1133,8 @@
     "max": 3
    },
    "minutesPerWeek": {
-    "min": 60,
-    "max": 110
+    "min": 65,
+    "max": 115
    },
    "season": null,
    "prerequisites": {
@@ -1640,7 +1640,7 @@
     "max": 4
    },
    "minutesPerWeek": {
-    "min": 95,
+    "min": 100,
     "max": 245
    },
    "season": "winter",
@@ -2208,7 +2208,7 @@
    },
    "minutesPerWeek": {
     "min": 70,
-    "max": 160
+    "max": 165
    },
    "season": null,
    "prerequisites": {
@@ -2595,8 +2595,8 @@
     "max": 4
    },
    "minutesPerWeek": {
-    "min": 65,
-    "max": 140
+    "min": 70,
+    "max": 150
    },
    "season": null,
    "prerequisites": {
@@ -3274,7 +3274,7 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "langintervalle-4x4",
+       "planId": "renntempo-4x500-2000m",
        "optional": false,
        "intensity": "hard"
       },
@@ -3373,7 +3373,7 @@
     "max": 4
    },
    "minutesPerWeek": {
-    "min": 90,
+    "min": 85,
     "max": 200
    },
    "season": null,
@@ -3680,7 +3680,7 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "langintervalle-4x4",
+       "planId": "intervalle-40-20",
        "optional": false,
        "intensity": "hard"
       },
@@ -3926,8 +3926,8 @@
     "max": 5
    },
    "minutesPerWeek": {
-    "min": 115,
-    "max": 290
+    "min": 120,
+    "max": 295
    },
    "season": null,
    "prerequisites": {
@@ -5468,7 +5468,7 @@
     "max": 4
    },
    "minutesPerWeek": {
-    "min": 150,
+    "min": 155,
     "max": 360
    },
    "season": null,
@@ -6196,7 +6196,7 @@
    },
    "minutesPerWeek": {
     "min": 75,
-    "max": 165
+    "max": 175
    },
    "season": null,
    "prerequisites": {
@@ -6715,7 +6715,7 @@
     "max": 5
    },
    "minutesPerWeek": {
-    "min": 125,
+    "min": 135,
     "max": 295
    },
    "season": null,
@@ -7271,8 +7271,8 @@
     "max": 4
    },
    "minutesPerWeek": {
-    "min": 75,
-    "max": 220
+    "min": 85,
+    "max": 225
    },
    "season": null,
    "prerequisites": {
@@ -8302,7 +8302,7 @@
     "max": 4
    },
    "minutesPerWeek": {
-    "min": 115,
+    "min": 120,
     "max": 200
    },
    "season": null,

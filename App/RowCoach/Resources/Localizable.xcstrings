@@ -1507,17 +1507,6 @@
         }
       }
     },
-    "Abgesagt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelled"
-          }
-        }
-      }
-    },
     "abgesagt": {
       "extractionState": "manual",
       "localizations": {
@@ -1525,6 +1514,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "cancelled"
+          }
+        }
+      }
+    },
+    "Abgesagt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
           }
         }
       }
@@ -1914,17 +1914,6 @@
         }
       }
     },
-    "am Abend": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in the evening"
-          }
-        }
-      }
-    },
     "Am Abend": {
       "extractionState": "manual",
       "localizations": {
@@ -1932,6 +1921,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "In the evening"
+          }
+        }
+      }
+    },
+    "am Abend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in the evening"
           }
         }
       }
@@ -2827,13 +2827,13 @@
         }
       }
     },
-    "Bei einem Ja schlägt die App keine maximalen Tests vor. Die Antworten bleiben auf diesem Gerät.": {
+    "Bei einem Ja schlägt die App keine maximalen Tests vor und empfiehlt vor harten Einheiten eine lockere. Nach 12 Monaten oder 4 Wochen Trainingspause fragt sie erneut. Die Antworten bleiben auf diesem Gerät.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If you answer yes to any, the app will not suggest maximal tests. Your answers stay on this device."
+            "value": "If you answer yes to any, the app will not suggest maximal tests and recommends an easy session before hard ones. It asks again after 12 months or a break of 4 weeks or more. Your answers stay on this device."
           }
         }
       }
@@ -2992,17 +2992,6 @@
         }
       }
     },
-    "Bereit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready"
-          }
-        }
-      }
-    },
     "bereit": {
       "extractionState": "manual",
       "localizations": {
@@ -3010,6 +2999,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "ready"
+          }
+        }
+      }
+    },
+    "Bereit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
           }
         }
       }
@@ -3597,6 +3597,17 @@
         }
       }
     },
+    "Dann heute locker oder Pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then take it easy or rest today"
+          }
+        }
+      }
+    },
     "Daraus rechnet RowCoach Pulszonen und Zieltempi. Später änderbar unter Einstellungen.": {
       "extractionState": "manual",
       "localizations": {
@@ -4088,6 +4099,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Don’t also pair the strap in the device’s Bluetooth settings."
+          }
+        }
+      }
+    },
+    "Den Test holst du nach, wenn du wieder ganz fit bist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can do the test once you are fully fit again."
           }
         }
       }
@@ -4807,6 +4829,17 @@
         }
       }
     },
+    "Dieses Programm wird nach Puls gesteuert. Ohne Pulsgurt führt dich ein ungefähres Tempo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This workout is guided by heart rate. Without a strap, an approximate pace guides you."
+          }
+        }
+      }
+    },
     "Dieses Training kann nicht angezeigt werden.": {
       "extractionState": "manual",
       "localizations": {
@@ -4891,6 +4924,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "You are tired right now – plan 2–3 easy days before a test."
+          }
+        }
+      }
+    },
+    "Du hast eine Gesundheitsfrage mit Ja beantwortet. Sprich vor intensivem Training mit deiner Ärztin oder deinem Arzt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answered yes to a health question. Talk to your doctor before hard training."
           }
         }
       }
@@ -6129,17 +6173,6 @@
         }
       }
     },
-    "frisch": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "fresh"
-          }
-        }
-      }
-    },
     "Frisch": {
       "extractionState": "manual",
       "localizations": {
@@ -6147,6 +6180,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fresh"
+          }
+        }
+      }
+    },
+    "frisch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fresh"
           }
         }
       }
@@ -6224,6 +6268,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ferries"
+          }
+        }
+      }
+    },
+    "Fühlst du dich gesund?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you feeling well?"
           }
         }
       }
@@ -6657,17 +6712,6 @@
         }
       }
     },
-    "Gestern": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yesterday"
-          }
-        }
-      }
-    },
     "gestern": {
       "extractionState": "manual",
       "localizations": {
@@ -6675,6 +6719,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "yesterday"
+          }
+        }
+      }
+    },
+    "Gestern": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
           }
         }
       }
@@ -7075,17 +7130,6 @@
         }
       }
     },
-    "hart": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "hard"
-          }
-        }
-      }
-    },
     "Hart": {
       "extractionState": "manual",
       "localizations": {
@@ -7093,6 +7137,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hard"
+          }
+        }
+      }
+    },
+    "hart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hard"
           }
         }
       }
@@ -7273,6 +7328,17 @@
         }
       }
     },
+    "Heisser Tag? Puls-Variante wählen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot day? Choose the heart rate version"
+          }
+        }
+      }
+    },
     "Henley Royal Regatta – von Temple Island bis zum Ziel an Phyllis Court": {
       "extractionState": "manual",
       "localizations": {
@@ -7423,6 +7489,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today in your plan"
+          }
+        }
+      }
+    },
+    "Heute lieber locker?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take it easy today?"
           }
         }
       }
@@ -8386,6 +8463,17 @@
         }
       }
     },
+    "Ja, los": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, let’s go"
+          }
+        }
+      }
+    },
     "Jahr": {
       "extractionState": "manual",
       "localizations": {
@@ -8668,6 +8756,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "no chest strap or too little heart rate data"
+          }
+        }
+      }
+    },
+    "Kein Fieber oder Infekt in den letzten Tagen, keine Beschwerden beim letzten Training?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No fever or infection in the last few days, and no symptoms during your last session?"
           }
         }
       }
@@ -9530,17 +9629,6 @@
         }
       }
     },
-    "leicht": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "easy"
-          }
-        }
-      }
-    },
     "Leicht": {
       "extractionState": "manual",
       "localizations": {
@@ -9548,6 +9636,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Easy"
+          }
+        }
+      }
+    },
+    "leicht": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "easy"
           }
         }
       }
@@ -9988,6 +10087,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ease back in, then build up."
+          }
+        }
+      }
+    },
+    "Lockere Einheit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy session"
           }
         }
       }
@@ -10795,17 +10905,6 @@
         }
       }
     },
-    "Nach der Arbeit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After work"
-          }
-        }
-      }
-    },
     "nach der Arbeit": {
       "extractionState": "manual",
       "localizations": {
@@ -10813,6 +10912,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "after work"
+          }
+        }
+      }
+    },
+    "Nach der Arbeit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After work"
           }
         }
       }
@@ -11000,6 +11110,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Navigator: %lld percent of the course"
+          }
+        }
+      }
+    },
+    "Nein": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
           }
         }
       }
@@ -11943,17 +12064,6 @@
         }
       }
     },
-    "Normal": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Normal"
-          }
-        }
-      }
-    },
     "normal": {
       "extractionState": "manual",
       "localizations": {
@@ -11961,6 +12071,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "normal"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
           }
         }
       }
@@ -12148,6 +12269,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Without heart rate, power counts here."
+          }
+        }
+      }
+    },
+    "Ohne Pulsgurt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No heart rate strap"
           }
         }
       }
@@ -13150,6 +13282,17 @@
         }
       }
     },
+    "Puls führt, das Tempo darf an warmen Tagen sinken.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate leads; your pace may drop on warm days."
+          }
+        }
+      }
+    },
     "Puls max": {
       "extractionState": "manual",
       "localizations": {
@@ -13194,6 +13337,28 @@
         }
       }
     },
+    "Puls unplausibel (Uhr misst evtl. die Schlagzahl): Puls-Kennzahlen dieser Fahrt sind ausgeblendet. Ein Brustgurt ist genauer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate implausible (your watch may be measuring stroke rate): heart rate metrics for this row are hidden. A chest strap is more accurate."
+          }
+        }
+      }
+    },
+    "Puls unplausibel – Uhr misst evtl. die Schlagzahl": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "heart rate implausible – your watch may be measuring stroke rate"
+          }
+        }
+      }
+    },
     "Puls unregelmässig – Ergebnis unsicherer.": {
       "extractionState": "manual",
       "localizations": {
@@ -13201,6 +13366,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Irregular heart rate – result less certain."
+          }
+        }
+      }
+    },
+    "Puls wirkt unplausibel – misst die Uhr die Schlagzahl? Ein Brustgurt ist genauer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate looks implausible – is your watch measuring your stroke rate? A chest strap is more accurate."
           }
         }
       }
@@ -13344,6 +13520,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check your heart rate strap – the reading looks implausible."
+          }
+        }
+      }
+    },
+    "Pulsgurt verbinden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect heart rate strap"
           }
         }
       }
@@ -16296,6 +16483,17 @@
         }
       }
     },
+    "Trotzdem starten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start anyway"
+          }
+        }
+      }
+    },
     "Uhrzeit": {
       "extractionState": "manual",
       "localizations": {
@@ -16472,17 +16670,6 @@
         }
       }
     },
-    "Verbunden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connected"
-          }
-        }
-      }
-    },
     "verbunden": {
       "extractionState": "manual",
       "localizations": {
@@ -16490,6 +16677,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "connected"
+          }
+        }
+      }
+    },
+    "Verbunden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
           }
         }
       }
@@ -17140,6 +17338,17 @@
         }
       }
     },
+    "Warst du lange inaktiv oder hast du eine Herz- oder Kreislauferkrankung, sprich vorher mit deiner Ärztin oder deinem Arzt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you have been inactive for a long time or have a heart or circulatory condition, talk to your doctor first."
+          }
+        }
+      }
+    },
     "Warszawa": {
       "extractionState": "manual",
       "localizations": {
@@ -17426,17 +17635,6 @@
         }
       }
     },
-    "Wenig": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low"
-          }
-        }
-      }
-    },
     "wenig": {
       "extractionState": "manual",
       "localizations": {
@@ -17444,6 +17642,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "light"
+          }
+        }
+      }
+    },
+    "Wenig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
           }
         }
       }

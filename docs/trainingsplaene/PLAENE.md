@@ -5,24 +5,24 @@ Legende: Reihenfolge = empfohlene Abfolge in der Woche, *kursiv* = freiwillig, *
 
 | id | Ziel | Niveau | Wochen | Einheiten/Woche | Minuten/Woche | Beleg |
 |---|---|---|---|---|---|---|
-| `einstieg-4-wochen` | 30 Minuten am Stück locker rudern und eine erste Referenz (10-Minuten-Test) haben. | Einsteiger | 4 | 3–3 | 70–90 | angepasst |
-| `einstieg-8-wochen-5000m` | 5000 m am Stück in gleichmässigem Tempo rudern. | Einsteiger | 8 | 3–4 | 60–140 | angepasst |
-| `fitness-3x-12-wochen` | Ausdauer verbessern und die Empfehlung von rund 150 Minuten Bewegung pro Woche mit Rudern gut abdecken. | Einsteiger | 12 | 3–4 | 70–150 | abgeleitet |
-| `erhaltung-2x` | Ausdauer und 2000-m-Form über Wochen mit wenig Zeit halten. | Fortgeschritten | 8 | 2–3 | 60–110 | abgeleitet |
+| `einstieg-4-wochen` | 30 Minuten am Stück locker rudern und eine erste Referenz (10-Minuten-Test) haben. | Einsteiger | 4 | 3–3 | 70–95 | angepasst |
+| `einstieg-8-wochen-5000m` | 5000 m am Stück in gleichmässigem Tempo rudern. | Einsteiger | 8 | 3–4 | 60–145 | angepasst |
+| `fitness-3x-12-wochen` | Ausdauer verbessern und die Empfehlung von rund 150 Minuten Bewegung pro Woche mit Rudern gut abdecken. | Einsteiger | 12 | 3–4 | 70–160 | abgeleitet |
+| `erhaltung-2x` | Ausdauer und 2000-m-Form über Wochen mit wenig Zeit halten. | Fortgeschritten | 8 | 2–3 | 65–115 | abgeleitet |
 | `wiedereinstieg-3-wochen` | Nach 2–8 Wochen Pause (Ferien, Krankheit, Arbeit) ohne Rückschlag zum alten Plan zurückfinden. | Einsteiger | 3 | 3–3 | 95–110 | abgeleitet |
-| `grundlage-winter-12-wochen` | Die aerobe Grundlage für die Saison aufbauen (rund 80 % locker) und den 5000-m-Wert verbessern. | Fortgeschritten | 12 | 3–4 | 95–245 | angepasst |
-| `grundlage-puls-8-wochen` | Zone 2 sicher treffen und bei gleichem Puls schneller rudern (Vergleich Woche 1 mit Woche 8). | Einsteiger | 8 | 3–4 | 70–160 | abgeleitet |
-| `test-2000m-8-wochen-einsteiger` | Einen 2000-m-Test gut eingeteilt fahren und eine erste Bestzeit setzen. | Einsteiger | 8 | 3–4 | 65–140 | angepasst |
+| `grundlage-winter-12-wochen` | Die aerobe Grundlage für die Saison aufbauen (rund 80 % locker) und den 5000-m-Wert verbessern. | Fortgeschritten | 12 | 3–4 | 100–245 | angepasst |
+| `grundlage-puls-8-wochen` | Zone 2 sicher treffen und bei gleichem Puls schneller rudern (Vergleich Woche 1 mit Woche 8). | Einsteiger | 8 | 3–4 | 70–165 | abgeleitet |
+| `test-2000m-8-wochen-einsteiger` | Einen 2000-m-Test gut eingeteilt fahren und eine erste Bestzeit setzen. | Einsteiger | 8 | 3–4 | 70–150 | angepasst |
 | `test-2000m-8-wochen-fortgeschritten` | Die eigene 2000-m-Bestzeit verbessern. | Fortgeschritten | 8 | 3–4 | 90–195 | angepasst |
-| `test-2000m-12-wochen-fortgeschritten` | Die 2000-m-Bestzeit deutlich verbessern. | Fortgeschritten | 12 | 3–4 | 90–200 | angepasst |
-| `test-2000m-12-wochen-leistung` | Neue 2000-m-Bestzeit auf hohem Niveau. | Leistung | 12 | 4–5 | 115–290 | angepasst |
+| `test-2000m-12-wochen-fortgeschritten` | Die 2000-m-Bestzeit deutlich verbessern. | Fortgeschritten | 12 | 3–4 | 85–200 | angepasst |
+| `test-2000m-12-wochen-leistung` | Neue 2000-m-Bestzeit auf hohem Niveau. | Leistung | 12 | 4–5 | 120–295 | angepasst |
 | `langdistanz-5000m-8-wochen` | Die 5000-m-Zeit verbessern (6000 m als Alternative für den Schlusstest). | Fortgeschritten | 8 | 3–4 | 100–215 | angepasst |
 | `halbmarathon-12-wochen` | Einen Halbmarathon (21 097 m) gleichmässig zu Ende rudern. | Fortgeschritten | 12 | 4–4 | 155–265 | angepasst |
-| `marathon-16-wochen` | Einen Marathon (42 195 m) rudern. | Leistung | 16 | 4–4 | 150–360 | angepasst |
-| `masters-50plus-12-wochen` | Ausdauer und 2000-m-Form verbessern, ohne die Erholung zu überfordern. | Fortgeschritten | 12 | 3–4 | 75–165 | abgeleitet |
-| `polarisiert-80-20-10-wochen` | VO2max und 2000-m-Leistung mit einem klaren Hart-locker-Muster verbessern. | Fortgeschritten | 10 | 4–5 | 125–295 | angepasst |
-| `pete-artig-24-wochen` | Über ein halbes Jahr stetig schneller werden und mit einem 2000-m-Test abschliessen. | Fortgeschritten | 24 | 3–4 | 75–220 | angepasst |
-| `wettkampf-tapering-3-wochen` | Am Wettkampftag (Indoor-Rennen oder 2000-m-Test) frisch und schnell sein. | Leistung | 3 | 4–4 | 115–200 | direkt |
+| `marathon-16-wochen` | Einen Marathon (42 195 m) rudern. | Leistung | 16 | 4–4 | 155–360 | angepasst |
+| `masters-50plus-12-wochen` | Ausdauer und 2000-m-Form verbessern, ohne die Erholung zu überfordern. | Fortgeschritten | 12 | 3–4 | 75–175 | abgeleitet |
+| `polarisiert-80-20-10-wochen` | VO2max und 2000-m-Leistung mit einem klaren Hart-locker-Muster verbessern. | Fortgeschritten | 10 | 4–5 | 135–295 | angepasst |
+| `pete-artig-24-wochen` | Über ein halbes Jahr stetig schneller werden und mit einem 2000-m-Test abschliessen. | Fortgeschritten | 24 | 3–4 | 85–225 | angepasst |
+| `wettkampf-tapering-3-wochen` | Am Wettkampftag (Indoor-Rennen oder 2000-m-Test) frisch und schnell sein. | Leistung | 3 | 4–4 | 120–200 | direkt |
 
 ## Einstieg in 4 Wochen (`einstieg-4-wochen`)
 
@@ -60,7 +60,7 @@ Aufbau von kurzen Stücken bis zu 5000 m ohne Pause; ab Woche 3 eine zügigere E
 | 3 | Erste zügigere Blöcke | Lockere Grundlage 30 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → Kurze Grundlage 20 Minuten (leicht) → *Pick-Drill und Grundlage (leicht)* |
 | 4 D | Leichtere Woche: festigen | Puls-Einstieg: 12 Minuten Zone 2 (leicht) → Einstieg: 1-2-3-2-1 Minuten (leicht) → Technik und Regeneration 25 Minuten (leicht) |
 | 5 | Länger im Gesprächstempo | Lockere Grundlage 30 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → Zone 2, 40 Minuten in 2 Blöcken (leicht) → *Schlagzahl-Zehner, 20 Minuten (leicht)* |
-| 6 | Erste harte Minuten | Einstieg Intervalle 6 x 1 Minute (hart) → Progressiv im Puls: Zone 1, dann Zone 2 (leicht) → Schwelle 2 x 10 Minuten (mittel) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
+| 6 | Erste harte Minuten | Einstieg Intervalle 6 x 1 Minute (hart) → Progressiv im Puls: Zone 1, dann Zone 2 (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
 | 7 | 40 Minuten mit tiefer Schlagzahl | Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → Einstieg 5 x 500 m (hart) → Zone 2, 40 Minuten in 2 Blöcken (leicht) → *Frequenzleiter 18-20-22-24 (mittel)* |
 | 8 | Ziel: 5000 m am Stück | Frequenzleiter 18-20-22-24 (mittel) → Schwelle Einstieg 3 x 1500 m (mittel) → **Grundlage 5000 m (leicht)** → *Regeneration 20 Minuten (leicht)* |
 
@@ -79,13 +79,13 @@ Pro Woche eine lockere, eine zügige und eine kurze harte Einheit, jede vierte W
 |---|---|---|
 | 1 | Startwert und lockere Grundlage | Lockere Grundlage 30 Minuten (leicht) → Einsteiger-Test 10 Minuten (mittel) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) |
 | 2 | Kurze harte Minuten | Einstieg Intervalle 6 x 1 Minute (hart) → Lockere Grundlage 30 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |
-| 3 | Zügige Blöcke | Schwelle 2 x 10 Minuten (mittel) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → 10-20-30 Intervalle (hart) → *Pick-Drill und Grundlage (leicht)* |
+| 3 | Zügige Blöcke | Schwellen-Einstieg 2 x 10 Minuten (mittel) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → 10-20-30 Intervalle (hart) → *Pick-Drill und Grundlage (leicht)* |
 | 4 D | Leichtere Woche | Technik und Regeneration 25 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → Regeneration 20 Minuten (leicht) |
 | 5 | Etwas länger | Einstieg 5 x 500 m (hart) → Zone 2, 40 Minuten in 2 Blöcken (leicht) → 30 Minuten progressiv (mittel) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
 | 6 | Mehr Abwechslung | Frequenzwechsel 22/26, 30 Minuten (mittel) → Einstieg 10 x 200 m locker-hart (hart) → Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → *Frequenzleiter 18-20-22-24 (mittel)* |
 | 7 | Längste Woche dieses Blocks | Schwelle Einstieg 3 x 1500 m (mittel) → Grundlage 5000 m (leicht) → Einstieg Distanzpyramide 200-500-200 m (hart) → *Schlagzahl-Zehner, 20 Minuten (leicht)* |
 | 8 D | Leichtere Woche | Kurze Grundlage 20 Minuten (leicht) → Technik und Regeneration 25 Minuten (leicht) → Regeneration 20 Minuten, Puls Zone 1 (leicht) |
-| 9 | Neuer Block: etwas mehr Druck | Kurzintervalle 8 x 2 Minuten (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Schwelle 2 x 10 Minuten (mittel) → *Pausendrill: Arme vorne, Körper vorne (leicht)* |
+| 9 | Neuer Block: etwas mehr Druck | Kurzintervalle 8 x 2 Minuten (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → *Pausendrill: Arme vorne, Körper vorne (leicht)* |
 | 10 | Länger im Gesprächstempo | 30 Minuten progressiv (mittel) → Drift-Check Einsteiger: 2 x 15 Minuten Zone 2 am Stück (leicht) → Einstieg Intervalle 6 x 1 Minute (hart) → *Technik und Regeneration 25 Minuten (leicht)* |
 | 11 | Höhepunkt des Blocks | Langintervalle 4 x 4 Minuten (hart) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → Schwelle Einstieg 3 x 1500 m (mittel) → *Frequenzleiter 18-20-22-24 (mittel)* |
 | 12 D | Leichter und Vergleich mit Woche 1 | Technik und Regeneration 25 Minuten (leicht) → Kurze Grundlage 20 Minuten (leicht) → **Einsteiger-Test 10 Minuten (mittel)** |
@@ -126,7 +126,7 @@ Drei Wochen zurück in den Rhythmus: erst nur locker, dann eine zügige Einheit,
 | Woche | Fokus | Einheiten |
 |---|---|---|
 | 1 | Nur locker, Technik auffrischen | Lockere Grundlage 30 Minuten (leicht) → Technik und Regeneration 25 Minuten (leicht) → Zone 2, 40 Minuten in 2 Blöcken (leicht) |
-| 2 | Eine zügige Einheit | Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Schwelle 2 x 10 Minuten (mittel) → Zone-2-Referenz: 20 Minuten, Tempo notieren (leicht) |
+| 2 | Eine zügige Einheit | Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → Zone-2-Referenz: 20 Minuten, Tempo notieren (leicht) |
 | 3 | Erster harter Reiz | Kurzintervalle 8 x 2 Minuten (hart) → Lockere Grundlage 30 Minuten (leicht) → 30 Minuten progressiv (mittel) |
 
 ## Wintergrundlage 12 Wochen (`grundlage-winter-12-wochen`)
@@ -145,7 +145,7 @@ Viel ruhige Grundlage mit tiefer Schlagzahl, eine Schwellen- oder Intervalleinhe
 | 1 | Startwert 5000 m | Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Test 5000 m (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
 | 2 | Grundlage mit tiefer Schlagzahl | Steady 8000 m, Schlagzahl 22-25 (Pete Plan) (leicht) → Schwelle 4 x 6 Minuten (hart) → Zone 2, 75 Minuten (4 x 15) (leicht) → *Feet-out-Rudern (leicht)* |
 | 3 | Grundlage verlängern | Grundlage 10 000 m (leicht) → Schwelle 3 x 10 Minuten (hart) → Zone 2, 60 Minuten (2 x 22) (leicht) → *Grundlage 40 Minuten mit Antritten (leicht)* |
-| 4 D | Leichtere Woche | Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Schwelle 2 x 10 Minuten (mittel) → Technik und Regeneration 25 Minuten (leicht) |
+| 4 D | Leichtere Woche | Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → Technik und Regeneration 25 Minuten (leicht) |
 | 5 | UT1 dazu | UT1 nach Puls: 2 x 20 Minuten Zone 3 (mittel) → Entkopplungs-Test: 50 Minuten Zone 2 am Stück (leicht) → Langintervalle 4 x 4 Minuten (hart) → *Steady 8000 m, Schlagzahl 22-25 (Pete Plan) (leicht)* |
 | 6 | Längere Schwelle | Grundlage 2 x 30 Minuten, Schlagzahl 18 (leicht) → Schwelle 2 x 15 Minuten (hart) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
 | 7 | Höchster Umfang im Block | 60 Minuten am Stück (mittel) → Schwelle Frequenzstufen 3 x (4-3-2) (hart) → Zone 2, 75 Minuten (4 x 15) (leicht) → *Grundlage 40 Minuten mit Antritten (leicht)* |
@@ -172,7 +172,7 @@ Drei Einheiten pro Woche, die meisten puls-geführt: Zone 2 halten, das Tempo er
 | 2 | Zone 2 in Blöcken, Nachlauf spüren | Zone 2 in 3 x 8 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → Puls-Nachlauf kennenlernen: Wellen Zone 2 / Zone 1 (leicht) → *Pick-Drill und Grundlage (leicht)* |
 | 3 | Längere Blöcke | Zone 2, 40 Minuten in 2 Blöcken (leicht) → Einstieg Intervalle 6 x 1 Minute (hart) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → *Schlagzahl steigt, Puls bleibt in Zone 2 (leicht)* |
 | 4 D | Leichtere Woche | Regeneration 20 Minuten, Puls Zone 1 (leicht) → Technik und Regeneration 25 Minuten (leicht) → Kurze Grundlage 20 Minuten (leicht) |
-| 5 | Pulsdeckel und 50 Minuten | Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → Schwelle 2 x 10 Minuten (mittel) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
+| 5 | Pulsdeckel und 50 Minuten | Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
 | 6 | Erste Minuten in Zone 3 | Puls-Treppe für Einsteiger: Zone 2-3-2 (mittel) → Einstieg 5 x 500 m (hart) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → *Regeneration 20 Minuten, Puls Zone 1 (leicht)* |
 | 7 | Längste Woche | Zone 2, 50 Minuten in 3 Blöcken (leicht) → Schwelle Einstieg 3 x 1500 m (mittel) → Grundlage 6000 m (leicht) → *Technik in Zone 2: 4 x 5 Minuten mit Fokus (leicht)* |
 | 8 D | Leichter und Vergleich mit Woche 1 | Technik und Regeneration 25 Minuten (leicht) → Regeneration 20 Minuten, Puls Zone 1 (leicht) → **Zone-2-Referenz: 20 Minuten, Tempo notieren (leicht)** |
@@ -192,11 +192,11 @@ Drei Einheiten pro Woche mit kurzen Intervallen im späteren 2000-m-Tempo, ruhig
 |---|---|---|
 | 1 | Startwert 1000 m | Lockere Grundlage 30 Minuten (leicht) → Test 1000 m (maximal) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) |
 | 2 | Tempo kennenlernen | Einstieg 5 x 500 m (hart) → Lockere Grundlage 30 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |
-| 3 | Mehr Arbeit im Tempo | Einstieg Intervalle 6 x 1 Minute (hart) → Zone 2, 40 Minuten in 2 Blöcken (leicht) → Schwelle 2 x 10 Minuten (mittel) → *Pick-Drill und Grundlage (leicht)* |
+| 3 | Mehr Arbeit im Tempo | Einstieg Intervalle 6 x 1 Minute (hart) → Zone 2, 40 Minuten in 2 Blöcken (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → *Pick-Drill und Grundlage (leicht)* |
 | 4 D | Leichtere Woche | Einstieg Intervalle 6 x 1 Minute (hart) → Regeneration 20 Minuten (leicht) → Technik und Regeneration 25 Minuten (leicht) |
 | 5 | Längere Intervalle | Kurzintervalle 8 x 2 Minuten (hart) → Grundlage 5000 m (leicht) → Schwelle Einstieg 3 x 1500 m (mittel) → *Frequenzleiter 18-20-22-24 (mittel)* |
 | 6 | 2000-m-Tempo üben | Langintervalle 4 x 4 Minuten (hart) → Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → Einstieg Distanzpyramide 200-500-200 m (hart) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
-| 7 | Rennplan üben | 2000 m in 4 x 500 m mit Ziel-Splits (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Schwelle 2 x 10 Minuten (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |
+| 7 | Rennplan üben | 2000 m in 4 x 500 m mit Ziel-Splits (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |
 | 8 T | Weniger Umfang, dann Test | Einstieg 10 x 200 m locker-hart (hart) → Tapering-Einheit vor Test oder Rennen (leicht) → **Test 2000 m (maximal)** |
 
 ## 2000 m schneller in 8 Wochen (`test-2000m-8-wochen-fortgeschritten`)
@@ -219,7 +219,7 @@ Zwei harte Einheiten pro Woche (Langintervalle, 500er, 1000er) und lockere Grund
 | 5 | Renntempo | Renntempo 2 x 1000 m (hart) → Zone 2, 40 Minuten in 2 Blöcken (leicht) → Zeit-Pyramide 1-2-3-4-3-2-1 (hart) → *Grundlage in 3 Blöcken, Schlagzahl 20 (leicht)* |
 | 6 | Renntempo und Schwelle | 6 x 750 m im 2000-m-Tempo (hart) → Zone 2, 75 Minuten (4 x 15) (leicht) → Schwelle 3 x 2000 m (hart) → *Technik und Regeneration 25 Minuten (leicht)* |
 | 7 | Rennplan üben | 2000 m in 4 x 500 m mit Ziel-Splits (hart) → Grundlage 10 000 m (leicht) → 6 x 500 m mit 1 Minute Pause (hart) → *Grundlage in 3 Blöcken, Schlagzahl 20 (leicht)* |
-| 8 T | Weniger Umfang, dann Test | Langintervalle 4 x 4 Minuten (hart) → Kurze Grundlage 20 Minuten (leicht) → Tapering-Einheit vor Test oder Rennen (leicht) → **Test 2000 m (maximal)** |
+| 8 T | Weniger Umfang, dann Test | 2000 m in 4 x 500 m mit Ziel-Splits (hart) → Kurze Grundlage 20 Minuten (leicht) → Tapering-Einheit vor Test oder Rennen (leicht) → **Test 2000 m (maximal)** |
 
 ## 2000 m in 12 Wochen (`test-2000m-12-wochen-fortgeschritten`)
 
@@ -241,7 +241,7 @@ Drei Blöcke: erst Grundlage und Schwelle, dann längere Intervalle, zuletzt Ren
 | 5 | Längere Intervalle | Lange Intervalle 4 x 8 Minuten (hart) → Entkopplungs-Test: 50 Minuten Zone 2 am Stück (leicht) → Intervalle 12 x 1 Minute (hart) → *Grundlage in 3 Blöcken, Schlagzahl 20 (leicht)* |
 | 6 | Zwischentest | Kurzintervalle 8 x 2 Minuten (hart) → Steady 8000 m, Schlagzahl 22-25 (Pete Plan) (leicht) → Test 2000 m (maximal) → *Technik und Regeneration 25 Minuten (leicht)* |
 | 7 | Schwelle über Strecke | Over-Under 3 x 2000 m: je 500 m bei 95 und 105 % der Schwelle (hart) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → 3 x 1000 m mit 3 Minuten Pause (hart) → *Steady 8000 m, Schlagzahl 22-25 (Pete Plan) (leicht)* |
-| 8 D | Leichtere Woche | Langintervalle 4 x 4 Minuten (hart) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Regeneration 20 Minuten (leicht) |
+| 8 D | Leichtere Woche | 40/20 Intervalle, 10 Minuten (hart) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Regeneration 20 Minuten (leicht) |
 | 9 | Renntempo | 6 x 500 m mit 1 Minute Pause (hart) → Zone 2, 75 Minuten (4 x 15) (leicht) → 4 x 2000 m progressiv (hart) → *Technik und Regeneration 25 Minuten (leicht)* |
 | 10 | Renntempo | 6 x 750 m im 2000-m-Tempo (hart) → Grundlage 10 000 m (leicht) → Renntempo 2 x 1000 m (hart) → *Grundlage in 3 Blöcken, Schlagzahl 20 (leicht)* |
 | 11 T | Tapering 1: Umfang runter, Tempo bleibt | Renntempo 2 x 1000 m (hart) → Grundlage in 3 Blöcken, Schlagzahl 20 (leicht) → Langintervalle 4 x 4 Minuten (hart) → *Technik und Regeneration 25 Minuten (leicht)* |
@@ -367,10 +367,10 @@ Drei Einheiten pro Woche mit einer harten, einer zügigen und einer lockeren Ein
 | 1 | Startwert und Technik | Zone 2, 40 Minuten in 2 Blöcken (leicht) → Test 1000 m (maximal) → Ratio-Training: schneller Durchzug, langes Vorrollen (leicht) |
 | 2 | Zügig und locker | Schwelle 4 x 6 Minuten (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Pick-Drill und Grundlage (leicht) → *Regeneration 20 Minuten, Puls Zone 1 (leicht)* |
 | 3 D | Leichtere Woche | Kurze Grundlage 20 Minuten (leicht) → Frequenzleiter 18-20-22-24 (mittel) → Technik und Regeneration 25 Minuten (leicht) |
-| 4 | Kurze harte Stücke | Kurzintervalle 8 x 2 Minuten (hart) → Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → Schwelle 2 x 10 Minuten (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |
+| 4 | Kurze harte Stücke | Kurzintervalle 8 x 2 Minuten (hart) → Pulsdeckel-Intervalle 5 x 5 Minuten (Zone 2) (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |
 | 5 | Länger locker | Langintervalle 4 x 4 Minuten (hart) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → 30 Minuten progressiv (mittel) → *Regeneration 20 Minuten (leicht)* |
 | 6 D | Leichtere Woche | Kurze Grundlage 20 Minuten (leicht) → Schwelle Einstieg 3 x 5 Minuten (mittel) → Technik und Regeneration 25 Minuten (leicht) |
-| 7 | Kraft bei tiefer Schlagzahl | Kraftausdauer 10 x 1 Minute bei Schlagzahl 20 (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Schwelle 2 x 10 Minuten (mittel) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
+| 7 | Kraft bei tiefer Schlagzahl | Kraftausdauer 10 x 1 Minute bei Schlagzahl 20 (hart) → Grundlage mit Schlagzahl-Deckel 18, 30 Minuten (leicht) → Schwellen-Einstieg 2 x 10 Minuten (mittel) → *Ratio-Training: schneller Durchzug, langes Vorrollen (leicht)* |
 | 8 | Schwelle | Zeit-Pyramide 1-2-3-4-3-2-1 (hart) → Zone 2, 50 Minuten in 3 Blöcken (leicht) → Sweet Spot 3 x 8 min bei 88-92 % der Schwelle (mittel) → *Regeneration 20 Minuten (leicht)* |
 | 9 D | Leichtere Woche | Lockere Grundlage 30 Minuten (leicht) → Frequenzleiter 18-20-22-24 (mittel) → Technik und Regeneration 25 Minuten (leicht) |
 | 10 | Renntempo kennenlernen | 6 x 500 m mit 1 Minute Pause (hart) → Grundlage 10 000 m (leicht) → Schwelle Einstieg 3 x 1500 m (mittel) → *Technik und Regeneration 25 Minuten (leicht)* |

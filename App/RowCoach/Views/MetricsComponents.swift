@@ -509,6 +509,10 @@ enum MetricsText {
         String(localized: "Puls-Werte brauchen einen Brustgurt; Sensoren am Handgelenk messen beim Rudern oft die Schlagzahl statt des Pulses. Nimmst du Medikamente, die den Puls senken (z. B. Betablocker), schalte die Puls-Kennzahlen in den Einstellungen unter Profil aus.")
     }
 
+    static var unreliableNote: String {
+        String(localized: "Puls unplausibel (Uhr misst evtl. die Schlagzahl): Puls-Kennzahlen dieser Fahrt sind ausgeblendet. Ein Brustgurt ist genauer.")
+    }
+
     static var analogyNote: String {
         String(localized: "Die Grenzwerte stammen aus Radsport und Laufen und gelten fürs Rudern nur als Anhalt.")
     }
@@ -529,6 +533,7 @@ enum MetricsText {
         case .notEnoughEfforts: return String(localized: "zu wenige Bestwerte")
         case .noIntervals: return String(localized: "kein Intervallprogramm")
         case .heartRateDisabled: return String(localized: "Puls-Kennzahlen ausgeschaltet")
+        case .heartRateUnreliable: return String(localized: "Puls unplausibel – Uhr misst evtl. die Schlagzahl")
         }
     }
 

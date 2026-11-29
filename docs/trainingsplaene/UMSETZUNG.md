@@ -287,10 +287,49 @@ Achten & Jeukendrup 2003. Swift-Test `testBundledCatalogLoadsAll18PlansAndEveryP
 | `pete-artig-24-wochen` | 19 | `grundlage-3x20-r20` → `puls-entkopplung-2x25` |
 | `pete-artig-24-wochen` | 21 | `grundlage-12000m-ut2` → `puls-z2-60-2x22` |
 
-**Offen (Entscheidung Falk)**
-- Ohne Pulsgurt zeigt eine `hrLead`-Phase heute weder Puls noch Tempoziel. Die Notiz in der Einheit sagt „im
-  Gesprächstempo rudern“; besser wäre, dass die App ohne Pulssignal automatisch auf das Tempo-Programm gleicher Dauer
-  ausweicht (z. B. `easyCandidates`) oder vor dem Start fragt.
-- Hitze: Tagesvorschlag könnte an warmen Tagen die `puls-hitze-*`-Variante vorschlagen (Temperatur müsste eingegeben
-  oder abgefragt werden).
+**Offen (Entscheidung Falk)** – erledigt in Abschnitt 10
+- ~~Ohne Pulsgurt zeigt eine `hrLead`-Phase heute weder Puls noch Tempoziel.~~ Seit da191ba Ersatz-Tempo im HUD; vor
+  dem Start ein Hinweis mit „Trotzdem starten“ / „Pulsgurt verbinden“ (Abschnitt 10).
+- ~~Hitze~~: Option „Heisser Tag? Puls-Variante wählen“ im Sommerhalbjahr (Abschnitt 10).
 
+## 10. Sportmedizinische Punkte umgesetzt (29.11.2026)
+
+Falk: „Setze die Punkte des Sportmediziners auf jeden Fall um.“ Quellen der Punkte: Abschnitt 9 und die Prüfungen in
+`docs/plans-new/puls.md` und `schwellenprozent.md` (Programme) sowie `docs/design/metriken-medizin-review.md`
+(Kennzahlen). Nicht umgesetzt (Entscheidung Falk): Vergleiche mit anderen, Einheiten aus Apple Health.
+
+**1. Bestandsprogramme** (Regel: Einsteiger überwiegend Zone 1-2; Zone 4 bzw. über 100 % der Schwelle nur nach
+≥ 10 min Einrudern und mit Pausen ≥ 50 % der Belastung, sonst entschärfen). 34 Programme geändert, ids unverändert;
+Einzelheiten je Familie in `docs/plans-new/schwelle.md`, `intervalle.md`, `tests.md`, `grundlage.md`, Abschnitt
+„Sportmedizinische Prüfung des Bestands (29.11.2026)“. Kurz:
+- Einsteiger-Schwelle (`schwelle-einsteiger-3x5`, `schwelle-2x10`, `schwelle-einsteiger-3x1500`): Zone 4 → obere
+  Zone 3, Einrudern 10 min, längere Pausen; `schwelle-30-progressiv` nur noch die letzten 5 min in Zone 4;
+  `frequenzleiter-18-24` langsamer und überwiegend Zone 2.
+- Einsteiger-Intervalle (`intervalle-einsteiger-*`, `sprint-einsteiger-8x20s`): Einrudern 10 min; Pausen passten schon.
+- Fortgeschritten/Leistung: Einrudern 10 statt 5-8 min vor Zone 4/5 (Schwellenprogramme, Renntempo, `test-2000m`,
+  `kurzintervalle-8x2`, `sprint-8x250`, `intervalle-40-20`, `intervalle-3x6-r26`); `langintervalle-4x4` Pause 1 → 2 min,
+  `pyramide-1-2-3-4-3-2-1` Pausen halb so lang wie das Intervall.
+- Generator der Intervall-Familie (`docs/plans-new/generators/gen_intervalle.py`) schreibt jetzt in den eigenen
+  Ordner (vorher fest `~/Projects/…`) und überspringt die Markdown-Ausgabe, wenn `md_head.md` fehlt.
+
+**Pläne**: Durch die längeren Einheiten verletzten zwei Wochen die Regeln des Prüfers; dort wurde je eine Einheit
+getauscht (gleiche Intensität „hard“):
+
+| Plan | Woche | vorher → nachher | Grund |
+|---|---|---|---|
+| `test-2000m-8-wochen-fortgeschritten` | 8 (Taper) | `langintervalle-4x4` → `renntempo-4x500-2000m` | 4 x 4 jetzt 37 min; letzte Taper-Woche muss ≥ 25 % unter dem Schnitt liegen. Renntempo-500er passen zur Woche vor dem Test. |
+| `test-2000m-12-wochen-fortgeschritten` | 8 (leichtere Woche) | `langintervalle-4x4` → `intervalle-40-20` | Deload ≥ 25 % unter der Vorwoche; 40/20 hat weniger harte Minuten. |
+
+Die SWAPS-Regeln gelten weiter (`gen_training_plans.py` läuft mit allen Prüfungen durch, `check_training_plans.py`:
+18 Pläne, 0 Fehler, 0 Warnungen).
+
+**2. Gesundheitsfragen vor harten Programmen**, **Tagesbefinden vor Tests**, **3. Hinweis ohne Pulsgurt**,
+**4. Hitze-Variante**, **5. Puls wirkt unplausibel**: siehe docs/schwelle/SPEC.md 9.1 (Logik `StartSafety`,
+`HeatVariant`, `HeartRateSafetyMonitor.implausible`, `WorkoutRecord.heartRateUnreliable`; App `RootView.nextStartGate`,
+`StartSafetyViews.swift`). Der Coach spricht ohne Puls keine Puls-Ansagen (geprüft; zusätzlich vergisst `CoachState`
+den Puls nach 10 s ohne Messwert, und die App gibt nur frische Gurtwerte an den Coach weiter, weil der Snapshot den
+letzten Wert stehen lässt).
+
+**6. Rampenrate**: Logik `MetricsTrend.rampHint` (Trainingsstand steigt zwei Wochen hintereinander um > 5 Punkte pro
+Woche, bzw. > 3 bei Trainingsstand < 45) mit Feld `MetricsTrendResult.rampHint`; die Anzeige baut der Agent der
+Kennzahlen-Screens.

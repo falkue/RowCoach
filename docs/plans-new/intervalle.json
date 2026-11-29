@@ -50,17 +50,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 12-Wochen-2k-Plan nennt 12 x 1 min / 1 min Pause; hier auf 6 Wiederholungen halbiert und Tempo gedrosselt (2k +2..+6 s, eigene Eingrenzung)",
+    "evidence": "angepasst: Concept2 12-Wochen-2k-Plan nennt 12 x 1 min / 1 min Pause; hier auf 6 Wiederholungen halbiert und Tempo gedrosselt (2k +2..+6 s, eigene Eingrenzung); Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -239,8 +239,7 @@
     "tags": [
       "hard",
       "vo2max",
-      "beginner-friendly",
-      "time-efficient"
+      "beginner-friendly"
     ],
     "sources": [
       {
@@ -265,17 +264,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 500-m-Plan (kurze Distanzintervalle 250 m mit 1 min Pause, Schlagzahl 26-36) und ACE-Distanzpyramide (200 m mit 1:30 Pause, 24-28 spm); Distanz 200 m, Pause und Tempo (2k +2..+6 s) eigene Eingrenzung",
+    "evidence": "angepasst: Concept2 500-m-Plan (kurze Distanzintervalle 250 m mit 1 min Pause, Schlagzahl 26-36) und ACE-Distanzpyramide (200 m mit 1:30 Pause, 24-28 spm); Distanz 200 m, Pause und Tempo (2k +2..+6 s) eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -574,17 +573,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Concept2 '10-20-30 Training' (5 x [30 s locker, 20 s mittel, 10 s Sprint], 2 min Pause stehen/gehen, 2 Blöcke, ca. 12 min); Ursprung Gunnarsson & Bangsbo 2012 (Läufer). Einrudern, Schlagzahl und Pace-Offsets eigene Eingrenzung",
+    "evidence": "direkt: Concept2 '10-20-30 Training' (5 x [30 s locker, 20 s mittel, 10 s Sprint], 2 min Pause stehen/gehen, 2 Blöcke, ca. 12 min); Ursprung Gunnarsson & Bangsbo 2012 (Läufer). Einrudern, Schlagzahl und Pace-Offsets eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -1033,17 +1032,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 500-m-Plan (Zyklus 1: 4-5 x 500 m mit 2 min Pause, Schlagzahl 26-36); Tempo für Einsteiger 2k +0..+4 s und Schlagzahl 24-30 eigene Eingrenzung",
+    "evidence": "angepasst: Concept2 500-m-Plan (Zyklus 1: 4-5 x 500 m mit 2 min Pause, Schlagzahl 26-36); Tempo für Einsteiger 2k +0..+4 s und Schlagzahl 24-30 eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 28,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -1216,17 +1215,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: ACE 'Pyramid Workout #1: By Meters' (200/300/400/500/400/300/200 m, Pausen 1:30/2:00/2:30/3:00 locker, 24-28 spm, 5 min Einrudern, 3-5 min Ausrudern); Pace-Offset eigene Eingrenzung (2k +3..+8 s)",
+    "evidence": "direkt: ACE 'Pyramid Workout #1: By Meters' (200/300/400/500/400/300/200 m, Pausen 1:30/2:00/2:30/3:00 locker, 24-28 spm, 5 min Einrudern, 3-5 min Ausrudern); Pace-Offset eigene Eingrenzung (2k +3..+8 s); Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026) (ACE nennt 5 min)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 420,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 7 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 7 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -1456,17 +1455,17 @@
         "zotero": null
       }
     ],
-    "evidence": "abgeleitet: Gluckman (Concept2) nennt 20 x 20 s / 40 s im Tempo 2k -7..-10 s; hier 8 Antritte mit langer Pause (1:5) für Einsteiger; Pausendauer, Schlagzahl (Concept2: 30-36 spm für kurze Stücke) und Pace-Offset eigene Ableitung",
+    "evidence": "abgeleitet: Gluckman (Concept2) nennt 20 x 20 s / 40 s im Tempo 2k -7..-10 s; hier 8 Antritte mit langer Pause (1:5) für Einsteiger; Pausendauer, Schlagzahl (Concept2: 30-36 spm für kurze Stücke) und Pace-Offset eigene Ableitung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 28,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -2246,8 +2245,8 @@
       "en": "40/20 intervals, 10 minutes"
     },
     "summary": {
-      "de": "Zehn Minuten im Wechsel 40 Sekunden hart und 20 Sekunden locker. Kurz, intensiv, mit 5 Minuten Ein- und Ausrudern.",
-      "en": "Ten minutes alternating 40 seconds hard and 20 seconds easy. Short and intense, with 5 minutes warm-up and cool-down."
+      "de": "Zehn Minuten im Wechsel 40 Sekunden hart und 20 Sekunden locker. Kurz und intensiv, mit 10 Minuten Einrudern und 5 Minuten Ausrudern.",
+      "en": "Ten minutes alternating 40 seconds hard and 20 seconds easy. Short and intense, with a 10-minute warm-up and 5-minute cool-down."
     },
     "purpose": {
       "de": "VO2max mit kurzen Pausen, Puls bleibt hoch (Pulszone 4-5)",
@@ -2282,17 +2281,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Concept2 'The Best Rowing Machine Workouts' (5 min Einrudern, 10 min 40 s hart / 20 s locker, 5 min Ausrudern); Einrudern hier 6 min; Schlagzahl und Pace-Offset (2k -2..+2 s) eigene Eingrenzung",
+    "evidence": "direkt: Concept2 'The Best Rowing Machine Workouts' (5 min Einrudern, 10 min 40 s hart / 20 s locker, 5 min Ausrudern); Einrudern hier 10 min (sportmedizinische Prüfung 29.11.2026); Schlagzahl und Pace-Offset (2k -2..+2 s) eigene Eingrenzung",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 360,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 28,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 6 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 6 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {

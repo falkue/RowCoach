@@ -492,3 +492,26 @@ Maschinenlesbar in `docs/plans-new/schwelle.json` (Format wie `App/RowCoach/Reso
 ## Fundus
 
 Zurückgeschrieben (Projekt `rowcoach`, Thema `endurance-training`): siehe Bericht; IDs werden nach dem Schreiben unten ergänzt.
+
+## Sportmedizinische Prüfung des Bestands (29.11.2026)
+
+Geprüft mit derselben Regel wie die neuen Familien (`puls.md` und `schwellenprozent.md`, je Abschnitt „Sportmedizinische
+Prüfung (29.11.2026)“; Belege ACSM 2011, ACSM-Screening 2015 (Riebe et al.), Seiler et al. 2013, Buchheit & Laursen 2013):
+Einsteiger überwiegend in Zone 1-2; Zone 4 bzw. über 100 % der Schwelle nur nach mindestens 10 min Einrudern und mit
+Pausen von mindestens 50 % der Belastung, sonst entschärfen oder Niveau heben. Bei Fortgeschritten und Leistung gilt
+für Zone 4 ebenfalls ≥ 10 min Einrudern; kurze Pausen zwischen Schwellenblöcken unter der Schwelle (z. B. 4 x 8 min /
+2 min bei Seiler et al. 2013) bleiben, Pausen ≥ 50 % gelten dort für Intervalle über der Schwelle. Die ids bleiben.
+Die Phasenangaben in den Abschnitten oben sind der Stand vor dieser Prüfung; massgeblich ist die JSON-Datei.
+
+| Programm | vorher → nachher | Grund |
+|---|---|---|
+| `schwelle-einsteiger-3x5` | Einrudern 5 → 10 min; 3 x 5 min Zone 4 (2k +12..16 s) → obere Zone 3 (2k +16..20 s); Pause 2:00 → 2:30 min; 29 → 35 min | Einsteiger: Zone 4 nach nur 5 min Einrudern, Pause 40 %. Jetzt knapp unter der Schwelle (UT1) als sanfter Einstieg; die Pause hält die Leichtere-Woche-Regel der Pläne ein. |
+| `schwelle-2x10` | Name „Schwellen-Einstieg 2 x 10 Minuten“; Einrudern 5 → 10 min; Zone 4 → obere Zone 3 (Tempo +3 s); Pause 2 → 3 min; 32 → 38 min | Einsteiger: 20 min Zone 4 mit 20 % Pause nach 5 min Einrudern. Der Pete Plan meint mit „Beginner“ Neulinge am Ergometer, nicht Untrainierte. |
+| `schwelle-einsteiger-3x1500` | Einrudern 5 → 10 min; Zone 4 → obere Zone 3 (Tempo +3 s); Pause 3 → 4 min; 38 → 46 min | Einsteiger: rund 22 min Zone 4, Pause rund 40 %. |
+| `schwelle-30-progressiv` | Stufe 5 Zone 4 → obere Zone 3 (2k +13..15 s), Stufe 6 bleibt Zone 4 (2k +12..14 s); Summary angepasst | Einsteiger: nur noch die letzten 5 statt 10 min an der Schwelle, nach 25 min Aufbau. |
+| `schwelle-3x10`, `schwelle-2x15`, `schwelle-30-r20`, `schwelle-3x2000`, `schwelle-2x3000`, `schwelle-6000-negativ` (Fortgeschritten), `schwelle-2x20-r22`, `schwelle-tempo-20`, `schwelle-over-under-3x12`, `schwelle-4x2000`, `schwelle-5x1500`, `schwelle-3000-2500-2000`, `schwelle-2x5000` (Leistung) | Einrudern 8 → 10 min (+2 min) | Zone 4 erst nach 10 min Einrudern. Pausen bleiben: Schwellenblöcke unter der Schwelle. |
+| `intervalle-3x6-r26` (Fortgeschritten) | Einrudern 7 → 10 min | wie oben |
+| `schwelle-4x6` (Bestand, `plans.json`) | Einrudern 8 → 10 min | wie oben |
+
+**Geprüft und unverändert**: `schwelle-4x2000-progressiv` (Einrudern plus 2000 m in Zone 3 vor Zone 4),
+`schwelle-rampentest` (die ersten Rampenstufen sind Einrudern; Zone 4 ab Minute 14), Einsteiger-Programme ohne Zone 4.
