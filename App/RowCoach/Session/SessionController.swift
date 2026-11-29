@@ -121,6 +121,16 @@ final class SessionController {
     private(set) var heartStrapCheck = false
     /// Banner „Puls fehlt“ (nur im Stufentest; die Auswertung vermerkt den Ausfall)
     private(set) var heartRateMissing = false
+    /// Banner „Puls wirkt unplausibel“ (einmal je Fahrt, blendet sich nach `implausibleBannerSeconds` aus)
+    private(set) var heartRateImplausibleBanner = false
+    /// Puls wirkte in dieser Fahrt unplausibel (Fahrt wird markiert, `WorkoutRecord.heartRateUnreliable`)
+    @ObservationIgnored private var heartRateImplausible = false
+    /// in dieser Fahrt kam mindestens ein Pulswert (sonst bleibt die Markierung offen)
+    @ObservationIgnored private var sawHeartRate = false
+    /// Schwelle (W) und geschätzter Maximalpuls für die Plausibilitätsprüfung
+    @ObservationIgnored private var safetyThresholdW: Double?
+    @ObservationIgnored private var safetyEstimatedMaxHR: Int?
+    nonisolated static let implausibleBannerSeconds: TimeInterval = 12
     @ObservationIgnored private var currentLap = 0
 
     /// Abstand der Sicherungspunkte (s)
@@ -178,10 +188,17 @@ final class SessionController {
         hrAboveSince = nil
         hrSafety.reset()
         planEngineStepActive = false
-        safetyMaxHR = ThresholdSettings.heart(ThresholdSettings.storedProfile).maxHR
+        let safetyProfile = ThresholdSettings.storedProfile
+        safetyMaxHR = ThresholdSettings.heart(safetyProfile).maxHR
+        safetyEstimatedMaxHR = ThresholdSettings.heart(safetyProfile).tanakaMaxHR(now: Date())
+        // nur eine gemessene oder eingegebene Schwelle (der Standardwert kann weit danebenliegen)
+        safetyThresholdW = safetyProfile?.active?.details["default"] == 1 ? nil : safetyProfile?.thresholdW
         lastStrapHRAt = nil
         heartStrapCheck = false
         heartRateMissing = false
+        heartRateImplausibleBanner = false
+        heartRateImplausible = false
+        sawHeartRate = false
         currentLap = 0
         phaseChangedAt = nil
         lapChangedAt = nil
@@ -594,8 +611,22 @@ final class SessionController {
     private func checkHeartRate(_ snap: RowingSnapshot, at date: Date) {
         var bpm = snap.heartRate.flatMap { $0 > 0 ? $0 : nil }
         if snap.heartRateSource == .strap, !(lastStrapHRAt.map { date.timeIntervalSince($0) <= 3 } ?? false) { bpm = nil }
+        if bpm != nil { sawHeartRate = true }
+        let rowing = session?.state == .rowing
         hrSafety.update(time: date.timeIntervalSinceReferenceDate, heartRate: bpm, maxHR: safetyMaxHR,
-                        watchMissing: planEngineStepActive)
+                        watchMissing: planEngineStepActive, strokeRate: rowing ? snap.strokeRate : nil,
+                        power: rowing ? snap.power : nil, thresholdW: safetyThresholdW,
+                        estimatedMaxHR: safetyEstimatedMaxHR)
+        if let finding = hrSafety.implausible, !heartRateImplausible {
+            // einmal je Fahrt: dezentes Banner, Fahrt markieren (Medizin-Review Nr. 5)
+            heartRateImplausible = true
+            heartRateImplausibleBanner = true
+            Self.safetyLog.info("Puls unplausibel: \(finding.rawValue, privacy: .public)")
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(Self.implausibleBannerSeconds))
+                self?.heartRateImplausibleBanner = false
+            }
+        }
         if hrSafety.strapCheck != heartStrapCheck {
             heartStrapCheck = hrSafety.strapCheck
             let shown = bpm ?? 0
@@ -610,6 +641,14 @@ final class SessionController {
 
     private static let safetyLog = Logger(subsystem: "com.falkue.RowCoach", category: "Threshold")
     private static let sessionLog = Logger(subsystem: "com.falkue.RowCoach", category: "Session")
+
+    /// Pulswert im Snapshot frisch? Vom Gurt höchstens 3 s alt; vom PM5 gilt der Wert des Snapshots.
+    /// Der Sprachcoach bekommt sonst keinen Puls (der Wert im Snapshot bleibt stehen, wenn der Gurt nichts schickt).
+    func heartRateIsFresh(_ snap: RowingSnapshot, at date: Date = Date()) -> Bool {
+        guard let hr = snap.heartRate, hr > 0 else { return false }
+        if snap.heartRateSource == .strap { return lastStrapHRAt.map { date.timeIntervalSince($0) <= 3 } ?? false }
+        return true
+    }
 
     /// Läuft gerade ein Testteil, der vorzeitig enden darf (Rampe, Stufen)?
     var canEndTestPart: Bool {
@@ -672,6 +711,8 @@ final class SessionController {
                                workoutPlanId: plan?.id, now: now)
         rec.header.paceTarget = paceTarget
         rec.header.raceId = race?.race.id
+        // Puls geprüft: true = unplausibel (Kennzahlen nach Puls unsicher), false = unauffällig, nil = kein Puls
+        rec.heartRateUnreliable = heartRateImplausible ? true : (sawHeartRate ? false : nil)
         // aktive Energie mit dem heutigen Körpergewicht festhalten (Zusammenfassung und Apple Health; docs/KALORIEN.md)
         if rec.summary.averagePower > 0 {
             rec.summary.activeCalories = Int(RowingEnergy.breakdown(averageWatts: Double(rec.summary.averagePower),

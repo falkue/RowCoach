@@ -3,7 +3,7 @@
 import json, sys
 from pathlib import Path
 
-ROOT = Path.home() / "Projects/Software/RowCoach/docs/plans-new"
+ROOT = Path(__file__).resolve().parents[1]
 
 def S(title, publisher, url, published=None):
     return {"title": title, "publisher": publisher, "url": url, "published": published, "zotero": None}
@@ -87,8 +87,8 @@ plan("intervalle-einsteiger-6x1",
        "First step into hard intervals / small VO2max stimulus (heart rate up to about 85-90 % of max, zone 4)"),
      "E", "I", ["hard", "vo2max", "beginner-friendly", "time-efficient"],
      [C2_2K12, BUCH, C2_WOD],
-     "angepasst: Concept2 12-Wochen-2k-Plan nennt 12 x 1 min / 1 min Pause; hier auf 6 Wiederholungen halbiert und Tempo gedrosselt (2k +2..+6 s, eigene Eingrenzung)",
-     [warm(480, 26)] + reps(6,
+     "angepasst: Concept2 12-Wochen-2k-Plan nennt 12 x 1 min / 1 min Pause; hier auf 6 Wiederholungen halbiert und Tempo gedrosselt (2k +2..+6 s, eigene Eingrenzung); Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
+     [warm(600, 26)] + reps(6,
         lambda i, n: ph("work", f"Intervall 1 min zügig bis hart ({i}/{n})", f"Interval 1 min brisk to hard ({i}/{n})", t=60, spm=(24, 28), hr=4, pace=(2, 6)),
         lambda i, n: rest(t=60)) + [cool(300)])
 
@@ -98,10 +98,10 @@ plan("intervalle-einsteiger-10x200",
        "Ten 200 m pieces brisk to hard with 1 minute easy rowing between. Even pacing, don't overdo the first one."),
      L("Tempohärte und Technik bei höherem Tempo, kleiner VO2max-Reiz (Pulszone 4)",
        "Speed endurance and technique at higher pace, small VO2max stimulus (zone 4)"),
-     "E", "I", ["hard", "vo2max", "beginner-friendly", "time-efficient"],
+     "E", "I", ["hard", "vo2max", "beginner-friendly"],
      [C2_500, ACE, C2_WOD],
-     "angepasst: Concept2 500-m-Plan (kurze Distanzintervalle 250 m mit 1 min Pause, Schlagzahl 26-36) und ACE-Distanzpyramide (200 m mit 1:30 Pause, 24-28 spm); Distanz 200 m, Pause und Tempo (2k +2..+6 s) eigene Eingrenzung",
-     [warm(480, 26)] + reps(10,
+     "angepasst: Concept2 500-m-Plan (kurze Distanzintervalle 250 m mit 1 min Pause, Schlagzahl 26-36) und ACE-Distanzpyramide (200 m mit 1:30 Pause, 24-28 spm); Distanz 200 m, Pause und Tempo (2k +2..+6 s) eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
+     [warm(600, 26)] + reps(10,
         lambda i, n: ph("work", f"200 m zügig bis hart ({i}/{n})", f"200 m brisk to hard ({i}/{n})", d=200, spm=(24, 28), hr=4, pace=(2, 6)),
         lambda i, n: rest(t=60)) + [cool(300)])
 
@@ -113,8 +113,8 @@ plan("intervalle-einsteiger-10-20-30",
        "Short, varied interval stimulus for fitness and cardiovascular health (heart rate rises to about 85-90 % of max, zone 3-5)"),
      "E", "I", ["hard", "vo2max", "fartlek", "beginner-friendly", "time-efficient"],
      [C2_102030, GUNN],
-     "direkt: Concept2 '10-20-30 Training' (5 x [30 s locker, 20 s mittel, 10 s Sprint], 2 min Pause stehen/gehen, 2 Blöcke, ca. 12 min); Ursprung Gunnarsson & Bangsbo 2012 (Läufer). Einrudern, Schlagzahl und Pace-Offsets eigene Eingrenzung",
-     [warm(480, 24)] + [p for b in (1, 2) for p in (
+     "direkt: Concept2 '10-20-30 Training' (5 x [30 s locker, 20 s mittel, 10 s Sprint], 2 min Pause stehen/gehen, 2 Blöcke, ca. 12 min); Ursprung Gunnarsson & Bangsbo 2012 (Läufer). Einrudern, Schlagzahl und Pace-Offsets eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
+     [warm(600, 24)] + [p for b in (1, 2) for p in (
         sum([[ph("rest", f"30 s locker (Block {b}, {i}/5)", f"30 s easy (block {b}, {i}/5)", t=30, spm=(18, 22), hr=3, active=True),
               ph("work", f"20 s mittel (Block {b}, {i}/5)", f"20 s moderate (block {b}, {i}/5)", t=20, spm=(22, 26), hr=4, pace=(4, 10)),
               ph("work", f"10 s Sprint (Block {b}, {i}/5)", f"10 s sprint (block {b}, {i}/5)", t=10, spm=(28, 34), hr=5, pace=(-10, -4))]
@@ -130,8 +130,8 @@ plan("intervalle-einsteiger-5x500",
        "Speed endurance and pacing feel, VO2max range (zone 4-5)"),
      "E", "I", ["hard", "vo2max", "beginner-friendly"],
      [C2_500, C2_WOD],
-     "angepasst: Concept2 500-m-Plan (Zyklus 1: 4-5 x 500 m mit 2 min Pause, Schlagzahl 26-36); Tempo für Einsteiger 2k +0..+4 s und Schlagzahl 24-30 eigene Eingrenzung",
-     [warm(480, 28)] + reps(5,
+     "angepasst: Concept2 500-m-Plan (Zyklus 1: 4-5 x 500 m mit 2 min Pause, Schlagzahl 26-36); Tempo für Einsteiger 2k +0..+4 s und Schlagzahl 24-30 eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
+     [warm(600, 28)] + reps(5,
         lambda i, n: ph("work", f"500 m zügig und gleichmässig ({i}/{n})", f"500 m brisk and even ({i}/{n})", d=500, spm=(24, 30), hr=4, pace=(0, 4)),
         lambda i, n: rest(t=120)) + [cool(300)])
 
@@ -143,8 +143,8 @@ plan("intervalle-einsteiger-pyramide-200-500",
        "Varied intervals between threshold and VO2max (zone 4)"),
      "E", "I", ["hard", "vo2max", "pyramid", "beginner-friendly"],
      [ACE, C2_WOD],
-     "direkt: ACE 'Pyramid Workout #1: By Meters' (200/300/400/500/400/300/200 m, Pausen 1:30/2:00/2:30/3:00 locker, 24-28 spm, 5 min Einrudern, 3-5 min Ausrudern); Pace-Offset eigene Eingrenzung (2k +3..+8 s)",
-     [warm(420, 26)] + [p for i, (dist, r) in enumerate([(200, 90), (300, 120), (400, 150), (500, 180), (400, 150), (300, 120), (200, None)], 1) for p in
+     "direkt: ACE 'Pyramid Workout #1: By Meters' (200/300/400/500/400/300/200 m, Pausen 1:30/2:00/2:30/3:00 locker, 24-28 spm, 5 min Einrudern, 3-5 min Ausrudern); Pace-Offset eigene Eingrenzung (2k +3..+8 s); Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026) (ACE nennt 5 min)",
+     [warm(600, 26)] + [p for i, (dist, r) in enumerate([(200, 90), (300, 120), (400, 150), (500, 180), (400, 150), (300, 120), (200, None)], 1) for p in
         [ph("work", f"Pyramide {dist} m (Stufe {i}/7)", f"Pyramid {dist} m (step {i}/7)", d=dist, spm=(24, 28), hr=4, pace=(3, 8))]
         + ([rest(t=r, de=f"Pause {r // 60}:{r % 60:02d} min: locker weiterrudern", en=f"Rest {r // 60}:{r % 60:02d} min: keep paddling easy")] if r else [])] + [cool(300)])
 
@@ -156,8 +156,8 @@ plan("sprint-einsteiger-8x20s",
        "Speed and power with full recovery, little lactate (heart rate mostly stays below zone 5)"),
      "E", "S", ["hard", "power", "beginner-friendly", "time-efficient"],
      [C2_GLUCK, BUCH, C2_RATE],
-     "abgeleitet: Gluckman (Concept2) nennt 20 x 20 s / 40 s im Tempo 2k -7..-10 s; hier 8 Antritte mit langer Pause (1:5) für Einsteiger; Pausendauer, Schlagzahl (Concept2: 30-36 spm für kurze Stücke) und Pace-Offset eigene Ableitung",
-     [warm(480, 28)] + reps(8,
+     "abgeleitet: Gluckman (Concept2) nennt 20 x 20 s / 40 s im Tempo 2k -7..-10 s; hier 8 Antritte mit langer Pause (1:5) für Einsteiger; Pausendauer, Schlagzahl (Concept2: 30-36 spm für kurze Stücke) und Pace-Offset eigene Ableitung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
+     [warm(600, 28)] + reps(8,
         lambda i, n: ph("work", f"Antritt 20 s schnell ({i}/{n})", f"Burst 20 s fast ({i}/{n})", t=20, spm=(28, 34), hr=4, pace=(-8, -3)),
         lambda i, n: rest(t=100, de="Pause 1:40 min: ganz locker", en="Rest 1:40 min: very easy")) + [cool(300)])
 
@@ -190,14 +190,14 @@ plan("intervalle-6x3",
 
 plan("intervalle-40-20",
      L("40/20 Intervalle, 10 Minuten", "40/20 intervals, 10 minutes"),
-     L("Zehn Minuten im Wechsel 40 Sekunden hart und 20 Sekunden locker. Kurz, intensiv, mit 5 Minuten Ein- und Ausrudern.",
-       "Ten minutes alternating 40 seconds hard and 20 seconds easy. Short and intense, with 5 minutes warm-up and cool-down."),
+     L("Zehn Minuten im Wechsel 40 Sekunden hart und 20 Sekunden locker. Kurz und intensiv, mit 10 Minuten Einrudern und 5 Minuten Ausrudern.",
+       "Ten minutes alternating 40 seconds hard and 20 seconds easy. Short and intense, with a 10-minute warm-up and 5-minute cool-down."),
      L("VO2max mit kurzen Pausen, Puls bleibt hoch (Pulszone 4-5)",
        "VO2max with short recoveries, heart rate stays high (zone 4-5)"),
      "F", "I", ["hard", "vo2max", "time-efficient"],
      [C2_BEST, BUCH],
-     "direkt: Concept2 'The Best Rowing Machine Workouts' (5 min Einrudern, 10 min 40 s hart / 20 s locker, 5 min Ausrudern); Einrudern hier 6 min; Schlagzahl und Pace-Offset (2k -2..+2 s) eigene Eingrenzung",
-     [warm(360, 28)] + reps(10,
+     "direkt: Concept2 'The Best Rowing Machine Workouts' (5 min Einrudern, 10 min 40 s hart / 20 s locker, 5 min Ausrudern); Einrudern hier 10 min (sportmedizinische Prüfung 29.11.2026); Schlagzahl und Pace-Offset (2k -2..+2 s) eigene Eingrenzung",
+     [warm(600, 28)] + reps(10,
         lambda i, n: ph("work", f"40 s hart ({i}/{n})", f"40 s hard ({i}/{n})", t=40, spm=(26, 32), hr=5, pace=(-2, 2)),
         lambda i, n: rest(t=20, de="20 s locker", en="20 s easy")) + [cool(300)])
 
@@ -459,6 +459,8 @@ def pace_s(q):
     f = lambda x: f"+{x}" if x > 0 else str(x)
     return f"2k {f(a)}..{f(b)} s/500 m"
 
+if not Path(__file__).with_name("md_head.md").exists():
+    sys.exit(0)  # intervalle.md wird inzwischen von Hand gepflegt
 out = [open(Path(__file__).with_name("md_head.md")).read().rstrip() + "\n"]
 for p in PLANS:
     tsec = sum(q.get("durationS", 0) for q in p["phases"])

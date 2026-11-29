@@ -284,6 +284,20 @@ public struct PeriodBests: Codable, Equatable, Sendable {
     public var maxWeekLoad: WeekMetrics?
 }
 
+/// Hinweis zur Rampenrate (docs/design/metriken-medizin-review.md, Befund 3): Der Trainingsstand steigt zwei Wochen
+/// hintereinander um mehr als 5 Punkte pro Woche, bei einem Trainingsstand unter 45 schon um mehr als 3.
+/// Vorgeschlagener Text (weich, ohne „Verletzungsrisiko“): „Deine Fitness steigt seit zwei Wochen schneller als
+/// üblich. Das ist oft gewollt; plane bald eine leichtere Woche ein, damit dein Körper nachkommt.“
+public struct RampHint: Codable, Equatable, Sendable {
+    /// Anstieg des Trainingsstands in den letzten 7 Tagen bzw. in den 7 Tagen davor (Punkte pro Woche)
+    public var lastWeek: Double
+    public var weekBefore: Double
+    /// geltende Grenze (5 bzw. 3 Punkte pro Woche)
+    public var limit: Double
+    /// heutiger Trainingsstand
+    public var fitness: Double
+}
+
 /// Ergebnis der Auswertung über einen Zeitraum
 public struct MetricsTrendResult: Codable, Equatable, Sendable {
     public var range: MetricsRange
@@ -305,6 +319,8 @@ public struct MetricsTrendResult: Codable, Equatable, Sendable {
     public var fitnessReliable: Bool
     /// Rampenrate: Anstieg des Trainingsstands je Woche über die letzten 4 Wochen (nil unter 28 Tagen Verlauf)
     public var rampPerWeek: Double?
+    /// Hinweis „Fitness steigt schnell“ (nil = kein Hinweis); fehlt in älteren Zwischenspeichern
+    public var rampHint: RampHint?
     /// Meter pro Schlag je Schlagzahlklasse und Fahrt (Schlagzahl-Tempo-Profil, kein Technikmass)
     public var distancePerStroke: [StrokeRateClass: [TrendPoint]]
     /// Arbeit pro Schlag je Schlagzahlklasse und Fahrt
@@ -328,6 +344,11 @@ public enum MetricsTrend {
     public static let baselineDays = 90
     /// Mindestzahl vergleichbarer Fahrten für den Schnitt
     public static let baselineMinRides = 3
+    /// Rampen-Hinweis: Anstieg pro Woche, zwei Wochen in Folge (Punkte pro Woche) …
+    public static let rampHintLimit: Double = 5
+    /// … bzw. bei einem Trainingsstand unter `rampLowFitness`
+    public static let rampHintLimitLowFitness: Double = 3
+    public static let rampLowFitness: Double = 45
 
     /// - Parameters:
     ///   - digests: alle verdichteten Fahrten (auch vor dem Zeitraum: sie tragen Trainingsstand, Ermüdung und den
@@ -377,7 +398,9 @@ public enum MetricsTrend {
         return MetricsTrendResult(range: range, start: start, end: now, rides: inRange.count, efficiency: efficiency,
                                   efficiencySlopePerWeek: slopePerWeek(slopeInput), decoupling: decoupling,
                                   weeks: weeks, fitness: fit.points, fitnessReliable: fit.historyDays >= Int(fitnessDays),
-                                  rampPerWeek: fit.ramp, distancePerStroke: dps, workPerStroke: wps,
+                                  rampPerWeek: fit.ramp,
+                                  rampHint: rampHint(fitnessByDay: fit.history, today: today, calendar: calendar),
+                                  distancePerStroke: dps, workPerStroke: wps,
                                   intensityAreas: areas,
                                   bests: bests(inRange, weeks: weeks, efficiency: slopeInput, decoupling: decoupling,
                                                exponent: exponent, threshold: threshold),
@@ -473,6 +496,19 @@ public enum MetricsTrend {
             ramp = (fitness - then) / 4
         }
         return (points, history, days, ramp)
+    }
+
+    /// Rampen-Hinweis aus dem Trainingsstand je Tag: heute gegen vor 7 Tagen und vor 7 gegen vor 14 Tagen; beide
+    /// Anstiege über der Grenze (5, bzw. 3 bei Trainingsstand < 45). nil ohne 14 Tage Verlauf.
+    public static func rampHint(fitnessByDay: [Date: Double], today: Date, calendar: Calendar) -> RampHint? {
+        let day = calendar.startOfDay(for: today)
+        guard let d7 = calendar.date(byAdding: .day, value: -7, to: day),
+              let d14 = calendar.date(byAdding: .day, value: -14, to: day),
+              let now = fitnessByDay[day], let f7 = fitnessByDay[d7], let f14 = fitnessByDay[d14] else { return nil }
+        let limit = now < rampLowFitness ? rampHintLimitLowFitness : rampHintLimit
+        let last = now - f7, before = f7 - f14
+        guard last > limit, before > limit else { return nil }
+        return RampHint(lastWeek: last, weekBefore: before, limit: limit, fitness: now)
     }
 
     // MARK: Bestwerte und Steigung

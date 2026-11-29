@@ -1,215 +1,6 @@
 {
   "sourceLanguage": "de",
   "strings": {
-    "Erster gemessener Wert – bisher galt nur ein Standardwert.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "First measured value – until now only a default applied."
-          }
-        }
-      }
-    },
-    "Schwelle übernommen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Threshold adopted"
-          }
-        }
-      }
-    },
-    "Geht nicht mehr?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Can't keep going?"
-          }
-        }
-      }
-    },
-    "Übersprungene Phasen zählen als nicht geschafft.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skipped phases count as not completed."
-          }
-        }
-      }
-    },
-    "Nach Tempo": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "By pace"
-          }
-        }
-      }
-    },
-    "Nach Puls": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "By heart rate"
-          }
-        }
-      }
-    },
-    "Nach Watt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "By watts"
-          }
-        }
-      }
-    },
-    "Jede Steuerung": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Any guidance"
-          }
-        }
-      }
-    },
-    "Tempo in Watt anzeigen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show pace as watts"
-          }
-        }
-      }
-    },
-    "Sommernachmittag passt zu den vorgerechneten Schatten der Gebäude. Gilt ab der nächsten Fahrt. Watt statt Split: grosse Kachel und Ziele in Watt (auf dem Concept2 gleichwertig).": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Summer afternoon matches the pre-computed building shadows. Applies from the next row. Watts instead of split: main tile and targets in watts (equivalent on the Concept2)."
-          }
-        }
-      }
-    },
-    "Ergebnis: Deine Schwelle bleibt bei %@.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Result: your threshold stays at %@."
-          }
-        }
-      }
-    },
-    "Ergebnis: Noch keine Schwelle gespeichert. Wiederhole den Test, wenn du dich fit fühlst.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Result: no threshold saved yet. Repeat the test when you feel fit."
-          }
-        }
-      }
-    },
-    "(übersprungen)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "(skipped)"
-          }
-        }
-      }
-    },
-    "Phase überspringen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skip phase"
-          }
-        }
-      }
-    },
-    "Direkt zum Ausrudern": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Go to cool-down"
-          }
-        }
-      }
-    },
-    "Geht nicht mehr? Übersprungene Phasen zählen als nicht geschafft.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Can't keep going? Skipped phases count as not completed."
-          }
-        }
-      }
-    },
-    "Zeigt Phase und was als Nächstes kommt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows the phase and what comes next"
-          }
-        }
-      }
-    },
-    "Geladen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Downloaded"
-          }
-        }
-      }
-    },
-    "Strecke wählen. Geladen, lange drücken zum Entfernen.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose course. Downloaded – press and hold to remove."
-          }
-        }
-      }
-    },
     " · Bestzeit %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1213,6 +1004,17 @@
         }
       }
     },
+    "(übersprungen)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(skipped)"
+          }
+        }
+      }
+    },
     "/500 m": {
       "extractionState": "manual",
       "localizations": {
@@ -1529,17 +1331,6 @@
         }
       }
     },
-    "abgesagt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cancelled"
-          }
-        }
-      }
-    },
     "Abgesagt": {
       "extractionState": "manual",
       "localizations": {
@@ -1547,6 +1338,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelled"
+          }
+        }
+      }
+    },
+    "abgesagt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelled"
           }
         }
       }
@@ -1595,17 +1397,6 @@
         }
       }
     },
-    "Aktiv": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Active"
-          }
-        }
-      }
-    },
     "aktiv": {
       "extractionState": "manual",
       "localizations": {
@@ -1613,6 +1404,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "active"
+          }
+        }
+      }
+    },
+    "Aktiv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
           }
         }
       }
@@ -1914,17 +1716,6 @@
         }
       }
     },
-    "Am Abend": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In the evening"
-          }
-        }
-      }
-    },
     "am Abend": {
       "extractionState": "manual",
       "localizations": {
@@ -1932,6 +1723,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "in the evening"
+          }
+        }
+      }
+    },
+    "Am Abend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the evening"
           }
         }
       }
@@ -2805,13 +2607,13 @@
         }
       }
     },
-    "Bei einem Ja schlägt die App keine maximalen Tests vor. Die Antworten bleiben auf diesem Gerät.": {
+    "Bei einem Ja schlägt die App keine maximalen Tests vor und empfiehlt vor harten Einheiten eine lockere. Nach 12 Monaten oder 4 Wochen Trainingspause fragt sie erneut. Die Antworten bleiben auf diesem Gerät.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If you answer yes to any, the app will not suggest maximal tests. Your answers stay on this device."
+            "value": "If you answer yes to any, the app will not suggest maximal tests and recommends an easy session before hard ones. It asks again after 12 months or a break of 4 weeks or more. Your answers stay on this device."
           }
         }
       }
@@ -2904,17 +2706,6 @@
         }
       }
     },
-    "bereit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ready"
-          }
-        }
-      }
-    },
     "Bereit": {
       "extractionState": "manual",
       "localizations": {
@@ -2922,6 +2713,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ready"
+          }
+        }
+      }
+    },
+    "bereit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ready"
           }
         }
       }
@@ -3454,6 +3256,17 @@
         }
       }
     },
+    "Dann heute locker oder Pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then take it easy or rest today"
+          }
+        }
+      }
+    },
     "Daraus rechnet RowCoach Pulszonen und Zieltempi. Später änderbar unter Einstellungen.": {
       "extractionState": "manual",
       "localizations": {
@@ -3846,6 +3659,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Don’t also pair the strap in the device’s Bluetooth settings."
+          }
+        }
+      }
+    },
+    "Den Test holst du nach, wenn du wieder ganz fit bist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can do the test once you are fully fit again."
           }
         }
       }
@@ -4433,6 +4257,17 @@
         }
       }
     },
+    "Dieses Programm wird nach Puls gesteuert. Ohne Pulsgurt führt dich ein ungefähres Tempo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This workout is guided by heart rate. Without a strap, an approximate pace guides you."
+          }
+        }
+      }
+    },
     "Dieses Training kann nicht angezeigt werden.": {
       "extractionState": "manual",
       "localizations": {
@@ -4451,6 +4286,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "This workout comes from the simulator, not the rowing machine."
+          }
+        }
+      }
+    },
+    "Direkt zum Ausrudern": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to cool-down"
           }
         }
       }
@@ -4495,6 +4341,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thursday"
+          }
+        }
+      }
+    },
+    "Du hast eine Gesundheitsfrage mit Ja beantwortet. Sprich vor intensivem Training mit deiner Ärztin oder deinem Arzt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You answered yes to a health question. Talk to your doctor before hard training."
           }
         }
       }
@@ -5040,6 +4897,28 @@
         }
       }
     },
+    "Ergebnis: Deine Schwelle bleibt bei %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result: your threshold stays at %@."
+          }
+        }
+      }
+    },
+    "Ergebnis: Noch keine Schwelle gespeichert. Wiederhole den Test, wenn du dich fit fühlst.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result: no threshold saved yet. Repeat the test when you feel fit."
+          }
+        }
+      }
+    },
     "Erinnerung": {
       "extractionState": "manual",
       "localizations": {
@@ -5091,6 +4970,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create"
+          }
+        }
+      }
+    },
+    "Erster gemessener Wert – bisher galt nur ein Standardwert.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First measured value – until now only a default applied."
           }
         }
       }
@@ -5601,6 +5491,17 @@
         }
       }
     },
+    "Fühlst du dich gesund?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you feeling well?"
+          }
+        }
+      }
+    },
     "Führend: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -5777,6 +5678,17 @@
         }
       }
     },
+    "Geht nicht mehr?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't keep going?"
+          }
+        }
+      }
+    },
     "geht so": {
       "extractionState": "manual",
       "localizations": {
@@ -5806,6 +5718,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geirangerfjord, Geiranger"
+          }
+        }
+      }
+    },
+    "Geladen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
           }
         }
       }
@@ -5861,6 +5784,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Base geodata: Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), dl-de/zero-2-0, modified (digital orthophotos DOP20, DGM1, DOM1, 3D building models LoD2)"
+          }
+        }
+      }
+    },
+    "Gerade keine Internetverbindung. Laden geht, sobald du wieder online bist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection right now. You can download once you're back online."
           }
         }
       }
@@ -5975,17 +5909,6 @@
         }
       }
     },
-    "gestern": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "yesterday"
-          }
-        }
-      }
-    },
     "Gestern": {
       "extractionState": "manual",
       "localizations": {
@@ -5993,6 +5916,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "gestern": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yesterday"
           }
         }
       }
@@ -6294,17 +6228,6 @@
         }
       }
     },
-    "hart": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "hard"
-          }
-        }
-      }
-    },
     "Hart": {
       "extractionState": "manual",
       "localizations": {
@@ -6312,6 +6235,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hard"
+          }
+        }
+      }
+    },
+    "hart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hard"
           }
         }
       }
@@ -6481,6 +6415,17 @@
         }
       }
     },
+    "Heisser Tag? Puls-Variante wählen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hot day? Choose the heart rate version"
+          }
+        }
+      }
+    },
     "Henley Royal Regatta – von Temple Island bis zum Ziel an Phyllis Court": {
       "extractionState": "manual",
       "localizations": {
@@ -6514,17 +6459,6 @@
         }
       }
     },
-    "heute": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "today"
-          }
-        }
-      }
-    },
     "Heute": {
       "extractionState": "manual",
       "localizations": {
@@ -6532,6 +6466,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
+          }
+        }
+      }
+    },
+    "heute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "today"
           }
         }
       }
@@ -6631,6 +6576,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today in your plan"
+          }
+        }
+      }
+    },
+    "Heute lieber locker?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take it easy today?"
           }
         }
       }
@@ -7374,6 +7330,17 @@
         }
       }
     },
+    "Ja, los": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, let’s go"
+          }
+        }
+      }
+    },
     "Jede Dauer": {
       "extractionState": "manual",
       "localizations": {
@@ -7425,6 +7392,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Any length"
+          }
+        }
+      }
+    },
+    "Jede Steuerung": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any guidance"
           }
         }
       }
@@ -7546,6 +7524,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can you still speak in full sentences?"
+          }
+        }
+      }
+    },
+    "Kein Fieber oder Infekt in den letzten Tagen, keine Beschwerden beim letzten Training?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No fever or infection in the last few days, and no symptoms during your last session?"
           }
         }
       }
@@ -8144,17 +8133,6 @@
         }
       }
     },
-    "Gerade keine Internetverbindung. Laden geht, sobald du wieder online bist.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No internet connection right now. You can download once you're back online."
-          }
-        }
-      }
-    },
     "Laden fehlgeschlagen. Bitte Internetverbindung prüfen.": {
       "extractionState": "manual",
       "localizations": {
@@ -8287,6 +8265,17 @@
         }
       }
     },
+    "Leeren": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
     "Leicht": {
       "extractionState": "manual",
       "localizations": {
@@ -8320,13 +8309,13 @@
         }
       }
     },
-    "Leeren": {
+    "leichter": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear"
+            "value": "lighter"
           }
         }
       }
@@ -8338,17 +8327,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lighter"
-          }
-        }
-      }
-    },
-    "leichter": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "lighter"
           }
         }
       }
@@ -8569,6 +8547,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ease back in, then build up."
+          }
+        }
+      }
+    },
+    "Lockere Einheit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy session"
           }
         }
       }
@@ -9266,17 +9255,6 @@
         }
       }
     },
-    "nach der Arbeit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "after work"
-          }
-        }
-      }
-    },
     "Nach der Arbeit": {
       "extractionState": "manual",
       "localizations": {
@@ -9284,6 +9262,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "After work"
+          }
+        }
+      }
+    },
+    "nach der Arbeit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "after work"
           }
         }
       }
@@ -9387,6 +9376,39 @@
         }
       }
     },
+    "Nach Puls": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By heart rate"
+          }
+        }
+      }
+    },
+    "Nach Tempo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By pace"
+          }
+        }
+      }
+    },
+    "Nach Watt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By watts"
+          }
+        }
+      }
+    },
     "Nach Zeit": {
       "extractionState": "manual",
       "localizations": {
@@ -9427,6 +9449,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Navigator: %lld percent of the course"
+          }
+        }
+      }
+    },
+    "Nein": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
           }
         }
       }
@@ -10425,6 +10458,17 @@
         }
       }
     },
+    "Ohne Pulsgurt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No heart rate strap"
+          }
+        }
+      }
+    },
     "Ohne Rudergerät ausprobieren (Demo)": {
       "extractionState": "manual",
       "localizations": {
@@ -10814,6 +10858,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Phase left"
+          }
+        }
+      }
+    },
+    "Phase überspringen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip phase"
           }
         }
       }
@@ -11379,6 +11434,17 @@
         }
       }
     },
+    "Puls führt, das Tempo darf an warmen Tagen sinken.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate leads; your pace may drop on warm days."
+          }
+        }
+      }
+    },
     "Puls senden": {
       "extractionState": "manual",
       "localizations": {
@@ -11419,6 +11485,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Irregular heart rate – result less certain."
+          }
+        }
+      }
+    },
+    "Puls wirkt unplausibel – misst die Uhr die Schlagzahl? Ein Brustgurt ist genauer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heart rate looks implausible – is your watch measuring your stroke rate? A chest strap is more accurate."
           }
         }
       }
@@ -11474,6 +11551,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check your heart rate strap – the reading looks implausible."
+          }
+        }
+      }
+    },
+    "Pulsgurt verbinden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect heart rate strap"
           }
         }
       }
@@ -12512,6 +12600,17 @@
         }
       }
     },
+    "Schwelle übernommen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Threshold adopted"
+          }
+        }
+      }
+    },
     "Schwelle −3 %": {
       "extractionState": "manual",
       "localizations": {
@@ -13007,6 +13106,17 @@
         }
       }
     },
+    "Sommernachmittag passt zu den vorgerechneten Schatten der Gebäude. Gilt ab der nächsten Fahrt. Watt statt Split: grosse Kachel und Ziele in Watt (auf dem Concept2 gleichwertig).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summer afternoon matches the pre-computed building shadows. Applies from the next row. Watts instead of split: main tile and targets in watts (equivalent on the Concept2)."
+          }
+        }
+      }
+    },
     "Sonnenstand": {
       "extractionState": "manual",
       "localizations": {
@@ -13447,6 +13557,17 @@
         }
       }
     },
+    "Strecke wählen. Geladen, lange drücken zum Entfernen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose course. Downloaded – press and hold to remove."
+          }
+        }
+      }
+    },
     "Strecke, freies Rudern oder anderes Training wählen": {
       "extractionState": "manual",
       "localizations": {
@@ -13762,6 +13883,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Split approx."
+          }
+        }
+      }
+    },
+    "Tempo in Watt anzeigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show pace as watts"
           }
         }
       }
@@ -14195,6 +14327,17 @@
         }
       }
     },
+    "Trotzdem starten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start anyway"
+          }
+        }
+      }
+    },
     "Uhrzeit": {
       "extractionState": "manual",
       "localizations": {
@@ -14327,17 +14470,6 @@
         }
       }
     },
-    "Verbunden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connected"
-          }
-        }
-      }
-    },
     "verbunden": {
       "extractionState": "manual",
       "localizations": {
@@ -14345,6 +14477,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "connected"
+          }
+        }
+      }
+    },
+    "Verbunden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
           }
         }
       }
@@ -14643,17 +14786,6 @@
         }
       }
     },
-    "Vor dem Frühstück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before breakfast"
-          }
-        }
-      }
-    },
     "vor dem Frühstück": {
       "extractionState": "manual",
       "localizations": {
@@ -14661,6 +14793,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "before breakfast"
+          }
+        }
+      }
+    },
+    "Vor dem Frühstück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before breakfast"
           }
         }
       }
@@ -14687,17 +14830,6 @@
         }
       }
     },
-    "vorbei": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "over"
-          }
-        }
-      }
-    },
     "Vorbei": {
       "extractionState": "manual",
       "localizations": {
@@ -14705,6 +14837,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Over"
+          }
+        }
+      }
+    },
+    "vorbei": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "over"
           }
         }
       }
@@ -14947,6 +15090,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wannsee – Peacock Island"
+          }
+        }
+      }
+    },
+    "Warst du lange inaktiv oder hast du eine Herz- oder Kreislauferkrankung, sprich vorher mit deiner Ärztin oder deinem Arzt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you have been inactive for a long time or have a heart or circulatory condition, talk to your doctor first."
           }
         }
       }
@@ -15226,17 +15380,6 @@
         }
       }
     },
-    "wenig": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "light"
-          }
-        }
-      }
-    },
     "Wenig": {
       "extractionState": "manual",
       "localizations": {
@@ -15244,6 +15387,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low"
+          }
+        }
+      }
+    },
+    "wenig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "light"
           }
         }
       }
@@ -15788,6 +15942,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tenths"
+          }
+        }
+      }
+    },
+    "Zeigt Phase und was als Nächstes kommt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the phase and what comes next"
           }
         }
       }
@@ -16481,6 +16646,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skipped – no rating of your own"
+          }
+        }
+      }
+    },
+    "Übersprungene Phasen zählen als nicht geschafft.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped phases count as not completed."
           }
         }
       }

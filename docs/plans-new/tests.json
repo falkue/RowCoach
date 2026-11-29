@@ -2837,17 +2837,17 @@
     "zotero": null
    }
   ],
-  "evidence": "angepasst: Concept2 500-m-Plan (4 x 500 m, 2 min Pause, Schlagzahl 26-36) mit 1 min Pause rennnäher gemacht; Splits nach Concept2-Rennplan (konstant bzw. 1-2 s langsamer beginnen, letzte 500 m zulegen) und Garland (Ergometerprofil)",
+  "evidence": "angepasst: Concept2 500-m-Plan (4 x 500 m, 2 min Pause, Schlagzahl 26-36) mit 1 min Pause rennnäher gemacht; Splits nach Concept2-Rennplan (konstant bzw. 1-2 s langsamer beginnen, letzte 500 m zulegen) und Garland (Ergometerprofil). Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
   "phases": [
    {
     "kind": "warmup",
-    "durationS": 480,
+    "durationS": 600,
     "spmMin": 18,
     "spmMax": 26,
     "hrZone": 2,
     "label": {
-     "de": "Einrudern 8 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
-     "en": "Warm-up 8 min: start easy, build, 3 short bursts at the end"
+     "de": "Einrudern 10 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
+     "en": "Warm-up 10 min: start easy, build, 3 short bursts at the end"
     }
    },
    {
@@ -3188,17 +3188,17 @@
     "zotero": null
    }
   ],
-  "evidence": "angepasst: Concept2 500-m- und 2k-Pläne (3 x 1000 m mit 3 min Pause, Schlagzahl 24-34; Zieltempo aus dem eigenen Durchschnittstempo); auf 2 Stücke mit 5 min Pause gekürzt, Tempo auf 2k-Zieltempo gesetzt",
+  "evidence": "angepasst: Concept2 500-m- und 2k-Pläne (3 x 1000 m mit 3 min Pause, Schlagzahl 24-34; Zieltempo aus dem eigenen Durchschnittstempo); auf 2 Stücke mit 5 min Pause gekürzt, Tempo auf 2k-Zieltempo gesetzt. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
   "phases": [
    {
     "kind": "warmup",
-    "durationS": 480,
+    "durationS": 600,
     "spmMin": 18,
     "spmMax": 26,
     "hrZone": 2,
     "label": {
-     "de": "Einrudern 8 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
-     "en": "Warm-up 8 min: start easy, build, 3 short bursts at the end"
+     "de": "Einrudern 10 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
+     "en": "Warm-up 10 min: start easy, build, 3 short bursts at the end"
     }
    },
    {

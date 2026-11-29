@@ -939,3 +939,30 @@ Hinweis zur Übertragbarkeit: Tabata, Rønnestad und Gunnarsson/Bangsbo haben au
 practice 986 (Pete Plan), 987 (Concept2 500-m-Plan), 983 (Concept2 12-Wochen-2k-Plan), 984 (Wolfson-Beispieleinheiten), 985 (Concept2 40/20, Tabata, 20 x 30 s, 10-20-30); study 1045 (Tabata 1996), 1046 (Rønnestad 2020), 1047 (Buchheit & Laursen 2013); fact 2437 (Concept2-Schlagzahlbereiche). Bereits vorhanden und genutzt: practice 975 (Gluckman), 976 (Concept2 4-Wochen-2k-Plan), fact 2420 (Wolfson-Zonen).
 
 Erzeugungsskript (nicht im Repo): `gen_intervalle.py` im Scratchpad der Sitzung; bei Bedarf ins Repo übernehmen.
+
+## Sportmedizinische Prüfung des Bestands (29.11.2026)
+
+Geprüft mit derselben Regel wie die neuen Familien (`puls.md` und `schwellenprozent.md`, je Abschnitt „Sportmedizinische
+Prüfung (29.11.2026)“; Belege ACSM 2011, ACSM-Screening 2015 (Riebe et al.), Seiler et al. 2013, Buchheit & Laursen 2013):
+Einsteiger überwiegend in Zone 1-2; Zone 4 bzw. über 100 % der Schwelle nur nach mindestens 10 min Einrudern und mit
+Pausen von mindestens 50 % der Belastung, sonst entschärfen oder Niveau heben. Bei Fortgeschritten und Leistung gilt
+für Zone 4 ebenfalls ≥ 10 min Einrudern; kurze Pausen zwischen Schwellenblöcken unter der Schwelle (z. B. 4 x 8 min /
+2 min bei Seiler et al. 2013) bleiben, Pausen ≥ 50 % gelten dort für Intervalle über der Schwelle. Die ids bleiben.
+Die Phasenangaben in den Abschnitten oben sind der Stand vor dieser Prüfung; massgeblich ist die JSON-Datei.
+
+| Programm | vorher → nachher | Grund |
+|---|---|---|
+| `intervalle-einsteiger-6x1` | Einrudern 8 → 10 min; 24 → 26 min | Einsteiger: Zone 4 erst nach 10 min. Pause 1:1 (100 %) passt. |
+| `intervalle-einsteiger-10x200` | Einrudern 8 → 10 min; Tag `time-efficient` entfernt (jetzt 34 min) | wie oben; 200 m (rund 50 s) mit 1 min Pause (> 100 %). |
+| `intervalle-einsteiger-10-20-30` | Einrudern 8 → 10 min | wie oben; 10-s-Sprints mit 30 s locker und 2 min Pause zwischen den Blöcken (Gunnarsson & Bangsbo 2012, mässig Trainierte). |
+| `intervalle-einsteiger-5x500` | Einrudern 8 → 10 min | wie oben; 500 m (rund 2:20 min) mit 2 min Pause (rund 85 %). |
+| `intervalle-einsteiger-pyramide-200-500` | Einrudern 7 → 10 min (ACE nennt 5 min) | wie oben; Pausen 1:30-3:00 min (≥ 75 %). |
+| `sprint-einsteiger-8x20s` | Einrudern 8 → 10 min | wie oben; Pause 1:40 min auf 20 s. |
+| `intervalle-40-20` (Fortgeschritten) | Einrudern 6 → 10 min, Summary angepasst | über der Schwelle; Pause 20 s auf 40 s = 50 %. |
+| `kurzintervalle-8x2`, `sprint-8x250` (Bestand) | Einrudern 8 → 10 min | Pausen 50 % bzw. > 100 % passen. |
+| `langintervalle-4x4` (Bestand) | Einrudern 7 → 10 min; Pause 1 → 2 min; Ausrudern 2 → 5 min; 28 → 37 min | 4 min im 2000-m-Tempo (über der Schwelle) mit 1 min Pause = 25 %. Jetzt 50 %, wie die 4 x 4 min / 2-3 min im Concept2-2k-Plan (Fundus practice:983). |
+| `pyramide-1-2-3-4-3-2-1` (Bestand) | Einrudern 5 → 10 min; Pausen nach 3/4/3 min 1:00 → 1:30/2:00/1:30 min; 32 → 39 min | Pause halb so lang wie das Intervall, mindestens 1 min. |
+
+**Geprüft und unverändert**: `intervalle-6x500-r1` und `renntempo-4x500-2000m` (500 m im 2000-m-Tempo mit 1 min Pause,
+bei 1:45-2:00 /500 m etwa 50-57 %; Fortgeschritten), `intervalle-4x8` (Zone 4 unter der Schwelle, 2 min Pause wie
+Seiler 2013).

@@ -24,10 +24,15 @@ public struct WorkoutRecord: Codable, Equatable, Sendable, Identifiable {
     /// Startbildschirms, geht aber nie nach Apple Health (die Fahrt trägt zusätzlich `device.source = simulator`).
     /// Fehlt in älteren JSONs (nil = echtes Training).
     public var demo: Bool?
+    /// true = der Puls wirkte in der Fahrt unplausibel (klebte an der Schlagzahl oder war bei hoher Leistung zu tief,
+    /// `HeartRateSafetyMonitor.implausible`); Kennzahlen nach Puls gelten dann als unsicher. Fehlt in älteren JSONs
+    /// (nil = nicht geprüft bzw. unauffällig; ältere Fahrten prüft `heartRateImplausibility(…)`).
+    public var heartRateUnreliable: Bool?
 
     public init(id: UUID = UUID(), header: WorkoutHeader, summary: WorkoutSummary, samples: [WorkoutSample],
                 splits: [SplitTime], rrIntervals: [Double]? = nil, interrupted: Bool? = nil,
-                planPhases: [PlanPhaseResult]? = nil, effort: WorkoutEffort? = nil, demo: Bool? = nil) {
+                planPhases: [PlanPhaseResult]? = nil, effort: WorkoutEffort? = nil, demo: Bool? = nil,
+                heartRateUnreliable: Bool? = nil) {
         self.formatVersion = Self.currentFormatVersion
         self.id = id
         self.header = header
@@ -39,10 +44,26 @@ public struct WorkoutRecord: Codable, Equatable, Sendable, Identifiable {
         self.planPhases = planPhases
         self.effort = effort
         self.demo = demo
+        self.heartRateUnreliable = heartRateUnreliable
     }
 
     public var isInterrupted: Bool { interrupted ?? false }
     public var isDemo: Bool { demo ?? false }
+
+    /// Pulsdaten dieser Fahrt unsicher: markiert während der Fahrt, sonst nachträglich aus den Messpunkten geprüft
+    /// (gleiche Regeln). Kennzahlen nach Puls (Zonen, Leistung je Puls, Drift, Erholungspuls) dann nicht werten.
+    public func heartRateIsUnreliable(maxHR: Int? = nil, estimatedMaxHR: Int? = nil, thresholdW: Double? = nil) -> Bool {
+        if let flag = heartRateUnreliable { return flag }
+        return heartRateImplausibility(maxHR: maxHR, estimatedMaxHR: estimatedMaxHR, thresholdW: thresholdW) != nil
+    }
+
+    /// Befund aus den Messpunkten (für Fahrten ohne Markierung)
+    public func heartRateImplausibility(maxHR: Int? = nil, estimatedMaxHR: Int? = nil,
+                                        thresholdW: Double? = nil) -> HeartRateSafetyMonitor.Implausibility? {
+        guard samples.contains(where: { ($0.heartRate ?? 0) > 0 }) else { return nil }
+        return HeartRateSafetyMonitor.implausibility(samples: samples, maxHR: maxHR, estimatedMaxHR: estimatedMaxHR,
+                                                     thresholdW: thresholdW)
+    }
 
     public func jsonData() throws -> Data {
         try JSONEncoder().encode(self)

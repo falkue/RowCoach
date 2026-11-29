@@ -159,6 +159,19 @@ final class CoachEngineTests: XCTestCase {
         XCTAssertTrue(entries(r, .paceSlow).isEmpty, "Tempo ist frei")
     }
 
+    /// Puls führt, aber kein Puls (kein Gurt): der Coach sagt nichts zum Puls (Prüfung 29.11.2026, Punkt 3)
+    func testHRLeadSilentWithoutHeartRate() {
+        let zones = HeartRateZones(maxHR: 185, restHR: 55)
+        let plan = WorkoutPlan(id: "puls-test", name: "Puls 30", phases: [
+            WorkoutPhase(kind: .work, durationS: 1800, spmMin: 18, spmMax: 22, hrZone: 2, hrLead: true),
+        ])
+        let r = replay(plan, zones: zones) { _ in RideSim.Row(spm: 20, pace: 140, hr: nil) }
+        XCTAssertTrue(entries(r, .hrHighLead).isEmpty, r.log)
+        XCTAssertTrue(entries(r, .hrLowLead).isEmpty, r.log)
+        XCTAssertTrue(entries(r, .hrHighEasy).isEmpty, r.log)
+        XCTAssertTrue(entries(r, .paceSlow).isEmpty, "Tempo ist frei")
+    }
+
     /// Kurzes Abflachen im letzten Viertel von Intervall 2 (12 s) → fade_end genau einmal, Stufe 1
     func testFadeEndShortDipOnce() {
         let plan = CoachPlans.intervals

@@ -35,6 +35,10 @@ public struct CoachState: Sendable {
     public private(set) var intervals: [IntervalStat] = []
 
     private var lastTime: Double?
+    /// Zeitpunkt des letzten gültigen Pulswerts
+    private var lastHeartRateTime: Double?
+    /// ohne neuen Pulswert gilt der geglättete Puls nach so vielen Sekunden als unbekannt (Gurt getrennt)
+    static let heartRateStaleSeconds: Double = 10
     private var lastStrokeCount: Int?
     /// Schlagzähler hat sich mindestens einmal geändert (dann gilt er statt der Schlagzahl)
     private var strokeCountWorks = false
@@ -76,7 +80,14 @@ public struct CoachState: Sendable {
             }
             if let w = input.power, w > 0 { smoothedPower = ema(smoothedPower, Double(w)) }
         }
-        if let hr = input.heartRate, hr > 0 { smoothedHeartRate = ema(smoothedHeartRate, Double(hr)) }
+        if let hr = input.heartRate, hr > 0 {
+            smoothedHeartRate = ema(smoothedHeartRate, Double(hr))
+            lastHeartRateTime = t
+        } else if let last = lastHeartRateTime, t - last > Self.heartRateStaleSeconds {
+            // kein Puls mehr: keine Puls-Ansagen auf einem alten Wert (puls-geführte Phasen, „Puls zu hoch“)
+            smoothedHeartRate = nil
+            lastHeartRateTime = nil
+        }
     }
 
     /// Neue Phase: Werte der Phase zurücksetzen

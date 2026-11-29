@@ -7837,12 +7837,12 @@
       "en": "Threshold starter 3 x 5 minutes"
     },
     "summary": {
-      "de": "Drei Blöcke zu 5 Minuten zügig, aber kontrolliert, mit 2 Minuten lockerer Pause. Der kürzeste Einstieg ins Schwellentraining.",
-      "en": "Three 5-minute pieces, brisk but controlled, with 2 minutes of easy rowing between. The shortest way into threshold work."
+      "de": "Drei Blöcke zu 5 Minuten zügig, aber kontrolliert, mit 2:30 Minuten lockerer Pause. Knapp unter der Schwelle: der sanfte Einstieg ins Schwellentraining.",
+      "en": "Three 5-minute pieces, brisk but controlled, with 2:30 minutes of easy rowing between. Just below threshold: a gentle way into threshold work."
     },
     "purpose": {
-      "de": "Einstieg Schwelle / UT1-AT (Puls ca. 75-85 % HFmax, Pulszone 3-4)",
-      "en": "Threshold starter / UT1-AT (heart rate about 75-85 % of max, zone 3-4)"
+      "de": "Vorstufe Schwelle / UT1 (Puls ca. 75-80 % HFmax, obere Pulszone 3)",
+      "en": "Threshold starter / UT1 (heart rate about 75-80 % of max, upper zone 3)"
     },
     "level": {
       "de": "Einsteiger",
@@ -7881,17 +7881,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 (3 x 9 min / 1 min, für Einsteiger 4 min on / 1 min off) und Faster Masters (Schwelle 4-6 x 5-7 min, 2-3 min Pause, r20-22) auf 3 x 5 min / 2 min verkürzt; Pace-Offset abgeleitet (etwas langsamer als Schwellentempo)",
+    "evidence": "angepasst: Concept2 (3 x 9 min / 1 min, für Einsteiger 4 min on / 1 min off) und Faster Masters (Schwelle 4-6 x 5-7 min, 2-3 min Pause, r20-22) auf 3 x 5 min / 2 min verkürzt; Pace-Offset abgeleitet (etwas langsamer als Schwellentempo). Sportmedizinische Prüfung (29.11.2026): für Einsteiger auf obere Zone 3 (UT1) entschärft, Tempo 4 s/500 m langsamer, Pause 2:30 min, Einrudern 10 min.",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 300,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 22,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern: locker, steigernd, am Ende kurze Antritte",
-          "en": "Warm-up: easy, building, a few short bursts at the end"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, a few short bursts at the end"
         }
       },
       {
@@ -7899,17 +7899,17 @@
         "durationS": 300,
         "spmMin": 20,
         "spmMax": 22,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 16,
+        "hrZone": 3,
+        "paceOffsetMinS": 16,
+        "paceOffsetMaxS": 20,
         "label": {
-          "de": "Schwelle zügig, Schlagzahl 20-22 (1/3)",
-          "en": "Threshold, brisk, rate 20-22 (1/3)"
+          "de": "Zügig, kontrolliert, Schlagzahl 20-22 (1/3)",
+          "en": "Brisk, controlled, rate 20-22 (1/3)"
         }
       },
       {
         "kind": "rest",
-        "durationS": 120,
+        "durationS": 150,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
@@ -7924,17 +7924,17 @@
         "durationS": 300,
         "spmMin": 20,
         "spmMax": 22,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 16,
+        "hrZone": 3,
+        "paceOffsetMinS": 16,
+        "paceOffsetMaxS": 20,
         "label": {
-          "de": "Schwelle zügig, Schlagzahl 20-22 (2/3)",
-          "en": "Threshold, brisk, rate 20-22 (2/3)"
+          "de": "Zügig, kontrolliert, Schlagzahl 20-22 (2/3)",
+          "en": "Brisk, controlled, rate 20-22 (2/3)"
         }
       },
       {
         "kind": "rest",
-        "durationS": 120,
+        "durationS": 150,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
@@ -7949,12 +7949,12 @@
         "durationS": 300,
         "spmMin": 20,
         "spmMax": 22,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 16,
+        "hrZone": 3,
+        "paceOffsetMinS": 16,
+        "paceOffsetMaxS": 20,
         "label": {
-          "de": "Schwelle zügig, Schlagzahl 20-22 (3/3)",
-          "en": "Threshold, brisk, rate 20-22 (3/3)"
+          "de": "Zügig, kontrolliert, Schlagzahl 20-22 (3/3)",
+          "en": "Brisk, controlled, rate 20-22 (3/3)"
         }
       },
       {
@@ -7973,16 +7973,16 @@
   {
     "id": "schwelle-2x10",
     "name": {
-      "de": "Schwelle 2 x 10 Minuten",
-      "en": "Threshold 2 x 10 minutes"
+      "de": "Schwellen-Einstieg 2 x 10 Minuten",
+      "en": "Threshold starter 2 x 10 minutes"
     },
     "summary": {
-      "de": "Zwei Blöcke zu 10 Minuten an der Schwelle mit 2 Minuten Pause. Im zweiten Block die Distanz des ersten übertreffen.",
-      "en": "Two 10-minute threshold pieces with 2 minutes rest. Try to beat the distance of the first in the second."
+      "de": "Zwei Blöcke zu 10 Minuten zügig, knapp unter der Schwelle, mit 3 Minuten Pause. Im zweiten Block etwas mehr Distanz als im ersten.",
+      "en": "Two 10-minute pieces, brisk and just below threshold, with 3 minutes rest. Row a little further in the second piece than in the first."
     },
     "purpose": {
-      "de": "Schwelle / AT (Puls ca. 80-90 % HFmax, Pulszone 4)",
-      "en": "Threshold / AT (heart rate about 80-90 % of max, zone 4)"
+      "de": "Vorstufe Schwelle / UT1 (Puls ca. 75-80 % HFmax, obere Pulszone 3)",
+      "en": "Threshold starter / UT1 (heart rate about 75-80 % of max, upper zone 3)"
     },
     "level": {
       "de": "Einsteiger",
@@ -8013,17 +8013,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Beginner Woche 1 und 5 (2 x 10 min / 2 min, erster Block im 20-min-Tempo, zweiten übertreffen); Schlagzahl 20-24 und Pace-Offset abgeleitet",
+    "evidence": "direkt: Pete Plan Beginner Woche 1 und 5 (2 x 10 min / 2 min, erster Block im 20-min-Tempo, zweiten übertreffen); Schlagzahl 20-24 und Pace-Offset abgeleitet. Sportmedizinische Prüfung (29.11.2026): für Einsteiger auf obere Zone 3 (UT1) entschärft, Tempo 3 s/500 m langsamer, Pause 3:00 min, Einrudern 10 min.",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 300,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 22,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern: locker, steigernd, am Ende kurze Antritte",
-          "en": "Warm-up: easy, building, a few short bursts at the end"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, a few short bursts at the end"
         }
       },
       {
@@ -8031,9 +8031,9 @@
         "durationS": 600,
         "spmMin": 20,
         "spmMax": 24,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 15,
+        "hrZone": 3,
+        "paceOffsetMinS": 15,
+        "paceOffsetMaxS": 18,
         "label": {
           "de": "Block 10 min an der Schwelle, gleichmässig (1/2)",
           "en": "10-min threshold piece, even pace (1/2)"
@@ -8041,7 +8041,7 @@
       },
       {
         "kind": "rest",
-        "durationS": 120,
+        "durationS": 180,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
@@ -8056,9 +8056,9 @@
         "durationS": 600,
         "spmMin": 20,
         "spmMax": 24,
-        "hrZone": 4,
-        "paceOffsetMinS": 10,
-        "paceOffsetMaxS": 14,
+        "hrZone": 3,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 17,
         "label": {
           "de": "Block 10 min, etwas mehr Distanz als im ersten (2/2)",
           "en": "10-min piece, a little more distance than the first (2/2)"
@@ -8084,8 +8084,8 @@
       "en": "30 minutes progressive"
     },
     "summary": {
-      "de": "30 Minuten ohne Pause in sechs Stufen zu 5 Minuten; jede Stufe 2 Sekunden pro 500 m schneller. Startet locker, endet an der Schwelle.",
-      "en": "30 minutes non-stop in six 5-minute steps, each 2 seconds per 500 m faster. Starts easy, ends at threshold."
+      "de": "30 Minuten ohne Pause in sechs Stufen zu 5 Minuten; jede Stufe etwas schneller (erst 2, zuletzt 1 Sekunde pro 500 m). Startet locker, nur die letzten 5 Minuten an der Schwelle.",
+      "en": "30 minutes without a break in six 5-minute steps, each a little faster (first 2, then 1 second per 500 m). Starts easy; only the last 5 minutes are at threshold."
     },
     "purpose": {
       "de": "Von UT2 bis AT, Tempogefühl (Puls von ca. 65 bis 85 % HFmax, Pulszone 2-4)",
@@ -8122,7 +8122,7 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Concept2 '6 Ways to a 30-Minute Workout' (Pace alle 5 min um 2 s schneller, Beispiel 2:24 bis 2:14/500 m); Offsets relativ zum 2k-Tempo abgeleitet",
+    "evidence": "direkt: Concept2 '6 Ways to a 30-Minute Workout' (Pace alle 5 min um 2 s schneller, Beispiel 2:24 bis 2:14/500 m); Offsets relativ zum 2k-Tempo abgeleitet. Sportmedizinische Prüfung (29.11.2026): für Einsteiger nur die letzte Stufe in Zone 4 (vorher die letzten 10 min), Stufe 5 obere Zone 3.",
     "phases": [
       {
         "kind": "warmup",
@@ -8192,12 +8192,12 @@
         "durationS": 300,
         "spmMin": 20,
         "spmMax": 24,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 14,
+        "hrZone": 3,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
         "label": {
-          "de": "5 min, Tempo 2 s schneller als zuvor (Stufe 5/6)",
-          "en": "5 min, pace 2 s faster than before (step 5/6)"
+          "de": "5 min, Tempo 1 s schneller als zuvor (Stufe 5/6)",
+          "en": "5 min, pace 1 s faster than before (step 5/6)"
         }
       },
       {
@@ -8206,11 +8206,11 @@
         "spmMin": 20,
         "spmMax": 24,
         "hrZone": 4,
-        "paceOffsetMinS": 10,
-        "paceOffsetMaxS": 12,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
         "label": {
-          "de": "5 min, Tempo 2 s schneller als zuvor (Stufe 6/6)",
-          "en": "5 min, pace 2 s faster than before (step 6/6)"
+          "de": "5 min an der Schwelle, noch 1 s schneller (Stufe 6/6)",
+          "en": "5 min at threshold, 1 s faster again (step 6/6)"
         }
       },
       {
@@ -8233,12 +8233,12 @@
       "en": "Threshold starter 3 x 1500 m"
     },
     "summary": {
-      "de": "Drei Stücke zu 1500 m gleichmässig zügig mit 3 Minuten Pause. Einstieg in Distanz-Intervalle an der Schwelle.",
-      "en": "Three 1500 m pieces at an even, brisk pace with 3 minutes rest. An entry to distance intervals at threshold."
+      "de": "Drei Stücke zu 1500 m gleichmässig zügig, knapp unter der Schwelle, mit 4 Minuten Pause. Einstieg in Distanz-Intervalle.",
+      "en": "Three 1500 m pieces at an even, brisk pace just below threshold, with 4 minutes rest. A first step into distance intervals."
     },
     "purpose": {
-      "de": "UT1 bis AT (Puls ca. 75-85 % HFmax, Pulszone 3-4)",
-      "en": "UT1 to AT (heart rate about 75-85 % of max, zone 3-4)"
+      "de": "Vorstufe Schwelle / UT1 (Puls ca. 75-80 % HFmax, obere Pulszone 3)",
+      "en": "Threshold starter / UT1 (heart rate about 75-80 % of max, upper zone 3)"
     },
     "level": {
       "de": "Einsteiger",
@@ -8269,17 +8269,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Beginner Woche 7 (3 x 1500 m / 3 min, Schlagzahl 24 oder tiefer); Pace-Offset abgeleitet (für Einsteiger etwas langsamer als 5-km-Tempo)",
+    "evidence": "direkt: Pete Plan Beginner Woche 7 (3 x 1500 m / 3 min, Schlagzahl 24 oder tiefer); Pace-Offset abgeleitet (für Einsteiger etwas langsamer als 5-km-Tempo). Sportmedizinische Prüfung (29.11.2026): für Einsteiger auf obere Zone 3 (UT1) entschärft, Tempo 3 s/500 m langsamer, Pause 4:00 min, Einrudern 10 min.",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 300,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 22,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern: locker, steigernd, am Ende kurze Antritte",
-          "en": "Warm-up: easy, building, a few short bursts at the end"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, a few short bursts at the end"
         }
       },
       {
@@ -8287,9 +8287,9 @@
         "distanceM": 1500,
         "spmMin": 22,
         "spmMax": 24,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 15,
+        "hrZone": 3,
+        "paceOffsetMinS": 15,
+        "paceOffsetMaxS": 18,
         "label": {
           "de": "1500 m gleichmässig zügig, Schlagzahl höchstens 24 (1/3)",
           "en": "1500 m, even and brisk, rate max 24 (1/3)"
@@ -8297,7 +8297,7 @@
       },
       {
         "kind": "rest",
-        "durationS": 180,
+        "durationS": 240,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
@@ -8312,9 +8312,9 @@
         "distanceM": 1500,
         "spmMin": 22,
         "spmMax": 24,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 15,
+        "hrZone": 3,
+        "paceOffsetMinS": 15,
+        "paceOffsetMaxS": 18,
         "label": {
           "de": "1500 m gleichmässig zügig, Schlagzahl höchstens 24 (2/3)",
           "en": "1500 m, even and brisk, rate max 24 (2/3)"
@@ -8322,7 +8322,7 @@
       },
       {
         "kind": "rest",
-        "durationS": 180,
+        "durationS": 240,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
@@ -8337,9 +8337,9 @@
         "distanceM": 1500,
         "spmMin": 22,
         "spmMax": 24,
-        "hrZone": 4,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 15,
+        "hrZone": 3,
+        "paceOffsetMinS": 15,
+        "paceOffsetMaxS": 18,
         "label": {
           "de": "1500 m gleichmässig zügig, Schlagzahl höchstens 24 (3/3)",
           "en": "1500 m, even and brisk, rate max 24 (3/3)"
@@ -8413,7 +8413,7 @@
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -8576,11 +8576,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Beginner Woche 12/15/19 (3 x 10 min / 2 min, die ersten zwei im 10-km-Tempo, den letzten schneller); ähnlich Concept2 3 x 9 min / 1 min. Pace-Offset abgeleitet (10-km-Tempo ca. 2k + 10..14 s)",
+    "evidence": "direkt: Pete Plan Beginner Woche 12/15/19 (3 x 10 min / 2 min, die ersten zwei im 10-km-Tempo, den letzten schneller); ähnlich Concept2 3 x 9 min / 1 min. Pace-Offset abgeleitet (10-km-Tempo ca. 2k + 10..14 s). Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -8715,11 +8715,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Beginner Woche 13/17/23 (2 x 15 min / 2 min, Tempo der 3 x 10 min, zweiter Block leicht schneller); Schlagzahl und Pace-Offset abgeleitet",
+    "evidence": "direkt: Pete Plan Beginner Woche 13/17/23 (2 x 15 min / 2 min, Tempo der 3 x 10 min, zweiter Block leicht schneller); Schlagzahl und Pace-Offset abgeleitet. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -8829,11 +8829,11 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: '30r20' ist bei Wolfson ein üblicher Test (30 min bei Schlagzahl 20); hier als submaximales Trainingsstück (fest, nicht maximal). Pace-Offset abgeleitet; der eigentliche Test gehört zur Familie tests",
+    "evidence": "angepasst: '30r20' ist bei Wolfson ein üblicher Test (30 min bei Schlagzahl 20); hier als submaximales Trainingsstück (fest, nicht maximal). Pace-Offset abgeleitet; der eigentliche Test gehört zur Familie tests. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 22,
         "hrZone": 2,
@@ -9134,11 +9134,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Beginner Woche 6/10/14 (3 x 2000 m / 4 min, ca. 2 s schneller als 6000-m-Tempo, Tempo bis zur dritten halten); Concept2 5k-Plan (2 x 2K / 4 min). Pace-Offset abgeleitet aus 5k = 2k + 7-8 s",
+    "evidence": "direkt: Pete Plan Beginner Woche 6/10/14 (3 x 2000 m / 4 min, ca. 2 s schneller als 6000-m-Tempo, Tempo bis zur dritten halten); Concept2 5k-Plan (2 x 2K / 4 min). Pace-Offset abgeleitet aus 5k = 2k + 7-8 s. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -9265,11 +9265,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Concept2 5k-Plan Woche 3 (2 x 3K / 4 min, Ziel = Durchschnittstempo der 2 x 2K, Schlagzahl 24-30); Pace-Offset abgeleitet (knapp unter 5-km-Tempo)",
+    "evidence": "direkt: Concept2 5k-Plan Woche 3 (2 x 3K / 4 min, Ziel = Durchschnittstempo der 2 x 2K, Schlagzahl 24-30); Pace-Offset abgeleitet (knapp unter 5-km-Tempo). Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -9551,11 +9551,11 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Pete Plan Beginner (8000 m: 6000 m gleichmässig, letzte 2000 m schneller; 'negative-split the 8000m'), Wolfson und Concept2 (negativer Split: langsamer starten, dann steigern); auf 6000 m in drei Stufen übertragen, Offsets abgeleitet. Kein Test (der 6000-m-Test gehört zur Familie tests)",
+    "evidence": "angepasst: Pete Plan Beginner (8000 m: 6000 m gleichmässig, letzte 2000 m schneller; 'negative-split the 8000m'), Wolfson und Concept2 (negativer Split: langsamer starten, dann steigern); auf 6000 m in drei Stufen übertragen, Offsets abgeleitet. Kein Test (der 6000-m-Test gehört zur Familie tests). Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -10838,11 +10838,11 @@
         "zotero": null
       }
     ],
-    "evidence": "abgeleitet: Format 3-4 x 20' aus Caviston (Wolverine Level 4) und 2-3 x 20 min r20 / 2 min (Progression Squad, dort als UT2); hier bewusst etwas schneller (obere UT1/AT) und auf 2 Blöcke begrenzt. Pace-Offset abgeleitet (ca. 60-min-Tempo)",
+    "evidence": "abgeleitet: Format 3-4 x 20' aus Caviston (Wolverine Level 4) und 2-3 x 20 min r20 / 2 min (Progression Squad, dort als UT2); hier bewusst etwas schneller (obere UT1/AT) und auf 2 Blöcke begrenzt. Pace-Offset abgeleitet (ca. 60-min-Tempo). Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -10944,11 +10944,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Gluckman (Concept2 Update 1995): 20 min am 2k-Tempo + 3..5 s; Schlagzahl 24-28 eingegrenzt",
+    "evidence": "direkt: Gluckman (Concept2 Update 1995): 20 min am 2k-Tempo + 3..5 s; Schlagzahl 24-28 eingegrenzt. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -11033,11 +11033,11 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Over-Under-Format aus dem Radsport (TrainerRoad 'Bear Creek': 3 x 12 min, 2 min 95 % / 2 min 105 % FTP) aufs Rudern übertragen; Pace abgeleitet aus Watt ~ 1/Pace^3 mit Schwellentempo ca. 2k + 11 s (95 % -> ca. +13 s, 105 % -> ca. +8 s). Keine Ruderquelle für Over-Unders gefunden",
+    "evidence": "angepasst: Over-Under-Format aus dem Radsport (TrainerRoad 'Bear Creek': 3 x 12 min, 2 min 95 % / 2 min 105 % FTP) aufs Rudern übertragen; Pace abgeleitet aus Watt ~ 1/Pace^3 mit Schwellentempo ca. 2k + 11 s (95 % -> ca. +13 s, 105 % -> ca. +8 s). Keine Ruderquelle für Over-Unders gefunden. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -11360,11 +11360,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Woche 2 (4 x 2000 m / 5 min, Referenz 5k-Tempo + 0,5 s, alle bis auf die letzte im haltbaren Tempo, die letzte voll); Pace-Offset aus 5k = 2k + 7-8 s abgeleitet, Schlagzahl 24-28 eingegrenzt",
+    "evidence": "direkt: Pete Plan Woche 2 (4 x 2000 m / 5 min, Referenz 5k-Tempo + 0,5 s, alle bis auf die letzte im haltbaren Tempo, die letzte voll); Pace-Offset aus 5k = 2k + 7-8 s abgeleitet, Schlagzahl 24-28 eingegrenzt. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -11524,11 +11524,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Woche 1 (5 x 1500 m / 5 min, Referenz 5k-Tempo, letzte voll); Concept2 'Race Day Prep' (5 x 1500 m / 1 min, hart) als härtere Variante. Pace-Offset aus 5k = 2k + 7-8 s abgeleitet",
+    "evidence": "direkt: Pete Plan Woche 1 (5 x 1500 m / 5 min, Referenz 5k-Tempo, letzte voll); Concept2 'Race Day Prep' (5 x 1500 m / 1 min, hart) als härtere Variante. Pace-Offset aus 5k = 2k + 7-8 s abgeleitet. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -11706,11 +11706,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Pete Plan Woche 3 (3k, 2.5k, 2k / 5 min, Referenz 5k-Tempo + 1 s, letzte voll); Pace-Offset aus 5k = 2k + 7-8 s abgeleitet",
+    "evidence": "direkt: Pete Plan Woche 3 (3k, 2.5k, 2k / 5 min, Referenz 5k-Tempo + 1 s, letzte voll); Pace-Offset aus 5k = 2k + 7-8 s abgeleitet. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -11845,11 +11845,11 @@
         "zotero": null
       }
     ],
-    "evidence": "abgeleitet: Distanzblöcke von 5000-8000 m (Wolfson, dort UT2) und 2 x 2500 m / 2 min (Pete Plan Beginner) zu 2 x 5000 m im oberen UT1/AT verlängert; Tempo nahe Wolverine Level 3 (ca. 2k + 15 s, hier etwas schneller). Pace-Offset abgeleitet",
+    "evidence": "abgeleitet: Distanzblöcke von 5000-8000 m (Wolfson, dort UT2) und 2 x 2500 m / 2 min (Pete Plan Beginner) zu 2 x 5000 m im oberen UT1/AT verlängert; Tempo nahe Wolverine Level 3 (ca. 2k + 15 s, hier etwas schneller). Pace-Offset abgeleitet. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
@@ -12471,17 +12471,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 12-Wochen-2k-Plan nennt 12 x 1 min / 1 min Pause; hier auf 6 Wiederholungen halbiert und Tempo gedrosselt (2k +2..+6 s, eigene Eingrenzung)",
+    "evidence": "angepasst: Concept2 12-Wochen-2k-Plan nennt 12 x 1 min / 1 min Pause; hier auf 6 Wiederholungen halbiert und Tempo gedrosselt (2k +2..+6 s, eigene Eingrenzung); Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -12660,8 +12660,7 @@
     "tags": [
       "hard",
       "vo2max",
-      "beginner-friendly",
-      "time-efficient"
+      "beginner-friendly"
     ],
     "sources": [
       {
@@ -12686,17 +12685,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 500-m-Plan (kurze Distanzintervalle 250 m mit 1 min Pause, Schlagzahl 26-36) und ACE-Distanzpyramide (200 m mit 1:30 Pause, 24-28 spm); Distanz 200 m, Pause und Tempo (2k +2..+6 s) eigene Eingrenzung",
+    "evidence": "angepasst: Concept2 500-m-Plan (kurze Distanzintervalle 250 m mit 1 min Pause, Schlagzahl 26-36) und ACE-Distanzpyramide (200 m mit 1:30 Pause, 24-28 spm); Distanz 200 m, Pause und Tempo (2k +2..+6 s) eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -12995,17 +12994,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Concept2 '10-20-30 Training' (5 x [30 s locker, 20 s mittel, 10 s Sprint], 2 min Pause stehen/gehen, 2 Blöcke, ca. 12 min); Ursprung Gunnarsson & Bangsbo 2012 (Läufer). Einrudern, Schlagzahl und Pace-Offsets eigene Eingrenzung",
+    "evidence": "direkt: Concept2 '10-20-30 Training' (5 x [30 s locker, 20 s mittel, 10 s Sprint], 2 min Pause stehen/gehen, 2 Blöcke, ca. 12 min); Ursprung Gunnarsson & Bangsbo 2012 (Läufer). Einrudern, Schlagzahl und Pace-Offsets eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 24,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -13454,17 +13453,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 500-m-Plan (Zyklus 1: 4-5 x 500 m mit 2 min Pause, Schlagzahl 26-36); Tempo für Einsteiger 2k +0..+4 s und Schlagzahl 24-30 eigene Eingrenzung",
+    "evidence": "angepasst: Concept2 500-m-Plan (Zyklus 1: 4-5 x 500 m mit 2 min Pause, Schlagzahl 26-36); Tempo für Einsteiger 2k +0..+4 s und Schlagzahl 24-30 eigene Eingrenzung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 28,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -13637,17 +13636,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: ACE 'Pyramid Workout #1: By Meters' (200/300/400/500/400/300/200 m, Pausen 1:30/2:00/2:30/3:00 locker, 24-28 spm, 5 min Einrudern, 3-5 min Ausrudern); Pace-Offset eigene Eingrenzung (2k +3..+8 s)",
+    "evidence": "direkt: ACE 'Pyramid Workout #1: By Meters' (200/300/400/500/400/300/200 m, Pausen 1:30/2:00/2:30/3:00 locker, 24-28 spm, 5 min Einrudern, 3-5 min Ausrudern); Pace-Offset eigene Eingrenzung (2k +3..+8 s); Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026) (ACE nennt 5 min)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 420,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 7 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 7 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -13874,7 +13873,7 @@
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
@@ -14095,8 +14094,8 @@
       "en": "Long intervals 4 x 4 minutes"
     },
     "summary": {
-      "de": "Vier Intervalle zu 4 Minuten im 2000-m-Tempo (innerhalb 2 s) mit 1 Minute lockerer Pause.",
-      "en": "Four 4-minute intervals at 2000 m pace (within 2 s) with 1 minute easy rest."
+      "de": "Vier Intervalle zu 4 Minuten im 2000-m-Tempo (innerhalb 2 s) mit 2 Minuten lockerer Pause.",
+      "en": "Four 4-minute intervals at 2000 m pace (within 2 s) with 2 minutes of easy rowing between."
     },
     "purpose": {
       "de": "Intervall nahe dem 2000-m-Tempo / Sauerstofftransport TR (Pulszone 4-5)",
@@ -14136,7 +14135,7 @@
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 420,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 32,
         "hrZone": 2,
@@ -14160,14 +14159,14 @@
       },
       {
         "kind": "rest",
-        "durationS": 60,
+        "durationS": 120,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "activeRest": true,
         "label": {
-          "de": "Pause: locker weiterrudern",
-          "en": "Rest: keep paddling easy"
+          "de": "Pause 2 min: locker weiterrudern",
+          "en": "Rest 2 min: keep paddling easy"
         }
       },
       {
@@ -14185,14 +14184,14 @@
       },
       {
         "kind": "rest",
-        "durationS": 60,
+        "durationS": 120,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "activeRest": true,
         "label": {
-          "de": "Pause: locker weiterrudern",
-          "en": "Rest: keep paddling easy"
+          "de": "Pause 2 min: locker weiterrudern",
+          "en": "Rest 2 min: keep paddling easy"
         }
       },
       {
@@ -14210,14 +14209,14 @@
       },
       {
         "kind": "rest",
-        "durationS": 60,
+        "durationS": 120,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "activeRest": true,
         "label": {
-          "de": "Pause: locker weiterrudern",
-          "en": "Rest: keep paddling easy"
+          "de": "Pause 2 min: locker weiterrudern",
+          "en": "Rest 2 min: keep paddling easy"
         }
       },
       {
@@ -14235,13 +14234,13 @@
       },
       {
         "kind": "cooldown",
-        "durationS": 120,
+        "durationS": 300,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "label": {
-          "de": "Ausrudern: moderat",
-          "en": "Cool-down: moderate"
+          "de": "Ausrudern: ganz locker",
+          "en": "Cool-down: very easy"
         }
       }
     ],
@@ -14257,8 +14256,8 @@
       "en": "Time pyramid 1-2-3-4-3-2-1"
     },
     "summary": {
-      "de": "Intervalle von 1, 2, 3, 4, 3, 2, 1 Minute mit je 1 Minute lockerer Pause, Tempo steigt von 2000-m-Tempo + 3 s auf 2000-m-Tempo − 3 s.",
-      "en": "Intervals of 1, 2, 3, 4, 3, 2, 1 minutes with 1 minute easy rest each; pace builds from 2000 m pace + 3 s to 2000 m pace − 3 s."
+      "de": "Intervalle von 1, 2, 3, 4, 3, 2, 1 Minute mit lockerer Pause (halb so lang wie das Intervall, mindestens 1 Minute), Tempo steigt von 2000-m-Tempo + 3 s auf 2000-m-Tempo − 3 s.",
+      "en": "Intervals of 1, 2, 3, 4, 3, 2, 1 minutes with easy rest (half the interval, at least 1 minute); pace builds from 2000 m pace + 3 s to 2000 m pace − 3 s."
     },
     "purpose": {
       "de": "Mischtraining Schwelle bis VO2max (Pulszone 3-5), auch mit Spassfaktor für Freizeit",
@@ -14291,7 +14290,7 @@
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 300,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 22,
         "hrZone": 2,
@@ -14365,14 +14364,14 @@
       },
       {
         "kind": "rest",
-        "durationS": 60,
+        "durationS": 90,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "activeRest": true,
         "label": {
-          "de": "Pause: 1 min locker paddeln",
-          "en": "Rest: 1 min easy paddling"
+          "de": "Pause: 1:30 min locker paddeln",
+          "en": "Rest: 1:30 min easy paddling"
         }
       },
       {
@@ -14390,14 +14389,14 @@
       },
       {
         "kind": "rest",
-        "durationS": 60,
+        "durationS": 120,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "activeRest": true,
         "label": {
-          "de": "Pause: 1 min locker paddeln",
-          "en": "Rest: 1 min easy paddling"
+          "de": "Pause: 2 min locker paddeln",
+          "en": "Rest: 2 min easy paddling"
         }
       },
       {
@@ -14415,14 +14414,14 @@
       },
       {
         "kind": "rest",
-        "durationS": 60,
+        "durationS": 90,
         "spmMin": 16,
         "spmMax": 20,
         "hrZone": 1,
         "activeRest": true,
         "label": {
-          "de": "Pause: 1 min locker paddeln",
-          "en": "Rest: 1 min easy paddling"
+          "de": "Pause: 1:30 min locker paddeln",
+          "en": "Rest: 1:30 min easy paddling"
         }
       },
       {
@@ -14525,11 +14524,11 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Wolfson 'Power' (3 x 6 min, r26, 3 min Pause, Split halten, nächstes Stück eine Sekunde oder mehr schneller; später 3 x 8 min); Pace-Offset abgeleitet",
+    "evidence": "direkt: Wolfson 'Power' (3 x 6 min, r26, 3 min Pause, Split halten, nächstes Stück eine Sekunde oder mehr schneller; später 3 x 8 min); Pace-Offset abgeleitet. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 420,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
@@ -15190,8 +15189,8 @@
       "en": "40/20 intervals, 10 minutes"
     },
     "summary": {
-      "de": "Zehn Minuten im Wechsel 40 Sekunden hart und 20 Sekunden locker. Kurz, intensiv, mit 5 Minuten Ein- und Ausrudern.",
-      "en": "Ten minutes alternating 40 seconds hard and 20 seconds easy. Short and intense, with 5 minutes warm-up and cool-down."
+      "de": "Zehn Minuten im Wechsel 40 Sekunden hart und 20 Sekunden locker. Kurz und intensiv, mit 10 Minuten Einrudern und 5 Minuten Ausrudern.",
+      "en": "Ten minutes alternating 40 seconds hard and 20 seconds easy. Short and intense, with a 10-minute warm-up and 5-minute cool-down."
     },
     "purpose": {
       "de": "VO2max mit kurzen Pausen, Puls bleibt hoch (Pulszone 4-5)",
@@ -15226,17 +15225,17 @@
         "zotero": null
       }
     ],
-    "evidence": "direkt: Concept2 'The Best Rowing Machine Workouts' (5 min Einrudern, 10 min 40 s hart / 20 s locker, 5 min Ausrudern); Einrudern hier 6 min; Schlagzahl und Pace-Offset (2k -2..+2 s) eigene Eingrenzung",
+    "evidence": "direkt: Concept2 'The Best Rowing Machine Workouts' (5 min Einrudern, 10 min 40 s hart / 20 s locker, 5 min Ausrudern); Einrudern hier 10 min (sportmedizinische Prüfung 29.11.2026); Schlagzahl und Pace-Offset (2k -2..+2 s) eigene Eingrenzung",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 360,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 28,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 6 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 6 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -21245,17 +21244,17 @@
         "zotero": null
       }
     ],
-    "evidence": "abgeleitet: Gluckman (Concept2) nennt 20 x 20 s / 40 s im Tempo 2k -7..-10 s; hier 8 Antritte mit langer Pause (1:5) für Einsteiger; Pausendauer, Schlagzahl (Concept2: 30-36 spm für kurze Stücke) und Pace-Offset eigene Ableitung",
+    "evidence": "abgeleitet: Gluckman (Concept2) nennt 20 x 20 s / 40 s im Tempo 2k -7..-10 s; hier 8 Antritte mit langer Pause (1:5) für Einsteiger; Pausendauer, Schlagzahl (Concept2: 30-36 spm für kurze Stücke) und Pace-Offset eigene Ableitung; Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026)",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 28,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker, steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: easy, building, finish with 3 short bursts"
+          "de": "Einrudern 10 min: locker, steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: easy, building, finish with 3 short bursts"
         }
       },
       {
@@ -21507,7 +21506,7 @@
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 30,
         "hrZone": 2,
@@ -23953,13 +23952,13 @@
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 32,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: steigernd, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: building, 3 short bursts at the end"
+          "de": "Einrudern 10 min: steigernd, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: building, 3 short bursts at the end"
         }
       },
       {
@@ -26831,17 +26830,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 500-m-Plan (4 x 500 m, 2 min Pause, Schlagzahl 26-36) mit 1 min Pause rennnäher gemacht; Splits nach Concept2-Rennplan (konstant bzw. 1-2 s langsamer beginnen, letzte 500 m zulegen) und Garland (Ergometerprofil)",
+    "evidence": "angepasst: Concept2 500-m-Plan (4 x 500 m, 2 min Pause, Schlagzahl 26-36) mit 1 min Pause rennnäher gemacht; Splits nach Concept2-Rennplan (konstant bzw. 1-2 s langsamer beginnen, letzte 500 m zulegen) und Garland (Ergometerprofil). Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: start easy, build, 3 short bursts at the end"
+          "de": "Einrudern 10 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build, 3 short bursts at the end"
         }
       },
       {
@@ -26996,17 +26995,17 @@
         "zotero": null
       }
     ],
-    "evidence": "angepasst: Concept2 500-m- und 2k-Pläne (3 x 1000 m mit 3 min Pause, Schlagzahl 24-34; Zieltempo aus dem eigenen Durchschnittstempo); auf 2 Stücke mit 5 min Pause gekürzt, Tempo auf 2k-Zieltempo gesetzt",
+    "evidence": "angepasst: Concept2 500-m- und 2k-Pläne (3 x 1000 m mit 3 min Pause, Schlagzahl 24-34; Zieltempo aus dem eigenen Durchschnittstempo); auf 2 Stücke mit 5 min Pause gekürzt, Tempo auf 2k-Zieltempo gesetzt. Einrudern 10 min nach sportmedizinischer Prüfung (29.11.2026).",
     "phases": [
       {
         "kind": "warmup",
-        "durationS": 480,
+        "durationS": 600,
         "spmMin": 18,
         "spmMax": 26,
         "hrZone": 2,
         "label": {
-          "de": "Einrudern 8 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
-          "en": "Warm-up 8 min: start easy, build, 3 short bursts at the end"
+          "de": "Einrudern 10 min: locker beginnen, steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build, 3 short bursts at the end"
         }
       },
       {
@@ -27836,9 +27835,9 @@
         "durationS": 60,
         "spmMin": 17,
         "spmMax": 19,
-        "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "hrZone": 2,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 1 min bei Schlagzahl 18, Tempo konstant",
           "en": "Rate ladder 1 min at rate 18, steady split"
@@ -27849,9 +27848,9 @@
         "durationS": 120,
         "spmMin": 19,
         "spmMax": 21,
-        "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "hrZone": 2,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 2 min bei Schlagzahl 20, Tempo konstant",
           "en": "Rate ladder 2 min at rate 20, steady split"
@@ -27862,9 +27861,9 @@
         "durationS": 180,
         "spmMin": 21,
         "spmMax": 23,
-        "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "hrZone": 2,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 3 min bei Schlagzahl 22, Tempo konstant",
           "en": "Rate ladder 3 min at rate 22, steady split"
@@ -27876,8 +27875,8 @@
         "spmMin": 23,
         "spmMax": 25,
         "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 4 min bei Schlagzahl 24, Tempo konstant",
           "en": "Rate ladder 4 min at rate 24, steady split"
@@ -27889,8 +27888,8 @@
         "spmMin": 23,
         "spmMax": 25,
         "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 4 min bei Schlagzahl 24, Tempo konstant",
           "en": "Rate ladder 4 min at rate 24, steady split"
@@ -27901,9 +27900,9 @@
         "durationS": 180,
         "spmMin": 21,
         "spmMax": 23,
-        "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "hrZone": 2,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 3 min bei Schlagzahl 22, Tempo konstant",
           "en": "Rate ladder 3 min at rate 22, steady split"
@@ -27914,9 +27913,9 @@
         "durationS": 120,
         "spmMin": 19,
         "spmMax": 21,
-        "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "hrZone": 2,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 2 min bei Schlagzahl 20, Tempo konstant",
           "en": "Rate ladder 2 min at rate 20, steady split"
@@ -27927,9 +27926,9 @@
         "durationS": 60,
         "spmMin": 17,
         "spmMax": 19,
-        "hrZone": 3,
-        "paceOffsetMinS": 12,
-        "paceOffsetMaxS": 19,
+        "hrZone": 2,
+        "paceOffsetMinS": 18,
+        "paceOffsetMaxS": 25,
         "label": {
           "de": "Frequenzleiter 1 min bei Schlagzahl 18, Tempo konstant",
           "en": "Rate ladder 1 min at rate 18, steady split"
