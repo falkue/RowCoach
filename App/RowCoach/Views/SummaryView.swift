@@ -469,7 +469,7 @@ struct SummaryView: View {
                     }
                 }
                 .chartYAxisLabel(String(localized: "Puls /min"))
-                .frame(height: 220)
+                .frame(height: 280)
                 .accessibilityLabel(Text("Pulsverlauf"))
                 zoneBar
             }
