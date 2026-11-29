@@ -424,39 +424,20 @@ struct PlanDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    /// Ein Knopf „Strecke wählen“ (Falk 29.11.2026): führt zur Streckenauswahl, dort startet das Antippen einer Strecke
+    /// das Training. Vorher „Los auf <Strecke>“ plus „Andere Strecke“ – auf dem iPhone abgeschnitten und doppelt.
+    /// Gesundheitsfragen und Tagesbefinden prüft RootView beim Start (nextStartGate).
     private var actions: some View {
         DSFooterBar {
-            // schmal (iPhone): Streckenname nicht abschneiden – „Los“ mit Strecke, daneben nur das Kartensymbol
-            ViewThatFits(in: .horizontal) {
-                footerButtons(compactSecondary: false)
-                footerButtons(compactSecondary: true)
+            NavigationLink(value: RowingRoute.courses(planId: plan.id)) {
+                Label("Strecke wählen", systemImage: "map").lineLimit(1)
             }
-            .frame(maxWidth: 820)
+            .buttonStyle(PrimaryButtonStyle(compact: true))
+            // Sperren der Tests (Pulsgurt beim Stufentest, Gewöhnung) wie bisher beim „Los“-Knopf
+            .disabled((plan.test != nil || TrainingProgramEngine.isTestPlan(plan.id))
+                      && testGate.blockReason != nil && !testGate.needsHealthScreen)
+            .frame(maxWidth: 560)
         }
-    }
-
-    private func footerButtons(compactSecondary: Bool) -> some View {
-            HStack(spacing: DS.Space.m) {
-                if let c = startCourse, launch != nil {
-                    Button { startTest(courseId: c.id) } label: {
-                        Label("Los auf \(HomeFormat.courseShort(c.title))", systemImage: "play.fill")
-                            .lineLimit(1).minimumScaleFactor(0.85)
-                    }
-                    .buttonStyle(PrimaryButtonStyle(compact: true))
-                    .keyboardShortcut(.defaultAction)
-                    .disabled((plan.test != nil || TrainingProgramEngine.isTestPlan(plan.id))
-                              && testGate.blockReason != nil && !testGate.needsHealthScreen)
-                }
-                NavigationLink(value: RowingRoute.courses(planId: plan.id)) {
-                    if compactSecondary {
-                        Image(systemName: "map").accessibilityLabel(Text("Andere Strecke"))
-                    } else {
-                        Label("Andere Strecke", systemImage: "map").lineLimit(1)
-                    }
-                }
-                .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: !compactSecondary))
-                .fixedSize(horizontal: compactSecondary, vertical: false)
-            }
     }
 
     private var header: some View {
