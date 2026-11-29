@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "Geladen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "Strecke wählen. Geladen, lange drücken zum Entfernen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose course. Downloaded – press and hold to remove."
+          }
+        }
+      }
+    },
     " · Bestzeit %@": {
       "extractionState": "manual",
       "localizations": {

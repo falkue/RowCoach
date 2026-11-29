@@ -11,6 +11,8 @@ struct SeenPassTile: View {
     /// „Zuletzt“: Strecke der letzten Fahrt
     let isLast: Bool
     var width: CGFloat? = 250
+    /// vom Server geladen (nicht mitgeliefert): Kennzeichen „Geladen“, lässt sich per langem Druck entfernen
+    var isDownloaded: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -19,6 +21,16 @@ struct SeenPassTile: View {
                 .frame(maxWidth: .infinity)
                 .clipped()
                 .overlay(alignment: .topLeading) { badge.padding(10) }
+                .overlay(alignment: .topTrailing) {
+                    if isDownloaded {
+                        Label(String(localized: "Geladen"), systemImage: "arrow.down.circle.fill")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 8).padding(.vertical, 4)
+                            .background(Color.black.opacity(0.6), in: Capsule())
+                            .padding(10)
+                    }
+                }
             VStack(alignment: .leading, spacing: 4) {
                 Text(HomeFormat.courseShort(course.title))
                     .font(.headline)
@@ -60,7 +72,7 @@ struct SeenPassTile: View {
             .stroke(isSuggested ? Theme.evening : Theme.cardStroke, lineWidth: isSuggested ? 2.5 : 1))
         .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Strecke wählen")
+        .accessibilityHint(isDownloaded ? Text("Strecke wählen. Geladen, lange drücken zum Entfernen.") : Text("Strecke wählen"))
     }
 
     @ViewBuilder

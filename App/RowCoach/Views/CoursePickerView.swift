@@ -71,7 +71,8 @@ struct CourseGridView: View {
             NavigationLink(value: RowingRoute.course(c.id)) {
                 SeenPassTile(course: c, record: record(c),
                              isSuggested: model.suggestion?.courseId == c.id,
-                             isLast: model.stats?.lastRide?.session.courseId == c.id, width: nil)
+                             isLast: model.stats?.lastRide?.session.courseId == c.id, width: nil,
+                             isDownloaded: isRemovable(c))
                     .frame(maxHeight: .infinity, alignment: .top)
             }
             .buttonStyle(.plain)
