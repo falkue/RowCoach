@@ -1073,6 +1073,8 @@ struct ProgramDayRow: View {
                                   note: s.note, best2k: best2k, replaced: s.isReplaced)
             }
             .buttonStyle(.plain)
+            // Drei Stufen, die letzte passt immer (ViewThatFits nimmt sonst die letzte auch bei Überbreite –
+            // so wurde die Woche auf dem iPhone 17e breiter als der Bildschirm, Befund 29.11.2026)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: DS.Space.s) {
                     statusChip(s)
@@ -1083,26 +1085,43 @@ struct ProgramDayRow: View {
                     statusChip(s)
                     HStack(spacing: DS.Space.s) { actions(s) }
                 }
+                VStack(alignment: .leading, spacing: DS.Space.s) {
+                    statusChip(s)
+                    actions(s, stacked: true)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    /// Knöpfe nebeneinander (feste Breite, kein Umbruch) bzw. untereinander in voller Breite (`stacked`)
+    @ViewBuilder
+    private func actions(_ s: ScheduledProgramSession, stacked: Bool = false) -> some View {
+        if s.status == .planned {
+            actionButton(stacked) { onStart(s) } label: { Label("Starten", systemImage: "play.fill").lineLimit(1) }
+            if s.isReplaced {
+                actionButton(stacked) { onRestore(s) } label: {
+                    Label("Wie geplant", systemImage: "arrow.uturn.backward").lineLimit(1)
+                }
+            } else if !s.event {
+                actionButton(stacked) { onSwap(s) } label: {
+                    Label("Leichter", systemImage: "arrow.down.circle").lineLimit(1)
+                }
+                .accessibilityHint(Text("Gegen eine leichte Variante tauschen"))
             }
         }
     }
 
     @ViewBuilder
-    private func actions(_ s: ScheduledProgramSession) -> some View {
-        if s.status == .planned {
-            Button { onStart(s) } label: { Label("Starten", systemImage: "play.fill").lineLimit(1) }
+    private func actionButton<L: View>(_ stacked: Bool, action: @escaping () -> Void,
+                                       @ViewBuilder label: () -> L) -> some View {
+        if stacked {
+            Button(action: action, label: label)
+                .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: true))
+        } else {
+            Button(action: action, label: label)
                 .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
                 .fixedSize()
-            if s.isReplaced {
-                Button { onRestore(s) } label: { Label("Wie geplant", systemImage: "arrow.uturn.backward").lineLimit(1) }
-                    .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
-                    .fixedSize()
-            } else if !s.event {
-                Button { onSwap(s) } label: { Label("Leichter", systemImage: "arrow.down.circle").lineLimit(1) }
-                    .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
-                    .fixedSize()
-                    .accessibilityHint(Text("Gegen eine leichte Variante tauschen"))
-            }
         }
     }
 
