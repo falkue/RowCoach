@@ -551,7 +551,7 @@ enum MetricsFormat {
     static func integer(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(0))) }
 
     /// eine Nachkommastelle („2,3“)
-    static func decimal(_ v: Double) -> String { v.formatted(.number.precision(.fractionLength(1))) }
+    static func decimal(_ v: Double) -> String { (abs(v) < 0.05 ? 0 : v).formatted(.number.precision(.fractionLength(1))) }
 
     /// Anteil 0…1 als ganze Prozent ohne Zeichen („69“)
     static func percentNumber(_ share: Double) -> String { integer(share * 100) }

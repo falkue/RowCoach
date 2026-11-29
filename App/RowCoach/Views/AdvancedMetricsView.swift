@@ -855,7 +855,7 @@ private struct SameWorkoutCard: View {
             Bar(id: i, label: MetricsFormat.shortDate(e.date), watts: e.meanPower, today: false)
         }
         if let iv = model.metrics.intervals.value {
-            out.append(Bar(id: out.count, label: String(localized: "heute"), watts: iv.meanPower, today: true))
+            out.append(Bar(id: out.count, label: String(localized: "diese Fahrt"), watts: iv.meanPower, today: true))
         }
         return out
     }
@@ -875,7 +875,7 @@ private struct SameWorkoutCard: View {
         let list = bars
         let top = (list.map(\.watts).max() ?? 100) * 1.2
         return Chart(list) { b in
-            BarMark(x: .value("Fahrt", Double(b.id)), y: .value("Watt", b.watts), width: .ratio(0.5))
+            BarMark(x: .value("Fahrt", Double(b.id)), y: .value("Watt", b.watts), width: .fixed(36))
                 .foregroundStyle(b.today ? Theme.accent : Theme.compareLine)
                 .cornerRadius(5)
                 .annotation(position: .top) {

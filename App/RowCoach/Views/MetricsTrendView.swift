@@ -444,7 +444,7 @@ private struct FreshnessScale: View {
             let w = geo.size.width
             let tiredW = w * 20 / 55, midW = w * 20 / 55
             let pos = (min(max(form, Self.lo), Self.hi) - Self.lo) / (Self.hi - Self.lo) * w
-            ZStack(alignment: .leading) {
+            ZStack(alignment: .topLeading) {
                 HStack(spacing: 0) {
                     segment(String(localized: "müde"), Color(red: 0.788, green: 0.827, blue: 0.890), Theme.onAccent)
                         .frame(width: tiredW)
@@ -452,14 +452,17 @@ private struct FreshnessScale: View {
                         .frame(width: midW)
                     segment(String(localized: "frisch"), Theme.ok, Theme.onAccent)
                 }
+                .frame(height: 30)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                RoundedRectangle(cornerRadius: 2).fill(Theme.accent)
-                    .frame(width: 4, height: 38)
-                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.bg, lineWidth: 2))
-                    .offset(x: min(max(pos - 2, 0), w - 4))
+                // Markierung unter der Leiste (überdeckt die Beschriftung nicht)
+                Image(systemName: "triangle.fill")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Theme.accent)
+                    .frame(width: 14, height: 12)
+                    .offset(x: min(max(pos - 7, 0), w - 14), y: 32)
             }
         }
-        .frame(height: 38)
+        .frame(height: 46)
         .accessibilityElement()
         .accessibilityLabel(Text("Frische"))
         .accessibilityValue(Text(TrendText.formName(MetricBands.form(form))))
@@ -531,7 +534,7 @@ private struct WeeklyLoadCard: View {
     private var chart: some View {
         let names = areaNames
         let list = segments
-        let step = max(1, result.weeks.count / (wide ? 7 : 4))
+        let step = max(1, Int((Double(result.weeks.count) / (wide ? 5 : 3)).rounded(.up)))
         let cal = TrainingCalendar.swiss()
         return Chart(list) { s in
             BarMark(x: .value("Woche", s.week, unit: .weekOfYear), y: .value("Punkte", s.points))

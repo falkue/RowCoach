@@ -216,7 +216,7 @@ EN = {
     'Verlauf': 'History',
     '1 Fahrt': '1 row',
     '%lld Fahrten': {'one': '%lld row', 'other': '%lld rows'},
-    'KW %lld': 'Week %lld',
+    'KW %lld': 'Wk %lld',
     'KW %lld %@': 'Week %lld %@',
     '%lld min': '%lld min',
     'Training': 'Workout',
@@ -1885,4 +1885,5 @@ EN = {
     'Puls wirkt unplausibel – misst die Uhr die Schlagzahl? Ein Brustgurt ist genauer.': 'Heart rate looks implausible – is your watch measuring your stroke rate? A chest strap is more accurate.',
     'Puls unplausibel (Uhr misst evtl. die Schlagzahl): Puls-Kennzahlen dieser Fahrt sind ausgeblendet. Ein Brustgurt ist genauer.': 'Heart rate implausible (your watch may be measuring stroke rate): heart rate metrics for this row are hidden. A chest strap is more accurate.',
     'Puls unplausibel – Uhr misst evtl. die Schlagzahl': 'heart rate implausible – your watch may be measuring stroke rate',
+    'diese Fahrt': 'this row',
 }
