@@ -1,17 +1,6 @@
 {
   "sourceLanguage": "de",
   "strings": {
-    "Weitere Aktionen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More actions"
-          }
-        }
-      }
-    },
     " · Bestzeit %@": {
       "extractionState": "manual",
       "localizations": {

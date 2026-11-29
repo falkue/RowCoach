@@ -14,15 +14,6 @@ struct CourseDetailView: View {
     @Environment(\.rowingLaunch) private var launch
     @Environment(\.modelContext) private var context
     @State private var openWorkout: StoredWorkout?
-    @Environment(CourseLibrary.self) private var library
-    @Environment(CourseDownloads.self) private var downloads
-    @Environment(\.dismiss) private var dismiss
-    @State private var confirmRemove = false
-
-    /// vom Server geladen (nicht im App-Paket) → lässt sich vom Gerät entfernen
-    private var isRemovable: Bool {
-        library.installedVersions[course.id] != nil && !library.bundledIds.contains(course.id)
-    }
 
     init(course: Course, model: HomeModel) {
         self.course = course
@@ -76,31 +67,6 @@ struct CourseDetailView: View {
         .toolbarBackground(.visible, for: .navigationBar)
         .toolbarBackground(Theme.bg, for: .navigationBar)
         .sheet(item: $openWorkout) { WorkoutSheet(item: $0) }
-        .toolbar {
-            if isRemovable {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        Button(role: .destructive) { confirmRemove = true } label: {
-                            Label("Vom Gerät entfernen", systemImage: "trash")
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis.circle")
-                    }
-                    .accessibilityLabel(Text("Weitere Aktionen"))
-                }
-            }
-        }
-        .confirmationDialog(String(localized: "„\(course.titleText)“ vom Gerät entfernen?"), isPresented: $confirmRemove,
-                            titleVisibility: .visible) {
-            Button(String(localized: "Entfernen"), role: .destructive) {
-                let id = course.id
-                dismiss()
-                Task { await downloads.remove(id) }
-            }
-            Button("Abbrechen", role: .cancel) {}
-        } message: {
-            Text("Deine Fahrten bleiben erhalten. Die Strecke lässt sich jederzeit wieder laden.")
-        }
     }
 
     private func info(compact: Bool) -> some View {
