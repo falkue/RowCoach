@@ -1,6 +1,171 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "Geladene Strecken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded courses"
+          }
+        }
+      }
+    },
+    "Belegt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used"
+          }
+        }
+      }
+    },
+    "Frei auf dem Gerät": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free on device"
+          }
+        }
+      }
+    },
+    "Die %lld Standardstrecken gehören zur App und bleiben immer verfügbar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The %lld standard courses are part of the app and always stay available."
+          }
+        }
+      }
+    },
+    "Keine geladenen Strecken. Strecken lädst du im Tab „Strecken“.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No downloaded courses. You can download courses in the Courses tab."
+          }
+        }
+      }
+    },
+    "Vom Server geladen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded"
+          }
+        }
+      }
+    },
+    "Deine Fahrten bleiben erhalten. Entfernte Strecken lassen sich jederzeit wieder laden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your rows are kept. Removed courses can be downloaded again at any time."
+          }
+        }
+      }
+    },
+    "Alle geladenen Strecken entfernen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove all downloaded courses"
+          }
+        }
+      }
+    },
+    "Strecken auf dem Gerät": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courses on this device"
+          }
+        }
+      }
+    },
+    "Entfernen (%@ frei)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove (frees %@)"
+          }
+        }
+      }
+    },
+    "Alle geladenen Strecken entfernen?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove all downloaded courses?"
+          }
+        }
+      }
+    },
+    "Alle entfernen (%@ frei)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove all (frees %@)"
+          }
+        }
+      }
+    },
+    "Die Standardstrecken und deine Fahrten bleiben erhalten.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The standard courses and your rows are kept."
+          }
+        }
+      }
+    },
+    "Speicher": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storage"
+          }
+        }
+      }
+    },
+    "Geladene Strecken entfernen, um Platz zu schaffen. Sie lassen sich jederzeit wieder laden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove downloaded courses to free up space. You can download them again at any time."
+          }
+        }
+      }
+    },
     " · Bestzeit %@": {
       "extractionState": "manual",
       "localizations": {

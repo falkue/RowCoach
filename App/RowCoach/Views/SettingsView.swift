@@ -45,6 +45,7 @@ struct SettingsView: View {
                 MotivationSettingsSection()
                 rowingSection
                 displaySection
+                if AppEdition.courseDownloadsEnabled { storageSection }
                 healthSection
                 #if EDITION_FULL
                 accountSection
@@ -149,6 +150,17 @@ struct SettingsView: View {
             Text("Darstellung")
         } footer: {
             Text("Sommernachmittag passt zu den vorgerechneten Schatten der Gebäude. Gilt ab der nächsten Fahrt.")
+        }
+    }
+
+    /// Geladene Strecken verwalten (nur volle Fassung; die Basis lädt nichts)
+    private var storageSection: some View {
+        Section {
+            NavigationLink { CourseStorageView() } label: { Text("Strecken auf dem Gerät") }
+        } header: {
+            Text("Speicher")
+        } footer: {
+            Text("Geladene Strecken entfernen, um Platz zu schaffen. Sie lassen sich jederzeit wieder laden.")
         }
     }
 
