@@ -39,6 +39,8 @@ public enum MetricUnavailable: String, Codable, Sendable, Equatable, CaseIterabl
     case notEnoughEfforts
     /// kein Intervallprogramm (weniger als 2 Belastungsphasen)
     case noIntervals
+    /// Puls-Kennzahlen in den Einstellungen ausgeschaltet (pulssenkende Medikamente, Medizin-Review Nr. 9)
+    case heartRateDisabled
 }
 
 /// Wert einer Kennzahl oder der Grund, warum sie fehlt

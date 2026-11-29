@@ -741,4 +741,230 @@ final class AdvancedMetricsTests: XCTestCase {
         XCTAssertEqual(r.decoupling.map(\.value), [0, 0])
         XCTAssertEqual(r.distancePerStroke[.from20to23]?.count, 2)
     }
+
+    // MARK: Ansicht: Bausteine (MetricsPresentation)
+
+    func testAreaPointsSplitAndWeekBars() {
+        let s = AreaPoints.split(100, by: IntensityAreas(easySeconds: 60, moderateSeconds: 30, hardSeconds: 10))
+        XCTAssertEqual(s, AreaPoints(easy: 60, moderate: 30, hard: 10))
+        XCTAssertEqual(AreaPoints.split(100, by: .zero), .zero)
+        // 1 h bei 140 W (T 200: 70 % → locker): 0,7² × 100 = 49 Punkte, alle locker
+        let r = MetricsTrend.compute(digests: [digest(-1, power: 140)], range: .week, now: now, calendar: cal) { _ in 200 }
+        let week = r.weeks.first { $0.rides == 1 }
+        XCTAssertEqual(week?.areaPoints.easy ?? 0, 49, accuracy: 1e-6)
+        XCTAssertEqual(week?.areaPoints.total ?? 0, week?.loadPoints ?? -1, accuracy: 1e-6)
+        // ohne Schwelle keine Punkte
+        let noT = MetricsTrend.compute(digests: [digest(-1, power: 140)], range: .week, now: now, calendar: cal) { _ in nil }
+        XCTAssertEqual(noT.weeks.reduce(0) { $0 + $1.areaPoints.total }, 0)
+    }
+
+    func testRampNoticeTwoWeeksInARow() {
+        // Aufbau aus dem Nichts: 20 Tage täglich 56,25 Punkte → Trainingsstand steigt je Woche um 7–9 Punkte (unter 45:
+        // Grenze 3) → Hinweis
+        let build = (0..<20).map { digest(-19 + $0) }
+        let r = MetricsTrend.compute(digests: build, range: .month, now: now, calendar: cal) { _ in 200 }
+        let f = r.fitness
+        XCTAssertEqual(r.rampLastWeek ?? 0, f[f.count - 1].fitness - f[f.count - 8].fitness, accuracy: 1e-9)
+        XCTAssertEqual(r.rampPreviousWeek ?? 0, f[f.count - 8].fitness - f[f.count - 15].fitness, accuracy: 1e-9)
+        XCTAssertGreaterThan(r.rampPreviousWeek ?? 0, 3)
+        XCTAssertTrue(r.rampNotice)
+        // eingeschwungen nach 100 Tagen: Anstieg unter 1 Punkt je Woche → kein Hinweis
+        let steady = (0..<100).map { digest(-99 + $0) }
+        let s = MetricsTrend.compute(digests: steady, range: .month, now: now, calendar: cal) { _ in 200 }
+        XCTAssertLessThan(s.rampLastWeek ?? 99, 1)
+        XCTAssertFalse(s.rampNotice)
+        // nur eine Woche Verlauf: kein Wert für die Vorwoche, kein Hinweis
+        let short = MetricsTrend.compute(digests: (0..<9).map { digest(-8 + $0) }, range: .month, now: now,
+                                         calendar: cal) { _ in 200 }
+        XCTAssertNotNil(short.rampLastWeek)
+        XCTAssertNil(short.rampPreviousWeek)
+        XCTAssertFalse(short.rampNotice)
+    }
+
+    func testEfficiencyBaselineAndTrendChange() {
+        // 8 vergleichbare Fahrten alle 5 Tage, Leistung je Puls linear 0,70 → 0,77 W/bpm (42 → 46,2 J): +10 %
+        let rides = (0..<8).map { digest(-40 + 5 * $0, efficiency: 0.70 + 0.01 * Double($0)) }
+        let r = MetricsTrend.compute(digests: rides, range: .threeMonths, now: now, calendar: cal) { _ in 200 }
+        XCTAssertEqual(r.efficiencyChangePercent ?? 0, 10, accuracy: 0.01, "Zeitumstellung verschiebt die Abstände leicht")
+        // unter 6 Fahrten kein Trend
+        let few = MetricsTrend.compute(digests: Array(rides.prefix(5)), range: .threeMonths, now: now,
+                                       calendar: cal) { _ in 200 }
+        XCTAssertNil(few.efficiencyChangePercent)
+        // eigener Schnitt aus 3 früheren Fahrten (0,70 → 42 J), Fahrt 0,80 → 48 J: +14,3 %
+        let hist = [digest(-30, efficiency: 0.70), digest(-20, efficiency: 0.70), digest(-10, efficiency: 0.70)]
+        let ride = digest(-1, efficiency: 0.80)
+        let b = MetricsTrend.efficiencyBaseline(of: ride, history: hist + [ride]) { _ in 200 }
+        XCTAssertEqual(b?.rides, 3)
+        XCTAssertEqual(b?.meanWorkPerHeartbeat ?? 0, 42, accuracy: 1e-9)
+        XCTAssertEqual(b?.deviationPercent ?? 0, (48.0 - 42) / 42 * 100, accuracy: 1e-9)
+        XCTAssertEqual(MetricsTrend.efficiencyDeviation(of: ride, history: hist) { _ in 200 } ?? 0,
+                       b?.deviationPercent ?? -1, accuracy: 1e-12)
+        XCTAssertNil(MetricsTrend.efficiencyBaseline(of: ride, history: Array(hist.prefix(2))) { _ in 200 })
+        XCTAssertEqual(MetricBands.efficiencyChange(4.9), .usual)
+        XCTAssertEqual(MetricBands.efficiencyChange(5), .better)
+        XCTAssertEqual(MetricBands.efficiencyChange(-6), .worse)
+    }
+
+    func testRecoveryInDigestAndBaseline() {
+        let h = hardPlan
+        let d = RideMetricsDigest(record: record(samples(h.segs), planId: "hart", phases: h.phases), zones: zones,
+                                  plan: h.plan)
+        XCTAssertEqual(d.formatVersion, 2)
+        XCTAssertEqual(d.recoveryPassiveDrop ?? 0, 24, accuracy: 1e-9, "Mittel aus 28 und 20")
+        XCTAssertNil(d.recoveryActiveDrop)
+        func past(_ offset: Int, _ drop: Double) -> RideMetricsDigest {
+            var x = digest(offset)
+            x.recoveryPassiveDrop = drop
+            return x
+        }
+        let hist = [past(-20, 26), past(-10, 28), past(-5, 30), past(-200, 10)]
+        let base = MetricsTrend.recoveryBaseline(before: day(0), passive: true, digests: hist)
+        XCTAssertEqual(base?.rides, 3, "nur die letzten 90 Tage")
+        XCTAssertEqual(base?.mean ?? 0, 28, accuracy: 1e-9)
+        XCTAssertNil(MetricsTrend.recoveryBaseline(before: day(0), passive: false, digests: hist))
+        XCTAssertEqual(MetricBands.recoveryChange(drop: 31, mean: 28), .better)
+        XCTAssertEqual(MetricBands.recoveryChange(drop: 29, mean: 28), .usual)
+        XCTAssertEqual(MetricBands.recoveryChange(drop: 24, mean: 28), .worse)
+        XCTAssertEqual(MetricBands.fade(4.7), .good)
+        XCTAssertEqual(MetricBands.fade(-2), .good)
+        XCTAssertEqual(MetricBands.fade(8), .moderate)
+        XCTAssertEqual(MetricBands.fade(12), .notice)
+    }
+
+    func testWithoutHeartRate() {
+        let m = AdvancedMetrics.compute(record: record(samples(steadyDrift)), threshold: 200, zones: zones)
+        XCTAssertNotNil(m.decoupling.value)
+        let off = m.withoutHeartRate()
+        XCTAssertEqual(off.decoupling.reason, .heartRateDisabled)
+        XCTAssertEqual(off.workPerHeartbeat.reason, .heartRateDisabled)
+        XCTAssertEqual(off.efficiency.reason, .heartRateDisabled)
+        XCTAssertEqual(off.heartRateZoneSeconds.reason, .heartRateDisabled)
+        XCTAssertEqual(off.recovery.reason, .heartRateDisabled)
+        XCTAssertNil(off.averageHeartRate)
+        XCTAssertFalse(off.isAerobicComparable)
+        XCTAssertTrue(off.strokes.value?.perMinute.allSatisfy { $0.heartRate == nil } ?? false)
+        XCTAssertEqual(off.loadPoints, m.loadPoints, "Leistungs-Kennzahlen bleiben")
+        XCTAssertEqual(off.intensityAreas, m.intensityAreas)
+        let d = digest(-1, efficiency: 0.7, decoupling: 3).withoutHeartRate()
+        XCTAssertFalse(d.isAerobicComparable(threshold: 200))
+        XCTAssertNil(d.decoupling(threshold: 200))
+        XCTAssertNil(d.heartRateZoneSeconds)
+        XCTAssertNotNil(d.loadPoints(threshold: 200))
+    }
+
+    func testHeartZonesApproximateAndAreasFromHeartRate() {
+        let tanaka = HeartProfile(maxHR: 180, maxHRSource: "tanaka", restHR: 55)
+        let manual = HeartProfile(maxHR: 180, maxHRSource: "manual", restHR: 55)
+        let measured = HeartProfile(maxHR: 180, maxHRSource: "measured")
+        XCTAssertTrue(TrainingZones.heartZonesAreApproximate(source: .percentMax, heart: tanaka))
+        XCTAssertTrue(TrainingZones.heartZonesAreApproximate(source: .reserve, heart: HeartProfile()))
+        XCTAssertFalse(TrainingZones.heartZonesAreApproximate(source: .reserve, heart: manual))
+        XCTAssertFalse(TrainingZones.heartZonesAreApproximate(source: .percentMax, heart: measured))
+        XCTAssertFalse(TrainingZones.heartZonesAreApproximate(source: .lthr, heart: tanaka))
+        XCTAssertTrue(TrainingZones.heartZonesAreApproximate(source: .estimated, heart: manual))
+        let a = IntensityAreas.fromHeartRateZones([10, 20, 30, 15, 5, 20])
+        XCTAssertEqual(a, IntensityAreas(easySeconds: 60, moderateSeconds: 20, hardSeconds: 20))
+        XCTAssertEqual(a?.shares?.easy ?? 0, 0.6, accuracy: 1e-12)
+        XCTAssertNil(IntensityAreas.fromHeartRateZones([0, 0, 0, 0, 0, 0]))
+        XCTAssertNil(IntensityAreas.fromHeartRateZones([1, 2]))
+    }
+
+    func testPowerCurveChangeAndPrognosisDisplayRange() {
+        let prev = [PowerCurvePoint(duration: 60, power: 200), PowerCurvePoint(duration: 240, power: 150),
+                    PowerCurvePoint(duration: 1200, power: 120)]
+        let cur = prev.map { PowerCurvePoint(duration: $0.duration, power: $0.power * 1.05) }
+        XCTAssertEqual(PowerCurve.changePercent(cur, versus: prev) ?? 0, 5, accuracy: 1e-9)
+        XCTAssertNil(PowerCurve.changePercent(Array(cur.prefix(2)), versus: prev))
+        let p = Prognosis2k(time: 540, fastest: 535, slowest: 545, basisDuration: 1200, basisPower: 150, threshold: 140)
+        XCTAssertEqual(p.displayFastest, 513, accuracy: 1e-9)
+        XCTAssertEqual(p.displaySlowest, 567, accuracy: 1e-9)
+        let wide = Prognosis2k(time: 540, fastest: 500, slowest: 580, basisDuration: 1200, basisPower: 150, threshold: 140)
+        XCTAssertEqual(wide.displayFastest, 500)
+        XCTAssertEqual(wide.displaySlowest, 580)
+    }
+
+    func testRideHeadlines() {
+        // 7,1 % Drift (Puls 130 → 140 bei gleicher Leistung)
+        let slight = AdvancedMetrics.compute(record: record(samples(steadyDrift)), threshold: 200, zones: zones)
+        XCTAssertEqual(RideHeadlines.make(RideHeadlineInput(metrics: slight)).headline,
+                       .slightDrift(slight.decoupling.value?.percent ?? 0))
+        // flach, Ziel locker, 75 % der Schwelle
+        let flat = AdvancedMetrics.compute(record: record(samples([Seg(secs: 2100, power: 150, hr: 130)])),
+                                           threshold: 200, zones: zones)
+        let easy = RideHeadlines.make(RideHeadlineInput(metrics: flat, planIsEasy: true, efficiencyDeviation: 6))
+        XCTAssertEqual(easy.headline, .easyAsPlannedSteady)
+        XCTAssertEqual(easy.detail, .efficiencyBetter(6))
+        let free = RideHeadlines.make(RideHeadlineInput(metrics: flat))
+        XCTAssertEqual(free.headline, .steady)
+        XCTAssertEqual(free.detail, .load(flat.loadPoints.value ?? 0))
+        XCTAssertEqual(RideHeadlines.make(RideHeadlineInput(metrics: flat, efficiencyDeviation: -2)).detail,
+                       .efficiencyUsual)
+        // 14 % Drift → Gründe nennen
+        let strongSegs = [Seg(secs: 300, power: 150, hr: 110), Seg(secs: 900, power: 150, hr: 120),
+                          Seg(secs: 900, power: 150, hr: 140)]
+        let strong = AdvancedMetrics.compute(record: record(samples(strongSegs)), threshold: 200, zones: zones)
+        let s = RideHeadlines.make(RideHeadlineInput(metrics: strong, efficiencyDeviation: 8))
+        XCTAssertEqual(s.headline, .strongDrift(strong.decoupling.value?.percent ?? 0))
+        XCTAssertEqual(s.detail, .driftReasons)
+        // ohne Drift: nach Intensität bzw. ohne Schwelle
+        let tenMin = record(samples([Seg(secs: 600, power: 190, hr: 150)]))
+        let tempo = RideHeadlines.make(RideHeadlineInput(metrics: AdvancedMetrics.compute(record: tenMin, threshold: 200,
+                                                                                          zones: zones)))
+        XCTAssertEqual(tempo.headline, .intensity(.threshold, 0.95))
+        XCTAssertEqual(RideHeadlines.make(RideHeadlineInput(metrics: AdvancedMetrics.compute(
+            record: tenMin, threshold: nil, zones: zones))).headline, .noThreshold)
+        XCTAssertEqual(RideHeadlines.make(RideHeadlineInput(metrics: AdvancedMetrics.compute(
+            record: record(samples([Seg(secs: 200, power: 150, hr: 130)])), threshold: 200, zones: zones))).headline,
+                       .tooShort)
+        // Intervalle (2 × 90 s bei 160 W, Abfall 0 %)
+        let h = hardPlan
+        let iv = AdvancedMetrics.compute(record: record(samples(h.segs), planId: "hart", phases: h.phases),
+                                         threshold: 200, zones: zones, plan: h.plan)
+        XCTAssertEqual(iv.kind, .intervals)
+        XCTAssertEqual(flat.kind, .steady)
+        let all = RideHeadlines.make(RideHeadlineInput(metrics: iv, repsWithTarget: 2, repsInTarget: 2,
+                                                       intervalChangeWatts: 3))
+        XCTAssertEqual(all.headline, .intervalsAllInTargetStronger(2, 3))
+        XCTAssertEqual(all.detail, .fadeLow(0))
+        let some = RideHeadlines.make(RideHeadlineInput(metrics: iv, repsWithTarget: 2, repsInTarget: 1,
+                                                        intervalChangeWatts: -2))
+        XCTAssertEqual(some.headline, .intervalsSomeInTarget(1, 2))
+        XCTAssertEqual(some.detail, .intervalsVersusLast(-2))
+        XCTAssertEqual(RideHeadlines.make(RideHeadlineInput(metrics: iv)).headline, .intervals(2, 160))
+        XCTAssertEqual(RideHeadlines.make(RideHeadlineInput(metrics: iv, repsWithTarget: 2, repsInTarget: 2)).headline,
+                       .intervalsAllInTarget(2))
+    }
+
+    func testTrendHeadline() {
+        func ride(_ offset: Int, scale: Double, efficiency: Double? = nil) -> RideMetricsDigest {
+            var d = digest(offset, efficiency: efficiency)
+            d.powerCurve = [PowerCurvePoint(duration: 60, power: 200 * scale),
+                            PowerCurvePoint(duration: 240, power: 150 * scale),
+                            PowerCurvePoint(duration: 1200, power: 120 * scale)]
+            return d
+        }
+        let lastYear = ride(-370, scale: 1)
+        let up = MetricsTrend.compute(digests: [lastYear, ride(-5, scale: 1.05)], range: .month, now: now,
+                                      calendar: cal) { _ in 200 }
+        XCTAssertEqual(up.previousYearPowerCurve.count, 3)
+        XCTAssertEqual(up.headline, .stronger(up.powerCurveChangePercent ?? 0))
+        XCTAssertEqual(up.powerCurveChangePercent ?? 0, 5, accuracy: 1e-9)
+        let down = MetricsTrend.compute(digests: [ride(-370, scale: 1.05), ride(-5, scale: 1)], range: .month, now: now,
+                                        calendar: cal) { _ in 200 }
+        if case .weaker(let p) = down.headline { XCTAssertEqual(p, 100 - 100 / 1.05, accuracy: 1e-9) } else {
+            XCTFail("weaker erwartet")
+        }
+        let same = MetricsTrend.compute(digests: [lastYear, ride(-5, scale: 1.01)], range: .month, now: now,
+                                        calendar: cal) { _ in 200 }
+        XCTAssertEqual(same.headline, .sameAsLastYear)
+        let only = MetricsTrend.compute(digests: [ride(-5, scale: 1)], range: .month, now: now, calendar: cal) { _ in 200 }
+        XCTAssertEqual(only.headline, .rides(1))
+        XCTAssertEqual(MetricsTrend.compute(digests: [], range: .month, now: now, calendar: cal) { _ in 200 }.headline,
+                       .noRides)
+        // Grundlage effizienter (ohne Vorjahr)
+        let eff = (0..<8).map { ride(-40 + 5 * $0, scale: 1, efficiency: 0.70 + 0.01 * Double($0)) }
+        let e = MetricsTrend.compute(digests: eff, range: .threeMonths, now: now, calendar: cal) { _ in 200 }
+        XCTAssertEqual(e.headline, .moreEfficient(e.efficiencyChangePercent ?? 0))
+        XCTAssertNotNil(e.formBand)
+    }
 }

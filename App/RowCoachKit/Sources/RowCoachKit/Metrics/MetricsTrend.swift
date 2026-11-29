@@ -15,7 +15,7 @@ import Foundation
 /// Verdichtete Fahrt für die Auswertung über Zeiträume
 public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
     /// Bei Änderungen der Berechnung erhöhen; ältere Digests baut die App dann neu
-    public static let currentFormatVersion = 1
+    public static let currentFormatVersion = 2
     /// Breite der Klassen des Leistungshistogramms (W)
     public static let powerBinWidth: Double = 10
     /// Zahl der Klassen (0 … 1500 W; höhere Werte in der letzten Klasse)
@@ -60,6 +60,10 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
     /// Intervalle: mittlere Leistung und Abfall der Wiederholungen
     public var intervalMeanPower: Double?
     public var intervalFadePercent: Double?
+    /// Erholungspuls: mittlerer Abfall 60 s nach harten Belastungen, getrennt nach Pausen im Stillstand und aktiven
+    /// Pausen (ab Version 2; nur Phasen mit hartem Ziel, weil der Digest ohne Schwelle gerechnet wird)
+    public var recoveryPassiveDrop: Double?
+    public var recoveryActiveDrop: Double?
 
     public init(id: UUID, date: Date, countsInStats: Bool = true, workoutPlanId: String? = nil, activeSeconds: Double,
                 distance: Double = 0, averagePower: Double, weightedPower: Double?, averageHeartRate: Double? = nil,
@@ -68,7 +72,8 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
                 freePowerHistogram: [Double]? = nil, targetAreas: IntensityAreas = .zero,
                 heartRateZoneSeconds: [Double]? = nil, strokesByRateClass: [RateClassStrokeStat] = [],
                 efforts: [String: Double] = [:], powerCurve: [PowerCurvePoint] = [], intervalMeanPower: Double? = nil,
-                intervalFadePercent: Double? = nil) {
+                intervalFadePercent: Double? = nil, recoveryPassiveDrop: Double? = nil,
+                recoveryActiveDrop: Double? = nil) {
         formatVersion = Self.currentFormatVersion
         self.id = id
         self.date = date
@@ -93,6 +98,8 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
         self.powerCurve = powerCurve
         self.intervalMeanPower = intervalMeanPower
         self.intervalFadePercent = intervalFadePercent
+        self.recoveryPassiveDrop = recoveryPassiveDrop
+        self.recoveryActiveDrop = recoveryActiveDrop
     }
 
     static func histogram(_ ticks: [MetricTick]) -> [Double] {
@@ -109,6 +116,8 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
         let split = IntensityAreas.splitByTarget(ticks: ticks, record: record, plan: plan)
         let simulated = record.header.device.source == .simulator && !record.isDemo
         let efforts = simulated ? [:] : BestEffortFinder.find(samples: record.samples)
+        let recovery = m.recovery.value
+        let active = recovery?.events.filter(\.activeRest) ?? []
         self.init(id: record.id, date: record.header.startDate, countsInStats: !simulated,
                   workoutPlanId: record.header.workoutPlanId, activeSeconds: m.activeSeconds,
                   distance: record.summary.distance, averagePower: m.averagePower,
@@ -122,7 +131,9 @@ public struct RideMetricsDigest: Codable, Equatable, Sendable, Identifiable {
                   strokesByRateClass: m.strokes.value?.byRateClass ?? [],
                   efforts: Dictionary(uniqueKeysWithValues: efforts.map { ($0.key.id, $0.value) }),
                   powerCurve: m.powerCurve, intervalMeanPower: m.intervals.value?.meanPower,
-                  intervalFadePercent: m.intervals.value?.fadePercent)
+                  intervalFadePercent: m.intervals.value?.fadePercent,
+                  recoveryPassiveDrop: recovery?.meanPassiveDrop,
+                  recoveryActiveDrop: active.isEmpty ? nil : active.reduce(0) { $0 + $1.drop } / Double(active.count))
     }
 
     /// Leistung je Herzschlag (J)
@@ -239,6 +250,9 @@ public struct WeekMetrics: Codable, Equatable, Sendable, Identifiable {
     public var intensityAreas: IntensityAreas
     /// Rampenrate: Trainingsstand am Ende der Woche (bzw. heute) minus am Ende der Vorwoche (Punkte pro Tag)
     public var fitnessChange: Double
+    /// Belastungspunkte der Ergometerfahrten nach locker/mittel/hart: die Punkte jeder Fahrt nach dem Zeitanteil der
+    /// Bereiche verteilt (für gestapelte Wochenbalken)
+    public var areaPoints: AreaPoints = .zero
     public var id: Date { start }
 
     public var totalPoints: Double { loadPoints + externalPoints }
@@ -314,6 +328,20 @@ public struct MetricsTrendResult: Codable, Equatable, Sendable {
     public var bests: PeriodBests
     /// true = mindestens eine Fahrt hatte keine Schwelle (Belastungspunkte und Leistungszonen fehlen dort)
     public var missingThreshold: Bool
+    /// Leistungskurve desselben Zeitraums ein Jahr früher (leer ohne Fahrten damals)
+    public var previousYearPowerCurve: [PowerCurvePoint] = []
+    /// Anstieg des Trainingsstands in den letzten 7 Tagen und den 7 Tagen davor (Punkte; nil unter 7 bzw. 14 Tagen
+    /// Verlauf)
+    public var rampLastWeek: Double?
+    public var rampPreviousWeek: Double?
+    /// Hinweis „Trainingsstand steigt schnell“ (Medizin-Review Befund 3): zwei Wochen in Folge mehr als 5 Punkte pro
+    /// Woche, bei einem Trainingsstand unter 45 mehr als 3
+    public var rampNotice: Bool = false
+    /// Steigung der Puls-Drift (Prozentpunkte je Woche); nil unter 3 Einheiten
+    public var decouplingSlopePerWeek: Double?
+    /// Änderung der Leistung je Herzschlag über den Zeitraum laut Regressionsgerade (%); nil unter
+    /// `MetricsTrend.minEfficiencyTrendRides` Einheiten
+    public var efficiencyChangePercent: Double?
 
     /// heutiger Stand (Bausteine für „Bereit für den Test“: Frische, Rampenrate, Trend der Leistung je Herzschlag)
     public var today: FitnessPoint? { fitness.last }
@@ -328,6 +356,13 @@ public enum MetricsTrend {
     public static let baselineDays = 90
     /// Mindestzahl vergleichbarer Fahrten für den Schnitt
     public static let baselineMinRides = 3
+    /// Mindestzahl vergleichbarer Fahrten, ab der der Trend der Leistung je Herzschlag gewertet wird (Medizin-Review
+    /// Befund 5)
+    public static let minEfficiencyTrendRides = 6
+    /// Grenzen des Rampenhinweises (Punkte je Woche) und Trainingsstand, unter dem die tiefere Grenze gilt
+    public static let rampNoticeLimit: Double = 5
+    public static let rampNoticeLimitLowFitness: Double = 3
+    public static let rampLowFitness: Double = 45
 
     /// - Parameters:
     ///   - digests: alle verdichteten Fahrten (auch vor dem Zeitraum: sie tragen Trainingsstand, Ermüdung und den
@@ -373,8 +408,18 @@ public enum MetricsTrend {
         let weeks = weekMetrics(inRange, external: external, from: start, to: today, calendar: calendar,
                                 fitnessByDay: fit.history, threshold: threshold)
         let slopeInput = efficiency.map { TrendPoint(date: $0.date, rideId: $0.rideId, value: $0.workPerHeartbeat) }
+        let yearAgoStart = calendar.date(byAdding: .year, value: -1, to: start) ?? start
+        let yearAgoEnd = calendar.date(byAdding: .year, value: -1, to: now) ?? now
+        let previousYear = PowerCurve.best(counted.filter { $0.date >= yearAgoStart && $0.date <= yearAgoEnd }
+            .map(\.powerCurve))
+        let currentFitness = fit.points.last?.fitness ?? 0
+        let limit = currentFitness < rampLowFitness ? rampNoticeLimitLowFitness : rampNoticeLimit
+        let notice: Bool = {
+            guard let a = fit.weekRamps.last, let b = fit.weekRamps.previous else { return false }
+            return a > limit && b > limit
+        }()
 
-        return MetricsTrendResult(range: range, start: start, end: now, rides: inRange.count, efficiency: efficiency,
+        var result = MetricsTrendResult(range: range, start: start, end: now, rides: inRange.count, efficiency: efficiency,
                                   efficiencySlopePerWeek: slopePerWeek(slopeInput), decoupling: decoupling,
                                   weeks: weeks, fitness: fit.points, fitnessReliable: fit.historyDays >= Int(fitnessDays),
                                   rampPerWeek: fit.ramp, distancePerStroke: dps, workPerStroke: wps,
@@ -382,6 +427,27 @@ public enum MetricsTrend {
                                   bests: bests(inRange, weeks: weeks, efficiency: slopeInput, decoupling: decoupling,
                                                exponent: exponent, threshold: threshold),
                                   missingThreshold: missingT)
+        result.previousYearPowerCurve = previousYear
+        result.rampLastWeek = fit.weekRamps.last
+        result.rampPreviousWeek = fit.weekRamps.previous
+        result.rampNotice = notice
+        result.decouplingSlopePerWeek = slopePerWeek(decoupling)
+        result.efficiencyChangePercent = efficiencyChange(slopeInput)
+        return result
+    }
+
+    /// Änderung (%) der Regressionsgeraden vom ersten zum letzten Punkt, gemessen am Wert der Geraden beim ersten
+    /// Punkt; nil unter `minEfficiencyTrendRides` Punkten
+    static func efficiencyChange(_ points: [TrendPoint]) -> Double? {
+        guard points.count >= minEfficiencyTrendRides, let first = points.first?.date, let last = points.last?.date,
+              let slope = slopePerWeek(points) else { return nil }
+        let xs = points.map { $0.date.timeIntervalSince(first) / (7 * 86_400) }
+        let n = Double(points.count)
+        let mx = xs.reduce(0, +) / n, my = points.reduce(0) { $0 + $1.value } / n
+        let startValue = my - slope * mx
+        let span = last.timeIntervalSince(first) / (7 * 86_400)
+        guard startValue > 0 else { return nil }
+        return slope * span / startValue * 100
     }
 
     // MARK: Leistung je Herzschlag gegenüber dem eigenen Schnitt
@@ -390,6 +456,13 @@ public enum MetricsTrend {
     /// 90 Tagen davor (ohne die Fahrt selbst); nil unter 3 solchen Fahrten oder wenn die Fahrt nicht vergleichbar ist.
     public static func efficiencyDeviation(of ride: RideMetricsDigest, history: [RideMetricsDigest],
                                            threshold: (Date) -> Double?) -> Double? {
+        efficiencyBaseline(of: ride, history: history, threshold: threshold)?.deviationPercent
+    }
+
+    /// Eigener Schnitt der Leistung je Herzschlag (J) aus den vergleichbaren aeroben Fahrten der 90 Tage vor der
+    /// Fahrt, ihre Zahl und die Abweichung der Fahrt davon (%); nil wie bei `efficiencyDeviation`
+    public static func efficiencyBaseline(of ride: RideMetricsDigest, history: [RideMetricsDigest],
+                                          threshold: (Date) -> Double?) -> EfficiencyBaseline? {
         guard let j = ride.workPerHeartbeat, ride.isAerobicComparable(threshold: threshold(ride.date)) else { return nil }
         let from = ride.date.addingTimeInterval(-Double(baselineDays) * 86_400)
         let ref = history.filter { h in
@@ -398,7 +471,20 @@ public enum MetricsTrend {
         }.compactMap(\.workPerHeartbeat)
         guard ref.count >= baselineMinRides else { return nil }
         let mean = ref.reduce(0, +) / Double(ref.count)
-        return mean > 0 ? (j - mean) / mean * 100 : nil
+        guard mean > 0 else { return nil }
+        return EfficiencyBaseline(meanWorkPerHeartbeat: mean, rides: ref.count, deviationPercent: (j - mean) / mean * 100)
+    }
+
+    /// Eigener Schnitt des Erholungspulses (bpm) aus den Fahrten der 90 Tage vor `date`, getrennt nach Pausen im
+    /// Stillstand (`passive`) und aktiven Pausen; nil unter 3 solchen Fahrten. Nur mit sich selbst vergleichen
+    /// (Medizin-Review Befund 1).
+    public static func recoveryBaseline(before date: Date, passive: Bool, excluding id: UUID? = nil,
+                                        digests: [RideMetricsDigest]) -> (mean: Double, rides: Int)? {
+        let from = date.addingTimeInterval(-Double(baselineDays) * 86_400)
+        let ref = digests.filter { $0.countsInStats && $0.id != id && $0.date < date && $0.date >= from }
+            .compactMap { passive ? $0.recoveryPassiveDrop : $0.recoveryActiveDrop }
+        guard ref.count >= baselineMinRides else { return nil }
+        return (ref.reduce(0, +) / Double(ref.count), ref.count)
     }
 
     // MARK: Wochen
@@ -420,7 +506,11 @@ public enum MetricsTrend {
                 let t = threshold(r.date)
                 m.rides += 1
                 m.activeSeconds += r.activeSeconds
-                m.loadPoints += r.loadPoints(threshold: t) ?? 0
+                let points = r.loadPoints(threshold: t) ?? 0
+                m.loadPoints += points
+                if points > 0, let a = r.intensityAreas(threshold: t) {
+                    m.areaPoints = m.areaPoints + AreaPoints.split(points, by: a)
+                }
                 if let z = r.heartRateZoneSeconds {
                     for i in 0..<min(z.count, 6) { m.heartRateZoneSeconds[i] += z[i] }
                 }
@@ -444,7 +534,8 @@ public enum MetricsTrend {
     /// bzw. ersten Belastung aus anderen Quellen.
     static func fitnessSeries(_ rides: [RideMetricsDigest], external: [ExternalLoad], from start: Date, to today: Date,
                               calendar: Calendar, threshold: (Date) -> Double?)
-        -> (points: [FitnessPoint], history: [Date: Double], historyDays: Int, ramp: Double?) {
+        -> (points: [FitnessPoint], history: [Date: Double], historyDays: Int, ramp: Double?,
+            weekRamps: (last: Double?, previous: Double?)) {
         var daily: [Date: Double] = [:]
         for r in rides {
             daily[calendar.startOfDay(for: r.date), default: 0] += r.loadPoints(threshold: threshold(r.date)) ?? 0
@@ -466,13 +557,19 @@ public enum MetricsTrend {
             if d >= start { points.append(FitnessPoint(date: d, load: load, fitness: fitness, fatigue: fatigue, form: form)) }
             d = calendar.date(byAdding: .day, value: 1, to: d) ?? today.addingTimeInterval(86_400)
         }
-        guard let first = firstDay else { return (points, history, 0, nil) }
+        guard let first = firstDay else { return (points, history, 0, nil, (nil, nil)) }
         let days = calendar.dateComponents([.day], from: first, to: today).day ?? 0
         var ramp: Double?
         if days >= 28, let back = calendar.date(byAdding: .day, value: -28, to: today), let then = history[back] {
             ramp = (fitness - then) / 4
         }
-        return (points, history, days, ramp)
+        func back(_ n: Int) -> Double? {
+            calendar.date(byAdding: .day, value: -n, to: today).flatMap { history[$0] }
+        }
+        var lastWeek: Double?, previousWeek: Double?
+        if days >= 7, let w1 = back(7) { lastWeek = fitness - w1 }
+        if days >= 14, let w1 = back(7), let w2 = back(14) { previousWeek = w1 - w2 }
+        return (points, history, days, ramp, (lastWeek, previousWeek))
     }
 
     // MARK: Bestwerte und Steigung

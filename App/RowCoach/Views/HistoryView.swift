@@ -44,6 +44,18 @@ struct HistoryView: View {
                                     .listRowBackground(Color.clear)
                             }
                             Section {
+                                // erweiterte Kennzahlen über Zeiträume (MetricsTrendView)
+                                NavigationLink { MetricsTrendView() } label: {
+                                    Label {
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text("Kennzahlen im Verlauf").font(.headline)
+                                            Text("Leistungskurve, Frische, Belastung je Woche")
+                                                .font(.subheadline).foregroundStyle(Theme.text2)
+                                        }
+                                    } icon: {
+                                        Image(systemName: "chart.xyaxis.line")
+                                    }
+                                }
                                 NavigationLink { RecordsView() } label: {
                                     Label("Bestmarken und Meilensteine", systemImage: "trophy")
                                 }

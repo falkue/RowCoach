@@ -46,6 +46,7 @@ struct SummaryView: View {
                 healthBanner
                 effortSection
                 tiles
+                metricsLink
                 intervalsSection
                 splitsSection
                 heartRateSection
@@ -190,6 +191,40 @@ struct SummaryView: View {
             }
             Text(footLine).font(.footnote).foregroundStyle(Theme.text2)
         }
+    }
+
+    /// Einstieg „Kennzahlen“ (erweiterte Kennzahlen je Fahrt, AdvancedMetricsView); nicht bei zu kurzen Fahrten
+    @ViewBuilder
+    private var metricsLink: some View {
+        if health != .notStored {
+            NavigationLink {
+                AdvancedMetricsView(record: record)
+            } label: {
+                HStack(spacing: DS.Space.m) {
+                    Image(systemName: "chart.xyaxis.line").font(.title3).foregroundStyle(Theme.text2)
+                        .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Kennzahlen").font(.headline).foregroundStyle(Theme.text)
+                        Text(metricsSubtitle).font(.subheadline).foregroundStyle(Theme.text2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: DS.Space.s)
+                    Image(systemName: "chevron.right").font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.text3).accessibilityHidden(true)
+                }
+                .frame(minHeight: 56)
+                .contentShape(Rectangle())
+                .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    /// Inhalt der Kennzahlen-Seite je Fahrtyp (Intervalle: mindestens 2 Belastungsphasen)
+    private var metricsSubtitle: String {
+        let work = (record.planPhases ?? []).filter { $0.phaseKind == .work && $0.duration >= 20 }.count
+        return work >= 2 ? String(localized: "Belastungspunkte, Leistungsabfall, Erholungspuls")
+            : String(localized: "Belastungspunkte, Leistung je Herzschlag, Puls-Drift")
     }
 
     /// Schläge, Kalorien und Pausen als Text unter den Kacheln. Kalorien: aktive Energie mit Körpergewicht, dieselbe

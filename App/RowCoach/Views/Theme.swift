@@ -53,6 +53,15 @@ enum Theme {
     /// Tempo-Linie (#FA52BD): nur die Linie in der Szene und ihre Kachel, nie als Tastenfarbe
     static let paceLine = Color(red: 0.98, green: 0.32, blue: 0.74)
 
+    // MARK: Kennzahlen-Diagramme (design/metriken/v3)
+
+    /// Leistungslinie in Diagrammen (#E8ECF4, fast weiss; 14,7:1 auf `card`)
+    static let powerLine = Color(red: 0.910, green: 0.925, blue: 0.957)
+    /// Pulslinie in Diagrammen, rosé (#FF7A9A; 7,1:1 auf `card`, 7,8:1 auf `bg`): nur Puls, nie als Tastenfarbe
+    static let heartRateLine = Color(red: 1.0, green: 0.478, blue: 0.604)
+    /// Vorjahr, Vergleichswerte und frühere Fahrten in Diagrammen (gedämpftes Weiss)
+    static let compareLine = Color.white.opacity(0.45)
+
     // MARK: Ältere Namen (zeigen auf die Tokens; „evening“ hiess die frühere Abendorange-Akzentfarbe)
 
     static var background: Color { bg }

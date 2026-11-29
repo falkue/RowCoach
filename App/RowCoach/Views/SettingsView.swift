@@ -24,6 +24,7 @@ struct SettingsView: View {
     @AppStorage(SunSettings.storageKey) private var sunPreset = SunPreset.summerAfternoon.rawValue
     @AppStorage(HUDSettings.targetsInWattsKey) private var targetsInWatts = false
     @AppStorage(HistorySettings.showSimulatedKey) private var showSimulated = false
+    @AppStorage(MetricsSettings.heartRateOffKey) private var heartRateMetricsOff = false
     @AppStorage(CourseDownloads.serverKey) private var courseServer = ""
     @State private var profileConfirmed = 0
     @State private var confirmReset = false
@@ -81,6 +82,8 @@ struct SettingsView: View {
             NavigationLink { ThresholdSettingsView() } label: { Text("Schwelle & Zonen") }
             ProfileFields(heartLinks: true)
             zonePreview
+            // Medizin-Review Befund 9: pulssenkende Medikamente → Kennzahlen nur nach Leistung
+            Toggle("Puls-Kennzahlen ausschalten", isOn: $heartRateMetricsOff)
             if profileIsDefault {
                 Button("Werte stimmen") {
                     ProfileState.confirmCurrentValues()
@@ -91,7 +94,10 @@ struct SettingsView: View {
         } header: {
             Text("Profil")
         } footer: {
-            Text("Pulszonen und Tempo-Ziele richten sich nach deiner Schwelle (Schwelle & Zonen); die 2000-m-Zeit ist die Referenz der Programme (\(Format.duration(PaceTargets.basePace500(best2k: best2k))) /500 m).")
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Pulszonen und Tempo-Ziele richten sich nach deiner Schwelle (Schwelle & Zonen); die 2000-m-Zeit ist die Referenz der Programme (\(Format.duration(PaceTargets.basePace500(best2k: best2k))) /500 m).")
+                Text("Puls-Kennzahlen ausschalten, wenn du Medikamente nimmst, die den Puls beeinflussen (z. B. Betablocker): Die Kennzahlen zeigen dann nur Werte nach Leistung; Puls-Drift und Leistung je Herzschlag fallen weg.")
+            }
         }
     }
 
