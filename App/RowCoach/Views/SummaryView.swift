@@ -67,7 +67,7 @@ struct SummaryView: View {
                     .foregroundStyle(Theme.text)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .minimumScaleFactor(0.85)
+                    .minimumScaleFactor(0.7)
                     .accessibilityAddTraits(.isHeader)
             }
         }
@@ -101,7 +101,11 @@ struct SummaryView: View {
 
     /// Kernaussage: „4001 m in 18:51 · Ø 2:21,3 /500 m“
     private var keyLine: String {
-        String(localized: "\(Format.distance(summary.distance)) in \(Format.duration(summary.activeDuration)) · Ø \(Format.pace(summary.averagePace)) /500 m")
+        let line = String(localized: "\(Format.distance(summary.distance)) in \(Format.duration(summary.activeDuration)) · Ø \(Format.pace(summary.averagePace)) /500 m")
+        // Tempo und Einheit nie auseinanderbrechen („avg 2:18.3 /“ | „500 m“)
+        return line.replacingOccurrences(of: " /500 m", with: "\u{00A0}/500\u{00A0}m")
+            .replacingOccurrences(of: "Ø ", with: "Ø\u{00A0}")
+            .replacingOccurrences(of: "avg ", with: "avg\u{00A0}")
     }
 
     private var header: some View {
@@ -288,55 +292,69 @@ struct SummaryView: View {
                 Text("Intervalle").font(.title2.bold())
                 Text("Ampel gegenüber dem Ziel der Phase: Tempo und Schlagzahl.")
                     .font(.footnote).foregroundStyle(Theme.text2)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    Grid(alignment: .trailing, horizontalSpacing: 18, verticalSpacing: 8) {
-                        GridRow {
-                            Text("Phase").gridColumnAlignment(.leading)
-                            Text("Zeit")
-                            Text("Strecke")
-                            Text("Tempo /500 m")
-                            Text("Ziel")
-                            Text("SZ /min")
-                            Text("W")
-                            Text("Puls")
-                            Text("Ampel")
-                        }
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(Theme.text2)
-                        Divider().overlay(Theme.cardStroke)
-                        ForEach(rows) { r in
-                            GridRow {
-                                HStack(spacing: 8) {
-                                    RoundedRectangle(cornerRadius: 2)
-                                        .fill(Theme.phaseColor(plan?.phases.indices.contains(r.index) == true
-                                                               ? plan?.phases[r.index] : nil))
-                                        .frame(width: 5, height: 18)
-                                    Text(rowTitle(r)).lineLimit(1)
-                                    if r.skipped == true {
-                                        Text("(übersprungen)").foregroundStyle(Theme.text2)
-                                    } else if !r.completed {
-                                        Text("(abgebrochen)").foregroundStyle(Theme.text2)
-                                    }
-                                }
-                                .gridColumnAlignment(.leading)
-                                Text(Format.duration(r.duration))
-                                Text(Format.distance(r.distance))
-                                Text(r.averagePace.map { Format.pace($0) } ?? "–")
-                                Text(r.targetPace.map { PlanFormat.paceRange($0) } ?? "–").foregroundStyle(Theme.text2)
-                                Text(r.averageStrokeRate.map { DSFormat.decimal($0, digits: 0) } ?? "–")
-                                Text(r.averagePower.map { "\($0)" } ?? "–")
-                                Text(r.averageHeartRate.map { "\($0)" } ?? "–")
-                                lightCell(r)
-                            }
-                            .font(r.kind == .work ? .body.weight(.semibold).monospacedDigit() : .body.monospacedDigit())
-                            .foregroundStyle(r.kind == .work ? Theme.text : Theme.text2)
-                        }
-                    }
-                    .padding(.vertical, 4)
+                // Volle Tabelle, wenn sie passt; sonst nur Phase, Tempo, Schlagzahl, Puls, Ampel;
+                // zuletzt die volle Tabelle seitlich verschiebbar
+                ViewThatFits(in: .horizontal) {
+                    intervalGrid(rows, compact: false)
+                    intervalGrid(rows, compact: true)
+                    intervalGrid(rows, compact: true).dynamicTypeSize(...DynamicTypeSize.large)
+                    ScrollView(.horizontal, showsIndicators: true) { intervalGrid(rows, compact: false) }
                 }
+                .padding(.vertical, 4)
             }
             .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
         }
+    }
+
+    private func intervalGrid(_ rows: [IntervalResult], compact: Bool) -> some View {
+        Grid(alignment: .trailing, horizontalSpacing: compact ? 14 : 18, verticalSpacing: 8) {
+            GridRow {
+                Text("Phase").gridColumnAlignment(.leading)
+                if !compact { Text("Zeit"); Text("Strecke") }
+                Text("Tempo /500 m")
+                if !compact { Text("Ziel") }
+                Text("SZ /min")
+                if !compact { Text("W") }
+                Text("Puls")
+                Text("Ampel")
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Theme.text2)
+            Divider().overlay(Theme.cardStroke)
+            ForEach(rows) { r in
+                GridRow {
+                    HStack(spacing: 8) {
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(Theme.phaseColor(plan?.phases.indices.contains(r.index) == true
+                                                   ? plan?.phases[r.index] : nil))
+                            .frame(width: 5, height: 18)
+                        Text(rowTitle(r)).lineLimit(1)
+                        if r.skipped == true {
+                            Text("(übersprungen)").foregroundStyle(Theme.text2)
+                        } else if !r.completed {
+                            Text("(abgebrochen)").foregroundStyle(Theme.text2)
+                        }
+                    }
+                    .gridColumnAlignment(.leading)
+                    if !compact {
+                        Text(Format.duration(r.duration))
+                        Text(Format.distance(r.distance))
+                    }
+                    Text(r.averagePace.map { Format.pace($0) } ?? "–")
+                    if !compact {
+                        Text(r.targetPace.map { PlanFormat.paceRange($0) } ?? "–").foregroundStyle(Theme.text2)
+                    }
+                    Text(r.averageStrokeRate.map { DSFormat.decimal($0, digits: 0) } ?? "–")
+                    if !compact { Text(r.averagePower.map { "\($0)" } ?? "–") }
+                    Text(r.averageHeartRate.map { "\($0)" } ?? "–")
+                    lightCell(r)
+                }
+                .font(r.kind == .work ? .body.weight(.semibold).monospacedDigit() : .body.monospacedDigit())
+                .foregroundStyle(r.kind == .work ? Theme.text : Theme.text2)
+            }
+        }
+        .lineLimit(1)
+        .fixedSize(horizontal: true, vertical: false)
     }
 
     private func rowTitle(_ r: IntervalResult) -> String {
@@ -374,7 +392,10 @@ struct SummaryView: View {
                 ViewThatFits(in: .horizontal) {
                     splitGrid(compact: false)
                     splitGrid(compact: true)
-                    ScrollView(.horizontal, showsIndicators: false) { splitGrid(compact: false) }
+                    splitGrid(compact: true).dynamicTypeSize(...DynamicTypeSize.large)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        splitGrid(compact: true).dynamicTypeSize(...DynamicTypeSize.large)
+                    }
                 }
             }
             .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
@@ -461,7 +482,8 @@ struct SummaryView: View {
                 // Achse endet mit dem Training (sonst rundet Charts auf und lässt rechts eine leere Fläche)
                 .chartXScale(domain: 0...max(maxMinute, 1))
                 .chartXAxis {
-                    AxisMarks { v in
+                    // .aligned: Randbeschriftungen nach innen (sonst wird „40:00“ rechts abgeschnitten)
+                    AxisMarks(preset: .aligned) { v in
                         AxisGridLine()
                         AxisValueLabel {
                             if let m = v.as(Double.self) { Text(Format.duration(m * 60)) }
