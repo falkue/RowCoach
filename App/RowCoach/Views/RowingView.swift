@@ -112,7 +112,8 @@ struct RowingView: View {
             }
         }
         .preferredColorScheme(.dark)
-        .confirmationDialog(String(localized: "Geht nicht mehr?"), isPresented: $showPhaseSkip, titleVisibility: .visible) {
+        // Alert statt confirmationDialog: auf dem iPad zeigt der Dialog sonst kein „Weiterrudern“ (Popover)
+        .alert(String(localized: "Geht nicht mehr?"), isPresented: $showPhaseSkip) {
             if controller.canSkipPhase {
                 Button(String(localized: "Phase überspringen")) { controller.skipPhase() }
             }
