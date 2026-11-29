@@ -91,4 +91,13 @@ final class PlanSkipTests: XCTestCase {
         let back = try JSONDecoder().decode(WorkoutPhase.self, from: JSONEncoder().encode(p.phases[0]))
         XCTAssertEqual(back.hrLead, true)
     }
+
+    func testHRLeadFallbackPace() {
+        let p = WorkoutPhase(kind: .work, durationS: 1800, hrZone: 2, hrLead: true)
+        let r = p.heartRateFallbackPaceRange(best2k: 480)
+        XCTAssertNotNil(r)
+        XCTAssertNil(WorkoutPhase(kind: .work, durationS: 60, hrZone: 2).heartRateFallbackPaceRange(best2k: 480))
+        XCTAssertLessThan(WorkoutPhase(kind: .work, durationS: 60, hrZone: 4, hrLead: true)
+            .heartRateFallbackPaceRange(best2k: 480)!.upperBound, r!.lowerBound)
+    }
 }

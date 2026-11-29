@@ -77,6 +77,12 @@ S = {
                        published="2016"),
     "ISSURIN2010": dict(title="Issurin: New horizons for the methodology and physiology of training periodization, Sports Med 40(3):189-206",
                         publisher="Springer (Adis)", url="https://pubmed.ncbi.nlm.nih.gov/20199119/", published="2010"),
+    "C2_HR": dict(title="Heart Rate Training with Your Concept2 Erg (zones 1-5 = 50-60/60-70/70-80/80-90/90-100 % HRmax; zone 2 'over 30 minutes'; fatigued days: HR higher at a given pace)",
+                  publisher="Concept2", url="https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg", published="2025-04-17"),
+    "ACSM_SCREEN": dict(title="Riebe et al.: Updating ACSM's Recommendations for Exercise Preparticipation Health Screening, Med Sci Sports Exerc 47(11):2473-2479",
+                        publisher="American College of Sports Medicine / Wolters Kluwer", url="https://doi.org/10.1249/MSS.0000000000000664", published="2015"),
+    "ACHTEN2003": dict(title="Achten & Jeukendrup: Heart rate monitoring: applications and limitations, Sports Med 33(7):517-538",
+                       publisher="Springer (Adis)", url="https://doi.org/10.2165/00007256-200333070-00004", published="2003"),
     "BR_HMHO": dict(title="How Much How Often (rower development levels: sessions per week, session length, hours)",
                     publisher="British Rowing", url="https://www.britishrowing.org/wp-content/uploads/2019/03/How-Much-How-Often-210219.pdf",
                     published="2019-02-21"),
@@ -146,8 +152,172 @@ def minutes(pid):
     return sum(ph.get("durationS", ph.get("distanceM", 0) * 120 / 500) for ph in PROGS[pid]["phases"]) / 60
 
 
+# ---------------------------------------------------------------- Puls- und Watt-Varianten (29.11.2026)
+# Ersetzt einzelne Einheiten durch puls-geführte (`puls-*`, hrLead) bzw. watt-geführte (`watt-*`, % der Schwelle)
+# Programme gleicher Intensität und ähnlicher Dauer (|Δ| ≤ 15 min, in leichteren Wochen nicht länger). Woche,
+# Zahl der Einheiten, Verteilung hart/leicht, Deload, Tapering und Tests bleiben unverändert (keine Tausche in
+# Taper-Wochen, nie an Zieleinheiten). Begründung und Belege: docs/trainingsplaene/UMSETZUNG.md, Abschnitt 9.
+N_PULS = ("Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+          "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace.")
+N_WATT = ("Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+          "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best.")
+N_DRIFT1 = ("Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+            "Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan.")
+N_REF = ("Puls führt (Pulsgurt nötig): 20 min Zone 2, Tempo notieren. Zeigt, wo du nach der Pause stehst. Ohne Pulsgurt im Gesprächstempo.",
+         "Heart rate leads (strap needed): 20 min in zone 2, note the pace. Shows where you stand after the break. Without a strap, conversational pace.")
+
+
+def N_DRIFT2(w):
+    return (f"Puls führt: Vergleich mit Woche {w}. Weniger Tempoverlust in der zweiten Hälfte = bessere Grundlage.",
+            f"Heart rate leads: compare with week {w}. Less pace loss in the second half = better aerobic base.")
+
+
+SWAPS = {  # plan id -> {Woche: [(alt, neu, Notiz oder None), ...]}
+    "einstieg-8-wochen-5000m": {4: [("regeneration-20", "puls-einstieg-z2-20", None)],
+                                5: [("grundlage-3x10-r20", "puls-einstieg-z2-40", None)],
+                                6: [("grundlage-locker-30", "puls-einstieg-progressiv-z1-z2", None)],
+                                7: [("grundlage-3x10-r20", "puls-einstieg-deckel-5x5", None),
+                                    ("grundlage-rate-cap-r18", "puls-einstieg-z2-40", None)]},
+    "fitness-3x-12-wochen": {5: [("grundlage-rate-cap-r18", "puls-einstieg-z2-40", None)],
+                             6: [("grundlage-3x10-r20", "puls-einstieg-deckel-5x5", None)],
+                             8: [("regeneration-20", "puls-einstieg-regeneration-20", None)],
+                             10: [("grundlage-3x10-r20", "puls-einstieg-drift-check-40", None)],
+                             11: [("grundlage-locker-45", "puls-einstieg-z2-50", None)]},
+    "erhaltung-2x": {2: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                     6: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)]},
+    "wiedereinstieg-3-wochen": {1: [("grundlage-3x10-r20", "puls-einstieg-z2-40", None)],
+                                2: [("grundlage-5000m-ut2", "puls-einstieg-z2-referenz-30", N_REF)]},
+    "grundlage-winter-12-wochen": {2: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                                   3: [("grundlage-2x30-r18", "puls-z2-60-2x22", None)],
+                                   5: [("grundlage-ut1-3x15", "puls-ut1-2x20", None),
+                                       ("grundlage-3x20-r20", "puls-entkopplung-2x25", N_DRIFT1)],
+                                   6: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                                   7: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                                   9: [("grundlage-2x30-r18", "puls-z2-60-2x22", None)],
+                                   10: [("grundlage-progressiv-4x10", "puls-treppe-2-3-2-45", None)],
+                                   11: [("grundlage-3x20-r20", "puls-entkopplung-2x25", N_DRIFT2(5))]},
+    "test-2000m-8-wochen-einsteiger": {3: [("grundlage-3x10-r20", "puls-einstieg-z2-40", None)],
+                                       6: [("grundlage-3x10-r20", "puls-einstieg-deckel-5x5", None)]},
+    "test-2000m-8-wochen-fortgeschritten": {2: [("schwelle-4x6", "watt-over-under-3x2000m", None),
+                                                ("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                                            3: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                                            5: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                                            6: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)]},
+    "test-2000m-12-wochen-fortgeschritten": {2: [("schwelle-3x10", "watt-schwelle-3x12-95-100", None),
+                                                 ("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                                             5: [("grundlage-3x20-r20", "puls-entkopplung-2x25", N_DRIFT1)],
+                                             7: [("schwelle-3x2000", "watt-over-under-3x2000m", None),
+                                                 ("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                                             9: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)]},
+    "test-2000m-12-wochen-leistung": {1: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                                      2: [("schwelle-4x2000", "watt-schwelle-3x12-95-100", None)],
+                                      3: [("langdistanz-60min", "watt-60min-sweetspot-einschuebe", None)],
+                                      5: [("schwelle-5x1500", "watt-schwelle-treppe-90-105", None),
+                                          ("grundlage-2x30-r18", "puls-entkopplung-2x30", N_DRIFT1)],
+                                      7: [("langdistanz-60min", "puls-progressiv-70", None)],
+                                      9: [("grundlage-2x30-r18", "puls-entkopplung-2x30", N_DRIFT2(5))],
+                                      10: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)]},
+    "langdistanz-5000m-8-wochen": {2: [("schwelle-3x2000", "watt-over-under-3x2000m", None),
+                                       ("grundlage-3x10-r20", "puls-einstieg-z2-40", None)],
+                                   3: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                                   5: [("schwelle-2x15", "watt-schwelle-3x12-95-100", None)],
+                                   6: [("grundlage-10000m-ut2", "puls-z2-60-2x22", None)],
+                                   7: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)]},
+    "halbmarathon-12-wochen": {1: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                               2: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None),
+                                   ("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                               3: [("grundlage-3x20-r20", "puls-z2-75-4x15", None),
+                                   ("grundlage-ut1-3x15", "puls-ut1-2x20", None)],
+                               5: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                               6: [("grundlage-3x20-r20", "puls-entkopplung-2x25", N_DRIFT1)],
+                               7: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                               9: [("langdistanz-ut2-90", "puls-z2-90-3x24", None),
+                                   ("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                               10: [("grundlage-2x30-r18", "puls-z2-60-2x22", None)],
+                               11: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)]},
+    "marathon-16-wochen": {1: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None),
+                               ("grundlage-ut1-3x15", "puls-ut1-2x20", None)],
+                           2: [("grundlage-3x20-r20", "puls-z2-75-4x15", None),
+                               ("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                           3: [("grundlage-2x30-r18", "puls-entkopplung-2x30", N_DRIFT1)],
+                           5: [("langdistanz-60min", "watt-60min-sweetspot-einschuebe", None),
+                               ("grundlage-3x20-r20", "puls-z2-75-4x15", None),
+                               ("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                           6: [("langdistanz-ut2-90", "puls-z2-90-76-am-stueck", None)],
+                           7: [("grundlage-3x20-r20", "puls-langdistanz-rate-cap-r20", None),
+                               ("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                           9: [("grundlage-3x20-r20", "puls-z2-75-4x15", None),
+                               ("grundlage-10000m-ut2", "puls-z2-60-2x22", None)],
+                           10: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                           11: [("grundlage-2x30-r18", "puls-entkopplung-2x30", N_DRIFT2(3))],
+                           12: [("grundlage-3x20-r20", "puls-z2-75-4x15", None),
+                                ("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)]},
+    "masters-50plus-12-wochen": {1: [("grundlage-3x10-r20", "puls-einstieg-z2-40", None)],
+                                 2: [("regeneration-20", "puls-einstieg-regeneration-20", None)],
+                                 4: [("grundlage-3x10-r20", "puls-einstieg-deckel-5x5", None)],
+                                 5: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-50", None)],
+                                 8: [("schwelle-30-progressiv", "watt-sweetspot-3x8", None),
+                                     ("grundlage-locker-45", "puls-einstieg-z2-50", None)],
+                                 11: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)]},
+    "polarisiert-80-20-10-wochen": {1: [("grundlage-3x20-r20", "puls-z2-75-4x15", None),
+                                        ("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                                    2: [("grundlage-2x30-r18", "puls-entkopplung-2x25", N_DRIFT1)],
+                                    3: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                                    5: [("grundlage-2x30-r18", "puls-z2-60-2x22", None),
+                                        ("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                                    6: [("langdistanz-60min", "puls-progressiv-70", None),
+                                        ("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                                    7: [("grundlage-2x30-r18", "puls-z2-60-2x22", None)],
+                                    9: [("grundlage-3x20-r20", "puls-entkopplung-2x25", N_DRIFT2(2)),
+                                        ("grundlage-10000m-ut2", "puls-z2-60-2x22", None)]},
+    "pete-artig-24-wochen": {7: [("grundlage-8000m-steady-r22", "puls-einstieg-z2-40", None)],
+                             10: [("schwelle-3x2000", "watt-over-under-3x2000m", None)],
+                             11: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                             14: [("schwelle-4x2000", "watt-schwelle-3x12-95-100", None)],
+                             15: [("grundlage-10000m-ut2", "puls-einstieg-z2-50", None)],
+                             17: [("grundlage-3x20-r20", "puls-z2-75-4x15", None)],
+                             19: [("grundlage-3x20-r20", "puls-entkopplung-2x25", None)],
+                             21: [("grundlage-12000m-ut2", "puls-z2-60-2x22", None)]},
+}
+
+
+def apply_swaps(pid, spec):
+    """Tauscht Einheiten laut SWAPS (erstes Vorkommen je Woche) und prüft die Bedingungen."""
+    sw = SWAPS.get(pid, {})
+    out = []
+    for wi, (fde, fen, flags, sess) in enumerate(spec, 1):
+        todo = list(sw.get(wi, []))
+        assert not (todo and "T" in flags), f"{pid} Woche {wi}: kein Tausch in Taper-Wochen"
+        new = []
+        for s in sess:
+            sid, meta = (s, {}) if isinstance(s, str) else s
+            hit = next((t for t in todo if t[0] == sid), None)
+            if hit is None:
+                new.append(s)
+                continue
+            todo.remove(hit)
+            old, rep, note = hit
+            assert rep in PROGS, rep
+            assert not meta.get("event"), f"{pid} Woche {wi}: Zieleinheit {old} nicht tauschen"
+            assert intensity(old) == intensity(rep), f"{pid} Woche {wi}: {old} {intensity(old)} != {rep} {intensity(rep)}"
+            d = minutes(rep) - minutes(old)
+            assert abs(d) <= 15, f"{pid} Woche {wi}: {old} -> {rep} Dauer {d:+.0f} min"
+            assert not ("D" in flags and d > 1), f"{pid} Woche {wi}: leichtere Woche, {rep} länger als {old}"
+            note = note or (N_PULS if rep.startswith("puls-") else N_WATT)
+            m = dict(meta)
+            if "de" in m:
+                m["de"], m["en"] = m["de"] + " " + note[0], m["en"] + " " + note[1]
+            else:
+                m["de"], m["en"] = note
+            new.append((rep, m))
+        assert not todo, f"{pid} Woche {wi}: nicht gefunden {todo}"
+        out.append((fde, fen, flags, new))
+    assert set(sw) <= set(range(1, len(spec) + 1)), pid
+    return out
+
+
 def plan(pid, name, summary, goal, level, category, spw, season, prereq, rules, spec, sources, evidence):
-    weeks = build_weeks(spec)
+    weeks = build_weeks(apply_swaps(pid, spec))
     req = [sum(minutes(s["planId"]) for s in w["sessions"] if not s["optional"]) for w in weeks]
     full = [sum(minutes(s["planId"]) for s in w["sessions"]) for w in weeks]
     normal = [m for m, w in zip(req, weeks) if not w["deload"] and not w.get("taper")] or req
@@ -354,6 +524,43 @@ P.append(plan(
     ],
     src("SEILER2009", "FISK2004", "GUELLICH2009", "WOLFSON", "C2_5K", "ISSURIN2010"),
     "angepasst: Intensitätsverteilung nach Seiler & Tønnessen 2009 und Fiskerstrand & Seiler 2004 (≥75–80 % deutlich unter der Schwelle, im Winter mehr Grundlage); Grundlage bei Schlagzahl 18–20 in 20–30-Minuten-Blöcken nach Wolfson-Leitfaden; Start- und Schlusstest 5000 m wie im Concept2-5k-Plan; 3+1-Wochen-Blöcke als Praxisregel.",
+))
+
+# 6b ------------------------------------------------------------ Grundlage nach Puls 8 Wochen (29.11.2026)
+P.append(plan(
+    "grundlage-puls-8-wochen",
+    ("Grundlage nach Puls in 8 Wochen", "Heart-rate base in 8 weeks"),
+    ("Drei Einheiten pro Woche, die meisten puls-geführt: Zone 2 halten, das Tempo ergibt sich. Dazu eine kurze zügige oder harte Einheit nach Tempo. Woche 1 und 8 mit demselben Zone-2-Vergleich.",
+     "Three sessions a week, most of them heart-rate led: hold zone 2 and let the pace follow. Plus one short brisk or hard session by pace. Weeks 1 and 8 with the same zone-2 comparison."),
+    ("Zone 2 sicher treffen und bei gleichem Puls schneller rudern (Vergleich Woche 1 mit Woche 8).",
+     "Hit zone 2 reliably and row faster at the same heart rate (compare week 1 with week 8)."),
+    "E", "grundlage", (3, 4), None,
+    ("30 Minuten locker am Stück und ein Pulsgurt. Gut für Masters, nach einer Pause und an warmen Tagen. Wer pulssenkende Medikamente nimmt (z. B. Betablocker), wählt einen Plan nach Tempo.",
+     "30 easy minutes in one go and a heart-rate strap. Good for masters, after a break and on warm days. If you take heart-rate-lowering medication (e.g. beta blockers), choose a pace-based plan."),
+    {"deloadEvery": 4, "maxConsecutiveDays": 1, "missedSessionPolicy": "shift"},
+    [
+        ("Puls kennenlernen und Startwert", "Get to know your heart rate and set a baseline", "",
+         ["puls-einstieg-z2-20", "technik-locker-25",
+          n("puls-einstieg-z2-referenz-30", ("Startwert: Tempo bei Zone 2 notieren; Woche 8 vergleicht damit.", "Baseline: note your pace in zone 2; week 8 compares with it.")),
+          o("puls-einstieg-regeneration-20")]),
+        ("Zone 2 in Blöcken, Nachlauf spüren", "Zone 2 in blocks, feel the lag", "",
+         ["puls-einstieg-3x8", "schwelle-einsteiger-3x5", "puls-einstieg-nachlauf", o("technik-pick-drill")]),
+        ("Längere Blöcke", "Longer blocks", "",
+         ["puls-einstieg-z2-40", "intervalle-einsteiger-6x1", "grundlage-3x10-r20", o("puls-einstieg-schlagzahl-z2")]),
+        ("Leichtere Woche", "Lighter week", "D",
+         ["puls-einstieg-regeneration-20", "technik-locker-25", "grundlage-ut2-20"]),
+        ("Pulsdeckel und 50 Minuten", "Heart-rate cap and 50 minutes", "",
+         ["puls-einstieg-deckel-5x5", "schwelle-2x10", "puls-einstieg-z2-50", o("technik-ratio-1-3")]),
+        ("Erste Minuten in Zone 3", "First minutes in zone 3", "",
+         ["puls-einstieg-treppe-2-3-2", "intervalle-einsteiger-5x500", "puls-einstieg-z2-50", o("puls-einstieg-regeneration-20")]),
+        ("Längste Woche", "Longest week", "",
+         ["puls-einstieg-z2-50", "schwelle-einsteiger-3x1500", "grundlage-6000m-ut2", o("puls-einstieg-technik-30")]),
+        ("Leichter und Vergleich mit Woche 1", "Lighter, and compare with week 1", "D",
+         ["technik-locker-25", "puls-einstieg-regeneration-20",
+          ev("puls-einstieg-z2-referenz-30", ("Vergleich mit Woche 1: gleicher Puls, schnelleres Tempo?", "Compare with week 1: same heart rate, faster pace?"))]),
+    ],
+    src("C2_HR", "WOLFSON", "SEILER2009", "SEILER2006", "ACSM", "ACSM_SCREEN", "ACHTEN2003"),
+    "abgeleitet: Zone 2 = 60-70 % HFmax, über 30 min haltbar, und an müden Tagen höherer Puls bei gleichem Tempo (Concept2 2025); Grundlage nach Pulsband, Leistung anpassen, Blöcke von 20-30 min (Wolfson 2019); rund 80 % locker (Seiler & Tønnessen 2009); Intensitätsverteilung nach Puls oder RPE ähnlich (Seiler & Kjerland 2006); Umfang ≥ 150 min/Woche mässig (ACSM 2011); Zone 1-2 für Inaktive ohne Symptome ohne ärztliche Abklärung, intensive Teile erst nach Gewöhnung (ACSM-Screening 2015), deshalb harte Einheiten nur kurz und nach Tempo; Cardiac Drift und Grenzen der Pulssteuerung (Achten & Jeukendrup 2003). Wochenstruktur selbst gewählt; Vergleich Woche 1/8 mit demselben Programm.",
 ))
 
 # 7 ------------------------------------------------------------- 2k Einsteiger 8 Wochen
@@ -770,7 +977,7 @@ def write_plaene_md(data, progs, path, stand="26.11.2026"):
 
 out = {"version": 1, "plans": P}
 (REPO / "App/RowCoach/Resources/training_plans.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
-write_plaene_md(out, PROGS, REPO / "docs/trainingsplaene/PLAENE.md")
+write_plaene_md(out, PROGS, REPO / "docs/trainingsplaene/PLAENE.md", stand="29.11.2026")
 
 for p in P:
     req = []

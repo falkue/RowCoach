@@ -826,13 +826,16 @@ struct RowingView: View {
     /// Ziele der aktuellen Phase (nur im Training)
     private var phaseTargets: (pace: ClosedRange<Double>?, spm: ClosedRange<Int>?, zone: Int?) {
         guard let p = training?.status.phase, !(training?.status.finished ?? true) else { return (nil, nil, nil) }
-        return (p.paceRange(best2k: targetBest2k), p.spmRange, p.hrZone)
+        // Puls-Phase ohne Pulssignal: ungefähres Tempo der Zielzone als Ziel (Gurt fehlt oder fällt aus)
+        let pace = p.paceRange(best2k: targetBest2k)
+            ?? (snapshot.heartRate == nil ? p.heartRateFallbackPaceRange(best2k: targetBest2k) : nil)
+        return (pace, p.spmRange, p.hrZone)
     }
 
     /// Puls führt in dieser Phase (`hrLead`, Falk 29.11.2026): Puls in die grosse Kachel, Tempo klein daneben
     private var heartLeads: Bool {
         guard let p = training?.status.phase, !(training?.status.finished ?? true) else { return false }
-        return p.hrLead == true && p.hrZone != nil
+        return p.hrLead == true && p.hrZone != nil && snapshot.heartRate != nil
     }
 
     /// Grosse Kachel: Tempo, in puls-geführten Phasen der Puls
@@ -861,10 +864,13 @@ struct RowingView: View {
         let light: TargetLight? = target.map { TargetLight.pace(snapshot.pace, target: $0) }
         if targetsInWatts {
             // Watt statt Split (Einstellung): gleiche Ampel, Ziel aus dem Tempobereich umgerechnet (schneller = mehr W)
-            let watts = target.map { "\(RowingSnapshot.watts(pace500: $0.upperBound))–\(RowingSnapshot.watts(pace500: $0.lowerBound)) W" }
+            let detail: String? = target.map { t in
+                let range = "\(RowingSnapshot.watts(pace500: t.upperBound))–\(RowingSnapshot.watts(pace500: t.lowerBound)) W"
+                return String(localized: "Ziel \(range)")
+            }
             return HUDTile(title: String(localized: "Leistung"),
                            value: snapshot.displayPower > 0 ? "\(snapshot.displayPower)" : "–", unit: "W",
-                           detail: watts.map { String(localized: "Ziel \($0)") },
+                           detail: detail,
                            light: light, shouldIncrease: LightSymbol.paceDirection(snapshot.pace, target: target),
                            size: size ?? DS.HUD.main(compact: compact), compact: compact)
         }

@@ -226,7 +226,7 @@
    },
    "minutesPerWeek": {
     "min": 60,
-    "max": 145
+    "max": 140
    },
    "season": null,
    "prerequisites": {
@@ -346,9 +346,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "regeneration-20",
+       "planId": "puls-einstieg-z2-20",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -386,9 +390,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -418,9 +426,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-locker-30",
+       "planId": "puls-einstieg-progressiv-z1-z2",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -450,9 +462,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-deckel-5x5",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -462,9 +478,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-rate-cap-r18",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -755,9 +775,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-rate-cap-r18",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -799,9 +823,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-deckel-5x5",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -875,9 +903,13 @@
       },
       {
        "slot": 3,
-       "planId": "regeneration-20",
+       "planId": "puls-einstieg-regeneration-20",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -935,9 +967,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-drift-check-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -973,9 +1009,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-locker-45",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -1158,9 +1198,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -1286,9 +1330,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -1460,9 +1508,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -1488,9 +1540,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-5000m-ut2",
+       "planId": "puls-einstieg-z2-referenz-30",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): 20 min Zone 2, Tempo notieren. Zeigt, wo du nach der Pause stehst. Ohne Pulsgurt im Gesprächstempo.",
+        "en": "Heart rate leads (strap needed): 20 min in zone 2, note the pace. Shows where you stand after the break. Without a strap, conversational pace."
+       }
       }
      ]
     },
@@ -1585,7 +1641,7 @@
    },
    "minutesPerWeek": {
     "min": 95,
-    "max": 240
+    "max": 245
    },
    "season": "winter",
    "prerequisites": {
@@ -1664,9 +1720,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -1702,9 +1762,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -1756,15 +1820,23 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-ut1-3x15",
+       "planId": "puls-ut1-2x20",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+        "en": "Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan."
+       }
       },
       {
        "slot": 3,
@@ -1806,9 +1878,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -1848,9 +1924,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -1914,9 +1994,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -1940,9 +2024,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-progressiv-4x10",
+       "planId": "puls-treppe-2-3-2-45",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -1994,9 +2082,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt: Vergleich mit Woche 5. Weniger Tempoverlust in der zweiten Hälfte = bessere Grundlage.",
+        "en": "Heart rate leads: compare with week 5. Less pace loss in the second half = better aerobic base."
+       }
       },
       {
        "slot": 4,
@@ -2091,6 +2183,394 @@
    "evidence": "angepasst: Intensitätsverteilung nach Seiler & Tønnessen 2009 und Fiskerstrand & Seiler 2004 (≥75–80 % deutlich unter der Schwelle, im Winter mehr Grundlage); Grundlage bei Schlagzahl 18–20 in 20–30-Minuten-Blöcken nach Wolfson-Leitfaden; Start- und Schlusstest 5000 m wie im Concept2-5k-Plan; 3+1-Wochen-Blöcke als Praxisregel."
   },
   {
+   "id": "grundlage-puls-8-wochen",
+   "name": {
+    "de": "Grundlage nach Puls in 8 Wochen",
+    "en": "Heart-rate base in 8 weeks"
+   },
+   "summary": {
+    "de": "Drei Einheiten pro Woche, die meisten puls-geführt: Zone 2 halten, das Tempo ergibt sich. Dazu eine kurze zügige oder harte Einheit nach Tempo. Woche 1 und 8 mit demselben Zone-2-Vergleich.",
+    "en": "Three sessions a week, most of them heart-rate led: hold zone 2 and let the pace follow. Plus one short brisk or hard session by pace. Weeks 1 and 8 with the same zone-2 comparison."
+   },
+   "goal": {
+    "de": "Zone 2 sicher treffen und bei gleichem Puls schneller rudern (Vergleich Woche 1 mit Woche 8).",
+    "en": "Hit zone 2 reliably and row faster at the same heart rate (compare week 1 with week 8)."
+   },
+   "level": {
+    "de": "Einsteiger",
+    "en": "Beginner"
+   },
+   "category": "grundlage",
+   "weeks": 8,
+   "sessionsPerWeek": {
+    "min": 3,
+    "max": 4
+   },
+   "minutesPerWeek": {
+    "min": 70,
+    "max": 160
+   },
+   "season": null,
+   "prerequisites": {
+    "de": "30 Minuten locker am Stück und ein Pulsgurt. Gut für Masters, nach einer Pause und an warmen Tagen. Wer pulssenkende Medikamente nimmt (z. B. Betablocker), wählt einen Plan nach Tempo.",
+    "en": "30 easy minutes in one go and a heart-rate strap. Good for masters, after a break and on warm days. If you take heart-rate-lowering medication (e.g. beta blockers), choose a pace-based plan."
+   },
+   "rules": {
+    "deloadEvery": 4,
+    "maxConsecutiveDays": 1,
+    "hardSessionsMinGapHours": 48,
+    "missedSessionPolicy": "shift",
+    "retestWeek": null
+   },
+   "weeks_detail": [
+    {
+     "week": 1,
+     "focus": {
+      "de": "Puls kennenlernen und Startwert",
+      "en": "Get to know your heart rate and set a baseline"
+     },
+     "deload": false,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-z2-20",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "technik-locker-25",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 3,
+       "planId": "puls-einstieg-z2-referenz-30",
+       "optional": false,
+       "intensity": "easy",
+       "note": {
+        "de": "Startwert: Tempo bei Zone 2 notieren; Woche 8 vergleicht damit.",
+        "en": "Baseline: note your pace in zone 2; week 8 compares with it."
+       }
+      },
+      {
+       "slot": 4,
+       "planId": "puls-einstieg-regeneration-20",
+       "optional": true,
+       "intensity": "easy",
+       "note": {
+        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
+        "en": "Optional: only if you feel fresh."
+       }
+      }
+     ]
+    },
+    {
+     "week": 2,
+     "focus": {
+      "de": "Zone 2 in Blöcken, Nachlauf spüren",
+      "en": "Zone 2 in blocks, feel the lag"
+     },
+     "deload": false,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-3x8",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "schwelle-einsteiger-3x5",
+       "optional": false,
+       "intensity": "moderate"
+      },
+      {
+       "slot": 3,
+       "planId": "puls-einstieg-nachlauf",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 4,
+       "planId": "technik-pick-drill",
+       "optional": true,
+       "intensity": "easy",
+       "note": {
+        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
+        "en": "Optional: only if you feel fresh."
+       }
+      }
+     ]
+    },
+    {
+     "week": 3,
+     "focus": {
+      "de": "Längere Blöcke",
+      "en": "Longer blocks"
+     },
+     "deload": false,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-z2-40",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "intervalle-einsteiger-6x1",
+       "optional": false,
+       "intensity": "hard"
+      },
+      {
+       "slot": 3,
+       "planId": "grundlage-3x10-r20",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 4,
+       "planId": "puls-einstieg-schlagzahl-z2",
+       "optional": true,
+       "intensity": "easy",
+       "note": {
+        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
+        "en": "Optional: only if you feel fresh."
+       }
+      }
+     ]
+    },
+    {
+     "week": 4,
+     "focus": {
+      "de": "Leichtere Woche",
+      "en": "Lighter week"
+     },
+     "deload": true,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-regeneration-20",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "technik-locker-25",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 3,
+       "planId": "grundlage-ut2-20",
+       "optional": false,
+       "intensity": "easy"
+      }
+     ]
+    },
+    {
+     "week": 5,
+     "focus": {
+      "de": "Pulsdeckel und 50 Minuten",
+      "en": "Heart-rate cap and 50 minutes"
+     },
+     "deload": false,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-deckel-5x5",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "schwelle-2x10",
+       "optional": false,
+       "intensity": "moderate"
+      },
+      {
+       "slot": 3,
+       "planId": "puls-einstieg-z2-50",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 4,
+       "planId": "technik-ratio-1-3",
+       "optional": true,
+       "intensity": "easy",
+       "note": {
+        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
+        "en": "Optional: only if you feel fresh."
+       }
+      }
+     ]
+    },
+    {
+     "week": 6,
+     "focus": {
+      "de": "Erste Minuten in Zone 3",
+      "en": "First minutes in zone 3"
+     },
+     "deload": false,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-treppe-2-3-2",
+       "optional": false,
+       "intensity": "moderate"
+      },
+      {
+       "slot": 2,
+       "planId": "intervalle-einsteiger-5x500",
+       "optional": false,
+       "intensity": "hard"
+      },
+      {
+       "slot": 3,
+       "planId": "puls-einstieg-z2-50",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 4,
+       "planId": "puls-einstieg-regeneration-20",
+       "optional": true,
+       "intensity": "easy",
+       "note": {
+        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
+        "en": "Optional: only if you feel fresh."
+       }
+      }
+     ]
+    },
+    {
+     "week": 7,
+     "focus": {
+      "de": "Längste Woche",
+      "en": "Longest week"
+     },
+     "deload": false,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "puls-einstieg-z2-50",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "schwelle-einsteiger-3x1500",
+       "optional": false,
+       "intensity": "moderate"
+      },
+      {
+       "slot": 3,
+       "planId": "grundlage-6000m-ut2",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 4,
+       "planId": "puls-einstieg-technik-30",
+       "optional": true,
+       "intensity": "easy",
+       "note": {
+        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
+        "en": "Optional: only if you feel fresh."
+       }
+      }
+     ]
+    },
+    {
+     "week": 8,
+     "focus": {
+      "de": "Leichter und Vergleich mit Woche 1",
+      "en": "Lighter, and compare with week 1"
+     },
+     "deload": true,
+     "sessions": [
+      {
+       "slot": 1,
+       "planId": "technik-locker-25",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 2,
+       "planId": "puls-einstieg-regeneration-20",
+       "optional": false,
+       "intensity": "easy"
+      },
+      {
+       "slot": 3,
+       "planId": "puls-einstieg-z2-referenz-30",
+       "optional": false,
+       "intensity": "easy",
+       "note": {
+        "de": "Vergleich mit Woche 1: gleicher Puls, schnelleres Tempo?",
+        "en": "Compare with week 1: same heart rate, faster pace?"
+       },
+       "event": true
+      }
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "title": "Heart Rate Training with Your Concept2 Erg (zones 1-5 = 50-60/60-70/70-80/80-90/90-100 % HRmax; zone 2 'over 30 minutes'; fatigued days: HR higher at a given pace)",
+     "publisher": "Concept2",
+     "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+     "published": "2025-04-17",
+     "zotero": null
+    },
+    {
+     "title": "Erging (Wolfson College Boat Club training guide), sections 1.5-1.6; club guide, secondary source",
+     "publisher": "Wolfson College Boat Club, University of Cambridge",
+     "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-11/wcbc_erging_0.pdf",
+     "published": "2019",
+     "zotero": null
+    },
+    {
+     "title": "Seiler & Tønnessen: Intervals, Thresholds, and Long Slow Distance: the Role of Intensity and Duration in Endurance Training, Sportscience 13:32-53",
+     "publisher": "Sportscience (sportsci.org)",
+     "url": "https://sportsci.org/2009/ss.htm",
+     "published": "2009",
+     "zotero": null
+    },
+    {
+     "title": "Seiler & Kjerland: Quantifying training intensity distribution in elite endurance athletes, Scand J Med Sci Sports 16:49-56",
+     "publisher": "Wiley",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/16430681/",
+     "published": "2006",
+     "zotero": null
+    },
+    {
+     "title": "Garber et al.: Quantity and quality of exercise for developing and maintaining cardiorespiratory, musculoskeletal, and neuromotor fitness (ACSM Position Stand), Med Sci Sports Exerc 43(7):1334-1359",
+     "publisher": "American College of Sports Medicine / Wolters Kluwer",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/21694556/",
+     "published": "2011-07",
+     "zotero": null
+    },
+    {
+     "title": "Riebe et al.: Updating ACSM's Recommendations for Exercise Preparticipation Health Screening, Med Sci Sports Exerc 47(11):2473-2479",
+     "publisher": "American College of Sports Medicine / Wolters Kluwer",
+     "url": "https://doi.org/10.1249/MSS.0000000000000664",
+     "published": "2015",
+     "zotero": null
+    },
+    {
+     "title": "Achten & Jeukendrup: Heart rate monitoring: applications and limitations, Sports Med 33(7):517-538",
+     "publisher": "Springer (Adis)",
+     "url": "https://doi.org/10.2165/00007256-200333070-00004",
+     "published": "2003",
+     "zotero": null
+    }
+   ],
+   "evidence": "abgeleitet: Zone 2 = 60-70 % HFmax, über 30 min haltbar, und an müden Tagen höherer Puls bei gleichem Tempo (Concept2 2025); Grundlage nach Pulsband, Leistung anpassen, Blöcke von 20-30 min (Wolfson 2019); rund 80 % locker (Seiler & Tønnessen 2009); Intensitätsverteilung nach Puls oder RPE ähnlich (Seiler & Kjerland 2006); Umfang ≥ 150 min/Woche mässig (ACSM 2011); Zone 1-2 für Inaktive ohne Symptome ohne ärztliche Abklärung, intensive Teile erst nach Gewöhnung (ACSM-Screening 2015), deshalb harte Einheiten nur kurz und nach Tempo; Cardiac Drift und Grenzen der Pulssteuerung (Achten & Jeukendrup 2003). Wochenstruktur selbst gewählt; Vergleich Woche 1/8 mit demselben Programm."
+  },
+  {
    "id": "test-2000m-8-wochen-einsteiger",
    "name": {
     "de": "Erster 2000-m-Test in 8 Wochen",
@@ -2116,7 +2596,7 @@
    },
    "minutesPerWeek": {
     "min": 65,
-    "max": 145
+    "max": 140
    },
    "season": null,
    "prerequisites": {
@@ -2217,9 +2697,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -2321,9 +2805,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-deckel-5x5",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -2485,7 +2973,7 @@
    },
    "minutesPerWeek": {
     "min": 90,
-    "max": 190
+    "max": 195
    },
    "season": null,
    "prerequisites": {
@@ -2554,15 +3042,23 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
-       "planId": "schwelle-4x6",
+       "planId": "watt-over-under-3x2000m",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 4,
@@ -2592,9 +3088,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -2658,9 +3158,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -2696,9 +3200,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -2866,7 +3374,7 @@
    },
    "minutesPerWeek": {
     "min": 90,
-    "max": 205
+    "max": 200
    },
    "season": null,
    "prerequisites": {
@@ -2936,15 +3444,23 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
-       "planId": "schwelle-3x10",
+       "planId": "watt-schwelle-3x12-95-100",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 4,
@@ -3040,9 +3556,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+        "en": "Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan."
+       }
       },
       {
        "slot": 3,
@@ -3114,15 +3634,23 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "schwelle-3x2000",
+       "planId": "watt-over-under-3x2000m",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 2,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -3186,9 +3714,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -3439,9 +3971,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 5,
@@ -3477,9 +4013,13 @@
       },
       {
        "slot": 3,
-       "planId": "schwelle-4x2000",
+       "planId": "watt-schwelle-3x12-95-100",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 4,
@@ -3527,9 +4067,13 @@
       },
       {
        "slot": 4,
-       "planId": "langdistanz-60min",
+       "planId": "watt-60min-sweetspot-einschuebe",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 5,
@@ -3593,15 +4137,23 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-entkopplung-2x30",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+        "en": "Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan."
+       }
       },
       {
        "slot": 3,
-       "planId": "schwelle-5x1500",
+       "planId": "watt-schwelle-treppe-90-105",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 4,
@@ -3697,9 +4249,13 @@
       },
       {
        "slot": 4,
-       "planId": "langdistanz-60min",
+       "planId": "puls-progressiv-70",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 5,
@@ -3763,9 +4319,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-entkopplung-2x30",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt: Vergleich mit Woche 5. Weniger Tempoverlust in der zweiten Hälfte = bessere Grundlage.",
+        "en": "Heart rate leads: compare with week 5. Less pace loss in the second half = better aerobic base."
+       }
       },
       {
        "slot": 3,
@@ -3807,9 +4367,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -3980,7 +4544,7 @@
    },
    "minutesPerWeek": {
     "min": 100,
-    "max": 210
+    "max": 215
    },
    "season": null,
    "prerequisites": {
@@ -4060,15 +4624,23 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
-       "planId": "schwelle-3x2000",
+       "planId": "watt-over-under-3x2000m",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       }
      ]
     },
@@ -4082,9 +4654,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -4166,9 +4742,13 @@
       },
       {
        "slot": 4,
-       "planId": "schwelle-2x15",
+       "planId": "watt-schwelle-3x12-95-100",
        "optional": false,
-       "intensity": "hard"
+       "intensity": "hard",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       }
      ]
     },
@@ -4182,9 +4762,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -4216,9 +4800,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -4351,9 +4939,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -4385,9 +4977,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -4403,9 +4999,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -4419,19 +5019,23 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
        }
       },
       {
        "slot": 2,
-       "planId": "grundlage-ut1-3x15",
+       "planId": "puls-ut1-2x20",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -4513,9 +5117,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -4529,12 +5137,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan."
        }
       },
       {
@@ -4589,9 +5197,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -4639,12 +5251,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "langdistanz-ut2-90",
+       "planId": "puls-z2-90-3x24",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
        }
       },
       {
@@ -4655,9 +5267,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -4677,12 +5293,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
        }
       },
       {
@@ -4737,9 +5353,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -4849,7 +5469,7 @@
    },
    "minutesPerWeek": {
     "min": 150,
-    "max": 355
+    "max": 360
    },
    "season": null,
    "prerequisites": {
@@ -4884,15 +5504,23 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-ut1-3x15",
+       "planId": "puls-ut1-2x20",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -4912,12 +5540,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
        }
       },
       {
@@ -4934,9 +5562,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -4950,12 +5582,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-entkopplung-2x30",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan."
        }
       },
       {
@@ -5022,12 +5654,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "langdistanz-60min",
+       "planId": "watt-60min-sweetspot-einschuebe",
        "optional": false,
        "intensity": "moderate",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Long row of the week: calm, conversational pace. Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
        }
       },
       {
@@ -5038,15 +5670,23 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -5060,12 +5700,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "langdistanz-ut2-90",
+       "planId": "puls-z2-90-76-am-stueck",
        "optional": false,
        "intensity": "easy",
        "note": {
-        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo.",
-        "en": "Long row of the week: calm, conversational pace."
+        "de": "Lange Fahrt der Woche: ruhig, Gesprächstempo. Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Long row of the week: calm, conversational pace. Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
        }
       },
       {
@@ -5114,15 +5754,23 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-langdistanz-rate-cap-r20",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -5186,15 +5834,23 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -5230,9 +5886,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -5262,9 +5922,13 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-entkopplung-2x30",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt: Vergleich mit Woche 3. Weniger Tempoverlust in der zweiten Hälfte = bessere Grundlage.",
+        "en": "Heart rate leads: compare with week 3. Less pace loss in the second half = better aerobic base."
+       }
       },
       {
        "slot": 4,
@@ -5300,15 +5964,23 @@
       },
       {
        "slot": 3,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       }
      ]
     },
@@ -5524,7 +6196,7 @@
    },
    "minutesPerWeek": {
     "min": 75,
-    "max": 160
+    "max": 165
    },
    "season": null,
    "prerequisites": {
@@ -5549,9 +6221,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -5599,12 +6275,12 @@
       },
       {
        "slot": 4,
-       "planId": "regeneration-20",
+       "planId": "puls-einstieg-regeneration-20",
        "optional": true,
        "intensity": "easy",
        "note": {
-        "de": "Freiwillig: nur wenn du dich frisch fühlst.",
-        "en": "Optional: only if you feel fresh."
+        "de": "Freiwillig: nur wenn du dich frisch fühlst. Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Optional: only if you feel fresh. Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
        }
       }
      ]
@@ -5653,9 +6329,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x10-r20",
+       "planId": "puls-einstieg-deckel-5x5",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -5691,9 +6371,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -5795,15 +6479,23 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-locker-45",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
-       "planId": "schwelle-30-progressiv",
+       "planId": "watt-sweetspot-3x8",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
+       }
       },
       {
        "slot": 4,
@@ -5899,9 +6591,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -6020,7 +6716,7 @@
    },
    "minutesPerWeek": {
     "min": 125,
-    "max": 290
+    "max": 295
    },
    "season": null,
    "prerequisites": {
@@ -6055,15 +6751,23 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 4,
@@ -6111,9 +6815,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Tempo der zwei Hälften vergleichen (Entkopplung); später im Plan wiederholt.",
+        "en": "Heart rate leads (strap needed): compare the pace of the two halves (decoupling); repeated later in the plan."
+       }
       },
       {
        "slot": 5,
@@ -6155,9 +6863,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 5,
@@ -6221,9 +6933,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -6233,9 +6949,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 5,
@@ -6265,9 +6985,13 @@
       },
       {
        "slot": 2,
-       "planId": "langdistanz-60min",
+       "planId": "puls-progressiv-70",
        "optional": false,
-       "intensity": "moderate"
+       "intensity": "moderate",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -6277,9 +7001,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 5,
@@ -6309,9 +7037,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-2x30-r18",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -6387,9 +7119,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt: Vergleich mit Woche 2. Weniger Tempoverlust in der zweiten Hälfte = bessere Grundlage.",
+        "en": "Heart rate leads: compare with week 2. Less pace loss in the second half = better aerobic base."
+       }
       },
       {
        "slot": 3,
@@ -6399,9 +7135,13 @@
       },
       {
        "slot": 4,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 5,
@@ -6795,9 +7535,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-8000m-steady-r22",
+       "planId": "puls-einstieg-z2-40",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -6913,12 +7657,12 @@
       },
       {
        "slot": 2,
-       "planId": "schwelle-3x2000",
+       "planId": "watt-over-under-3x2000m",
        "optional": false,
        "intensity": "hard",
        "note": {
-        "de": "Ziel: Schnitt vom letzten Mal halten oder 1–2 s/500 m schneller.",
-        "en": "Target: match last time's average or 1–2 s/500 m faster."
+        "de": "Ziel: Schnitt vom letzten Mal halten oder 1–2 s/500 m schneller. Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target: match last time's average or 1–2 s/500 m faster. Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
        }
       },
       {
@@ -6949,9 +7693,13 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 2,
@@ -7061,12 +7809,12 @@
      "sessions": [
       {
        "slot": 1,
-       "planId": "schwelle-4x2000",
+       "planId": "watt-schwelle-3x12-95-100",
        "optional": false,
        "intensity": "hard",
        "note": {
-        "de": "Ziel: Schnitt vom letzten Mal halten oder 1–2 s/500 m schneller.",
-        "en": "Target: match last time's average or 1–2 s/500 m faster."
+        "de": "Ziel: Schnitt vom letzten Mal halten oder 1–2 s/500 m schneller. Ziel in % deiner Schwelle (Profil → Schwelle & Zonen); ohne Test rechnet die App sie aus der 2k-Bestzeit.",
+        "en": "Target: match last time's average or 1–2 s/500 m faster. Target in % of your threshold (Profile → Threshold & zones); without a test the app derives it from your 2k best."
        }
       },
       {
@@ -7113,9 +7861,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-10000m-ut2",
+       "planId": "puls-einstieg-z2-50",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -7183,9 +7935,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-z2-75-4x15",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -7267,9 +8023,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-3x20-r20",
+       "planId": "puls-entkopplung-2x25",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,
@@ -7337,9 +8097,13 @@
       },
       {
        "slot": 2,
-       "planId": "grundlage-12000m-ut2",
+       "planId": "puls-z2-60-2x22",
        "optional": false,
-       "intensity": "easy"
+       "intensity": "easy",
+       "note": {
+        "de": "Puls führt (Pulsgurt nötig): Zone halten, Tempo frei. Ohne Pulsgurt oder mit pulssenkenden Medikamenten im Gesprächstempo rudern.",
+        "en": "Heart rate leads (strap needed): hold the zone, pace free. Without a strap or on heart-rate-lowering medication, row at conversational pace."
+       }
       },
       {
        "slot": 3,

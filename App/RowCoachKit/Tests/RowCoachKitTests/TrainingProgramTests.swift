@@ -78,12 +78,12 @@ final class TrainingProgramCatalogTests: XCTestCase {
             .deletingLastPathComponent().appendingPathComponent("RowCoach/Resources")
     }
 
-    /// training_plans.json: alle 17 Pläne lesbar, jede planId existiert in plans.json
-    func testBundledCatalogLoadsAll17PlansAndEveryPlanIdExists() throws {
+    /// training_plans.json: alle 18 Pläne lesbar, jede planId existiert in plans.json
+    func testBundledCatalogLoadsAll18PlansAndEveryPlanIdExists() throws {
         let url = resources.appendingPathComponent("training_plans.json")
         guard FileManager.default.fileExists(atPath: url.path) else { throw XCTSkip("training_plans.json fehlt") }
         let catalog = try TrainingProgramCatalog.load(url: url)
-        XCTAssertEqual(catalog.programs.count, 17)
+        XCTAssertEqual(catalog.programs.count, 18)
         let workouts = try WorkoutPlanCatalog.load(url: resources.appendingPathComponent("plans.json"))
         let missing = catalog.missingPlanIds(in: workouts)
         XCTAssertTrue(missing.isEmpty, "fehlende Programme: \(missing)")
@@ -111,7 +111,7 @@ final class TrainingProgramCatalogTests: XCTestCase {
         XCTAssertEqual(catalog.program(id: "fitness-3x-12-wochen")?.rules.repeatFrom, 5)
     }
 
-    /// Alle 17 Pläne laufen mit den vorgeschlagenen Wunschtagen und jeder Einheit am geplanten Tag bis zum Ende;
+    /// Alle 18 Pläne laufen mit den vorgeschlagenen Wunschtagen und jeder Einheit am geplanten Tag bis zum Ende;
     /// harte Einheiten liegen nie näher als der Mindestabstand, nie zwei Einheiten an einem Tag.
     func testAllBundledPlansRunWithPerfectCompliance() throws {
         let url = resources.appendingPathComponent("training_plans.json")

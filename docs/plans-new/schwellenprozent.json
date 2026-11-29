@@ -1,0 +1,3393 @@
+[
+  {
+    "id": "watt-stufen-60-75",
+    "name": {
+      "de": "Leistungsstufen 60-65-70-75 % der Schwelle",
+      "en": "Power steps 60-65-70-75 % of threshold"
+    },
+    "summary": {
+      "de": "Vier Stufen zu 8 Minuten ohne Pause, jede 5 % der Schwelle höher: von ganz locker bis an den oberen Rand der Grundlage.",
+      "en": "Four 8-minute steps without rest, each 5 % of threshold higher: from very easy to the top of the endurance zone."
+    },
+    "purpose": {
+      "de": "Grundlage UT2, ruhig steigernd; lernt Leistungsstufen am Monitor zu treffen (Puls ca. 65-75 % HFmax, Pulszone 2)",
+      "en": "Endurance UT2, gently building; learn to hit power steps on the monitor (heart rate about 65-75 % of max, zone 2)"
+    },
+    "level": {
+      "de": "Einsteiger",
+      "en": "Beginner"
+    },
+    "category": {
+      "de": "Grundlage",
+      "en": "Steady state"
+    },
+    "tags": [
+      "easy",
+      "aerobic",
+      "progressive",
+      "ladder",
+      "beginner-friendly",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Rowing training bands calculator: bands in % of 2k watts after Indoor Sports Services 'Interactive 2000m Programme' (UT2 45-60, UT1 60-70, AT 70-80, TR 80-105, AN 105-115 %); reconstruction, secondary source",
+        "publisher": "guyru.github.io",
+        "url": "https://guyru.github.io/calculators/rowing-training-bands-calculator.html",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Erging (Wolfson College Boat Club training guide): UT2/UT1/AT/TR/AN by heart rate reserve, endurance at 18-20 spm, sessions 60-90 min in blocks of 20-30 min",
+        "publisher": "Wolfson College Boat Club, University of Cambridge",
+        "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-11/wcbc_erging_0.pdf",
+        "published": "2019",
+        "zotero": null
+      },
+      {
+        "title": "Intervals, Thresholds, and Long Slow Distance: the Role of Intensity and Duration in Endurance Training (Seiler & Tønnessen), Sportscience 13:32-53 (elite rowers: most volume below 2 mmol/l)",
+        "publisher": "Sportscience",
+        "url": "https://sportsci.org/2009/ss.htm",
+        "published": "2009",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Zonengrenzen 55/75 % der Schwelle nach SPEC 4.1 (Ruderbänder in % 2k-Watt umgerechnet, deckt sich mit Coggan-Zone 2 als Analogie); Stufenform eigene Zusammenstellung; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 300,
+        "spmMin": 18,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "label": {
+          "de": "Einrudern 5 min ganz locker (45–55 % der Schwelle)",
+          "en": "Warm-up 5 min very easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 18,
+        "spmMax": 20,
+        "hrZone": 2,
+        "paceOffsetMinS": 30,
+        "paceOffsetMaxS": 34,
+        "powerPctMin": 58,
+        "powerPctMax": 62,
+        "label": {
+          "de": "8 min bei 58–62 % der Schwelle, Schlagzahl 18-20 (Stufe 1/4)",
+          "en": "8 min at 58–62 % of threshold, rate 18-20 (step 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 18,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 27,
+        "paceOffsetMaxS": 30,
+        "powerPctMin": 63,
+        "powerPctMax": 67,
+        "label": {
+          "de": "8 min bei 63–67 % der Schwelle, Schlagzahl 18-22 (Stufe 2/4)",
+          "en": "8 min at 63–67 % of threshold, rate 18-22 (step 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "8 min bei 68–72 % der Schwelle, Schlagzahl 20-22 (Stufe 3/4)",
+          "en": "8 min at 68–72 % of threshold, rate 20-22 (step 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 3,
+        "paceOffsetMinS": 20,
+        "paceOffsetMaxS": 22,
+        "powerPctMin": 73,
+        "powerPctMax": 77,
+        "label": {
+          "de": "8 min bei 73–77 % der Schwelle, Schlagzahl 20-24 (Stufe 4/4)",
+          "en": "8 min at 73–77 % of threshold, rate 20-24 (step 4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-10000m-stufen-65-85",
+    "name": {
+      "de": "10 000 m in Stufen von 65 bis 85 % der Schwelle",
+      "en": "10,000 m in steps from 65 to 85 % of threshold"
+    },
+    "summary": {
+      "de": "10 000 m am Stück, alle 2000 m 5 % der Schwelle mehr Leistung: von Grundlage bis an die Schwelle heran.",
+      "en": "10,000 m continuous, 5 % of threshold more power every 2000 m: from endurance pace up towards threshold."
+    },
+    "purpose": {
+      "de": "Grundlage UT2 bis UT1, progressiv, negativer Split über die Leistung (Puls ca. 65-85 % HFmax, Pulszone 2-3)",
+      "en": "Endurance UT2 to UT1, progressive, negative split by power (heart rate about 65-85 % of max, zones 2-3)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Grundlage",
+      "en": "Steady state"
+    },
+    "tags": [
+      "moderate",
+      "aerobic",
+      "progressive",
+      "negative-split",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Rowing training bands calculator: bands in % of 2k watts after Indoor Sports Services 'Interactive 2000m Programme' (UT2 45-60, UT1 60-70, AT 70-80, TR 80-105, AN 105-115 %); reconstruction, secondary source",
+        "publisher": "guyru.github.io",
+        "url": "https://guyru.github.io/calculators/rowing-training-bands-calculator.html",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Using the indoor rower for testing: why do we test different distances? (60 min ~76 %, 6000 m ~85 % of 2000 m watts)",
+        "publisher": "World Rowing",
+        "url": "https://worldrowing.com/2019/11/26/using-the-indoor-rower-for-testing-why-test-different-distances/",
+        "published": "2019-11-26",
+        "zotero": null
+      },
+      {
+        "title": "Erging (Wolfson College Boat Club training guide): UT2/UT1/AT/TR/AN by heart rate reserve, endurance at 18-20 spm, sessions 60-90 min in blocks of 20-30 min",
+        "publisher": "Wolfson College Boat Club, University of Cambridge",
+        "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-11/wcbc_erging_0.pdf",
+        "published": "2019",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Zonen nach SPEC 4.1 (Ruderbänder ISS in % der Schwelle umgerechnet; Coggan als Analogie); 2000-m-Stufen eigene Zusammenstellung; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 24,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 70,
+        "label": {
+          "de": "Einrudern 10 min: locker, bis 70 % der Schwelle steigern",
+          "en": "Warm-up 10 min: easy, build to 70 % of threshold"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 2000,
+        "spmMin": 18,
+        "spmMax": 20,
+        "hrZone": 2,
+        "paceOffsetMinS": 27,
+        "paceOffsetMaxS": 30,
+        "powerPctMin": 63,
+        "powerPctMax": 67,
+        "label": {
+          "de": "2000 m bei 63–67 % der Schwelle, Schlagzahl 18-20 (Stufe 1/5)",
+          "en": "2000 m at 63–67 % of threshold, rate 18-20 (step 1/5)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 2000,
+        "spmMin": 18,
+        "spmMax": 20,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "2000 m bei 68–72 % der Schwelle, Schlagzahl 18-20 (Stufe 2/5)",
+          "en": "2000 m at 68–72 % of threshold, rate 18-20 (step 2/5)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 2000,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 3,
+        "paceOffsetMinS": 20,
+        "paceOffsetMaxS": 22,
+        "powerPctMin": 73,
+        "powerPctMax": 77,
+        "label": {
+          "de": "2000 m bei 73–77 % der Schwelle, Schlagzahl 20-22 (Stufe 3/5)",
+          "en": "2000 m at 73–77 % of threshold, rate 20-22 (step 3/5)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 2000,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 3,
+        "paceOffsetMinS": 17,
+        "paceOffsetMaxS": 19,
+        "powerPctMin": 78,
+        "powerPctMax": 82,
+        "label": {
+          "de": "2000 m bei 78–82 % der Schwelle, Schlagzahl 20-22 (Stufe 4/5)",
+          "en": "2000 m at 78–82 % of threshold, rate 20-22 (step 4/5)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 2000,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 3,
+        "paceOffsetMinS": 14,
+        "paceOffsetMaxS": 16,
+        "powerPctMin": 83,
+        "powerPctMax": 87,
+        "label": {
+          "de": "2000 m bei 83–87 % der Schwelle, Schlagzahl 22-24 (Stufe 5/5)",
+          "en": "2000 m at 83–87 % of threshold, rate 22-24 (step 5/5)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-60min-sweetspot-einschuebe",
+    "name": {
+      "de": "60 min bei 70-75 % mit 4 x 6 min bei 88-92 % der Schwelle",
+      "en": "60 min at 70-75 % with 4 x 6 min at 88-92 % of threshold"
+    },
+    "summary": {
+      "de": "Eine Stunde am Stück in der Grundlage, darin viermal 6 Minuten im Sweet Spot knapp unter der Schwelle. Zurück auf Grundlage, ohne anzuhalten.",
+      "en": "One continuous hour at endurance power with four 6-minute sweet-spot pieces just below threshold, dropping back to endurance without stopping."
+    },
+    "purpose": {
+      "de": "Langdistanz UT2/UT1 mit Schwellenreizen; Ausdauer und Leistung unter Ermüdung (Puls ca. 70-88 % HFmax, Pulszone 2-4)",
+      "en": "Long distance UT2/UT1 with threshold stimuli; endurance and power under fatigue (heart rate about 70-88 % of max, zones 2-4)"
+    },
+    "level": {
+      "de": "Leistung",
+      "en": "Performance"
+    },
+    "category": {
+      "de": "Langdistanz",
+      "en": "Long distance"
+    },
+    "tags": [
+      "moderate",
+      "aerobic",
+      "threshold",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Erging (Wolfson College Boat Club training guide): UT2/UT1/AT/TR/AN by heart rate reserve, endurance at 18-20 spm, sessions 60-90 min in blocks of 20-30 min",
+        "publisher": "Wolfson College Boat Club, University of Cambridge",
+        "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-11/wcbc_erging_0.pdf",
+        "published": "2019",
+        "zotero": null
+      },
+      {
+        "title": "Intervals, Thresholds, and Long Slow Distance: the Role of Intensity and Duration in Endurance Training (Seiler & Tønnessen), Sportscience 13:32-53 (elite rowers: most volume below 2 mmol/l)",
+        "publisher": "Sportscience",
+        "url": "https://sportsci.org/2009/ss.htm",
+        "published": "2009",
+        "zotero": null
+      },
+      {
+        "title": "Sweetspot training: the most bang for your training buck? (88-93 % FTP after Coggan; 3 x 10 and 2 x 20 min at 90 % FTP; cycling, secondary source)",
+        "publisher": "BikeRadar",
+        "url": "https://www.bikeradar.com/advice/fitness-and-training/sweet-spot-training-for-cyclists",
+        "published": "2023-04-01",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: lange Grundlage in Blöcken (Wolfson, 60-90 min) mit Sweet-Spot-Einschüben (Radsport, Coggan-Konzept 88-93 % FTP, als Analogie); Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 24,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 70,
+        "label": {
+          "de": "Einrudern 10 min: locker, bis 70 % der Schwelle steigern",
+          "en": "Warm-up 10 min: easy, build to 70 % of threshold"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 720,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 24,
+        "powerPctMin": 70,
+        "powerPctMax": 75,
+        "label": {
+          "de": "12 min bei 70–75 % der Schwelle, ruhig",
+          "en": "12 min at 70–75 % of threshold, steady"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "6 min Sweet Spot bei 88–92 % der Schwelle (1/4)",
+          "en": "6 min sweet spot at 88–92 % of threshold (1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 24,
+        "powerPctMin": 70,
+        "powerPctMax": 75,
+        "label": {
+          "de": "6 min zurück auf 70–75 % der Schwelle, ohne anzuhalten (1/4)",
+          "en": "6 min back to 70–75 % of threshold, without stopping (1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "6 min Sweet Spot bei 88–92 % der Schwelle (2/4)",
+          "en": "6 min sweet spot at 88–92 % of threshold (2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 24,
+        "powerPctMin": 70,
+        "powerPctMax": 75,
+        "label": {
+          "de": "6 min zurück auf 70–75 % der Schwelle, ohne anzuhalten (2/4)",
+          "en": "6 min back to 70–75 % of threshold, without stopping (2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "6 min Sweet Spot bei 88–92 % der Schwelle (3/4)",
+          "en": "6 min sweet spot at 88–92 % of threshold (3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 24,
+        "powerPctMin": 70,
+        "powerPctMax": 75,
+        "label": {
+          "de": "6 min zurück auf 70–75 % der Schwelle, ohne anzuhalten (3/4)",
+          "en": "6 min back to 70–75 % of threshold, without stopping (3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "6 min Sweet Spot bei 88–92 % der Schwelle (4/4)",
+          "en": "6 min sweet spot at 88–92 % of threshold (4/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 360,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 24,
+        "powerPctMin": 70,
+        "powerPctMax": 75,
+        "label": {
+          "de": "6 min zurück auf 70–75 % der Schwelle, ohne anzuhalten (4/4)",
+          "en": "6 min back to 70–75 % of threshold, without stopping (4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-tempowechsel-gleiche-leistung",
+    "name": {
+      "de": "Schlagzahl 18-22-26 bei gleichen 68-72 % der Schwelle",
+      "en": "Rate 18-22-26 at the same 68-72 % of threshold"
+    },
+    "summary": {
+      "de": "Zweimal je 3 Minuten bei Schlagzahl 18, 22 und 26, die Leistung bleibt immer gleich. Man lernt, den Druck pro Schlag der Schlagzahl anzupassen.",
+      "en": "Twice 3 minutes each at rate 18, 22 and 26 while power stays the same. You learn to match pressure per stroke to the rate."
+    },
+    "purpose": {
+      "de": "Technik und Rhythmus in der Grundlage UT2: Druck pro Schlag steuern, Leistung halten (Puls ca. 65-75 % HFmax, Pulszone 2)",
+      "en": "Technique and rhythm at endurance UT2: control pressure per stroke, hold power (heart rate about 65-75 % of max, zone 2)"
+    },
+    "level": {
+      "de": "Einsteiger",
+      "en": "Beginner"
+    },
+    "category": {
+      "de": "Technik & Rhythmus",
+      "en": "Technique & rhythm"
+    },
+    "tags": [
+      "easy",
+      "technique",
+      "aerobic",
+      "rate-ladder",
+      "beginner-friendly",
+      "time-efficient",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Rowing Stroke Rate Explained (18-22 spm: technique, rhythm, feels like strength work; long hard workouts at this rate not recommended)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/news/rowing-stroke-rate-explained",
+        "published": "2017-12-01",
+        "zotero": null
+      },
+      {
+        "title": "Training with Watts on Your Concept2 Erg (watts rise linearly; 2:30 -> 2:00 and 2:00 -> 1:45 each cost about 100 W; watt-based workouts)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/training-with-watts-on-your-concept2-erg",
+        "published": "2025-08-21",
+        "zotero": null
+      },
+      {
+        "title": "Determinants of exercise intensity using a rowing ergometer (Nakamura, Tamaki, Tomita, Muraoka), Jpn J Phys Fitness Sports Med 38:55-63, doi:10.7600/jspfsm1949.38.55 (oxygen uptake rises with stroke rate; abstract)",
+        "publisher": "Japanese Society of Physical Fitness and Sports Medicine",
+        "url": "https://doi.org/10.7600/jspfsm1949.38.55",
+        "published": "1989",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Schlagzahlbereiche nach Concept2; feste Leistung bei wechselnder Schlagzahl als eigene Übungsform (Watt-Anzeige als Ziel nach Concept2 'Training with Watts'); keine Studie zu genau dieser Form; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 240,
+        "spmMin": 18,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 32,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 60,
+        "label": {
+          "de": "Einrudern 4 min locker, bis 60 % der Schwelle",
+          "en": "Warm-up 4 min easy, up to 60 % of threshold"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 18,
+        "spmMax": 18,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "3 min Schlagzahl 18 bei 68–72 % der Schwelle: lange, kräftige Schläge, viel Zeit beim Vorrollen (Runde 1/2)",
+          "en": "3 min rate 18 at 68–72 % of threshold: long, strong strokes, plenty of time on the recovery (round 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 22,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "3 min Schlagzahl 22 bei 68–72 % der Schwelle: mittlerer Druck (Runde 1/2)",
+          "en": "3 min rate 22 at 68–72 % of threshold: medium pressure (round 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 26,
+        "spmMax": 26,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "3 min Schlagzahl 26 bei 68–72 % der Schwelle: leichtere Schläge, Watt nicht steigen lassen (Runde 1/2)",
+          "en": "3 min rate 26 at 68–72 % of threshold: lighter strokes, don't let the watts rise (round 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 18,
+        "spmMax": 18,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "3 min Schlagzahl 18 bei 68–72 % der Schwelle: lange, kräftige Schläge, viel Zeit beim Vorrollen (Runde 2/2)",
+          "en": "3 min rate 18 at 68–72 % of threshold: long, strong strokes, plenty of time on the recovery (round 2/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 22,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "3 min Schlagzahl 22 bei 68–72 % der Schwelle: mittlerer Druck (Runde 2/2)",
+          "en": "3 min rate 22 at 68–72 % of threshold: medium pressure (round 2/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 26,
+        "spmMax": 26,
+        "hrZone": 2,
+        "paceOffsetMinS": 23,
+        "paceOffsetMaxS": 26,
+        "powerPctMin": 68,
+        "powerPctMax": 72,
+        "label": {
+          "de": "3 min Schlagzahl 26 bei 68–72 % der Schwelle: leichtere Schläge, Watt nicht steigen lassen (Runde 2/2)",
+          "en": "3 min rate 26 at 68–72 % of threshold: lighter strokes, don't let the watts rise (round 2/2)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 3 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 3 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-kraft-r18-5x5-85-90",
+    "name": {
+      "de": "Kraftausdauer 5 x 5 min, Schlagzahl 18, bei 85-90 % der Schwelle",
+      "en": "Strength endurance 5 x 5 min, rate 18, at 85-90 % of threshold"
+    },
+    "summary": {
+      "de": "Fünfmal 5 Minuten bei Schlagzahl 18 mit 85-90 % der Schwellenleistung: wenige, sehr kräftige Schläge. 2 Minuten locker dazwischen. Bei Rückenbeschwerden lieber Schlagzahl 20-22.",
+      "en": "Five times 5 minutes at rate 18 holding 85-90 % of threshold power: few, very strong strokes. 2 minutes easy in between. With back problems, prefer rate 20-22."
+    },
+    "purpose": {
+      "de": "Kraftausdauer knapp unter der Schwelle, hohe Kraft pro Schlag (Puls ca. 80-88 % HFmax, Pulszone 3-4)",
+      "en": "Strength endurance just below threshold, high force per stroke (heart rate about 80-88 % of max, zones 3-4)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Schwelle",
+      "en": "Threshold"
+    },
+    "tags": [
+      "moderate",
+      "power",
+      "threshold",
+      "rate-cap",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Rowing Stroke Rate Explained (18-22 spm: technique, rhythm, feels like strength work; long hard workouts at this rate not recommended)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/news/rowing-stroke-rate-explained",
+        "published": "2017-12-01",
+        "zotero": null
+      },
+      {
+        "title": "Erging (Wolfson College Boat Club training guide): UT2/UT1/AT/TR/AN by heart rate reserve, endurance at 18-20 spm, sessions 60-90 min in blocks of 20-30 min",
+        "publisher": "Wolfson College Boat Club, University of Cambridge",
+        "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-11/wcbc_erging_0.pdf",
+        "published": "2019",
+        "zotero": null
+      },
+      {
+        "title": "Training with Watts on Your Concept2 Erg (watts rise linearly; 2:30 -> 2:00 and 2:00 -> 1:45 each cost about 100 W; watt-based workouts)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/training-with-watts-on-your-concept2-erg",
+        "published": "2025-08-21",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Krafttraining bei tiefer Schlagzahl (Concept2: 18-22 spm 'fühlt sich wie Krafttraining an'; Wolfson: Power-Einheiten bei r20); Concept2 rät von langen harten Einheiten bei 18-22 ab, deshalb Blöcke à 5 min; Prozentziel eigene Festlegung; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 24,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 70,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 70 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 70 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 300,
+        "spmMin": 17,
+        "spmMax": 19,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "5 min Schlagzahl 18 bei 85–90 % der Schwelle: lange, kräftige Schläge (1/5)",
+          "en": "5 min rate 18 at 85–90 % of threshold: long, powerful strokes (1/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 300,
+        "spmMin": 17,
+        "spmMax": 19,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "5 min Schlagzahl 18 bei 85–90 % der Schwelle: lange, kräftige Schläge (2/5)",
+          "en": "5 min rate 18 at 85–90 % of threshold: long, powerful strokes (2/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 300,
+        "spmMin": 17,
+        "spmMax": 19,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "5 min Schlagzahl 18 bei 85–90 % der Schwelle: lange, kräftige Schläge (3/5)",
+          "en": "5 min rate 18 at 85–90 % of threshold: long, powerful strokes (3/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 300,
+        "spmMin": 17,
+        "spmMax": 19,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "5 min Schlagzahl 18 bei 85–90 % der Schwelle: lange, kräftige Schläge (4/5)",
+          "en": "5 min rate 18 at 85–90 % of threshold: long, powerful strokes (4/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 300,
+        "spmMin": 17,
+        "spmMax": 19,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "5 min Schlagzahl 18 bei 85–90 % der Schwelle: lange, kräftige Schläge (5/5)",
+          "en": "5 min rate 18 at 85–90 % of threshold: long, powerful strokes (5/5)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-sweetspot-3x8",
+    "name": {
+      "de": "Sweet Spot 3 x 8 min bei 88-92 % der Schwelle",
+      "en": "Sweet spot 3 x 8 min at 88-92 % of threshold"
+    },
+    "summary": {
+      "de": "Dreimal 8 Minuten knapp unter der Schwelle (88-92 %), 3 Minuten locker dazwischen. Der Einstieg in die Schwellenarbeit nach einigen Wochen Grundlage.",
+      "en": "Three times 8 minutes just below threshold (88-92 %), 3 minutes easy in between. The entry into threshold work after a few weeks of base training."
+    },
+    "purpose": {
+      "de": "Sweet Spot zwischen UT1 und AT: viel Schwellenreiz bei wenig Ermüdung (Puls ca. 80-88 % HFmax, Pulszone 4)",
+      "en": "Sweet spot between UT1 and AT: a lot of threshold stimulus with little fatigue (heart rate about 80-88 % of max, zone 4)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Schwelle",
+      "en": "Threshold"
+    },
+    "tags": [
+      "moderate",
+      "threshold",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Sweetspot training: the most bang for your training buck? (88-93 % FTP after Coggan; 3 x 10 and 2 x 20 min at 90 % FTP; cycling, secondary source)",
+        "publisher": "BikeRadar",
+        "url": "https://www.bikeradar.com/advice/fitness-and-training/sweet-spot-training-for-cyclists",
+        "published": "2023-04-01",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Heart Rate Training with Your Concept2 Erg (5 heart rate zones in % HRmax; hard zones only with medical clearance)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+        "published": "2025-04-17",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Sweet-Spot-Konzept aus dem Radsport (88-93 % FTP nach Coggan, Einsteigerform mit kurzen Blöcken; Analogie), aufs Rudern übertragen; keine Ruderquelle für Sweet Spot; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3); sportmedizinische Prüfung 29.11.2026: 88-92 % liegen in Zone 4 (SPEC 4.1: 88-102 %), deshalb Fortgeschritten statt Einsteiger",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 24,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 70,
+        "label": {
+          "de": "Einrudern 10 min: locker, bis 70 % der Schwelle steigern",
+          "en": "Warm-up 10 min: easy, build to 70 % of threshold"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "8 min Sweet Spot bei 88–92 % der Schwelle, gleichmässig (1/3)",
+          "en": "8 min sweet spot at 88–92 % of threshold, steady (1/3)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "8 min Sweet Spot bei 88–92 % der Schwelle, gleichmässig (2/3)",
+          "en": "8 min sweet spot at 88–92 % of threshold, steady (2/3)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 480,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "8 min Sweet Spot bei 88–92 % der Schwelle, gleichmässig (3/3)",
+          "en": "8 min sweet spot at 88–92 % of threshold, steady (3/3)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-sweetspot-3x15",
+    "name": {
+      "de": "Sweet Spot 3 x 15 min bei 88-94 % der Schwelle",
+      "en": "Sweet spot 3 x 15 min at 88-94 % of threshold"
+    },
+    "summary": {
+      "de": "Dreimal 15 Minuten im Sweet Spot knapp unter der Schwelle, 4 Minuten locker dazwischen: 45 Minuten Schwellenarbeit in einer Einheit.",
+      "en": "Three times 15 minutes of sweet spot just below threshold, 4 minutes easy in between: 45 minutes of threshold work in one session."
+    },
+    "purpose": {
+      "de": "Sweet Spot / unteres AT: Schwellenleistung anheben mit langer Belastungsdauer (Puls ca. 80-88 % HFmax, Pulszone 4)",
+      "en": "Sweet spot / lower AT: raise threshold power with long time at intensity (heart rate about 80-88 % of max, zone 4)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Schwelle",
+      "en": "Threshold"
+    },
+    "tags": [
+      "moderate",
+      "threshold",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Sweetspot training: the most bang for your training buck? (88-93 % FTP after Coggan; 3 x 10 and 2 x 20 min at 90 % FTP; cycling, secondary source)",
+        "publisher": "BikeRadar",
+        "url": "https://www.bikeradar.com/advice/fitness-and-training/sweet-spot-training-for-cyclists",
+        "published": "2023-04-01",
+        "zotero": null
+      },
+      {
+        "title": "Adaptations to aerobic interval training: interactive effects of exercise intensity and total work duration (Seiler, Jøranson, Olesen, Hetlelid), Scand J Med Sci Sports 23:74-83, doi:10.1111/j.1600-0838.2011.01351.x (4 x 8 min > 4 x 4 and 4 x 16 min)",
+        "publisher": "Wiley",
+        "url": "https://doi.org/10.1111/j.1600-0838.2011.01351.x",
+        "published": "2013-02",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Sweet Spot aus dem Radsport (88-93 % FTP, 2 x 20 / 3 x 10 min; Analogie); längere Gesamtdauer bei etwas tieferer Intensität nach Seiler et al. 2013 (Radfahrer); Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 22,
+        "hrZone": 2,
+        "paceOffsetMinS": 24,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 70,
+        "label": {
+          "de": "Einrudern 10 min: locker, bis 70 % der Schwelle steigern",
+          "en": "Warm-up 10 min: easy, build to 70 % of threshold"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 900,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 11,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 94,
+        "label": {
+          "de": "15 min Sweet Spot bei 88–94 % der Schwelle, gleichmässig (1/3)",
+          "en": "15 min sweet spot at 88–94 % of threshold, steady (1/3)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 900,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 11,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 94,
+        "label": {
+          "de": "15 min Sweet Spot bei 88–94 % der Schwelle, gleichmässig (2/3)",
+          "en": "15 min sweet spot at 88–94 % of threshold, steady (2/3)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 900,
+        "spmMin": 20,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 11,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 94,
+        "label": {
+          "de": "15 min Sweet Spot bei 88–94 % der Schwelle, gleichmässig (3/3)",
+          "en": "15 min sweet spot at 88–94 % of threshold, steady (3/3)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-schwelle-3x12-95-100",
+    "name": {
+      "de": "Schwelle 3 x 12 min bei 95-100 % der Schwelle",
+      "en": "Threshold 3 x 12 min at 95-100 % of threshold"
+    },
+    "summary": {
+      "de": "Dreimal 12 Minuten genau an der Schwelle (95-100 %), 4 Minuten locker dazwischen.",
+      "en": "Three times 12 minutes right at threshold (95-100 %), 4 minutes easy in between."
+    },
+    "purpose": {
+      "de": "Schwelle / AT: Leistung an der Schwelle verbessern (Puls ca. 85-90 % HFmax, Pulszone 4)",
+      "en": "Threshold / AT: improve power at threshold (heart rate about 85-90 % of max, zone 4)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Schwelle",
+      "en": "Threshold"
+    },
+    "tags": [
+      "hard",
+      "threshold",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Training for a 2K Rowing Ergometer Test - 12 Week Plan (intervals 4x4/5x4 min, 6x3 min, 3-4x6 min; rate 24-34; rest very easy rowing)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/training/plans/2k-erg-test-12-week",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Adaptations to aerobic interval training: interactive effects of exercise intensity and total work duration (Seiler, Jøranson, Olesen, Hetlelid), Scand J Med Sci Sports 23:74-83, doi:10.1111/j.1600-0838.2011.01351.x (4 x 8 min > 4 x 4 and 4 x 16 min)",
+        "publisher": "Wiley",
+        "url": "https://doi.org/10.1111/j.1600-0838.2011.01351.x",
+        "published": "2013-02",
+        "zotero": null
+      },
+      {
+        "title": "Heart Rate Training with Your Concept2 Erg (5 heart rate zones in % HRmax; hard zones only with medical clearance)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+        "published": "2025-04-17",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Schwellenintervalle 10-15 min mit kurzer Pause (Concept2 3-4 x 6 min; Coggan-Zone 4 90-104 % als Analogie); Prozentbereich am oberen Rand von Zone 4 nach SPEC; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 720,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 8,
+        "paceOffsetMaxS": 10,
+        "powerPctMin": 95,
+        "powerPctMax": 100,
+        "label": {
+          "de": "12 min bei 95–100 % der Schwelle, gleichmässig (1/3)",
+          "en": "12 min at 95–100 % of threshold, steady (1/3)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 720,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 8,
+        "paceOffsetMaxS": 10,
+        "powerPctMin": 95,
+        "powerPctMax": 100,
+        "label": {
+          "de": "12 min bei 95–100 % der Schwelle, gleichmässig (2/3)",
+          "en": "12 min at 95–100 % of threshold, steady (2/3)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 720,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 8,
+        "paceOffsetMaxS": 10,
+        "powerPctMin": 95,
+        "powerPctMax": 100,
+        "label": {
+          "de": "12 min bei 95–100 % der Schwelle, gleichmässig (3/3)",
+          "en": "12 min at 95–100 % of threshold, steady (3/3)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-schwelle-treppe-90-105",
+    "name": {
+      "de": "Schwellentreppe 2 x 16 min: 90-95-100-105 % der Schwelle",
+      "en": "Threshold staircase 2 x 16 min: 90-95-100-105 % of threshold"
+    },
+    "summary": {
+      "de": "Zwei Blöcke zu 16 Minuten ohne Pause im Block: alle 4 Minuten 5 % der Schwelle mehr, von 90 bis 105 %. 5 Minuten locker zwischen den Blöcken.",
+      "en": "Two 16-minute blocks without rest inside: 5 % of threshold more every 4 minutes, from 90 to 105 %. 5 minutes easy between blocks."
+    },
+    "purpose": {
+      "de": "Schwelle / AT bis knapp TR: Schwelle von unten nach oben durchlaufen, lernt Leistung präzise zu steigern (Puls ca. 83-92 % HFmax, Pulszone 4-5)",
+      "en": "Threshold / AT to just into TR: work through the threshold range from below to above, learn to raise power precisely (heart rate about 83-92 % of max, zones 4-5)"
+    },
+    "level": {
+      "de": "Leistung",
+      "en": "Performance"
+    },
+    "category": {
+      "de": "Schwelle",
+      "en": "Threshold"
+    },
+    "tags": [
+      "hard",
+      "threshold",
+      "progressive",
+      "ladder",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Training with Watts on Your Concept2 Erg (watts rise linearly; 2:30 -> 2:00 and 2:00 -> 1:45 each cost about 100 W; watt-based workouts)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/training-with-watts-on-your-concept2-erg",
+        "published": "2025-08-21",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Rowing training bands calculator: bands in % of 2k watts after Indoor Sports Services 'Interactive 2000m Programme' (UT2 45-60, UT1 60-70, AT 70-80, TR 80-105, AN 105-115 %); reconstruction, secondary source",
+        "publisher": "guyru.github.io",
+        "url": "https://guyru.github.io/calculators/rowing-training-bands-calculator.html",
+        "published": null,
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Leistungsstufen mit festen Wattschritten nach Concept2 ('Power Building', +10 W je Minute) auf 5-%-Stufen der Schwelle und 4-min-Stufen übertragen; Zonen nach SPEC 4.1; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "4 min bei 88–92 % der Schwelle (Stufe 90 %, Block 1/2, 1/4)",
+          "en": "4 min at 88–92 % of threshold (step 90 %, block 1/2, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "4 min bei 93–97 % der Schwelle (Stufe 95 %, Block 1/2, 2/4)",
+          "en": "4 min at 93–97 % of threshold (step 95 %, block 1/2, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 7,
+        "paceOffsetMaxS": 9,
+        "powerPctMin": 98,
+        "powerPctMax": 102,
+        "label": {
+          "de": "4 min bei 98–102 % der Schwelle (Stufe 100 %, Block 1/2, 3/4)",
+          "en": "4 min at 98–102 % of threshold (step 100 %, block 1/2, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 26,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "4 min bei 103–107 % der Schwelle (Stufe 105 %, Block 1/2, 4/4)",
+          "en": "4 min at 103–107 % of threshold (step 105 %, block 1/2, 4/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 5 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 5 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 12,
+        "paceOffsetMaxS": 14,
+        "powerPctMin": 88,
+        "powerPctMax": 92,
+        "label": {
+          "de": "4 min bei 88–92 % der Schwelle (Stufe 90 %, Block 2/2, 1/4)",
+          "en": "4 min at 88–92 % of threshold (step 90 %, block 2/2, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "4 min bei 93–97 % der Schwelle (Stufe 95 %, Block 2/2, 2/4)",
+          "en": "4 min at 93–97 % of threshold (step 95 %, block 2/2, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 7,
+        "paceOffsetMaxS": 9,
+        "powerPctMin": 98,
+        "powerPctMax": 102,
+        "label": {
+          "de": "4 min bei 98–102 % der Schwelle (Stufe 100 %, Block 2/2, 3/4)",
+          "en": "4 min at 98–102 % of threshold (step 100 %, block 2/2, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 26,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "4 min bei 103–107 % der Schwelle (Stufe 105 %, Block 2/2, 4/4)",
+          "en": "4 min at 103–107 % of threshold (step 105 %, block 2/2, 4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-over-under-3x2000m",
+    "name": {
+      "de": "Over-Under 3 x 2000 m: je 500 m bei 95 und 105 % der Schwelle",
+      "en": "Over-under 3 x 2000 m: 500 m each at 95 and 105 % of threshold"
+    },
+    "summary": {
+      "de": "Drei Blöcke zu 2000 m, in denen sich alle 500 m 95 % und 105 % der Schwelle abwechseln. 4 Minuten locker zwischen den Blöcken.",
+      "en": "Three 2000 m blocks alternating 95 % and 105 % of threshold every 500 m. 4 minutes easy between blocks."
+    },
+    "purpose": {
+      "de": "Schwelle / AT: Laktat knapp über der Schwelle aufbauen und unter ihr wieder abbauen (Puls ca. 85-90 % HFmax, Pulszone 4)",
+      "en": "Threshold / AT: build lactate just above threshold and clear it just below (heart rate about 85-90 % of max, zone 4)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Schwelle",
+      "en": "Threshold"
+    },
+    "tags": [
+      "hard",
+      "threshold",
+      "over-under",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Over-Under Intervals & Workouts: The Science Behind Them (95 % / 105 % FTP alternating; cycling, secondary source)",
+        "publisher": "TrainerRoad",
+        "url": "https://www.trainerroad.com/blog/over-under-intervals-the-science-behind-them-and-tips-for-success/",
+        "published": "2021-11-23",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Heart Rate Training with Your Concept2 Erg (5 heart rate zones in % HRmax; hard zones only with medical clearance)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+        "published": "2025-04-17",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Over-Under 95/105 % FTP aus dem Radsport (Analogie) auf Distanzabschnitte à 500 m übertragen; keine Ruderquelle für Over-Unders gefunden; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "500 m unter der Schwelle bei 93–97 % (Block 1/3, 1/2)",
+          "en": "500 m under threshold at 93–97 % (block 1/3, 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "500 m über der Schwelle bei 103–107 % (Block 1/3, 1/2)",
+          "en": "500 m over threshold at 103–107 % (block 1/3, 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "500 m unter der Schwelle bei 93–97 % (Block 1/3, 2/2)",
+          "en": "500 m under threshold at 93–97 % (block 1/3, 2/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "500 m über der Schwelle bei 103–107 % (Block 1/3, 2/2)",
+          "en": "500 m over threshold at 103–107 % (block 1/3, 2/2)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "500 m unter der Schwelle bei 93–97 % (Block 2/3, 1/2)",
+          "en": "500 m under threshold at 93–97 % (block 2/3, 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "500 m über der Schwelle bei 103–107 % (Block 2/3, 1/2)",
+          "en": "500 m over threshold at 103–107 % (block 2/3, 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "500 m unter der Schwelle bei 93–97 % (Block 2/3, 2/2)",
+          "en": "500 m under threshold at 93–97 % (block 2/3, 2/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "500 m über der Schwelle bei 103–107 % (Block 2/3, 2/2)",
+          "en": "500 m over threshold at 103–107 % (block 2/3, 2/2)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "500 m unter der Schwelle bei 93–97 % (Block 3/3, 1/2)",
+          "en": "500 m under threshold at 93–97 % (block 3/3, 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "500 m über der Schwelle bei 103–107 % (Block 3/3, 1/2)",
+          "en": "500 m over threshold at 103–107 % (block 3/3, 1/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 20,
+        "spmMax": 22,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 11,
+        "powerPctMin": 93,
+        "powerPctMax": 97,
+        "label": {
+          "de": "500 m unter der Schwelle bei 93–97 % (Block 3/3, 2/2)",
+          "en": "500 m under threshold at 93–97 % (block 3/3, 2/2)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 500,
+        "spmMin": 24,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "500 m über der Schwelle bei 103–107 % (Block 3/3, 2/2)",
+          "en": "500 m over threshold at 103–107 % (block 3/3, 2/2)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-vo2-treppe-105-120",
+    "name": {
+      "de": "VO2max-Treppe 4 x 4 min: 105-110-115-120 % der Schwelle",
+      "en": "VO2max staircase 4 x 4 min: 105-110-115-120 % of threshold"
+    },
+    "summary": {
+      "de": "Vier Intervalle zu 4 Minuten, jedes 5 % der Schwelle stärker: von 105 bis 120 %. 3 Minuten locker dazwischen.",
+      "en": "Four 4-minute intervals, each 5 % of threshold harder: from 105 to 120 %. 3 minutes easy in between."
+    },
+    "purpose": {
+      "de": "TR / VO2max: maximale Sauerstoffaufnahme, progressiv statt gleichmässig (Puls ca. 88-95 % HFmax, Pulszone 5)",
+      "en": "TR / VO2max: maximal oxygen uptake, progressive instead of even (heart rate about 88-95 % of max, zone 5)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Intervalle",
+      "en": "Intervals"
+    },
+    "tags": [
+      "hard",
+      "vo2max",
+      "progressive",
+      "ladder",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Training for a 2K Rowing Ergometer Test - 12 Week Plan (intervals 4x4/5x4 min, 6x3 min, 3-4x6 min; rate 24-34; rest very easy rowing)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/training/plans/2k-erg-test-12-week",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Determinants of 2,000 m rowing ergometer performance in elite rowers (Ingham et al.), Eur J Appl Physiol 88:243-246, doi:10.1007/s00421-002-0699-9 (power at VO2max strongest determinant)",
+        "publisher": "Springer",
+        "url": "https://doi.org/10.1007/s00421-002-0699-9",
+        "published": "2002-12",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Heart Rate Training with Your Concept2 Erg (5 heart rate zones in % HRmax; hard zones only with medical clearance)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+        "published": "2025-04-17",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: 4-min-Intervalle wie Concept2-2k-Plan (4 x 4 min); VO2max-Bereich 105-120 % entspricht Coggan-Zone 5 (Analogie); Stufung in 5-%-Schritten eigene Zusammenstellung; Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 24,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 5,
+        "paceOffsetMaxS": 7,
+        "powerPctMin": 103,
+        "powerPctMax": 107,
+        "label": {
+          "de": "4 min bei 103–107 % der Schwelle (Stufe 105 %, 1/4)",
+          "en": "4 min at 103–107 % of threshold (step 105 %, 1/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 26,
+        "spmMax": 30,
+        "hrZone": 5,
+        "paceOffsetMinS": 3,
+        "paceOffsetMaxS": 5,
+        "powerPctMin": 108,
+        "powerPctMax": 112,
+        "label": {
+          "de": "4 min bei 108–112 % der Schwelle (Stufe 110 %, 2/4)",
+          "en": "4 min at 108–112 % of threshold (step 110 %, 2/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 26,
+        "spmMax": 30,
+        "hrZone": 5,
+        "paceOffsetMinS": 2,
+        "paceOffsetMaxS": 3,
+        "powerPctMin": 113,
+        "powerPctMax": 117,
+        "label": {
+          "de": "4 min bei 113–117 % der Schwelle (Stufe 115 %, 3/4)",
+          "en": "4 min at 113–117 % of threshold (step 115 %, 3/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 240,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 0,
+        "paceOffsetMaxS": 1,
+        "powerPctMin": 118,
+        "powerPctMax": 122,
+        "label": {
+          "de": "4 min bei 118–122 % der Schwelle (Stufe 120 %, 4/4)",
+          "en": "4 min at 118–122 % of threshold (step 120 %, 4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-vo2-5x1200m-105-110",
+    "name": {
+      "de": "5 x 1200 m bei 105-110 % der Schwelle",
+      "en": "5 x 1200 m at 105-110 % of threshold"
+    },
+    "summary": {
+      "de": "Fünfmal 1200 m (rund 5 Minuten) knapp über der Schwelle, 3 Minuten locker dazwischen. Gleichmässig rudern, letzte Wiederholung gleich stark wie die erste.",
+      "en": "Five times 1200 m (about 5 minutes) just above threshold, 3 minutes easy in between. Row evenly, last repeat as strong as the first."
+    },
+    "purpose": {
+      "de": "TR / VO2max am unteren Rand: viel Zeit nahe der maximalen Sauerstoffaufnahme (Puls ca. 88-93 % HFmax, Pulszone 5)",
+      "en": "TR / lower VO2max range: a lot of time close to maximal oxygen uptake (heart rate about 88-93 % of max, zone 5)"
+    },
+    "level": {
+      "de": "Leistung",
+      "en": "Performance"
+    },
+    "category": {
+      "de": "Intervalle",
+      "en": "Intervals"
+    },
+    "tags": [
+      "hard",
+      "vo2max",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Adaptations to aerobic interval training: interactive effects of exercise intensity and total work duration (Seiler, Jøranson, Olesen, Hetlelid), Scand J Med Sci Sports 23:74-83, doi:10.1111/j.1600-0838.2011.01351.x (4 x 8 min > 4 x 4 and 4 x 16 min)",
+        "publisher": "Wiley",
+        "url": "https://doi.org/10.1111/j.1600-0838.2011.01351.x",
+        "published": "2013-02",
+        "zotero": null
+      },
+      {
+        "title": "Training for a 2K Rowing Ergometer Test - 12 Week Plan (intervals 4x4/5x4 min, 6x3 min, 3-4x6 min; rate 24-34; rest very easy rowing)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/training/plans/2k-erg-test-12-week",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Determinants of 2,000 m rowing ergometer performance in elite rowers (Ingham et al.), Eur J Appl Physiol 88:243-246, doi:10.1007/s00421-002-0699-9 (power at VO2max strongest determinant)",
+        "publisher": "Springer",
+        "url": "https://doi.org/10.1007/s00421-002-0699-9",
+        "published": "2002-12",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: lange VO2max-Intervalle mit etwas tieferer Intensität und grösserer Gesamtdauer (Seiler et al. 2013, Radfahrer; Concept2 4 x 5 min / 3 min); Prozent nach Coggan-Zone 5 (Analogie); Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 1200,
+        "spmMin": 24,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 4,
+        "paceOffsetMaxS": 6,
+        "powerPctMin": 105,
+        "powerPctMax": 110,
+        "label": {
+          "de": "1200 m bei 105–110 % der Schwelle, gleichmässig (1/5)",
+          "en": "1200 m at 105–110 % of threshold, even (1/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 1200,
+        "spmMin": 24,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 4,
+        "paceOffsetMaxS": 6,
+        "powerPctMin": 105,
+        "powerPctMax": 110,
+        "label": {
+          "de": "1200 m bei 105–110 % der Schwelle, gleichmässig (2/5)",
+          "en": "1200 m at 105–110 % of threshold, even (2/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 1200,
+        "spmMin": 24,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 4,
+        "paceOffsetMaxS": 6,
+        "powerPctMin": 105,
+        "powerPctMax": 110,
+        "label": {
+          "de": "1200 m bei 105–110 % der Schwelle, gleichmässig (3/5)",
+          "en": "1200 m at 105–110 % of threshold, even (3/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 1200,
+        "spmMin": 24,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 4,
+        "paceOffsetMaxS": 6,
+        "powerPctMin": 105,
+        "powerPctMax": 110,
+        "label": {
+          "de": "1200 m bei 105–110 % der Schwelle, gleichmässig (4/5)",
+          "en": "1200 m at 105–110 % of threshold, even (4/5)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 180,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 3 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 3 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "distanceM": 1200,
+        "spmMin": 24,
+        "spmMax": 28,
+        "hrZone": 5,
+        "paceOffsetMinS": 4,
+        "paceOffsetMaxS": 6,
+        "powerPctMin": 105,
+        "powerPctMax": 110,
+        "label": {
+          "de": "1200 m bei 105–110 % der Schwelle, gleichmässig (5/5)",
+          "en": "1200 m at 105–110 % of threshold, even (5/5)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-vo2-wechsel-115-85",
+    "name": {
+      "de": "Wechselintervalle 3 x 8 min: 1 min 115-120 %, 1 min 85-90 % der Schwelle",
+      "en": "Variable intervals 3 x 8 min: 1 min 115-120 %, 1 min 85-90 % of threshold"
+    },
+    "summary": {
+      "de": "Drei Blöcke zu 8 Minuten, in denen sich jede Minute 115-120 % und 85-90 % der Schwelle abwechseln. Die ruhigere Minute ist keine Pause. 4 Minuten locker zwischen den Blöcken.",
+      "en": "Three 8-minute blocks alternating 115-120 % and 85-90 % of threshold every minute. The easier minute is not a rest. 4 minutes easy between blocks."
+    },
+    "purpose": {
+      "de": "TR / VO2max mit wechselnder Leistung: Puls bleibt hoch, mehr Zeit nahe VO2max (Puls ca. 88-95 % HFmax, Pulszone 5)",
+      "en": "TR / VO2max with varying power: heart rate stays high, more time close to VO2max (heart rate about 88-95 % of max, zone 5)"
+    },
+    "level": {
+      "de": "Leistung",
+      "en": "Performance"
+    },
+    "category": {
+      "de": "Intervalle",
+      "en": "Intervals"
+    },
+    "tags": [
+      "hard",
+      "vo2max",
+      "threshold",
+      "over-under",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Optimizing Interval Training Through Power-Output Variation Within the Work Intervals (Bossi, Mesquida, Passfield, Rønnestad, Hopker), IJSPP 15:982-989, doi:10.1123/ijspp.2019-0260 (varied power: more time > 90 % VO2max)",
+        "publisher": "Human Kinetics",
+        "url": "https://doi.org/10.1123/ijspp.2019-0260",
+        "published": "2020-04",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Heart Rate Training with Your Concept2 Erg (5 heart rate zones in % HRmax; hard zones only with medical clearance)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+        "published": "2025-04-17",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Intervalle mit wechselnder Leistung innerhalb der Belastung (Bossi et al. 2020, Radfahrer: mehr Zeit > 90 % VO2max) aufs Rudern übertragen; Prozentwerte eigene Festlegung (Coggan-Zonen 5 und 3/4 als Analogie); Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 1/3, 1/4)",
+          "en": "1 min at 115–120 % of threshold (block 1/3, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 1/3, 1/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 1/3, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 1/3, 2/4)",
+          "en": "1 min at 115–120 % of threshold (block 1/3, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 1/3, 2/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 1/3, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 1/3, 3/4)",
+          "en": "1 min at 115–120 % of threshold (block 1/3, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 1/3, 3/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 1/3, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 1/3, 4/4)",
+          "en": "1 min at 115–120 % of threshold (block 1/3, 4/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 1/3, 4/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 1/3, 4/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 2/3, 1/4)",
+          "en": "1 min at 115–120 % of threshold (block 2/3, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 2/3, 1/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 2/3, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 2/3, 2/4)",
+          "en": "1 min at 115–120 % of threshold (block 2/3, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 2/3, 2/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 2/3, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 2/3, 3/4)",
+          "en": "1 min at 115–120 % of threshold (block 2/3, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 2/3, 3/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 2/3, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 2/3, 4/4)",
+          "en": "1 min at 115–120 % of threshold (block 2/3, 4/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 2/3, 4/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 2/3, 4/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 240,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 4 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 4 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 3/3, 1/4)",
+          "en": "1 min at 115–120 % of threshold (block 3/3, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 3/3, 1/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 3/3, 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 3/3, 2/4)",
+          "en": "1 min at 115–120 % of threshold (block 3/3, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 3/3, 2/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 3/3, 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 3/3, 3/4)",
+          "en": "1 min at 115–120 % of threshold (block 3/3, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 3/3, 3/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 3/3, 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 28,
+        "spmMax": 32,
+        "hrZone": 5,
+        "paceOffsetMinS": 1,
+        "paceOffsetMaxS": 2,
+        "powerPctMin": 115,
+        "powerPctMax": 120,
+        "label": {
+          "de": "1 min bei 115–120 % der Schwelle (Block 3/3, 4/4)",
+          "en": "1 min at 115–120 % of threshold (block 3/3, 4/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 60,
+        "spmMin": 22,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 13,
+        "paceOffsetMaxS": 15,
+        "powerPctMin": 85,
+        "powerPctMax": 90,
+        "label": {
+          "de": "1 min bei 85–90 % der Schwelle, nicht locker lassen (Block 3/3, 4/4)",
+          "en": "1 min at 85–90 % of threshold, don't ease off (block 3/3, 4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-einstieg-4x3-100-105",
+    "name": {
+      "de": "Erster Schritt über die Schwelle: 4 x 3 min bei 100-105 %",
+      "en": "First step above threshold: 4 x 3 min at 100-105 %"
+    },
+    "summary": {
+      "de": "Viermal 3 Minuten knapp über der Schwelle, 2 Minuten locker dazwischen. Kurz und klar, der erste Schritt über die Schwelle nach den ersten Sweet-Spot-Einheiten.",
+      "en": "Four times 3 minutes just above threshold, 2 minutes easy in between. Short and clear, the first step above threshold after your first sweet-spot sessions."
+    },
+    "purpose": {
+      "de": "AT bis TR: erste Intervalle über der Schwelle mit sicherem Ziel, weil das Prozent an die eigene Schwelle gebunden ist (Puls ca. 85-92 % HFmax, Pulszone 4-5)",
+      "en": "AT to TR: first intervals above threshold with a safe target, because the percentage is tied to your own threshold (heart rate about 85-92 % of max, zones 4-5)"
+    },
+    "level": {
+      "de": "Fortgeschritten",
+      "en": "Advanced"
+    },
+    "category": {
+      "de": "Intervalle",
+      "en": "Intervals"
+    },
+    "tags": [
+      "hard",
+      "threshold",
+      "vo2max",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Training for a 2K Rowing Ergometer Test - 12 Week Plan (intervals 4x4/5x4 min, 6x3 min, 3-4x6 min; rate 24-34; rest very easy rowing)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/training/plans/2k-erg-test-12-week",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      },
+      {
+        "title": "Heart Rate Training with Your Concept2 Erg (5 heart rate zones in % HRmax; hard zones only with medical clearance)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/heart-rate-training-with-your-concept2-erg",
+        "published": "2025-04-17",
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: kurze Intervalle mit 2 min Pause nach Concept2-2k-Plan (6 x 3 min / 2 min), verkürzt; Prozent an der Grenze Coggan-Zone 4/5 (Analogie); Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3); sportmedizinische Prüfung 29.11.2026: über 100 % der Schwelle nur für Fortgeschrittene, Einrudern 10 statt 5 min, Ausrudern 5 statt 3 min",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 6,
+        "paceOffsetMaxS": 8,
+        "powerPctMin": 100,
+        "powerPctMax": 105,
+        "label": {
+          "de": "3 min bei 100–105 % der Schwelle, gleichmässig (1/4)",
+          "en": "3 min at 100–105 % of threshold, even (1/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 6,
+        "paceOffsetMaxS": 8,
+        "powerPctMin": 100,
+        "powerPctMax": 105,
+        "label": {
+          "de": "3 min bei 100–105 % der Schwelle, gleichmässig (2/4)",
+          "en": "3 min at 100–105 % of threshold, even (2/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 6,
+        "paceOffsetMaxS": 8,
+        "powerPctMin": 100,
+        "powerPctMax": 105,
+        "label": {
+          "de": "3 min bei 100–105 % der Schwelle, gleichmässig (3/4)",
+          "en": "3 min at 100–105 % of threshold, even (3/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 180,
+        "spmMin": 22,
+        "spmMax": 26,
+        "hrZone": 4,
+        "paceOffsetMinS": 6,
+        "paceOffsetMaxS": 8,
+        "powerPctMin": 100,
+        "powerPctMax": 105,
+        "label": {
+          "de": "3 min bei 100–105 % der Schwelle, gleichmässig (4/4)",
+          "en": "3 min at 100–105 % of threshold, even (4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "watt-tempo-erhalt-schwelle-4x6",
+    "name": {
+      "de": "Gleiche Leistung, andere Schlagzahl: 4 x 6 min bei 90-95 % der Schwelle",
+      "en": "Same power, different rate: 4 x 6 min at 90-95 % of threshold"
+    },
+    "summary": {
+      "de": "Vier Blöcke zu 6 Minuten an der Schwelle: je 2 Minuten bei Schlagzahl 20, 24 und 28, die Leistung bleibt gleich. 2 Minuten locker zwischen den Blöcken.",
+      "en": "Four 6-minute blocks at threshold: 2 minutes each at rate 20, 24 and 28 with unchanged power. 2 minutes easy between blocks."
+    },
+    "purpose": {
+      "de": "Schwelle / AT und Rhythmus: Druck pro Schlag bei hoher Leistung steuern, eigene effizienteste Schlagzahl finden (Puls ca. 83-90 % HFmax, Pulszone 4)",
+      "en": "Threshold / AT and rhythm: control pressure per stroke at high power, find your most efficient rate (heart rate about 83-90 % of max, zone 4)"
+    },
+    "level": {
+      "de": "Leistung",
+      "en": "Performance"
+    },
+    "category": {
+      "de": "Technik & Rhythmus",
+      "en": "Technique & rhythm"
+    },
+    "tags": [
+      "hard",
+      "threshold",
+      "technique",
+      "rate-ladder",
+      "power-based"
+    ],
+    "sources": [
+      {
+        "title": "Rowing Stroke Rate Explained (18-22 spm: technique, rhythm, feels like strength work; long hard workouts at this rate not recommended)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/news/rowing-stroke-rate-explained",
+        "published": "2017-12-01",
+        "zotero": null
+      },
+      {
+        "title": "Training with Watts on Your Concept2 Erg (watts rise linearly; 2:30 -> 2:00 and 2:00 -> 1:45 each cost about 100 W; watt-based workouts)",
+        "publisher": "Concept2",
+        "url": "https://www.concept2.com/blog/training-with-watts-on-your-concept2-erg",
+        "published": "2025-08-21",
+        "zotero": null
+      },
+      {
+        "title": "Determinants of exercise intensity using a rowing ergometer (Nakamura, Tamaki, Tomita, Muraoka), Jpn J Phys Fitness Sports Med 38:55-63, doi:10.7600/jspfsm1949.38.55 (oxygen uptake rises with stroke rate; abstract)",
+        "publisher": "Japanese Society of Physical Fitness and Sports Medicine",
+        "url": "https://doi.org/10.7600/jspfsm1949.38.55",
+        "published": "1989",
+        "zotero": null
+      },
+      {
+        "title": "Joe Friel's Quick Guide to Setting Zones (Allen & Coggan power zones in % FTP: <55, 55-74, 75-89, 90-104, 105-120; cycling, used as analogy)",
+        "publisher": "TrainingPeaks",
+        "url": "https://www.trainingpeaks.com/learn/articles/joe-friel-s-quick-guide-to-setting-zones/",
+        "published": null,
+        "zotero": null
+      }
+    ],
+    "evidence": "angepasst: Schlagzahlbereiche nach Concept2; gleiche Leistung bei wechselnder Schlagzahl als eigene Übungsform, Gegenstück zu Frequenzstufen mit steigendem Tempo; Puls und Sauerstoffaufnahme hängen auch von der Schlagzahl ab (Nakamura 1989, nur Abstract); Tempo-Rückfall (paceOffset*) abgeleitet aus powerPct* für Referenzsplit 2:00 (2k 8:00 -> T = 166,1 W, Watt = 2,80/(Tempo/500)^3)",
+    "phases": [
+      {
+        "kind": "warmup",
+        "durationS": 600,
+        "spmMin": 18,
+        "spmMax": 24,
+        "hrZone": 2,
+        "paceOffsetMinS": 21,
+        "paceOffsetMaxS": 42,
+        "powerPctMin": 50,
+        "powerPctMax": 75,
+        "label": {
+          "de": "Einrudern 10 min: locker beginnen, bis 75 % der Schwelle steigern, am Ende 3 kurze Antritte",
+          "en": "Warm-up 10 min: start easy, build to 75 % of threshold, 3 short bursts at the end"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 20,
+        "spmMax": 20,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 20 bei 90–95 % der Schwelle, kräftig (Block 1/4)",
+          "en": "2 min rate 20 at 90–95 % of threshold, strong (block 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 24,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 24 bei 90–95 % der Schwelle, mittel (Block 1/4)",
+          "en": "2 min rate 24 at 90–95 % of threshold, medium (block 1/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 28,
+        "spmMax": 28,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 28 bei 90–95 % der Schwelle, leichter, schneller Rhythmus (Block 1/4)",
+          "en": "2 min rate 28 at 90–95 % of threshold, lighter, quicker rhythm (block 1/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 20,
+        "spmMax": 20,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 20 bei 90–95 % der Schwelle, kräftig (Block 2/4)",
+          "en": "2 min rate 20 at 90–95 % of threshold, strong (block 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 24,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 24 bei 90–95 % der Schwelle, mittel (Block 2/4)",
+          "en": "2 min rate 24 at 90–95 % of threshold, medium (block 2/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 28,
+        "spmMax": 28,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 28 bei 90–95 % der Schwelle, leichter, schneller Rhythmus (Block 2/4)",
+          "en": "2 min rate 28 at 90–95 % of threshold, lighter, quicker rhythm (block 2/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 20,
+        "spmMax": 20,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 20 bei 90–95 % der Schwelle, kräftig (Block 3/4)",
+          "en": "2 min rate 20 at 90–95 % of threshold, strong (block 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 24,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 24 bei 90–95 % der Schwelle, mittel (Block 3/4)",
+          "en": "2 min rate 24 at 90–95 % of threshold, medium (block 3/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 28,
+        "spmMax": 28,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 28 bei 90–95 % der Schwelle, leichter, schneller Rhythmus (Block 3/4)",
+          "en": "2 min rate 28 at 90–95 % of threshold, lighter, quicker rhythm (block 3/4)"
+        }
+      },
+      {
+        "kind": "rest",
+        "durationS": 120,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 36,
+        "paceOffsetMaxS": 47,
+        "powerPctMin": 45,
+        "powerPctMax": 55,
+        "activeRest": true,
+        "label": {
+          "de": "Pause 2 min: locker weiterrudern (45–55 % der Schwelle)",
+          "en": "Rest 2 min: keep rowing easy (45–55 % of threshold)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 20,
+        "spmMax": 20,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 20 bei 90–95 % der Schwelle, kräftig (Block 4/4)",
+          "en": "2 min rate 20 at 90–95 % of threshold, strong (block 4/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 24,
+        "spmMax": 24,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 24 bei 90–95 % der Schwelle, mittel (Block 4/4)",
+          "en": "2 min rate 24 at 90–95 % of threshold, medium (block 4/4)"
+        }
+      },
+      {
+        "kind": "work",
+        "durationS": 120,
+        "spmMin": 28,
+        "spmMax": 28,
+        "hrZone": 4,
+        "paceOffsetMinS": 10,
+        "paceOffsetMaxS": 13,
+        "powerPctMin": 90,
+        "powerPctMax": 95,
+        "label": {
+          "de": "2 min Schlagzahl 28 bei 90–95 % der Schwelle, leichter, schneller Rhythmus (Block 4/4)",
+          "en": "2 min rate 28 at 90–95 % of threshold, lighter, quicker rhythm (block 4/4)"
+        }
+      },
+      {
+        "kind": "cooldown",
+        "durationS": 300,
+        "spmMin": 16,
+        "spmMax": 20,
+        "hrZone": 1,
+        "paceOffsetMinS": 42,
+        "paceOffsetMaxS": 54,
+        "powerPctMin": 40,
+        "powerPctMax": 50,
+        "label": {
+          "de": "Ausrudern 5 min ganz locker (40–50 % der Schwelle)",
+          "en": "Cool-down 5 min very easy (40–50 % of threshold)"
+        }
+      }
+    ]
+  }
+]

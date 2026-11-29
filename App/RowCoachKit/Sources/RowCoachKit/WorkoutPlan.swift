@@ -330,6 +330,16 @@ public struct WorkoutPhase: Codable, Equatable, Hashable, Sendable {
         return (base + min(a, b))...(base + max(a, b))
     }
 
+    /// Ersatz-Tempo für puls-geführte Phasen ohne Pulssignal (kein Gurt): ungefähres Tempo der Zielzone relativ zum
+    /// 2000-m-Tempo, wie in den Tempo-Programmen derselben Zone (UT2 ≈ 2k + 20…26 s/500 m). nil ohne `hrLead`.
+    public func heartRateFallbackPaceRange(best2k: Double) -> ClosedRange<Double>? {
+        guard hrLead == true, let z = hrZone else { return nil }
+        let offsets: [Int: (Double, Double)] = [1: (30, 36), 2: (20, 26), 3: (12, 17), 4: (5, 9), 5: (0, 4)]
+        guard let o = offsets[z] else { return nil }
+        let base = PaceTargets.basePace500(best2k: best2k)
+        return (base + o.0)...(base + o.1)
+    }
+
     /// Tempobereich aus einem Schwellenprofil (über die gespiegelte 2k-Zeit, damit beide Wege dasselbe ergeben)
     public func paceRange(profile: ThresholdProfile) -> ClosedRange<Double>? {
         paceRange(best2k: profile.mirrorBest2k ?? PaceTargets.defaultBest2k)
