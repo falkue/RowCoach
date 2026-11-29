@@ -204,6 +204,18 @@ public struct TrainingProgram: Equatable, Sendable, Identifiable {
         n >= 1 && n <= weekPlans.count ? weekPlans[n - 1] : nil
     }
 
+    /// Beleg für die Anzeige: Das Feld `evidence` gibt es nur auf Deutsch (Forschungsnotiz wie bei den Programmen,
+    /// die gar keinen Beleg zeigen); in anderen Sprachen nil – dort genügen die Quellen (Befund 29.11.2026)
+    public func displayEvidence(languageCode: String) -> String? {
+        let e = evidence.trimmingCharacters(in: .whitespacesAndNewlines)
+        return languageCode == "de" && !e.isEmpty ? e : nil
+    }
+
+    /// Hinweis einer Einheit in der aktuellen Sprache (Woche, Slot); nil, wenn es die Einheit nicht gibt
+    public func note(week: Int, slot: Int) -> String? {
+        self.week(week)?.sessions.first { $0.slot == slot }?.note
+    }
+
     /// Belegart: „direkt“, „angepasst“ oder „abgeleitet“ (Teil vor dem Doppelpunkt)
     public var evidenceKind: String {
         evidence.split(separator: ":", maxSplits: 1).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""

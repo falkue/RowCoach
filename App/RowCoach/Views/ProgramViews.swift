@@ -420,13 +420,30 @@ struct ProgramDetailView: View {
                 Spacer(minLength: DS.Space.s)
                 if !program.level.isEmpty { LevelBadge(level: program.level) }
             }
-            HStack(spacing: DS.Space.s) {
-                Label(ProgramFormat.weeks(program.weeks), systemImage: "calendar")
-                Text("·")
-                Text(ProgramFormat.sessions(program.sessionsPerWeek))
-                if let m = ProgramFormat.minutes(program.minutesPerWeek) {
+            // Kennzahlen: eine Zeile, sonst zwei, sonst untereinander – nie ein Umbruch innerhalb eines Werts
+            // („12 / weeks“ auf dem iPhone 17e, Befund 29.11.2026)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Space.s) {
+                    weeksLabel
                     Text("·")
-                    Text(m)
+                    sessionsText
+                    if let m = minutesText {
+                        Text("·")
+                        Text(m)
+                    }
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: DS.Space.s) {
+                        weeksLabel
+                        Text("·")
+                        sessionsText
+                    }
+                    if let m = minutesText { Text(m) }
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    weeksLabel
+                    sessionsText
+                    if let m = minutesText { Text(m) }
                 }
             }
             .font(.headline.monospacedDigit())
@@ -444,14 +461,24 @@ struct ProgramDetailView: View {
             }
             ProgramWeekBars(program: program, best2k: best2k, height: 56)
                 .padding(.top, DS.Space.xs)
-            HStack(spacing: DS.Space.m) {
-                legend(Theme.levelColor(.easy), String(localized: "Woche"))
-                legend(Theme.levelColor(.easy).opacity(0.55), String(localized: "leichter / Tapering"))
-                legend(Theme.accent, String(localized: "Zieleinheit"))
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Space.m) { legendItems }
+                VStack(alignment: .leading, spacing: 4) { legendItems }
             }
             .font(.caption)
             .foregroundStyle(Theme.text2)
         }
+    }
+
+    private var weeksLabel: some View { Label(ProgramFormat.weeks(program.weeks), systemImage: "calendar") }
+    private var sessionsText: some View { Text(ProgramFormat.sessions(program.sessionsPerWeek)) }
+    private var minutesText: String? { ProgramFormat.minutes(program.minutesPerWeek) }
+
+    @ViewBuilder
+    private var legendItems: some View {
+        legend(Theme.levelColor(.easy), String(localized: "Woche"))
+        legend(Theme.levelColor(.easy).opacity(0.55), String(localized: "leichter / Tapering"))
+        legend(Theme.accent, String(localized: "Zieleinheit"))
     }
 
     private func legend(_ color: Color, _ text: String) -> some View {
@@ -493,10 +520,13 @@ struct ProgramDetailView: View {
             }
             .font(.subheadline)
             .foregroundStyle(Theme.text2)
-            Text("Belege: \(program.evidence)")
-                .font(.footnote)
-                .foregroundStyle(Theme.text3)
-                .padding(.top, 4)
+            // Belege gibt es nur auf Deutsch; auf Englisch genügen die Quellen unten (Befund 29.11.2026)
+            if let evidence = program.displayEvidence(languageCode: AppLocalization.languageCode) {
+                Text("Belege: \(evidence)")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.text3)
+                    .padding(.top, 4)
+            }
         }
     }
 
@@ -673,17 +703,9 @@ struct ProgramStartSheet: View {
                             Text("Woche 1").font(.title3.bold())
                             VStack(spacing: 0) {
                                 ForEach(preview) { s in
-                                    HStack(alignment: .firstTextBaseline, spacing: DS.Space.m) {
-                                        Text(s.date.map(ProgramFormat.day) ?? String(localized: "ohne Tag"))
-                                            .font(.subheadline.monospacedDigit())
-                                            .foregroundStyle(Theme.text2)
-                                            .frame(width: 110, alignment: .leading)
-                                        Circle().fill(Theme.levelColor(s.intensity.level)).frame(width: 8, height: 8)
-                                        Text(ProgramFormat.sessionName(s.planId)).font(.subheadline)
-                                        if s.optional { DSChip(String(localized: "freiwillig")) }
-                                        Spacer(minLength: 0)
-                                    }
-                                    .padding(.vertical, 8)
+                                    ProgramPreviewRow(date: s.date, intensity: s.intensity, planId: s.planId,
+                                                      optional: s.optional)
+                                        .padding(.vertical, 8)
                                 }
                             }
                             .padding(.horizontal, DS.Space.m)
@@ -723,6 +745,39 @@ struct ProgramStartSheet: View {
                 }
             }
             .dsSheetChrome(program.name) { dismiss() }
+        }
+    }
+}
+
+/// Zeile der Wochenvorschau (Startblatt, „Nächste Woche“): Datum, Härte, Name, „freiwillig“ unter dem Namen
+/// (daneben blieb dem Namen auf dem iPhone 17e nur eine Spalte von 90 pt, Befund 29.11.2026). Bei sehr grosser
+/// Schrift steht das Datum über der Einheit.
+struct ProgramPreviewRow: View {
+    let date: Date?
+    let intensity: PlanIntensity
+    let planId: String
+    var optional = false
+    @ScaledMetric(relativeTo: .subheadline) private var dateWidth: CGFloat = 110
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: DS.Space.m))
+        layout {
+            Text(date.map(ProgramFormat.day) ?? String(localized: "ohne Tag"))
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(Theme.text2)
+                .frame(width: stacked ? nil : min(dateWidth, 150), alignment: .leading)
+            HStack(alignment: .firstTextBaseline, spacing: DS.Space.m) {
+                Circle().fill(Theme.levelColor(intensity.level)).frame(width: 8, height: 8)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(ProgramFormat.sessionName(planId)).font(.subheadline)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if optional { DSChip(String(localized: "freiwillig")) }
+                }
+                Spacer(minLength: 0)
+            }
         }
     }
 }
@@ -874,13 +929,10 @@ struct ActiveProgramView: View {
             if let w = runProgram?.week(run.week), !w.focus.isEmpty, !st.isFinished {
                 Text(w.focus).font(.headline).foregroundStyle(Theme.text2)
             }
-            HStack(spacing: DS.Space.s) {
-                if run.deload || (runProgram?.week(run.week)?.deload ?? false) { DSChip(String(localized: "leichtere Woche"), tone: .hint) }
-                if runProgram?.week(run.week)?.taper ?? false { DSChip(String(localized: "Tapering"), tone: .hint) }
-                if run.repeated { DSChip(String(localized: "Wiederholung"), systemImage: "arrow.counterclockwise") }
-                if st.paceAdjustment > 0 {
-                    DSChip(String(localized: "Tempo +\(Int(st.paceAdjustment.rounded())) s/500 m"), systemImage: "gauge.with.dots.needle.33percent")
-                }
+            // bis zu vier Etiketten: nebeneinander, sonst untereinander (nicht abgeschnitten)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: DS.Space.s) { headerChips(st, run: run, runProgram: runProgram) }
+                VStack(alignment: .leading, spacing: 4) { headerChips(st, run: run, runProgram: runProgram) }
             }
             ProgressView(value: prog.doneShare) {
                 Text("\(Int((prog.doneShare * 100).rounded())) % der Einheiten erledigt")
@@ -894,6 +946,16 @@ struct ActiveProgramView: View {
     }
 
     @ViewBuilder
+    private func headerChips(_ st: ActiveTrainingProgram, run: ProgramWeekRun, runProgram: TrainingProgram?) -> some View {
+        if run.deload || (runProgram?.week(run.week)?.deload ?? false) { DSChip(String(localized: "leichtere Woche"), tone: .hint) }
+        if runProgram?.week(run.week)?.taper ?? false { DSChip(String(localized: "Tapering"), tone: .hint) }
+        if run.repeated { DSChip(String(localized: "Wiederholung"), systemImage: "arrow.counterclockwise") }
+        if st.paceAdjustment > 0 {
+            DSChip(String(localized: "Tempo +\(Int(st.paceAdjustment.rounded())) s/500 m"), systemImage: "gauge.with.dots.needle.33percent")
+        }
+    }
+
+    @ViewBuilder
     private func notices(_ st: ActiveTrainingProgram) -> some View {
         // nur wenn die Ergebniskarte die Fahrt nicht schon fragt (eine Rückfrage statt zwei)
         if let ref = store.referenceQuestion {
@@ -901,11 +963,9 @@ struct ActiveProgramView: View {
                 Label(String(localized: "Der Test ergibt 2000 m in \(Format.duration(ref.best2k)), langsamer als deine Referenz \(Format.duration(ref.previous)). Tagesform und Einteilung streuen stark. Neue Referenz übernehmen?"),
                       systemImage: "questionmark.circle")
                     .font(.subheadline)
-                HStack(spacing: DS.Space.m) {
-                    Button("Übernehmen") { store.answerReference(accept: true) }
-                        .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
-                    Button("Alte behalten") { store.answerReference(accept: false) }
-                        .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: DS.Space.m) { referenceButtons(fullWidth: false) }
+                    VStack(spacing: DS.Space.s) { referenceButtons(fullWidth: true) }
                 }
             }
             .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
@@ -915,6 +975,14 @@ struct ActiveProgramView: View {
                      tone: n.kind == .finished || n.kind == .referenceImproved ? .ok : .hint,
                      onClose: { store.dismissNotice(n.id) })
         }
+    }
+
+    @ViewBuilder
+    private func referenceButtons(fullWidth: Bool) -> some View {
+        Button("Übernehmen") { store.answerReference(accept: true) }
+            .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: fullWidth))
+        Button("Alte behalten") { store.answerReference(accept: false) }
+            .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: fullWidth))
     }
 
     private func pausedCard(_ st: ActiveTrainingProgram) -> some View {
@@ -976,14 +1044,7 @@ struct ActiveProgramView: View {
                 Text("Nächste Woche").font(.title3.bold())
                 VStack(alignment: .leading, spacing: 6) {
                     ForEach(next.filter { $0.status == .planned && $0.date != nil }) { s in
-                        HStack(spacing: DS.Space.m) {
-                            Text(s.date.map(ProgramFormat.day) ?? "")
-                                .font(.subheadline.monospacedDigit()).foregroundStyle(Theme.text2)
-                                .frame(width: 110, alignment: .leading)
-                            Circle().fill(Theme.levelColor(s.intensity.level)).frame(width: 8, height: 8)
-                            Text(ProgramFormat.sessionName(s.planId)).font(.subheadline)
-                            Spacer(minLength: 0)
-                        }
+                        ProgramPreviewRow(date: s.date, intensity: s.intensity, planId: s.planId)
                     }
                 }
                 .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
@@ -991,21 +1052,28 @@ struct ActiveProgramView: View {
         }
     }
 
+    /// „Pausieren“ und „Beenden“ nebeneinander, bei grosser Schrift untereinander (sonst bricht „pausieren“ im Wort um)
     private func controls(_ st: ActiveTrainingProgram) -> some View {
-        HStack(spacing: DS.Space.m) {
-            if !st.isFinished {
-                if st.isPaused {
-                    Button { store.resume() } label: { Label("Fortsetzen", systemImage: "play.fill") }
-                        .buttonStyle(SecondaryButtonStyle(compact: true))
-                } else {
-                    Button { store.pause() } label: { Label("Plan pausieren", systemImage: "pause.fill") }
-                        .buttonStyle(SecondaryButtonStyle(compact: true))
-                }
-            }
-            Button { confirmEnd = true } label: { Label("Plan beenden", systemImage: "stop.fill") }
-                .buttonStyle(SecondaryButtonStyle(compact: true, destructive: true))
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: DS.Space.m) { controlButtons(st) }
+            VStack(spacing: DS.Space.s) { controlButtons(st) }
         }
         .padding(.top, DS.Space.m)
+    }
+
+    @ViewBuilder
+    private func controlButtons(_ st: ActiveTrainingProgram) -> some View {
+        if !st.isFinished {
+            if st.isPaused {
+                Button { store.resume() } label: { Label("Fortsetzen", systemImage: "play.fill") }
+                    .buttonStyle(SecondaryButtonStyle(compact: true))
+            } else {
+                Button { store.pause() } label: { Label("Plan pausieren", systemImage: "pause.fill") }
+                    .buttonStyle(SecondaryButtonStyle(compact: true))
+            }
+        }
+        Button { confirmEnd = true } label: { Label("Plan beenden", systemImage: "stop.fill") }
+            .buttonStyle(SecondaryButtonStyle(compact: true, destructive: true))
     }
 
     /// Strecke für den Start: die der letzten Fahrt, sonst die des Vorschlags, sonst die erste
@@ -1032,9 +1100,16 @@ struct ProgramDayRow: View {
     let onStart: (ScheduledProgramSession) -> Void
     let onSwap: (ScheduledProgramSession) -> Void
     let onRestore: (ScheduledProgramSession) -> Void
+    @ScaledMetric(relativeTo: .headline) private var dayWidth: CGFloat = 64
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(alignment: .top, spacing: DS.Space.m) {
+        // Datumsspalte wächst mit der Schrift (höchstens 96 pt); bei Bedienungshilfen-Grössen steht das Datum über
+        // den Einheiten, damit für Name und Knöpfe die ganze Breite bleibt
+        let stacked = typeSize.isAccessibilitySize
+        let layout = stacked ? AnyLayout(VStackLayout(alignment: .leading, spacing: DS.Space.s))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: DS.Space.m))
+        layout {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 5) {
                     if isToday { BahnMarker(height: 7) }
@@ -1046,7 +1121,7 @@ struct ProgramDayRow: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(Theme.text2)
             }
-            .frame(width: 64, alignment: .leading)
+            .frame(width: stacked ? nil : min(dayWidth, 96), alignment: .leading)
             if sessions.isEmpty {
                 Text(isToday ? String(localized: "Ruhetag – Erholung gehört dazu") : String(localized: "Ruhetag"))
                     .font(.subheadline)
@@ -1069,8 +1144,10 @@ struct ProgramDayRow: View {
     private func sessionView(_ s: ScheduledProgramSession) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             NavigationLink(value: RowingRoute.plan(s.planId)) {
+                // Hinweis aus dem Plan in der aktuellen Sprache (gespeichert ist der Text vom Start, Befund 29.11.2026)
                 ProgramSessionRow(planId: s.planId, intensity: s.intensity, optional: s.optional, event: s.event,
-                                  note: s.note, best2k: best2k, replaced: s.isReplaced)
+                                  note: s.displayNote(program: ProgramLibrary.program(id: s.programId)),
+                                  best2k: best2k, replaced: s.isReplaced)
             }
             .buttonStyle(.plain)
             // Drei Stufen, die letzte passt immer (ViewThatFits nimmt sonst die letzte auch bei Überbreite –

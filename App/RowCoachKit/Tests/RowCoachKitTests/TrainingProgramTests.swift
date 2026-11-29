@@ -294,6 +294,32 @@ final class TrainingProgramEngineTests: XCTestCase {
         st.sessions.first { $0.run == run && $0.slot == slot }!
     }
 
+    /// Der Hinweis kommt in der aktuellen Sprache aus dem Plan, nicht in der Sprache beim Start (Befund 29.11.2026)
+    func testDisplayNoteFollowsCurrentLanguageOfCatalog() throws {
+        func plan(_ note: String) -> TrainingProgram {
+            var a = F.s("grundlage-locker-30"); a.note = note
+            return F.program(weeks: [[a, F.s("schwelle-4x6", .moderate)]])
+        }
+        let en = plan("Baseline: row evenly, don't start too fast.")
+        let de = plan("Startwert: gleichmässig rudern, nicht zu schnell anfangen.")
+        let st = try start(en, weekdays: [.monday, .wednesday, .friday])
+        let s1 = sess(st, run: 0, slot: 1)
+        XCTAssertEqual(s1.note, "Baseline: row evenly, don't start too fast.")
+        XCTAssertEqual(s1.displayNote(program: de), "Startwert: gleichmässig rudern, nicht zu schnell anfangen.")
+        XCTAssertEqual(s1.displayNote(program: nil), s1.note)
+        XCTAssertEqual(s1.displayNote(program: F.program("anderer", weeks: [[F.s("grundlage-locker-30")]])), s1.note)
+        XCTAssertEqual(sess(st, run: 0, slot: 2).displayNote(program: de), "")
+    }
+
+    func testEvidenceOnlyShownInGerman() {
+        var p = F.program(weeks: [[F.s("grundlage-locker-30")]])
+        p.evidence = "angepasst: Seiler 2010"
+        XCTAssertEqual(p.displayEvidence(languageCode: "de"), "angepasst: Seiler 2010")
+        XCTAssertNil(p.displayEvidence(languageCode: "en"))
+        p.evidence = " "
+        XCTAssertNil(p.displayEvidence(languageCode: "de"))
+    }
+
     func testStartRejectsTooFewDays() {
         let p = F.program(weeks: [[F.s("grundlage-locker-30"), F.s("schwelle-4x6", .moderate), F.s("grundlage-3x10-r20")]])
         XCTAssertThrowsError(try start(p, weekdays: [.monday, .friday])) { e in

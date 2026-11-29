@@ -84,6 +84,14 @@ public struct ScheduledProgramSession: Codable, Equatable, Sendable, Identifiabl
     public var isMoved: Bool { date != nil && originalDate != nil && date != originalDate }
     public var isReplaced: Bool { planId != originalPlanId }
 
+    /// Hinweis für die Anzeige: aus dem Plan in der aktuellen Sprache, nicht der beim Start gespeicherte Text
+    /// (`note` bleibt sonst in der Sprache, in der der Plan gestartet wurde; Befund 29.11.2026). Ohne Plan oder
+    /// Einheit im Plan der gespeicherte Text.
+    public func displayNote(program: TrainingProgram?) -> String {
+        guard let program, program.id == programId, let n = program.note(week: week, slot: slot) else { return note }
+        return n
+    }
+
     public func display(today: Date) -> Display {
         switch status {
         case .done: return .done
