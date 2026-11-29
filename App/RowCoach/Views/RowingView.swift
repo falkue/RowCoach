@@ -385,7 +385,10 @@ struct RowingView: View {
                                  paceLineGapSeconds: gap?.seconds,
                                  estimatedRemaining: pace > 0 ? max(total - s.distance, 0) / 500 * pace : nil)
         }
-        cue.coachTick(status: controller.plan == nil ? nil : controller.planStatus, free: free, snapshot: snapshot,
+        // nur ein frischer Puls: ohne Gurt (oder Gurt getrennt) spricht der Coach keine Puls-Ansagen
+        var snap = snapshot
+        if !controller.heartRateIsFresh(snap) { snap.heartRate = nil }
+        cue.coachTick(status: controller.plan == nil ? nil : controller.planStatus, free: free, snapshot: snap,
                       isRowing: s.state == .rowing, distance: s.distance)
     }
 

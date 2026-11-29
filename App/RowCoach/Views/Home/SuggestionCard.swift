@@ -294,6 +294,11 @@ struct SuggestionPreviewSheet: View {
                     if let plan {
                         PhaseBar(plan: plan, best2k: best2k, height: 40)
                         targets(plan)
+                        // Sommerhalbjahr: Hitze-Variante ähnlicher Dauer statt des lockeren Vorschlags
+                        HeatVariantOption(plan: plan, best2k: best2k) { v in
+                            dismiss()
+                            onStart(.plan(planId: v.id, courseId: course?.id))
+                        }
                     }
                     HStack(alignment: .top, spacing: 10) {
                         Text(suggestion.reason).font(.system(size: 18))

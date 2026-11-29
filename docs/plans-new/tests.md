@@ -448,3 +448,24 @@ Concept2-5-Zonen-Modell in % HFmax wie im BRIEF: 1 < 65 (Regeneration), 2 65-75 
 - study:1044 – Bosquet et al. 2007: Tapering ca. 2 Wochen, Umfang -41-60 %, Intensität und Häufigkeit gleich
 - practice:981 – Concept2-Testpläne (Einrudern, Schlagzahlbereiche, Rennplan) und RowErg-Ranglistenstücke
 - fact:2436 – Paul's Law (Concept2-Forum, Sekundärquelle)
+
+## Sportmedizinische Prüfung des Bestands (29.11.2026)
+
+Geprüft mit derselben Regel wie die neuen Familien (`puls.md` und `schwellenprozent.md`, je Abschnitt „Sportmedizinische
+Prüfung (29.11.2026)“; Belege ACSM 2011, ACSM-Screening 2015 (Riebe et al.), Seiler et al. 2013, Buchheit & Laursen 2013):
+Einsteiger überwiegend in Zone 1-2; Zone 4 bzw. über 100 % der Schwelle nur nach mindestens 10 min Einrudern und mit
+Pausen von mindestens 50 % der Belastung, sonst entschärfen oder Niveau heben. Bei Fortgeschritten und Leistung gilt
+für Zone 4 ebenfalls ≥ 10 min Einrudern; kurze Pausen zwischen Schwellenblöcken unter der Schwelle (z. B. 4 x 8 min /
+2 min bei Seiler et al. 2013) bleiben, Pausen ≥ 50 % gelten dort für Intervalle über der Schwelle. Die ids bleiben.
+Die Phasenangaben in den Abschnitten oben sind der Stand vor dieser Prüfung; massgeblich ist die JSON-Datei.
+
+| Programm | vorher → nachher | Grund |
+|---|---|---|
+| `renntempo-4x500-2000m`, `renntempo-2x1000` | Einrudern 8 → 10 min | Renntempo (Zone 5) erst nach 10 min Einrudern. |
+| `test-2000m` (Bestand, `plans.json`) | Einrudern 8 → 10 min | wie oben; die Auswertung (`tt-2000m`) hängt nicht am Einrudern. |
+
+**Geprüft und unverändert**: `test-1000m` und `einsteiger-test-10min` (Einsteiger; Zone 4/5 nach 12 bzw. 11 min,
+dazu neu die Gesundheitsfragen für Einsteiger und die Frage nach dem Tagesbefinden vor jedem Test,
+docs/schwelle/SPEC.md 9.1), `schwelle-stufentest-puls` (submaximal), `einrudern-rennen` (kurze Antritte nach 10 min),
+`stufentest-7x4` (festes Protokoll mit 1 min Pause zur Messung). Offen für Falk: `test-1000m` steht als maximaler Test
+in Woche 1 von `test-2000m-8-wochen-einsteiger` und `masters-50plus-12-wochen`.

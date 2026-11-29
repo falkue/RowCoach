@@ -952,3 +952,16 @@ Alle 45 Programme wurden wie von einer Sportärztin bzw. einem Trainingswissensc
 
 **Geprüft und unverändert** (Auswahl): `puls-einstieg-deckel-5x5` und `puls-einstieg-technik-30` haben 5-min-Stufen mit 1 min Pause; der Coach greift erst nach 150 s ein, also nur in der zweiten Hälfte jeder Stufe. Für Zone 2 unkritisch (das Risiko ist höchstens, kurz unter der Zone zu liegen), deshalb nicht verlängert. `puls-z3-50-am-stueck` (50 min Zone 3) und `puls-ut1-3x20` bleiben Leistung. Die 90-min-Einheiten haben Trinkpausen bzw. sind Leistung.
 
+
+## Umsetzung der offenen Punkte (29.11.2026)
+
+- **Ohne Pulsgurt**: Vor dem Start eines Programms mit `hrLead`-Phasen ohne Pulssignal fragt die App kurz: „Dieses
+  Programm wird nach Puls gesteuert. Ohne Pulsgurt führt dich ein ungefähres Tempo.“ – „Trotzdem starten“ oder
+  „Pulsgurt verbinden“. Im HUD gilt das Ersatz-Tempo (`WorkoutPhase.heartRateFallbackPaceRange`), der Coach schweigt
+  zum Puls (docs/schwelle/SPEC.md 9.1).
+- **Hitze**: Die `puls-hitze-*`-Programme bleiben ausserhalb der Pläne. Im Sommerhalbjahr zeigt die Vorschau eines
+  lockeren bzw. puls-geführten Programms (und der Tagesvorschlag) „Heisser Tag? Puls-Variante wählen“ mit der
+  Hitze-Variante ähnlicher Dauer (±15 min): rund 40-65 min → `puls-hitze-z2-50`, rund 65-95 min →
+  `puls-hitze-lang-80` (dort steht der Hinweis auf die Hitzegewöhnung).
+- Gesundheitsfragen vor dem ersten harten Programm (Zone 4) für Einsteiger und ab 50 Jahren: betrifft hier
+  `puls-schwelle-*` und `puls-pyramide-2-3-4-3-2` (alle Fortgeschritten/Leistung).

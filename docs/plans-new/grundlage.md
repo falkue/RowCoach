@@ -687,3 +687,19 @@ Nachgetragen, weil die Plan-Recherche (`docs/trainingsplaene/RECHERCHE.md`, Absc
 - Concept2: Beginner's Training Plan for Concept2 (Couch to Consistency). https://www.concept2.com/training/plans/couch-to-consistency (ohne Datum auf der Seite)
 - Concept2: Training for a 5K Rowing Ergometer Test ('power 20' every 5 min in steady rows). https://www.concept2.com/training/plans/5k-erg-test (ohne Datum auf der Seite)
 - British Rowing: Go Row Indoor – Beginner Training Plan (8 weeks; week 1: 5 x 1 min and 2 x 5 min easy, rate 18-24, damper 4 or lower). https://www.britishrowing.org/wp-content/uploads/2016/10/BR_Go_Row_A4_Beginners_Training_Plan_P3.pdf (2016-10)
+
+## Sportmedizinische Prüfung des Bestands (29.11.2026)
+
+Geprüft mit derselben Regel wie die neuen Familien (`puls.md` und `schwellenprozent.md`, je Abschnitt „Sportmedizinische
+Prüfung (29.11.2026)“; Belege ACSM 2011, ACSM-Screening 2015 (Riebe et al.), Seiler et al. 2013, Buchheit & Laursen 2013):
+Einsteiger überwiegend in Zone 1-2; Zone 4 bzw. über 100 % der Schwelle nur nach mindestens 10 min Einrudern und mit
+Pausen von mindestens 50 % der Belastung, sonst entschärfen oder Niveau heben. Bei Fortgeschritten und Leistung gilt
+für Zone 4 ebenfalls ≥ 10 min Einrudern; kurze Pausen zwischen Schwellenblöcken unter der Schwelle (z. B. 4 x 8 min /
+2 min bei Seiler et al. 2013) bleiben, Pausen ≥ 50 % gelten dort für Intervalle über der Schwelle. Die ids bleiben.
+Die Phasenangaben in den Abschnitten oben sind der Stand vor dieser Prüfung; massgeblich ist die JSON-Datei.
+
+| Programm | vorher → nachher | Grund |
+|---|---|---|
+| `frequenzleiter-18-24` (Bestand, `plans.json`) | Tempo 2k +12..19 s → +18..25 s; Zone 3 → Zone 2 bei Schlagzahl 18-22, Zone 3 nur bei 24 | Einsteiger: 20 min Zone 3 nahe Schwellentempo. Technik-Einheit; das Tempo bleibt gleich, nur die Schlagzahl wechselt. |
+
+**Geprüft und unverändert**: `grundlage-frequenzwechsel-22-26` (14 von 38 min in Zone 3, keine Zone 4).

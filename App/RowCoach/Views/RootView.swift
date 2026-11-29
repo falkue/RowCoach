@@ -110,9 +110,16 @@ struct RootView: View {
     @State private var programs = ProgramStore()
     @State private var launch: RideLaunch?
     @State private var demoStarted = false
-    /// Schwellentest wartet auf die Gesundheitsfragen (docs/schwelle/SPEC.md 9)
+    /// Start wartet auf eine Prüfung (docs/schwelle/SPEC.md 9.1): Gesundheitsfragen, Tagesbefinden, Pulsgurt
     @State private var healthPending: DailySuggestion.Option?
     @State private var showHealth = false
+    /// in diesem Startversuch schon erledigte Prüfungen
+    @State private var startGatesDone: Set<StartGate> = []
+    @State private var showDailyCheck = false
+    @State private var showDailyCheckNo = false
+    @State private var showStrapHint = false
+    @State private var showEasyAdvice = false
+    @AppStorage(StartSafetySettings.doctorHintShownKey) private var doctorHintShown = false
     /// zählt hoch, wenn die App wieder aktiv wird (neuer Tag) oder das Profil bestätigt wurde
     @State private var tick = 0
     /// Fenster „Neue Schwelle erkannt“ (ThresholdCandidatePrompt.swift): gezeigter Vorschlag
@@ -190,12 +197,47 @@ struct RootView: View {
         .sheet(isPresented: $showHealth) {
             HealthScreenSheet(screen: ThresholdStore.shared.profile.healthScreen) { answers in
                 ThresholdStore.shared.setHealthScreen(answers)
-                let option = healthPending
-                healthPending = nil
-                if let option, !(answers?.blocksMaximalTests ?? true) {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { start(option) }
+                // weiter mit den übrigen Prüfungen (ein maximaler Test bleibt bei einem Ja ohne Freigabe gesperrt)
+                if let option = healthPending, answers != nil {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { continueStart(option) }
+                } else {
+                    healthPending = nil
                 }
             }
+        }
+        // Tagesbefinden vor jedem Test (Medizin-Review Runde 2, Punkt 1); kein Blockieren
+        .alert(Text("Fühlst du dich gesund?"), isPresented: $showDailyCheck) {
+            Button("Ja, los") { gatePassed() }
+            Button("Nein") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { showDailyCheckNo = true } }
+            Button("Abbrechen", role: .cancel) { healthPending = nil }
+        } message: {
+            Text(dailyCheckMessage)
+        }
+        .alert(Text("Dann heute locker oder Pause"), isPresented: $showDailyCheckNo) {
+            Button("Lockere Einheit") { startEasyInstead() }
+            Button("Trotzdem starten") { gatePassed() }
+            Button("Abbrechen", role: .cancel) { healthPending = nil }
+        } message: {
+            Text("Den Test holst du nach, wenn du wieder ganz fit bist.")
+        }
+        // Gesundheitsfrage mit Ja (ohne Freigabe) vor einem harten Programm: Empfehlung, kein Blockieren
+        .alert(Text("Heute lieber locker?"), isPresented: $showEasyAdvice) {
+            Button("Lockere Einheit") { startEasyInstead() }
+            Button("Trotzdem starten") { gatePassed() }
+            Button("Abbrechen", role: .cancel) { healthPending = nil }
+        } message: {
+            Text("Du hast eine Gesundheitsfrage mit Ja beantwortet. Sprich vor intensivem Training mit deiner Ärztin oder deinem Arzt.")
+        }
+        // puls-geführtes Programm ohne Pulssignal (docs/plans-new/puls.md); Ersatz-Tempo im HUD
+        .alert(Text("Ohne Pulsgurt"), isPresented: $showStrapHint) {
+            Button("Trotzdem starten") { gatePassed() }
+            Button("Pulsgurt verbinden") {
+                healthPending = nil
+                router.showDevices = true
+            }
+            Button("Abbrechen", role: .cancel) { healthPending = nil }
+        } message: {
+            Text("Dieses Programm wird nach Puls gesteuert. Ohne Pulsgurt führt dich ein ungefähres Tempo.")
         }
         .sheet(item: $thresholdPrompt, onDismiss: thresholdPromptDismissed) { offer in
             ThresholdCandidateSheet(offer: offer,
@@ -357,8 +399,77 @@ struct RootView: View {
     }
 
     /// Fahrt starten: Programm auf einer Strecke oder frei (dann mit der eingestellten Tempo-Linie).
-    /// Unbekannte Strecke → erste verfügbare; unbekanntes Programm → frei.
+    /// Neuer Startversuch: alle Prüfungen von vorn
     private func start(_ option: DailySuggestion.Option) {
+        startGatesDone = []
+        continueStart(option)
+    }
+
+    /// Nächste offene Prüfung vor dem Start eines Programms (nil = starten):
+    /// 1. Gesundheitsfragen vor maximalen Tests und vor harten Programmen für Einsteiger bzw. ab 50 Jahren
+    ///    (gelten 12 Monate, verfallen nach 4 Wochen Pause); ein maximaler Test bleibt bei einem Ja ohne Freigabe
+    ///    gesperrt
+    /// 2. Ja ohne Freigabe vor einem anderen harten Programm: lockere Einheit empfehlen
+    /// 3. vor jedem Test das Tagesbefinden
+    /// 4. puls-geführtes Programm ohne Puls: Hinweis
+    private func nextStartGate(_ plan: WorkoutPlan) -> StartGate? {
+        let now = Date()
+        let profile = ThresholdStore.shared.profile
+        let screen = profile.healthScreen
+        let counted = workouts.filter { !$0.simulated }
+        let maximal = ThresholdRetest.isMaximalTest(plan)
+        if !startGatesDone.contains(.health),
+           StartSafety.needsHealthScreen(plan: plan, screen: screen,
+                                         isBeginner: StartSafety.isBeginner(countedRides: counted.count),
+                                         age: ThresholdSettings.heart(profile).age(now: now),
+                                         rideDates: counted.map(\.startDate), now: now)
+            || (maximal && screen?.blocksMaximalTests == true) {
+            return .health
+        }
+        if maximal, screen == nil || screen?.blocksMaximalTests == true { return .blocked }
+        if !startGatesDone.contains(.easyAdvice), StartSafety.recommendsEasyInstead(plan: plan, screen: screen) {
+            return .easyAdvice
+        }
+        if !startGatesDone.contains(.daily), StartSafety.needsDailyCheck(plan) { return .daily }
+        let heartRate = devices.strapState == .connected || devices.simulatorActive || (devices.snapshot.heartRate ?? 0) > 0
+        if !startGatesDone.contains(.strap), StartSafety.needsStrapHint(plan, heartRateAvailable: heartRate) {
+            return .strap
+        }
+        return nil
+    }
+
+    /// Frage nach dem Tagesbefinden; beim ersten Mal mit dem Hinweis auf ärztliche Rücksprache
+    private var dailyCheckMessage: String {
+        let base = String(localized: "Kein Fieber oder Infekt in den letzten Tagen, keine Beschwerden beim letzten Training?")
+        guard !doctorHintShown else { return base }
+        let hint = String(localized: "Warst du lange inaktiv oder hast du eine Herz- oder Kreislauferkrankung, sprich vorher mit deiner Ärztin oder deinem Arzt.")
+        return base + "\n\n" + hint
+    }
+
+    /// Prüfung bestanden bzw. „Trotzdem starten“: weiter mit der nächsten
+    private func gatePassed() {
+        if startGatesDone.contains(.daily) { doctorHintShown = true }
+        guard let option = healthPending else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { continueStart(option) }
+    }
+
+    /// Lockere Einheit statt des harten Programms bzw. Tests (gleiche Strecke)
+    private func startEasyInstead() {
+        if startGatesDone.contains(.daily) { doctorHintShown = true }
+        guard let option = healthPending else { return }
+        healthPending = nil
+        let courseId: String?
+        switch option {
+        case .plan(_, let c): courseId = c
+        case .free(let c): courseId = c
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            start(.plan(planId: StartSafety.easyAlternativeId, courseId: courseId))
+        }
+    }
+
+    /// Unbekannte Strecke → erste verfügbare; unbekanntes Programm → frei.
+    private func continueStart(_ option: DailySuggestion.Option) {
         let courseId: String?
         let plan: WorkoutPlan?
         var programRef: ProgramSessionRef?
@@ -373,15 +484,22 @@ struct RootView: View {
             plan = nil
         }
         guard let course = courses.first(where: { $0.id == courseId }) ?? courses.first else { return }
-        // maximale Schwellentests erst nach den Gesundheitsfragen bzw. nicht bei einem Ja ohne ärztliche Freigabe
-        if let plan, ThresholdRetest.isMaximalTest(plan) {
-            let screen = ThresholdStore.shared.profile.healthScreen
-            if screen == nil || screen?.blocksMaximalTests == true {
-                healthPending = option
-                showHealth = true
-                return
+        // Prüfungen vor dem Start (docs/schwelle/SPEC.md 9.1); jede Prüfung einmal je Startversuch
+        if let plan, let gate = nextStartGate(plan) {
+            startGatesDone.insert(gate)
+            healthPending = option
+            switch gate {
+            case .health: showHealth = true
+            case .blocked: healthPending = nil
+            case .easyAdvice: showEasyAdvice = true
+            case .daily:
+                showDailyCheck = true
+            case .strap: showStrapHint = true
             }
+            return
         }
+        startGatesDone = []
+        healthPending = nil
         let paceLine = plan == nil ? PaceLineSettings.current : nil
         if let paceLine { PaceLineSettings.remember(paceLine) }
         launch = RideLaunch(course: course, plan: plan, paceLine: paceLine, programRef: programRef,

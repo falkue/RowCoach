@@ -183,3 +183,14 @@ umgesetzt werden.
 **Ohne Einwand:** Altersbereinigung (Fair 2025) als Sportvergleich mit Gewichtsklasse und Geschlecht wie bei Concept2.
 Das Kriterium „Abfall 1. → 4. < 5 %“ als Trainer-Faustwert. Die Belastung je Woche mit der 80/20-Formulierung.
 Leistung je Herzschlag mit dem Hinweis auf Störgrössen.
+
+## Umsetzung (29.11.2026)
+
+- Runde 2, Punkt 1 (Selbstprüfung vor Tests): vor jedem Test die Frage nach dem Tagesbefinden, beim ersten Mal mit
+  dem Hinweis auf ärztliche Rücksprache; bei „Nein“ eine lockere Einheit als Empfehlung, Start trotzdem möglich
+  (docs/schwelle/SPEC.md 9.1).
+- Befund 9 bzw. Nr. 5 (Sensor): `HeartRateSafetyMonitor` erkennt Puls an der Schlagzahl (±3, auch das Doppelte,
+  ≥ 60 s) und zu tiefen Puls bei hoher Leistung; einmal je Fahrt ein Banner, die Fahrt trägt
+  `WorkoutRecord.heartRateUnreliable`. Ältere Fahrten prüft `heartRateIsUnreliable(…)`. Die Kennzahlen-Screens sollen
+  Puls-Kennzahlen solcher Fahrten als unsicher ausweisen bzw. nicht werten.
+- Befund 3 (Rampe): Logik `MetricsTrend.rampHint` mit Test; Text und Anzeige bei den Kennzahlen-Screens.

@@ -540,6 +540,44 @@ Quellenarten bleiben als Text erhalten (gleiches Prinzip wie `EffortBasis`).
   im Stufentest Pulsausfall > 30 s → Test pausiert die Auswertung und meldet „Puls fehlt“.
 - Concept2 empfiehlt harte Zonen nur nach ärztlicher Freigabe (Concept2-Blog 2025); Text dazu in der Testauswahl.
 
+### 9.1 Prüfungen vor dem Start (sportmedizinische Prüfung 29.11.2026)
+
+Alle Starts laufen über `RootView.start` → `nextStartGate` (App) mit der Logik in `StartSafety` (RowCoachKit,
+`Threshold/StartSafety.swift`, Tests `StartSafetyTests`). Jede Prüfung kommt einmal je Startversuch, in dieser Reihenfolge:
+
+1. **Gesundheitsfragen** (dieselben sieben Fragen wie oben) vor dem ersten maximalen Test und neu auch vor dem ersten
+   **harten Programm** (eine Belastungsphase in Pulszone 4 oder höher, über 100 % der Schwelle oder all-out), wenn die
+   Person **Einsteiger** ist (unter 12 gezählten Fahrten, wie `HomeModel.thresholdInputs`) oder **mindestens 50** Jahre
+   alt (Geburtsjahr aus dem Profil, `HeartProfile.age`). Die Antworten gelten **12 Monate**; nach einer **Trainingspause
+   von 4 Wochen und mehr** seit den Antworten (auch der laufenden) fragt die App erneut (`StartSafety.isExpired`).
+   Maximale Tests bleiben bei einem Ja ohne Freigabe gesperrt (wie bisher).
+2. **Ja ohne ärztliche Freigabe vor einem anderen harten Programm**: Hinweis „Heute lieber locker?“ mit „Lockere
+   Einheit“ (`grundlage-locker-30`, gleiche Strecke) oder „Trotzdem starten“. Kein Blockieren.
+3. **Tagesbefinden vor jedem Test** (auch dem Stufentest, auch wenn die Fragen beantwortet sind), nach dem Medizin-Review
+   Runde 2, Punkt 1 (docs/design/metriken-medizin-review.md): „Fühlst du dich gesund? Kein Fieber oder Infekt in den
+   letzten Tagen, keine Beschwerden beim letzten Training?“ Beim ersten Mal zusätzlich: „Warst du lange inaktiv oder
+   hast du eine Herz- oder Kreislauferkrankung, sprich vorher mit deiner Ärztin oder deinem Arzt.“ (Riebe et al. 2015,
+   einmalig, `safety.testDoctorHintShown`). Bei „Nein“: „Dann heute locker oder Pause – den Test holst du nach, wenn du
+   wieder ganz fit bist.“ mit „Lockere Einheit“ oder „Trotzdem starten“.
+4. **Puls-geführtes Programm ohne Puls** (Phasen mit `hrLead`, kein Gurt verbunden, kein Puls vom PM5, kein Simulator):
+   „Dieses Programm wird nach Puls gesteuert. Ohne Pulsgurt führt dich ein ungefähres Tempo.“ mit „Trotzdem starten“
+   und „Pulsgurt verbinden“ (öffnet die Geräte). Im HUD gilt dann das Ersatz-Tempo
+   (`WorkoutPhase.heartRateFallbackPaceRange`); der Coach spricht ohne frischen Puls keine Puls-Ansagen
+   (`CoachState` vergisst den Puls nach 10 s ohne Messwert, die App gibt nur frische Gurtwerte weiter).
+
+**Puls wirkt unplausibel** (Medizin-Review Nr. 5, Erweiterung von `HeartRateSafetyMonitor`): Puls klebt mindestens 60 s
+auf ±3 an der Schlagzahl oder ihrem Doppelten (Schlagzahl ≥ 14), oder liegt bei hoher Leistung (≥ 90 % einer gemessenen
+bzw. eingegebenen Schwelle seit ≥ 2 min) mindestens 60 s unter 55 % des Maximalpulses (gemessen, sonst Tanaka; ohne
+beides unter 90). Dann einmal je Fahrt das Banner „Puls wirkt unplausibel – misst die Uhr die Schlagzahl? Ein Brustgurt
+ist genauer.“ (12 s) und `WorkoutRecord.heartRateUnreliable = true` (optional; `false` = geprüft und unauffällig, nil =
+kein Puls bzw. ältere Fahrt). Für ältere Fahrten prüft `WorkoutRecord.heartRateIsUnreliable(…)` dieselben Regeln über die
+Messpunkte. Kennzahlen nach Puls (Zonen, Leistung je Puls, Drift, Erholungspuls) sollen solche Fahrten nicht werten.
+
+**Hitze-Variante**: In der Vorschau eines lockeren bzw. puls-geführten Programms (Detailansicht und Tagesvorschlag)
+erscheint im Sommerhalbjahr „Heisser Tag? Puls-Variante wählen“ mit der `puls-hitze-*`-Variante ähnlicher Dauer
+(höchstens 15 min Unterschied, `HeatVariant`). Kein Wetter (die App ist offline): Mai–September, auf der Südhalbkugel
+(Region der Spracheinstellung, z. B. AU, NZ, ZA, AR, BR) November–März.
+
 ## 10. Sprachcoach (Ergänzung zu docs/coach/SPEC.md)
 
 Neue Szenarien (ids fest, Texte in `coach_phrases.json`, Stile sachlich/motivierend/Cox):

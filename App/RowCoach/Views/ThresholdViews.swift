@@ -713,7 +713,7 @@ struct HealthScreenSheet: View {
                         }
                     }
                 } footer: {
-                    Text("Bei einem Ja schlägt die App keine maximalen Tests vor. Die Antworten bleiben auf diesem Gerät.")
+                    Text("Bei einem Ja schlägt die App keine maximalen Tests vor und empfiehlt vor harten Einheiten eine lockere. Nach 12 Monaten oder 4 Wochen Trainingspause fragt sie erneut. Die Antworten bleiben auf diesem Gerät.")
                 }
                 if answers.values.contains(true) {
                     Section {
@@ -890,10 +890,14 @@ struct HeartRateSafetyBanner: View {
             } else if controller.heartStrapCheck {
                 line(systemImage: "waveform.path.ecg",
                      text: String(localized: "Pulsgurt prüfen – der Puls wirkt unplausibel."))
+            } else if controller.heartRateImplausibleBanner {
+                line(systemImage: "applewatch",
+                     text: String(localized: "Puls wirkt unplausibel – misst die Uhr die Schlagzahl? Ein Brustgurt ist genauer."))
             }
         }
         .animation(.easeInOut(duration: 0.25), value: controller.heartRateMissing)
         .animation(.easeInOut(duration: 0.25), value: controller.heartStrapCheck)
+        .animation(.easeInOut(duration: 0.25), value: controller.heartRateImplausibleBanner)
         .allowsHitTesting(false)
     }
 
