@@ -60,7 +60,9 @@ final class SceneRendererView: UIView {
         metalLayer.framebufferOnly = false   // RealityRenderer schreibt u. U. per Compute in das Ziel
         metalLayer.isOpaque = true
         guard let renderer else { return }
-        renderer.cameraSettings.colorBackground = .color(UIColor.black.cgColor)
+        // Sicherheitsnetz: ohne Himmelskuppel wenigstens die Horizontfarbe statt Schwarz
+        let background = self.dome == nil ? UIColor(rgb: controller.environment.skyHorizon) : UIColor.black
+        renderer.cameraSettings.colorBackground = .color(background.cgColor)
         renderer.cameraSettings.isToneMappingEnabled = true
         if let skybox { renderer.lighting.resource = skybox }
         controller.root.removeFromParent()
@@ -71,7 +73,7 @@ final class SceneRendererView: UIView {
         controller.updateSubscription = nil
         let gpu = device?.name ?? "?"
         let apple7 = device?.supportsFamily(.apple7) ?? false
-        SkyRig.log.info("Szene: RealityRenderer angelegt (GPU \(gpu, privacy: .public), apple7 \(apple7, privacy: .public), Himmelsbild \(skyImage.map { "\($0.width)×\($0.height)" } ?? "fehlt", privacy: .public), Kuppel \(self.dome != nil, privacy: .public), Umgebungslicht \(skybox != nil, privacy: .public))")
+        SkyRig.log.notice("Szene: RealityRenderer angelegt (GPU \(gpu, privacy: .public), apple7 \(apple7, privacy: .public), Himmelsbild \(skyImage.map { "\($0.width)×\($0.height)" } ?? "fehlt", privacy: .public), Kuppel \(self.dome != nil, privacy: .public), Umgebungslicht \(skybox != nil, privacy: .public))")
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) not used") }

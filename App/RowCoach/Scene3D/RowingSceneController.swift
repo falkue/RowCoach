@@ -48,8 +48,10 @@ final class RowingSceneController {
     /// Licht-Variante ohne Sonnenschatten, die auf die geladene Szene angewendet ist (nil = Bake-Sonne)
     private(set) var loadedLightVariant: LightVariantRequest?
     var updateSubscription: EventSubscription?
-    private var isBuilt = false
-    private var skyResource: EnvironmentResource?
+    /// Aufbau einmalig als eigener Task: Bricht die aufrufende Ansicht ab (langsames A12X: `.task` endet, bevor der
+    /// Himmel fertig ist), läuft der Aufbau trotzdem zu Ende; weitere Aufrufe warten auf dasselbe Ergebnis statt nil
+    /// zu bekommen (Befund 29.11.2026: CancellationError in der Skybox → schwarzer Himmel, schwarzes Wasser).
+    private var buildTask: Task<EnvironmentResource?, Never>?
 
     // Kamera relativ zum Boot (Vorgabe Falk): 4,5 m dahinter, 2,2 m hoch, Blickziel 60 m voraus
     private let cameraBack: Float = 4.5
@@ -133,8 +135,13 @@ final class RowingSceneController {
     /// (nil, wenn sie nicht erzeugt werden konnte; dann bleibt die Standardumgebung von RealityKit).
     /// Mehrfacher Aufruf (neue RealityView mit demselben Controller) baut nichts doppelt.
     func build(environment env: SceneEnvironment, quality: SceneQuality) async -> EnvironmentResource? {
-        if isBuilt { return skyResource }
-        isBuilt = true
+        if let t = buildTask { return await t.value }
+        let t = Task { @MainActor in await self.performBuild(environment: env, quality: quality) }
+        buildTask = t
+        return await t.value
+    }
+
+    private func performBuild(environment env: SceneEnvironment, quality: SceneQuality) async -> EnvironmentResource? {
         // Figur- und Bootsteile (USDZ) einmal laden; bis dahin zeigen die Rigs die prozedurale Grundform
         await AvatarAssets.shared.load()
         self.environment = env
@@ -142,13 +149,14 @@ final class RowingSceneController {
         configureSun(env, quality: quality)
         await buildWater(env)
         await sky.build(env)
-        skyResource = await SkyRig.skybox(for: env)
+        let resource = await SkyRig.skybox(for: env)
         if Self.useRenderer {
             skyImage = await Task.detached(priority: .userInitiated) {
                 ProceduralTextures.skyEquirect(env, clouds: CloudMask.bundled)
             }.value
         }
-        return skyResource
+        Self.log.notice("Szene: Aufbau fertig (Umgebungslicht \(resource != nil, privacy: .public), Himmelsbild \(self.skyImage != nil, privacy: .public))")
+        return resource
     }
 
     /// Qualitätsstufe nachträglich ändern (Schatten an/aus); die passende USDZ lädt `loadLandscape`.
