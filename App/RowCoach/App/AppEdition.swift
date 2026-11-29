@@ -40,11 +40,9 @@ enum AppEdition {
     static let firebaseAccountEnabled = racesEnabled
 
     /// iCloud-Synchronisation (CloudKit, private Datenbank des Nutzers; docs/SYNC.md „iCloud (CloudKit)“), kostenlos,
-    /// Standard aus bis zum Schalter. Dev: an. Basis: vorerst NICHT aktiv, nur vorbereitet – zum Einschalten hier
-    /// `true` setzen, in project.yml die Dateien Sync/CloudKit*.swift, Sync/ICloud*.swift, Sync/AppSyncStore.swift
-    /// im Target RowCoach aufnehmen (heute ist Sync/ dort ausgeschlossen), dem Target die iCloud-Entitlements geben
-    /// und die `#if EDITION_FULL` an den Aufrufstellen (RowCoachApp, SettingsView) lösen.
-    static let iCloudSyncEnabled = isFull
+    /// Standard aus bis zum Schalter. In beiden Fassungen (Store seit Build 5, Falk 29.11.2026); einzige Netzanfrage
+    /// der Store-Fassung, und nur nach dem Einschalten, an die eigene iCloud des Nutzers.
+    static let iCloudSyncEnabled = true
 
     /// Strecken vom Server: Katalog laden, ausgegraute „ladbar“-Kacheln, Download, Strecken-Server in den
     /// Entwicklereinstellungen. Basis: aus – die Streckenauswahl zeigt nur die mitgelieferten Strecken.

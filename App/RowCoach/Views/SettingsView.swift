@@ -49,9 +49,7 @@ struct SettingsView: View {
                 displaySection
                 healthSection
                 dataSection
-                #if EDITION_FULL
                 if AppEdition.iCloudSyncEnabled { ICloudSyncSection() }
-                #endif
                 #if DEBUG
                 developerSection
                 #endif
@@ -265,7 +263,7 @@ struct SettingsView: View {
             Text("Über RowCoach")
         } footer: {
             if !AppEdition.syncEnabled {
-                Text("RowCoach erfasst keine Daten: Trainings, Puls und Einstellungen bleiben auf diesem Gerät und – wenn du es erlaubst – in Apple Health. Die App stellt keine Verbindung zu einem Server her.")
+                Text("RowCoach erfasst keine Daten: Trainings, Puls und Einstellungen bleiben auf deinen Geräten, in Apple Health (wenn du es erlaubst) und in deiner privaten iCloud (wenn du die iCloud-Synchronisation einschaltest). Wir haben keinen Zugriff darauf.")
             }
         }
     }

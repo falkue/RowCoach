@@ -128,11 +128,14 @@ targetTemplates:
           [ -f "${APP}/Assets.car" ] || echo "warning: App-Symbol: ${APP}/Assets.car fehlt"
           ls "${APP}" | grep -i '^AppIcon' || echo "App-Symbol: keine losen AppIcon*.png im Bundle (nur Assets.car)"
           exit 0
+    # iCloud-Synchronisation (CloudKit, private Datenbank) auch in der Store-Fassung seit Build 5 (Falk 29.11.2026)
     entitlements:
       path: RowCoach/RowCoach.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.falkue.RowCoach]
 
 targets:
   # Store-Fassung 1.0 „Basis“ (Scheme RowCoach → Archive → App Store Connect)
@@ -144,9 +147,13 @@ targets:
           # Tonkonserven kommen als Ordnerreferenz (Vorlage), nicht als einzelne Dateien in die Gruppe
           - "Resources/Coach"
           - "Resources/Coach/**"
-          # Online-Funktionen (Firebase): Konto & Synchronisation, Online-Rennen – in der Basis nicht kompiliert
-          - "Sync"
-          - "Sync/**"
+          # Online-Funktionen (Firebase): Konto, Firebase-Synchronisation, Online-Rennen – in der Basis nicht kompiliert.
+          # Die iCloud-Synchronisation (Sync/CloudKit*, ICloud*, AppSyncStore, SyncShared) ist seit Build 5 dabei.
+          - "Sync/AccountSyncView.swift"
+          - "Sync/FirebaseAuthProvider.swift"
+          - "Sync/FirebaseBootstrap.swift"
+          - "Sync/FirestoreSyncBackend.swift"
+          - "Sync/SyncController.swift"
           - "Race"
           - "Race/**"
           - "Views/RacesView.swift"
@@ -157,7 +164,7 @@ targets:
       base:
         ROWCOACH_DISPLAY_NAME: RowCoach
         MARKETING_VERSION: "1.0.0"
-        CURRENT_PROJECT_VERSION: "4"
+        CURRENT_PROJECT_VERSION: "5"
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) EDITION_BASIC"
     scheme:
       testTargets:

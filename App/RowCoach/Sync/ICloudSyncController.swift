@@ -174,7 +174,7 @@ final class ICloudSyncController {
         case .server(let s):
             problem = .other(s)
         default:
-            problem = .other(SyncController.message(error))
+            problem = .other(SyncMessages.message(error))
         }
     }
 

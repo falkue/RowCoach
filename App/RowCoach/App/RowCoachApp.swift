@@ -33,11 +33,11 @@ struct RowCoachApp: App {
         // Testbetrieb: `-seedDemoHistory 1` legt Beispieltrainings an, `-clearDemoHistory 1` entfernt sie (nie nach Health)
         DemoHistory.applyLaunchArguments(store: store, courses: library.courses)
         #if EDITION_FULL
-        // Firebase-Konto (nur noch für Rennen; Firebase-Synchronisation vorerst aus, startet hier nicht) und
-        // iCloud-Synchronisation (docs/SYNC.md): beide tun ohne Freigabe nichts, keine Netzanfrage
+        // Firebase-Konto (nur noch für Rennen; Firebase-Synchronisation vorerst aus, startet hier nicht)
         SyncController.shared.attach(store: store)
-        ICloudSyncController.shared.attach(store: store)
         #endif
+        // iCloud-Synchronisation (docs/SYNC.md, beide Fassungen): ohne Schalter nichts, keine Netzanfrage
+        ICloudSyncController.shared.attach(store: store)
         // Gerätedaten → Session/Health. CoreBluetooth und Simulator liefern auf dem Hauptthread.
         devices.onHeartRate = { m, date in
             MainActor.assumeIsolated { session.handleHeartRate(m, at: date) }
@@ -88,12 +88,12 @@ struct RowCoachApp: App {
                         SyncController.shared.appMovedToBackground()
                         #endif
                     }
-                    #if EDITION_FULL
                     if phase == .active {
+                        #if EDITION_FULL
                         SyncController.shared.appBecameActive()
+                        #endif
                         ICloudSyncController.shared.appBecameActive()
                     }
-                    #endif
                 }
                 #if EDITION_FULL
                 // Rückkehr von „Mit Google anmelden“

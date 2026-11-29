@@ -14,7 +14,7 @@ EN = {
     'Ohne Rudergerät ausprobieren (Demo)': 'Try without a rowing machine (demo)',
     'Datenschutzerklärung': 'Privacy policy',
     'Hilfe und Kontakt': 'Help and contact',
-    'RowCoach erfasst keine Daten: Trainings, Puls und Einstellungen bleiben auf diesem Gerät und – wenn du es erlaubst – in Apple Health. Die App stellt keine Verbindung zu einem Server her.': 'RowCoach collects no data: workouts, heart rate and settings stay on this device and – if you allow it – in Apple Health. The app does not connect to any server.',
+    'RowCoach erfasst keine Daten: Trainings, Puls und Einstellungen bleiben auf deinen Geräten, in Apple Health (wenn du es erlaubst) und in deiner privaten iCloud (wenn du die iCloud-Synchronisation einschaltest). Wir haben keinen Zugriff darauf.': 'RowCoach collects no data: workouts, heart rate and settings stay on your devices, in Apple Health (if you allow it) and in your private iCloud (if you turn on iCloud sync). We have no access to them.',
     '%lld Strecken, %lld noch offen.': '%lld courses, %lld still to row.',
     'E-Mail bestätigt – die Synchronisation ist eingeschaltet.': 'Email confirmed – sync is now on.',
     'Wir haben dir einen Bestätigungslink geschickt. Sobald du ihn geöffnet hast, schaltet sich die Synchronisation von selbst ein.': 'We sent you a confirmation link. As soon as you open it, sync switches on by itself.',
