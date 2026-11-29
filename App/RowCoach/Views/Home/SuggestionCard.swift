@@ -212,7 +212,7 @@ struct SuggestionCard: View {
             }
             Text(title)
                 .font(.custom(DSFont.displayName, fixedSize: phone ? 36 : 54))
-                .lineLimit(1)
+                .lineLimit(2)
                 .minimumScaleFactor(0.6)
             Text(HomeFormat.shortPlanLine(plan: plan, course: course, best2k: best2k))
                 .font(.system(size: phone ? 19 : 24, weight: .medium))

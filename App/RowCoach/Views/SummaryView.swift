@@ -103,7 +103,7 @@ struct SummaryView: View {
     private var keyLine: String {
         let line = String(localized: "\(Format.distance(summary.distance)) in \(Format.duration(summary.activeDuration)) · Ø \(Format.pace(summary.averagePace)) /500 m")
         // Tempo und Einheit nie auseinanderbrechen („avg 2:18.3 /“ | „500 m“)
-        return line.replacingOccurrences(of: " /500 m", with: "\u{00A0}/500\u{00A0}m")
+        return line.replacingOccurrences(of: " /500 m", with: "\u{00A0}/\u{2060}500\u{00A0}m")
             .replacingOccurrences(of: "Ø ", with: "Ø\u{00A0}")
             .replacingOccurrences(of: "avg ", with: "avg\u{00A0}")
     }
@@ -292,14 +292,18 @@ struct SummaryView: View {
                 Text("Intervalle").font(.title2.bold())
                 Text("Ampel gegenüber dem Ziel der Phase: Tempo und Schlagzahl.")
                     .font(.footnote).foregroundStyle(Theme.text2)
-                // Volle Tabelle, wenn sie passt; sonst nur Phase, Tempo, Schlagzahl, Puls, Ampel;
-                // zuletzt die volle Tabelle seitlich verschiebbar
+                // Volle Tabelle, wenn sie passt; sonst schmal (Phase, Tempo, SZ, Puls, Ampel; kurze Köpfe,
+                // Einheiten in einer Zeile darunter); zuletzt die schmale Tabelle seitlich verschiebbar
                 ViewThatFits(in: .horizontal) {
                     intervalGrid(rows, compact: false)
                     intervalGrid(rows, compact: true)
                     intervalGrid(rows, compact: true).dynamicTypeSize(...DynamicTypeSize.large)
-                    ScrollView(.horizontal, showsIndicators: true) { intervalGrid(rows, compact: false) }
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        intervalGrid(rows, compact: true).dynamicTypeSize(...DynamicTypeSize.large)
+                    }
                 }
+                // ausserhalb von ViewThatFits (ein Fliesstext würde die Messung der Stufen verfälschen)
+                compactUnitsNote
                 .padding(.vertical, 4)
             }
             .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
@@ -307,16 +311,16 @@ struct SummaryView: View {
     }
 
     private func intervalGrid(_ rows: [IntervalResult], compact: Bool) -> some View {
-        Grid(alignment: .trailing, horizontalSpacing: compact ? 14 : 18, verticalSpacing: 8) {
+        Grid(alignment: .trailing, horizontalSpacing: compact ? 10 : 18, verticalSpacing: 8) {
             GridRow {
                 Text("Phase").gridColumnAlignment(.leading)
                 if !compact { Text("Zeit"); Text("Strecke") }
-                Text("Tempo /500 m")
+                Text(compact ? String(localized: "Tempo") : String(localized: "Tempo /500 m"))
                 if !compact { Text("Ziel") }
-                Text("SZ /min")
+                Text(compact ? String(localized: "SZ") : String(localized: "SZ /min"))
                 if !compact { Text("W") }
                 Text("Puls")
-                Text("Ampel")
+                if compact { Color.clear.frame(width: 1, height: 1) } else { Text("Ampel") }
             }
             .font(.caption.weight(.semibold))
             .foregroundStyle(Theme.text2)
@@ -329,7 +333,16 @@ struct SummaryView: View {
                                                    ? plan?.phases[r.index] : nil))
                             .frame(width: 5, height: 18)
                         Text(rowTitle(r)).lineLimit(1)
-                        if r.skipped == true {
+                        if compact {
+                            // schmal: Symbol statt „(übersprungen)“ / „(abgebrochen)“
+                            if r.skipped == true {
+                                Image(systemName: "forward.end").font(.caption).foregroundStyle(Theme.text2)
+                                    .accessibilityLabel(Text("übersprungen"))
+                            } else if !r.completed {
+                                Image(systemName: "xmark.circle").font(.caption).foregroundStyle(Theme.text2)
+                                    .accessibilityLabel(Text("abgebrochen"))
+                            }
+                        } else if r.skipped == true {
                             Text("(übersprungen)").foregroundStyle(Theme.text2)
                         } else if !r.completed {
                             Text("(abgebrochen)").foregroundStyle(Theme.text2)
@@ -355,6 +368,17 @@ struct SummaryView: View {
         }
         .lineLimit(1)
         .fixedSize(horizontal: true, vertical: false)
+    }
+
+    private var compactUnitsNote: some View {
+        let skipped = Image(systemName: "forward.end")
+        let aborted = Image(systemName: "xmark.circle")
+        return VStack(alignment: .leading, spacing: 2) {
+            Text("Tempo je 500 m, SZ = Schläge je Minute")
+            Text("\(skipped) übersprungen · \(aborted) abgebrochen")
+        }
+        .font(.caption2).foregroundStyle(Theme.text3)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func rowTitle(_ r: IntervalResult) -> String {
