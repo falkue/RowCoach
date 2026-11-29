@@ -553,3 +553,231 @@ private struct SyncExportProbe: Decodable {
     var formatVersion: Int
     var uid: String
 }
+
+// MARK: iCloud (CloudKit): Plattform-Konto und Change Tokens (docs/SYNC.md „iCloud (CloudKit)“)
+
+/// Flag, das Test und Provider teilen (Schalter „Mit iCloud synchronisieren“)
+private final class Flag: @unchecked Sendable {
+    var on: Bool
+    init(_ on: Bool) { self.on = on }
+}
+
+/// Plattform-Konto, das der Test umschalten kann (Kontowechsel)
+private final class AccountBox: @unchecked Sendable {
+    var status: PlatformAccountStatus
+    init(_ status: PlatformAccountStatus) { self.status = status }
+}
+
+/// Wie CloudKit: Fahrten werden über einen Change Token geholt, die Engine sieht nur Zeit-Cursor
+/// (`ChangeTokenBook`). Der Token ist hier der Cursor des darunterliegenden Servers als Text.
+private final class TokenBackend: SyncBackend {
+    let inner: InMemorySyncBackend
+    var book = ChangeTokenBook()
+    var fullFetches = 0
+    var now = Date(timeIntervalSince1970: 1_900_000_000)
+
+    init(_ inner: InMemorySyncBackend) { self.inner = inner }
+
+    func fetchRides(since cursor: Date?, limit: Int) async throws -> RidePage {
+        let token = book.token(for: cursor)
+        if token == nil { fullFetches += 1 }
+        let innerCursor = token.flatMap { Double(String(decoding: $0, as: UTF8.self)) }.map { Date(timeIntervalSince1970: $0) }
+        let page = try await inner.fetchRides(since: innerCursor, limit: limit)
+        let newToken = Data((page.cursor.map { String($0.timeIntervalSince1970) } ?? "-").utf8)
+        now = now.addingTimeInterval(1)
+        return RidePage(rides: page.rides, cursor: book.record(newToken, previous: cursor, now: now), hasMore: page.hasMore)
+    }
+
+    func push(_ changes: [RideChange]) async throws { try await inner.push(changes) }
+    func fetchSettings() async throws -> [String: SettingsDocument] { try await inner.fetchSettings() }
+    func pushSettings(_ documents: [String: SettingsDocument]) async throws { try await inner.pushSettings(documents) }
+    func fetchConsents() async throws -> [ConsentRecord] { try await inner.fetchConsents() }
+    func pushConsent(_ consent: ConsentRecord) async throws { try await inner.pushConsent(consent) }
+    func exportAll() async throws -> SyncExport { try await inner.exportAll() }
+    func deleteAllUserData() async throws {
+        try await inner.deleteAllUserData()
+        book.reset()
+    }
+}
+
+/// Je iCloud-Konto ein eigener Server (eigene Privatdatenbank); folgt dem aktuellen Konto wie der CloudKit-Container
+private final class PerAccountBackend: SyncBackend {
+    let box: AccountBox
+    var servers: [String: InMemorySyncBackend] = [:]
+    init(_ box: AccountBox) { self.box = box }
+
+    var current: InMemorySyncBackend {
+        guard case .available(let key) = box.status else { return InMemorySyncBackend(uid: "none") }
+        if let s = servers[key] { return s }
+        let s = InMemorySyncBackend(uid: key)
+        servers[key] = s
+        return s
+    }
+
+    func fetchRides(since cursor: Date?, limit: Int) async throws -> RidePage { try await current.fetchRides(since: cursor, limit: limit) }
+    func push(_ changes: [RideChange]) async throws { try await current.push(changes) }
+    func fetchSettings() async throws -> [String: SettingsDocument] { try await current.fetchSettings() }
+    func pushSettings(_ documents: [String: SettingsDocument]) async throws { try await current.pushSettings(documents) }
+    func fetchConsents() async throws -> [ConsentRecord] { try await current.fetchConsents() }
+    func pushConsent(_ consent: ConsentRecord) async throws { try await current.pushConsent(consent) }
+    func exportAll() async throws -> SyncExport { try await current.exportAll() }
+    func deleteAllUserData() async throws { try await current.deleteAllUserData() }
+}
+
+private func iCloudDevice(_ node: String, backend: SyncBackend, flag: Flag, box: AccountBox)
+    -> (store: InMemorySyncStore, engine: SyncEngine, auth: PlatformAccountAuthProvider) {
+    let store = InMemorySyncStore()
+    let auth = PlatformAccountAuthProvider(isEnabled: { flag.on }, resolve: { box.status })
+    let engine = SyncEngine(auth: auth, backend: backend, store: store, node: node, isEnabled: { flag.on })
+    return (store, engine, auth)
+}
+
+private func at(_ seconds: Double) -> Date { Date(timeIntervalSince1970: 1_800_000_000 + seconds) }
+
+final class CloudKitSyncLogicTests: XCTestCase {
+    // „Ohne Freigabe keine Anfrage“ gilt auch für iCloud: Schalter aus → weder Kontoabfrage noch Serveranfrage
+    func testICloudOffMeansNoAccountQueryAndNoRequest() async {
+        let backend = InMemorySyncBackend()
+        let flag = Flag(false)
+        let d = iCloudDevice("a", backend: backend, flag: flag, box: AccountBox(.available(accountKey: "icloudA")))
+        do { let r0 = makeRecord(minutes: 2); d.store.records[r0.id] = r0 }
+        d.store.settings["profile/maxHR"] = "185"
+        let outcome = await d.engine.sync(now: at(0))
+        XCTAssertEqual(outcome, .disabled)
+        await d.engine.noteLocalChanges(now: at(1))
+        let status = await d.engine.status()
+        XCTAssertNil(status)
+        let cursor = await d.engine.rideCursor()
+        XCTAssertNil(cursor)
+        _ = try? await d.engine.exportServerData()
+        _ = try? await d.engine.deleteServerData()
+        let user = await d.auth.currentUser()
+        XCTAssertNil(user)
+        XCTAssertEqual(d.auth.resolveCount, 0, "ohne Freigabe kein accountStatus")
+        XCTAssertNil(d.auth.lastStatus)
+        XCTAssertEqual(backend.requestCount, 0)
+        XCTAssertTrue(d.store.ledgers.isEmpty)
+        // Einschalten: jetzt erst fragt der Provider einmal nach dem Konto
+        flag.on = true
+        let rep = report(await d.engine.sync(now: at(10)))
+        XCTAssertEqual(rep.pushedRides, 1)
+        XCTAssertEqual(d.auth.resolveCount, 1)
+        _ = await d.engine.sync(now: at(20))
+        XCTAssertEqual(d.auth.resolveCount, 1, "Konto bleibt zwischengespeichert bis invalidate()")
+    }
+
+    func testNoICloudAccountMeansSignedOutWithoutRequest() async {
+        let backend = InMemorySyncBackend()
+        let box = AccountBox(.noAccount)
+        let d = iCloudDevice("a", backend: backend, flag: Flag(true), box: box)
+        do { let r0 = makeRecord(minutes: 1); d.store.records[r0.id] = r0 }
+        let outcome = await d.engine.sync(now: at(0))
+        XCTAssertEqual(outcome, .signedOut)
+        XCTAssertEqual(d.auth.lastStatus, .noAccount)
+        XCTAssertEqual(backend.requestCount, 0)
+        // ohne Konto wird nicht zwischengespeichert: nach der Anmeldung in den iOS-Einstellungen geht es sofort
+        box.status = .available(accountKey: "icloudA")
+        let rep = report(await d.engine.sync(now: at(10)))
+        XCTAssertEqual(rep.pushedRides, 1)
+        // E-Mail-Anmeldung gibt es nicht
+        do {
+            _ = try await d.auth.signIn(email: "a@example.org", password: "x")
+            XCTFail()
+        } catch {
+            XCTAssertEqual(error as? SyncError, .unavailable)
+        }
+        let user = await d.auth.currentUser()
+        XCTAssertEqual(user?.canWrite, true)
+        XCTAssertNil(user?.email, "kein Name, keine E-Mail")
+    }
+
+    // Kontowechsel (anderes iCloud-Konto): eigener Abgleichsstand, das alte Konto bleibt unberührt
+    func testICloudAccountSwitchStartsOwnLedger() async {
+        let box = AccountBox(.available(accountKey: "icloudA"))
+        let backend = PerAccountBackend(box)
+        let d = iCloudDevice("a", backend: backend, flag: Flag(true), box: box)
+        let r1 = makeRecord(minutes: 1)
+        d.store.records[r1.id] = r1
+        d.store.settings["profile/maxHR"] = "185"
+        do { let rep = report(await d.engine.sync(now: at(0))); XCTAssertEqual(rep.pushedRides, 1) }
+        let ledgerA = d.store.ledgers["icloudA"]
+        XCTAssertNotNil(ledgerA)
+        // anderes Konto, Zwischenspeicher verworfen (CKAccountChanged)
+        box.status = .available(accountKey: "icloudB")
+        d.auth.invalidate()
+        let rep = report(await d.engine.sync(now: at(10)))
+        XCTAssertEqual(rep.pushedRides, 1, "die Fahrten des Geräts gehen auch in das neue Konto")
+        XCTAssertEqual(backend.servers["icloudB"]?.storedRideIds, [r1.id])
+        XCTAssertEqual(d.store.ledgers["icloudA"], ledgerA, "Abgleichsstand des alten Kontos unverändert")
+        XCTAssertNotNil(d.store.ledgers["icloudB"])
+        XCTAssertEqual(backend.servers["icloudA"]?.storedRideIds, [r1.id])
+    }
+
+    func testChangeTokenBookCursorsAreUniqueAndBounded() {
+        var book = ChangeTokenBook()
+        XCTAssertNil(book.token(for: nil))
+        let now = Date(timeIntervalSince1970: 1_800_000_000.1234)
+        let c1 = book.record(Data([1]), previous: nil, now: now)
+        let c2 = book.record(Data([2]), previous: c1, now: now) // gleiche Uhrzeit → trotzdem neuer Cursor
+        XCTAssertGreaterThan(c2, c1)
+        XCTAssertEqual(book.token(for: c1), Data([1]))
+        XCTAssertEqual(book.token(for: c2), Data([2]))
+        XCTAssertNil(book.token(for: c2.addingTimeInterval(5)), "unbekannter Cursor → von vorn")
+        // Geräteuhr springt zurück: Cursor wächst trotzdem
+        let c3 = book.record(Data([3]), previous: c2, now: now.addingTimeInterval(-3600))
+        XCTAssertGreaterThan(c3, c2)
+        // JSON hin und zurück (Abgleichsstand und Tokenbuch liegen als JSON auf dem Gerät)
+        let data = try! JSONEncoder().encode([c3])
+        let back = try! JSONDecoder().decode([Date].self, from: data)
+        XCTAssertEqual(book.token(for: back[0]), Data([3]))
+        for i in 0..<20 { _ = book.record(Data([UInt8(10 + i)]), previous: nil, now: now) }
+        XCTAssertEqual(book.entries.count, ChangeTokenBook.keep)
+        XCTAssertNil(book.token(for: c1))
+        book.reset()
+        XCTAssertTrue(book.entries.isEmpty)
+    }
+
+    // Absturz nach dem Holen, bevor der Abgleichsstand gespeichert war: der alte Cursor zeigt auf den alten Token,
+    // die verpasste Fahrt kommt beim nächsten Mal; ein unbekannter Cursor holt alles neu, ohne Doppel
+    func testChangeTokensLoseNothingWhenLedgerIsLost() async {
+        let server = InMemorySyncBackend()
+        let tokens = TokenBackend(server)
+        let auth = InMemoryAuthProvider(signedIn: googleUser)
+        let a = Device("a", backend: server, auth: auth), b = Device("b", backend: tokens, auth: auth)
+        let r1 = makeRecord(start: 1_800_000_000, minutes: 1), r2 = makeRecord(start: 1_800_010_000, minutes: 1)
+        a.store.records[r1.id] = r1
+        a.store.records[r2.id] = r2
+        _ = await a.sync(0)
+        do { let rep = report(await b.sync(10)); XCTAssertEqual(rep.pulledRides, 2) }
+        let snapshot = b.store.ledgers["u1"]
+        let r3 = makeRecord(start: 1_800_020_000, minutes: 1)
+        a.store.records[r3.id] = r3
+        _ = await a.sync(20)
+        do { let rep = report(await b.sync(30)); XCTAssertEqual(rep.pulledRides, 1) }
+        // B verliert Abgleichsstand und Fahrt (nicht gespeichert)
+        b.store.ledgers["u1"] = snapshot
+        b.store.records[r3.id] = nil
+        do { let rep = report(await b.sync(40)); XCTAssertEqual(rep.pulledRides, 1) }
+        XCTAssertEqual(Set(b.store.records.keys), [r1.id, r2.id, r3.id])
+        let full = tokens.fullFetches
+        // Tokenbuch verloren (z. B. App neu installiert, Abgleichsstand aber da): alles neu holen, nichts doppelt
+        tokens.book.reset()
+        do { let rep = report(await b.sync(50)); XCTAssertEqual(rep, SyncEngine.Report()) }
+        XCTAssertEqual(tokens.fullFetches, full + 1)
+        XCTAssertEqual(b.store.records.count, 3)
+        XCTAssertEqual(server.storedRideIds.count, 3)
+    }
+
+    func testQuotaAndRateLimitArePassedThrough() async {
+        let backend = InMemorySyncBackend()
+        let a = Device("a", backend: backend, auth: InMemoryAuthProvider(signedIn: googleUser))
+        do { let r0 = makeRecord(minutes: 1); a.store.records[r0.id] = r0 }
+        backend.failNext = .quotaExceeded
+        let o1 = await a.sync(0)
+        XCTAssertEqual(o1, .failed(.quotaExceeded))
+        backend.failNext = .rateLimited(retryAfter: 30)
+        let o2 = await a.sync(10)
+        XCTAssertEqual(o2, .failed(.rateLimited(retryAfter: 30)))
+        do { let rep = report(await a.sync(20)); XCTAssertEqual(rep.pushedRides, 1) }
+    }
+}

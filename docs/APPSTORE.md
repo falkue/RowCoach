@@ -38,7 +38,7 @@ Zwei Targets in `App/project.yml` teilen sich alle Quellen. Die Schalter stehen 
 |---|---|
 | Online-Rennen (Taste „Rennen“, RacesView, Warteraum, OnlineRaceStore) | `Race/**` und `Views/RacesView.swift` nicht im Target; Taste hinter `AppEdition.racesEnabled`; Aufrufe in RootView/RowingView unter `#if EDITION_FULL` |
 | Turniere mit virtuellen Teilnehmenden | Einstieg nur über Rennen bzw. `-demoTournament` (im Basis-Release gesperrt); `VirtualTournamentStore` bleibt kompiliert, ist aber unerreichbar |
-| Konto, Anmeldung, Synchronisation, Forschungs-Einwilligung | `Sync/**` nicht im Target; Einstellungsabschnitt „Konto & Synchronisation“, SyncController-Aufrufe in RowCoachApp und der Sync-Beobachter in ProgramStore unter `#if EDITION_FULL` |
+| Konto, Anmeldung, Synchronisation (seit 29.11.2026 iCloud/CloudKit, `AppEdition.iCloudSyncEnabled`; Firebase-Sync vorerst aus), Forschungs-Einwilligung | `Sync/**` nicht im Target, kein iCloud-Entitlement; Einstellungsabschnitt „iCloud-Synchronisation“ (früher „Konto & Synchronisation“), SyncController-Aufrufe in RowCoachApp und der Sync-Beobachter in ProgramStore unter `#if EDITION_FULL` |
 | Strecken-Download, Katalog vom Server | `AppEdition.courseDownloadsEnabled = false`: `CourseDownloads.serverURL` immer nil (kein Katalog-Abruf), `CourseLibrary.catalogOnly` leer (keine ausgegrauten „ladbar“-Kacheln), geladene Strecken aus Application Support werden nicht gelesen, Feld „Strecken-Server“ ausgeblendet |
 | Käufe, Abo | gibt es noch nicht (`AppEdition.purchasesEnabled = false`) |
 | Testbetrieb-Startargumente | `AppEdition.applyLaunchArgumentPolicy()` verwirft im Basis-Release alle ausser `-photoMode`; im Debug-Build und in RowCoachDev gelten alle |
@@ -214,7 +214,7 @@ Vor dem Absenden die englischen Tab- und Tastennamen in der Notiz gegen die App 
 2. **Basis ohne Netz:** Release-Build von RowCoach auf dem Gerät im Flugmodus (WLAN aus) durchklicken – alles muss
    gehen. Zusätzlich Instruments → Network (oder Console mit Filter `nw_`/`CFNetwork`): beim Start, im Tab Strecken,
    in den Einstellungen und während einer Fahrt keine Verbindung.
-3. **Keine Online-Oberfläche:** keine Taste „Rennen“ im Tab Strecken; Einstellungen ohne „Konto & Synchronisation“
+3. **Keine Online-Oberfläche:** keine Taste „Rennen“ im Tab Strecken; Einstellungen ohne „iCloud-Synchronisation“ und ohne Konto
    und ohne Strecken-Server; Seen-Pass nur mit den mitgelieferten Strecken, keine ausgegrauten Kacheln, Untertitel
    „17 Strecken, … noch offen.“
 4. **Demo:** Geräte → „Ohne Rudergerät ausprobieren (Demo)“ → Fahrt auf einer Strecke → Zusammenfassung zeigt

@@ -71,6 +71,9 @@ final class OnlineRaceStore {
     // MARK: Listen
 
     func refresh() async {
+        // Firebase startet nicht mehr beim App-Start (Firebase-Synchronisation vorerst aus): ein bestehendes Konto
+        // wird erst hier geladen, ohne Konto geht weiterhin keine Anfrage hinaus
+        await SyncController.shared.activateIfSignedIn()
         entitled = await entitlements.status(.races).isActive(at: Date())
         guard access == .allowed else {
             upcoming = []

@@ -1573,17 +1573,6 @@
         }
       }
     },
-    "Aktiv": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Active"
-          }
-        }
-      }
-    },
     "aktiv": {
       "extractionState": "manual",
       "localizations": {
@@ -1591,6 +1580,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "active"
+          }
+        }
+      }
+    },
+    "Aktiv": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
           }
         }
       }
@@ -3311,6 +3311,17 @@
         }
       }
     },
+    "Bitte in den Einstellungen bei iCloud nachsehen, ob die Anmeldung bestätigt werden muss.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please check iCloud in Settings – your sign-in may need confirming."
+          }
+        }
+      }
+    },
     "Bitte melde dich neu an und versuche es dann noch einmal.": {
       "extractionState": "manual",
       "localizations": {
@@ -3329,6 +3340,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Please choose at least %lld days. Less time? A plan with fewer sessions fits better, e.g. “Maintain fitness” with 2 sessions."
+          }
+        }
+      }
+    },
+    "Bitte RowCoach aktualisieren": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please update RowCoach"
           }
         }
       }
@@ -3751,6 +3773,28 @@
         }
       }
     },
+    "Daten in iCloud löschen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete data in iCloud"
+          }
+        }
+      }
+    },
+    "Daten in iCloud löschen?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete data in iCloud?"
+          }
+        }
+      }
+    },
     "Daten nicht lesbar": {
       "extractionState": "manual",
       "localizations": {
@@ -3846,6 +3890,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your result from %@ gave %@; you entered %@. Use it?"
+          }
+        }
+      }
+    },
+    "Dein iCloud-Speicher ist voll. Gib in den Einstellungen Speicher frei oder erweitere ihn; bis dahin bleibt alles auf diesem Gerät.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iCloud storage is full. Free up or upgrade storage in Settings; until then everything stays on this device."
           }
         }
       }
@@ -4114,6 +4169,17 @@
         }
       }
     },
+    "Der Abgleich läuft beim nächsten Mal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync will run next time."
+          }
+        }
+      }
+    },
     "Der Anteil unter dem Diagramm rechnet nach Zeit. Ob mehr lockere oder mehr mittlere Einheiten besser sind, ist bei Ruderinnen und Ruderern nicht eindeutig belegt.": {
       "extractionState": "manual",
       "localizations": {
@@ -4165,6 +4231,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your progress in the plan will be deleted. Your rows stay in your history."
+          }
+        }
+      }
+    },
+    "Der iCloud-Status liess sich nicht feststellen. Der Abgleich läuft beim nächsten Mal.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The iCloud status could not be determined. Sync will run next time."
           }
         }
       }
@@ -4246,6 +4323,17 @@
         }
       }
     },
+    "Der Server bittet um eine Pause. Der Abgleich läuft gleich von selbst weiter.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server asked for a short pause. Sync will continue by itself shortly."
+          }
+        }
+      }
+    },
     "Der Simulator liefert dieselben Daten wie PM5 und Pulsgurt. Solange er läuft, werden echte Geräte ignoriert.": {
       "extractionState": "manual",
       "localizations": {
@@ -4264,6 +4352,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The simulator starts the row with the first stroke."
+          }
+        }
+      }
+    },
+    "Der Speicher deines Kontos ist voll.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account storage is full."
           }
         }
       }
@@ -4506,6 +4605,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "The file arrived damaged. Please download again."
+          }
+        }
+      }
+    },
+    "Die Daten in iCloud sind gelöscht. Auf diesem Gerät bleibt alles erhalten. Die Synchronisation ist ausgeschaltet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data in iCloud has been deleted. Everything stays on this device. Sync is now off."
+          }
+        }
+      }
+    },
+    "Die Daten in iCloud wurden auf einem anderen Gerät gelöscht. Die Synchronisation ist ausgeschaltet; auf diesem Gerät bleibt alles erhalten.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data in iCloud was deleted on another device. Sync is now off; everything stays on this device."
+          }
+        }
+      }
+    },
+    "Die Daten in iCloud wurden gelöscht.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data in iCloud has been deleted."
           }
         }
       }
@@ -4990,6 +5122,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Email confirmed – sync is now on."
+          }
+        }
+      }
+    },
+    "E-Mail bestätigt – du kannst jetzt an Online-Rennen teilnehmen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email confirmed – you can now join online races."
           }
         }
       }
@@ -5711,6 +5854,17 @@
         }
       }
     },
+    "Export und Löschen betreffen Fahrten und Einstellungen, die früher über dieses Konto synchronisiert wurden (JSON).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export and delete cover rows and settings that were synced through this account earlier (JSON)."
+          }
+        }
+      }
+    },
     "Fahrt": {
       "extractionState": "manual",
       "localizations": {
@@ -5854,6 +6008,28 @@
         }
       }
     },
+    "Fahrten, Profil und Einstellungen gleichen sich über deine private iCloud zwischen deinen Apple-Geräten ab. Nur du hast Zugriff, auch wir nicht.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rows, profile and settings sync between your Apple devices through your private iCloud. Only you have access – not even we do."
+          }
+        }
+      }
+    },
+    "Fahrten, Profil und Einstellungen werden aus deiner iCloud entfernt. Auf diesem Gerät bleibt alles erhalten. Die Synchronisation wird ausgeschaltet; deine anderen Geräte schalten sie beim nächsten Abgleich ebenfalls aus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rows, profile and settings are removed from your iCloud. Everything stays on this device. Sync is turned off; your other devices turn it off too at their next sync."
+          }
+        }
+      }
+    },
     "Fakten": {
       "extractionState": "manual",
       "localizations": {
@@ -5883,6 +6059,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "If %lld sessions of a week are missing, the week is repeated."
+          }
+        }
+      }
+    },
+    "Fehler beim Abgleich": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync error"
           }
         }
       }
@@ -7141,17 +7328,6 @@
         }
       }
     },
-    "Hart": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hard"
-          }
-        }
-      }
-    },
     "hart": {
       "extractionState": "manual",
       "localizations": {
@@ -7159,6 +7335,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "hard"
+          }
+        }
+      }
+    },
+    "Hart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard"
           }
         }
       }
@@ -8023,6 +8210,105 @@
         }
       }
     },
+    "iCloud bittet um eine Pause. Der Abgleich läuft gleich von selbst weiter.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud asked for a short pause. Sync will continue by itself shortly."
+          }
+        }
+      }
+    },
+    "iCloud eingeschränkt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud restricted"
+          }
+        }
+      }
+    },
+    "iCloud gerade nicht verfügbar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud unavailable right now"
+          }
+        }
+      }
+    },
+    "iCloud ist auf diesem Gerät gesperrt (Bildschirmzeit oder Geräteverwaltung).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud is blocked on this device (Screen Time or device management)."
+          }
+        }
+      }
+    },
+    "iCloud nicht angemeldet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not signed in to iCloud"
+          }
+        }
+      }
+    },
+    "iCloud nicht erreichbar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud not reachable"
+          }
+        }
+      }
+    },
+    "iCloud-Speicher voll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud storage full"
+          }
+        }
+      }
+    },
+    "iCloud-Synchronisation": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sync"
+          }
+        }
+      }
+    },
+    "iCloud: Änderung kollidiert wiederholt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud: the change keeps conflicting."
+          }
+        }
+      }
+    },
     "Igapó Anavilhanas – durch den überfluteten Wald": {
       "extractionState": "manual",
       "localizations": {
@@ -8056,17 +8342,6 @@
         }
       }
     },
-    "im Training": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in training"
-          }
-        }
-      }
-    },
     "Im Training": {
       "extractionState": "manual",
       "localizations": {
@@ -8074,6 +8349,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "In training"
+          }
+        }
+      }
+    },
+    "im Training": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in training"
           }
         }
       }
@@ -8210,6 +8496,17 @@
         }
       }
     },
+    "In den Einstellungen bei iCloud anmelden. Danach gleicht RowCoach von selbst ab.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in to iCloud in Settings. RowCoach then syncs by itself."
+          }
+        }
+      }
+    },
     "In den letzten harten Einheiten warst du oft deutlich langsamer als das Ziel oder am Anschlag. Du kannst die Schwelle um 3 % senken.": {
       "extractionState": "manual",
       "localizations": {
@@ -8243,17 +8540,6 @@
         }
       }
     },
-    "In der Mittagspause": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "At lunchtime"
-          }
-        }
-      }
-    },
     "in der Mittagspause": {
       "extractionState": "manual",
       "localizations": {
@@ -8261,6 +8547,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "at lunchtime"
+          }
+        }
+      }
+    },
+    "In der Mittagspause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At lunchtime"
           }
         }
       }
@@ -8305,6 +8602,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "in one year"
+          }
+        }
+      }
+    },
+    "In iCloud liegen Daten einer neueren App-Version.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud holds data from a newer version of the app."
+          }
+        }
+      }
+    },
+    "In iCloud löschen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete in iCloud"
           }
         }
       }
@@ -9057,6 +9376,17 @@
         }
       }
     },
+    "Keine Verbindung": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection"
+          }
+        }
+      }
+    },
     "Keine Verbindung zum Server.": {
       "extractionState": "manual",
       "localizations": {
@@ -9222,6 +9552,17 @@
         }
       }
     },
+    "Konto für Online-Rennen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account for online races"
+          }
+        }
+      }
+    },
     "Konto löschen": {
       "extractionState": "manual",
       "localizations": {
@@ -9350,6 +9691,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Short and easy: %lld min count just as much."
+          }
+        }
+      }
+    },
+    "Kurze Pause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short pause"
           }
         }
       }
@@ -10333,6 +10685,17 @@
         }
       }
     },
+    "Läuft …": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncing …"
+          }
+        }
+      }
+    },
     "Main Frankfurt – Osthafen bis Friedensbrücke": {
       "extractionState": "manual",
       "localizations": {
@@ -10674,6 +11037,17 @@
         }
       }
     },
+    "Mit iCloud synchronisieren": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync with iCloud"
+          }
+        }
+      }
+    },
     "Mit Training": {
       "extractionState": "manual",
       "localizations": {
@@ -10707,17 +11081,6 @@
         }
       }
     },
-    "Mittel": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moderate"
-          }
-        }
-      }
-    },
     "mittel": {
       "extractionState": "manual",
       "localizations": {
@@ -10725,6 +11088,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "moderate"
+          }
+        }
+      }
+    },
+    "Mittel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderate"
           }
         }
       }
@@ -11965,6 +12339,17 @@
         }
       }
     },
+    "Noch nicht abgeglichen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not synced yet"
+          }
+        }
+      }
+    },
     "Noch nicht bestätigt. Öffne den Link in der E-Mail und versuche es dann noch einmal.": {
       "extractionState": "manual",
       "localizations": {
@@ -12075,17 +12460,6 @@
         }
       }
     },
-    "Normal": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Normal"
-          }
-        }
-      }
-    },
     "normal": {
       "extractionState": "manual",
       "localizations": {
@@ -12093,6 +12467,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "normal"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
           }
         }
       }
@@ -14015,6 +14400,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "RowCoach collects no data: workouts, heart rate and settings stay on this device and – if you allow it – in Apple Health. The app does not connect to any server."
+          }
+        }
+      }
+    },
+    "RowCoach funktioniert vollständig ohne Konto und ohne Internet. Das Konto brauchst du nur für Online-Rennen. Deine Fahrten gleichst du in den Einstellungen über iCloud ab.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RowCoach works fully without an account and without internet. You only need the account for online races. To sync your rows, use iCloud in Settings."
           }
         }
       }
@@ -16681,17 +17077,6 @@
         }
       }
     },
-    "Verbunden": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connected"
-          }
-        }
-      }
-    },
     "verbunden": {
       "extractionState": "manual",
       "localizations": {
@@ -16699,6 +17084,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "connected"
+          }
+        }
+      }
+    },
+    "Verbunden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
           }
         }
       }
@@ -17019,17 +17415,6 @@
         }
       }
     },
-    "Vor dem Frühstück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before breakfast"
-          }
-        }
-      }
-    },
     "vor dem Frühstück": {
       "extractionState": "manual",
       "localizations": {
@@ -17037,6 +17422,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "before breakfast"
+          }
+        }
+      }
+    },
+    "Vor dem Frühstück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before breakfast"
           }
         }
       }
@@ -17646,17 +18042,6 @@
         }
       }
     },
-    "Wenig": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low"
-          }
-        }
-      }
-    },
     "wenig": {
       "extractionState": "manual",
       "localizations": {
@@ -17664,6 +18049,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "light"
+          }
+        }
+      }
+    },
+    "Wenig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
           }
         }
       }
@@ -17928,6 +18324,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Welcome – start easy and get to know the machine."
+          }
+        }
+      }
+    },
+    "Wir haben dir einen Bestätigungslink geschickt. Sobald du ihn geöffnet hast, kannst du an Online-Rennen teilnehmen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We sent you a confirmation link. As soon as you open it, you can join online races."
           }
         }
       }
@@ -18663,6 +19070,28 @@
         }
       }
     },
+    "Zuletzt abgeglichen am %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last synced on %@"
+          }
+        }
+      }
+    },
+    "Zuletzt abgeglichen um %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last synced at %@"
+          }
+        }
+      }
+    },
     "Zuletzt gespeichert: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -18740,17 +19169,6 @@
         }
       }
     },
-    "Zurück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
-          }
-        }
-      }
-    },
     "zurück": {
       "extractionState": "manual",
       "localizations": {
@@ -18758,6 +19176,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "behind"
+          }
+        }
+      }
+    },
+    "Zurück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         }
       }

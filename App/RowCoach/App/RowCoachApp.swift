@@ -33,8 +33,10 @@ struct RowCoachApp: App {
         // Testbetrieb: `-seedDemoHistory 1` legt Beispieltrainings an, `-clearDemoHistory 1` entfernt sie (nie nach Health)
         DemoHistory.applyLaunchArguments(store: store, courses: library.courses)
         #if EDITION_FULL
-        // Konto & Synchronisation (docs/SYNC.md): tut ohne Anmeldung nichts, keine Netzanfrage
+        // Firebase-Konto (nur noch für Rennen; Firebase-Synchronisation vorerst aus, startet hier nicht) und
+        // iCloud-Synchronisation (docs/SYNC.md): beide tun ohne Freigabe nichts, keine Netzanfrage
         SyncController.shared.attach(store: store)
+        ICloudSyncController.shared.attach(store: store)
         #endif
         // Gerätedaten → Session/Health. CoreBluetooth und Simulator liefern auf dem Hauptthread.
         devices.onHeartRate = { m, date in
@@ -87,7 +89,10 @@ struct RowCoachApp: App {
                         #endif
                     }
                     #if EDITION_FULL
-                    if phase == .active { SyncController.shared.appBecameActive() }
+                    if phase == .active {
+                        SyncController.shared.appBecameActive()
+                        ICloudSyncController.shared.appBecameActive()
+                    }
                     #endif
                 }
                 #if EDITION_FULL

@@ -104,13 +104,22 @@ final class SyncController {
 
     private init() {}
 
-    /// Beim Start (RowCoachApp): nur wenn hier schon jemand angemeldet ist, Firebase einrichten und abgleichen
+    /// Beim Start (RowCoachApp). Solange die Firebase-Synchronisation aus ist (`AppEdition.firebaseSyncEnabled`,
+    /// Falk 29.11.2026), richtet der Start Firebase nie ein, auch nicht mit bestehendem Konto (`sync.accountActive`);
+    /// das Konto für Rennen wird erst beim Öffnen der Rennen geladen (`activateIfSignedIn`).
     func attach(store: WorkoutStore) {
         guard localStore == nil else { return }
         localStore = AppSyncStore(store: store)
-        if UserDefaults.standard.bool(forKey: SyncSettings.accountActiveKey) {
+        if AppEdition.firebaseSyncEnabled, UserDefaults.standard.bool(forKey: SyncSettings.accountActiveKey) {
             Task { await self.activate() }
         }
+    }
+
+    /// Bestehendes Firebase-Konto laden (Rennen, Kontoansicht): nur wenn hier schon jemand angemeldet ist
+    func activateIfSignedIn() async {
+        guard AppEdition.firebaseAccountEnabled, user == nil,
+              UserDefaults.standard.bool(forKey: SyncSettings.accountActiveKey) else { return }
+        await activate()
     }
 
     /// Firebase einrichten und Engine bauen (erst bei einer Kontoaktion oder mit bestehendem Konto)
@@ -119,9 +128,9 @@ final class SyncController {
         if let engine { return engine }
         guard let localStore, FirebaseBootstrap.configureIfNeeded() else { return nil }
         let e = SyncEngine(auth: auth, backend: backend, store: localStore, node: SyncSettings.node,
-                           isEnabled: { UserDefaults.standard.bool(forKey: SyncSettings.enabledKey) })
+                           isEnabled: { AppEdition.firebaseSyncEnabled && UserDefaults.standard.bool(forKey: SyncSettings.enabledKey) })
         engine = e
-        startObserving()
+        if AppEdition.firebaseSyncEnabled { startObserving() }
         return e
     }
 
@@ -132,7 +141,7 @@ final class SyncController {
             UserDefaults.standard.set(false, forKey: SyncSettings.accountActiveKey)
             return
         }
-        await syncNow()
+        if AppEdition.firebaseSyncEnabled { await syncNow() }
     }
 
     func refreshUser() async {
@@ -165,7 +174,7 @@ final class SyncController {
     }
 
     private func localChange(ride: Bool) {
-        guard user != nil, localStore?.isApplying == false, let engine else { return }
+        guard AppEdition.firebaseSyncEnabled, user != nil, localStore?.isApplying == false, let engine else { return }
         noteTask?.cancel()
         noteTask = Task {
             try? await Task.sleep(nanoseconds: 2_000_000_000)
@@ -193,7 +202,7 @@ final class SyncController {
             Task { await checkVerification(silent: true) }
             return
         }
-        guard user != nil, syncEnabled else { return }
+        guard AppEdition.firebaseSyncEnabled, user != nil, syncEnabled else { return }
         scheduleSync(after: 1)
         startLiveUpdates()
     }
@@ -210,7 +219,7 @@ final class SyncController {
     /// aus (die Engine bleibt die einzige Stelle, die zusammenführt). Nur angemeldet, schreibberechtigt, Sync an und im
     /// Vordergrund; nach einem Fehler neuer Versuch mit Backoff (1, 2, 4 … höchstens 15 min).
     private func startLiveUpdates() {
-        guard stopLive == nil, liveRetry == nil, !liveStarting, isForeground, syncEnabled, user?.canWrite == true,
+        guard AppEdition.firebaseSyncEnabled, stopLive == nil, liveRetry == nil, !liveStarting, isForeground, syncEnabled, user?.canWrite == true,
               FirebaseBootstrap.isConfigured, let engine else { return }
         liveStarting = true
         Task {
@@ -271,6 +280,11 @@ final class SyncController {
             verifyPoll?.cancel()
             verifyPoll = nil
             UserDefaults.standard.set(false, forKey: SyncSettings.autoEnableKey)
+            // Firebase-Synchronisation vorerst aus: die Bestätigung schaltet nur die Online-Rennen frei
+            guard AppEdition.firebaseSyncEnabled else {
+                infoMessage = String(localized: "E-Mail bestätigt – du kannst jetzt an Online-Rennen teilnehmen.")
+                return
+            }
             if !syncEnabled {
                 await setSyncEnabled(true)
                 if errorMessage == nil {
@@ -304,7 +318,7 @@ final class SyncController {
     // MARK: Abgleich
 
     func syncNow() async {
-        guard let engine, !isWorking else { return }
+        guard AppEdition.firebaseSyncEnabled, let engine, !isWorking else { return }
         isWorking = true
         defer { isWorking = false }
         let outcome = await engine.sync()
@@ -326,7 +340,7 @@ final class SyncController {
 
     /// Synchronisation ein- oder ausschalten; die Einwilligung (Text und Fassung) wird auf dem Server gespeichert
     func setSyncEnabled(_ on: Bool) async {
-        guard let engine else { return }
+        guard AppEdition.firebaseSyncEnabled, let engine else { return }
         let consent = ConsentRecord(kind: .sync, granted: on, textVersion: SyncSettings.syncConsentVersion,
                                     locale: AppLanguage.code, decidedAt: Date())
         if on {
@@ -347,7 +361,7 @@ final class SyncController {
 
     /// Forschungs-Einwilligung erteilen oder widerrufen (unabhängig von der Synchronisation)
     func setResearchConsent(_ granted: Bool) async {
-        guard let engine else { return }
+        guard AppEdition.firebaseSyncEnabled, let engine else { return }
         let now = Date()
         let consent = ConsentRecord(kind: .research, granted: granted, textVersion: SyncSettings.researchConsentVersion,
                                     locale: AppLanguage.code, decidedAt: now)
@@ -391,7 +405,9 @@ final class SyncController {
     func register(email: String, password: String) async {
         await perform { try await auth.register(email: email.trimmingCharacters(in: .whitespaces), password: password) }
         if user != nil {
-            infoMessage = String(localized: "Wir haben dir einen Bestätigungslink geschickt. Sobald du ihn geöffnet hast, schaltet sich die Synchronisation von selbst ein.")
+            infoMessage = AppEdition.firebaseSyncEnabled
+                ? String(localized: "Wir haben dir einen Bestätigungslink geschickt. Sobald du ihn geöffnet hast, schaltet sich die Synchronisation von selbst ein.")
+                : String(localized: "Wir haben dir einen Bestätigungslink geschickt. Sobald du ihn geöffnet hast, kannst du an Online-Rennen teilnehmen.")
         }
     }
 
@@ -442,7 +458,7 @@ final class SyncController {
 
     /// Forschungs-Einwilligung vom Server übernehmen (anderes Gerät, Neuinstallation)
     private func restoreResearchConsent() async {
-        guard user?.canWrite == true, let consents = try? await backend.fetchConsents(),
+        guard AppEdition.firebaseSyncEnabled, user?.canWrite == true, let consents = try? await backend.fetchConsents(),
               let research = consents.first(where: { $0.kind == .research }) else { return }
         setResearchFlag(research.granted, at: research.decidedAt)
     }
@@ -527,6 +543,8 @@ final class SyncController {
         case .needsAppUpdate: return String(localized: "Auf dem Server liegen Daten einer neueren App-Version. Bitte RowCoach aktualisieren.")
         case .network: return String(localized: "Keine Verbindung. Der Abgleich läuft beim nächsten Mal.")
         case .server(let s): return s
+        case .quotaExceeded: return String(localized: "Der Speicher deines Kontos ist voll.")
+        case .rateLimited: return String(localized: "Der Server bittet um eine Pause. Der Abgleich läuft gleich von selbst weiter.")
         }
     }
 }

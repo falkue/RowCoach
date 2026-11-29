@@ -31,7 +31,8 @@ settings:
 # Zwei Fassungen mit gemeinsamen Quellen (docs/APPSTORE.md „Editionen“, Schalter in RowCoach/App/AppEdition.swift):
 # - RowCoach     Store-Fassung 1.0 „Basis“: kostenlos, ohne Server, ohne Firebase/GoogleSignIn, keine Netzanfrage.
 #                Kompilier-Bedingung EDITION_BASIC; Sync/, Race/ und Views/RacesView.swift sind ausgeschlossen.
-# - RowCoachDev  voller Entwicklungsstand (Konto, Synchronisation, Online-Rennen, Strecken-Download), EDITION_FULL.
+# - RowCoachDev  voller Entwicklungsstand (iCloud-Synchronisation, Konto für Online-Rennen, Strecken-Download),
+#                EDITION_FULL. Firebase-Synchronisation vorerst aus (AppEdition.firebaseSyncEnabled, 29.11.2026).
 # Beide haben vorerst dieselbe Bundle-ID com.falkue.RowCoach (Firebase- und Google-Anmeldung hängen daran) und
 # ersetzen sich deshalb gegenseitig auf dem Gerät. Eigene Dev-ID: docs/APPSTORE.md „Später: eigene Bundle-ID“.
 targetTemplates:
@@ -70,7 +71,8 @@ targetTemplates:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIRequiresFullScreen: NO
         CODE_SIGN_ENTITLEMENTS: RowCoach/RowCoach.entitlements
-    # Info.plist und Berechtigungen teilen sich beide Fassungen (gleicher Inhalt; der Anzeigename kommt aus der
+    # Info.plist teilen sich beide Fassungen; die Berechtigungen auch, ausser iCloud (RowCoachDev hat eine eigene
+    # Datei RowCoachDev.entitlements, siehe dort). Der Anzeigename kommt aus der
     # Einstellung ROWCOACH_DISPLAY_NAME des jeweiligen Targets)
     info:
       path: RowCoach/Info.plist
@@ -190,9 +192,22 @@ targets:
         MARKETING_VERSION: "0.3.0"
         CURRENT_PROJECT_VERSION: "6"
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) EDITION_FULL"
+        # Eigene Berechtigungen mit iCloud (CloudKit); die Store-Fassung behält RowCoach.entitlements ohne iCloud
+        CODE_SIGN_ENTITLEMENTS: RowCoach/RowCoachDev.entitlements
         # Die Build-Phase „Firebase-Konfiguration“ liest App/Firebase/… (optional, nicht im Repo) und ergänzt die
         # gebaute Info.plist; mit Sandbox müsste jede Datei als Eingabe existieren
         ENABLE_USER_SCRIPT_SANDBOXING: NO
+    # iCloud-Synchronisation (docs/SYNC.md „iCloud (CloudKit)“): private Datenbank im Container
+    # iCloud.com.falkue.RowCoach (Name nach der gemeinsamen Bundle-ID, damit eine spätere Store-Fassung mit iCloud
+    # dieselben Daten sieht; steht auch in Sync/CloudKitSyncBackend.swift, CloudKitConfig). Keine Push-Abos, daher
+    # kein aps-environment. Nur dieses Target; die Basis bekommt kein iCloud-Entitlement.
+    entitlements:
+      path: RowCoach/RowCoachDev.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+        com.apple.developer.icloud-services: [CloudKit]
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.falkue.RowCoach]
     # GoogleService-Info.plist je Build-Konfiguration ins Bundle (Debug → App/Firebase/dev → rowcoach-dev,
     # Release → App/Firebase/prod → rowcoach-prod) und URL-Schema für „Mit Google anmelden“ (REVERSED_CLIENT_ID)
     # in die gebaute Info.plist. Fehlt die Datei, läuft die App ohne Konto (Warnung im Build-Protokoll).

@@ -1,10 +1,17 @@
 import SwiftUI
 import RowCoachKit
 
-/// Einstellungen → Konto & Synchronisation (docs/SYNC.md). Ohne Konto bleibt alles auf dem Gerät; erst „Anmelden“
-/// oder „Registrieren“ richtet Firebase ein. Synchronisation und Forschung sind getrennte Schalter, beide aus,
-/// bis man sie selbst einschaltet.
+/// Firebase-Konto (docs/SYNC.md). Ohne Konto bleibt alles auf dem Gerät; erst „Anmelden“ oder „Registrieren“
+/// richtet Firebase ein. Synchronisation und Forschung sind getrennte Schalter, beide aus, bis man sie selbst
+/// einschaltet.
+///
+/// Solange die Firebase-Synchronisation aus ist (`AppEdition.firebaseSyncEnabled`, Falk 29.11.2026), ist das die
+/// Ansicht „Konto für Online-Rennen“: nur Anmeldung, Abmelden und „Deine Daten“ (Export und Löschen früher
+/// synchronisierter Server-Daten, Konto löschen), ohne Synchronisation und Forschung. Erreichbar über „Rennen“; in den
+/// Einstellungen steht stattdessen die iCloud-Synchronisation.
 struct AccountSyncView: View {
+    private var syncOn: Bool { AppEdition.firebaseSyncEnabled }
+
     @State private var sync = SyncController.shared
     @State private var email = ""
     @State private var password = ""
@@ -25,8 +32,10 @@ struct AccountSyncView: View {
             } else if let user = sync.user {
                 if user.canWrite {
                     accountSection(user)
-                    syncSection
-                    researchSection
+                    if syncOn {
+                        syncSection
+                        researchSection
+                    }
                     dataSection
                 } else {
                     verifySection(user)
@@ -38,11 +47,15 @@ struct AccountSyncView: View {
         }
         .scrollContentBackground(.hidden)
         .dsPageBackground()
-        .navigationTitle(Text("Konto & Synchronisation"))
+        .navigationTitle(syncOn ? Text("Konto & Synchronisation") : Text("Konto für Online-Rennen"))
         .navigationBarTitleDisplayMode(.inline)
         .disabled(sync.isWorking)
         .overlay { if sync.isWorking { ProgressView() } }
-        .task { if sync.user != nil { await sync.refreshUser() } }
+        .task {
+            // Firebase startet nicht mehr beim App-Start: bestehendes Konto erst hier laden
+            await sync.activateIfSignedIn()
+            if sync.user != nil { await sync.refreshUser() }
+        }
         .confirmationDialog("Synchronisation einschalten?", isPresented: $confirmSync, titleVisibility: .visible) {
             Button("Einwilligen und einschalten") { Task { await sync.setSyncEnabled(true) } }
             Button("Abbrechen", role: .cancel) {}
@@ -67,9 +80,15 @@ struct AccountSyncView: View {
 
     private var introSection: some View {
         Section {
-            Text("RowCoach funktioniert vollständig ohne Konto und ohne Internet. Mit einem kostenlosen Konto kannst du deine Fahrten, dein Profil und deine Trainingseinstellungen zwischen deinen Geräten abgleichen.")
-                .font(.footnote)
-                .foregroundStyle(Theme.text2)
+            if syncOn {
+                Text("RowCoach funktioniert vollständig ohne Konto und ohne Internet. Mit einem kostenlosen Konto kannst du deine Fahrten, dein Profil und deine Trainingseinstellungen zwischen deinen Geräten abgleichen.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.text2)
+            } else {
+                Text("RowCoach funktioniert vollständig ohne Konto und ohne Internet. Das Konto brauchst du nur für Online-Rennen. Deine Fahrten gleichst du in den Einstellungen über iCloud ab.")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.text2)
+            }
         }
     }
 
@@ -120,10 +139,15 @@ struct AccountSyncView: View {
             } header: {
                 Text("Mit E-Mail")
             } footer: {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(registering ? String(localized: "Nach der Registrierung kommt ein Bestätigungslink per E-Mail. Sobald du ihn öffnest, startet die Synchronisation von selbst. Passwort mindestens 6 Zeichen.")
+                if syncOn {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(registering ? String(localized: "Nach der Registrierung kommt ein Bestätigungslink per E-Mail. Sobald du ihn öffnest, startet die Synchronisation von selbst. Passwort mindestens 6 Zeichen.")
+                             : String(localized: "Ohne Anmeldung sendet RowCoach nichts an unseren Server."))
+                        Text("Mit der Anmeldung schaltest du die Synchronisation ein:") + Text(" ") + Text(SyncSettings.syncConsentText)
+                    }
+                } else {
+                    Text(registering ? String(localized: "Nach der Registrierung kommt ein Bestätigungslink per E-Mail. Passwort mindestens 6 Zeichen.")
                          : String(localized: "Ohne Anmeldung sendet RowCoach nichts an unseren Server."))
-                    Text("Mit der Anmeldung schaltest du die Synchronisation ein:") + Text(" ") + Text(SyncSettings.syncConsentText)
                 }
             }
         }
@@ -210,7 +234,11 @@ struct AccountSyncView: View {
         } header: {
             Text("Deine Daten")
         } footer: {
-            Text("Der Export enthält alles, was auf dem Server zu deinem Konto liegt (JSON).")
+            if syncOn {
+                Text("Der Export enthält alles, was auf dem Server zu deinem Konto liegt (JSON).")
+            } else {
+                Text("Export und Löschen betreffen Fahrten und Einstellungen, die früher über dieses Konto synchronisiert wurden (JSON).")
+            }
         }
     }
 

@@ -24,8 +24,27 @@ enum AppEdition {
     /// Strecken. Basis: aus (die Rennen-Dateien sind dort gar nicht kompiliert).
     static let racesEnabled = isFull
 
-    /// Konto, Anmeldung, Synchronisation, Forschungs-Einwilligung (Firebase Auth/Firestore). Basis: aus.
+    /// Online-Funktionen mit Konto vorhanden (Firebase-Konto für Rennen, Synchronisation). Basis: aus – die App
+    /// stellt dort keine Netzanfrage.
     static let syncEnabled = isFull
+
+    /// Synchronisation der Fahrten und Einstellungen über Firebase (Firestore), Forschungs-Einwilligung:
+    /// vorerst aus (Falk 29.11.2026), später für Android. Der Code bleibt (Sync/Firestore*, SyncController,
+    /// AccountSyncView); aus heisst: kein Abgleich, kein Schalter in der Oberfläche, und `FirebaseBootstrap` läuft beim
+    /// Start nicht an, auch wenn `sync.accountActive` von früher gesetzt ist. Ein vorhandener Firebase-Abgleichsstand
+    /// (Application Support/Sync/<uid>.json, `sync.enabled`) bleibt unangetastet. Die Anmeldung bleibt für die
+    /// Online-Rennen (`firebaseAccountEnabled`), Firebase startet dann erst beim Öffnen der Rennen.
+    static let firebaseSyncEnabled = false
+
+    /// Firebase-Konto (Anmeldung) für Online-Rennen; erreichbar nur über „Rennen“. Basis: aus.
+    static let firebaseAccountEnabled = racesEnabled
+
+    /// iCloud-Synchronisation (CloudKit, private Datenbank des Nutzers; docs/SYNC.md „iCloud (CloudKit)“), kostenlos,
+    /// Standard aus bis zum Schalter. Dev: an. Basis: vorerst NICHT aktiv, nur vorbereitet – zum Einschalten hier
+    /// `true` setzen, in project.yml die Dateien Sync/CloudKit*.swift, Sync/ICloud*.swift, Sync/AppSyncStore.swift
+    /// im Target RowCoach aufnehmen (heute ist Sync/ dort ausgeschlossen), dem Target die iCloud-Entitlements geben
+    /// und die `#if EDITION_FULL` an den Aufrufstellen (RowCoachApp, SettingsView) lösen.
+    static let iCloudSyncEnabled = isFull
 
     /// Strecken vom Server: Katalog laden, ausgegraute „ladbar“-Kacheln, Download, Strecken-Server in den
     /// Entwicklereinstellungen. Basis: aus – die Streckenauswahl zeigt nur die mitgelieferten Strecken.

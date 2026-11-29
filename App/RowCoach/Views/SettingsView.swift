@@ -2,8 +2,8 @@ import SwiftUI
 import RowCoachKit
 
 /// Einstellungen als Sheet (Zahnrad in Kopf bzw. Toolbar): Profil, Training (Ansagen, Countdown-Ton), Motivation
-/// (Erfolgszeilen, Meilensteine, Wann ruderst du?, Wochenziel und Pause), Rudern, Darstellung, Apple Health, Konto &
-/// Synchronisation (nur Dev-Fassung), Über (mit Datenschutz und Hilfe), Quellen. Der Entwicklerbereich (Simulator, Diagnose) gibt es nur in
+/// (Erfolgszeilen, Meilensteine, Wann ruderst du?, Wochenziel und Pause), Rudern, Darstellung, Apple Health,
+/// iCloud-Synchronisation (nur Dev-Fassung; früher Konto & Synchronisation über Firebase, docs/SYNC.md), Über (mit Datenschutz und Hilfe), Quellen. Der Entwicklerbereich (Simulator, Diagnose) gibt es nur in
 /// Debug-Builds.
 struct SettingsView: View {
     @Environment(HealthService.self) private var health
@@ -49,7 +49,7 @@ struct SettingsView: View {
                 displaySection
                 healthSection
                 #if EDITION_FULL
-                accountSection
+                if AppEdition.iCloudSyncEnabled { ICloudSyncSection() }
                 #endif
                 #if DEBUG
                 developerSection
@@ -189,18 +189,6 @@ struct SettingsView: View {
             Text("Jede Fahrt als Training „Rudern (indoor)“ mit Puls, Distanz und – falls freigegeben – der Strecke als virtuelle Route. Dazu die Anstrengung (1–10) und der Vorschlag der App als geschätzte Anstrengung.")
         }
     }
-
-    #if EDITION_FULL
-    /// Online-Funktion a: Konto & Synchronisation (docs/SYNC.md); ohne Anmeldung keine Netzanfrage. Nur Dev-Fassung
-    /// (AppEdition.syncEnabled); im Basis-Target ist Sync/ gar nicht kompiliert.
-    private var accountSection: some View {
-        Section {
-            NavigationLink { AccountSyncView() } label: { Text("Konto & Synchronisation") }
-        } footer: {
-            Text("Freiwillig und kostenlos. Ohne Konto bleibt alles auf diesem Gerät.")
-        }
-    }
-    #endif
 
     #if DEBUG
     private var developerSection: some View {

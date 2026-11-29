@@ -15,6 +15,8 @@ struct RacesView: View {
     @State private var showCode = false
     @State private var code = ""
     @State private var codeError: String?
+    /// Konto für Online-Rennen (Firebase-Anmeldung; in den Einstellungen steht nur noch die iCloud-Synchronisation)
+    @State private var showAccount = false
 
     var body: some View {
         List {
@@ -28,7 +30,7 @@ struct RacesView: View {
                 Section {
                     DSEmptyState(title: String(localized: "Für Online-Rennen anmelden"), systemImage: "person.crop.circle.badge.plus",
                                  text: String(localized: "Online-Rennen brauchen ein Konto (mit bestätigter E-Mail). Ohne Konto funktioniert alles andere wie gewohnt – auch offline."),
-                                 actionTitle: String(localized: "Anmelden"), action: { router.showSettings = true })
+                                 actionTitle: String(localized: "Anmelden"), action: { showAccount = true })
                 }
             case .needsSubscription:
                 Section {
@@ -51,6 +53,9 @@ struct RacesView: View {
                         Button { code = ""; codeError = nil; showCode = true } label: {
                             Label("Mit Code beitreten", systemImage: "number")
                         }
+                        Button { showAccount = true } label: {
+                            Label("Konto für Online-Rennen", systemImage: "person.crop.circle")
+                        }
                     } label: {
                         Label("Neu", systemImage: "plus.circle")
                     }
@@ -59,6 +64,7 @@ struct RacesView: View {
         }
         .refreshable { await store.refresh() }
         .task { await store.refresh() }
+        .navigationDestination(isPresented: $showAccount) { AccountSyncView() }
         .sheet(isPresented: $showCreate) {
             CreateRaceView { created in open(created) }
         }

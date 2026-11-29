@@ -1,9 +1,177 @@
-# Konto und Synchronisation (Online-Funktion a), Stand 27.11.2026 (Live-Aktualisierung, App Check im Debug)
+# Konto und Synchronisation (Online-Funktion a), Stand 29.11.2026 (iCloud in der Dev-Fassung, Firebase-Sync aus)
 
 Ziel (Falk): Fahrten, Profil und Trainingseinstellungen zwischen den eigenen Geräten abgleichen, iOS jetzt, Android
 später. **Kostenlos, freiwillig, offline zuerst.** Die App funktioniert ohne Konto und ohne Netz vollständig; ohne
 Anmeldung stellt sie keine einzige Anfrage an unseren Server (Ausnahme: der Streckenkatalog beim Laden einer Strecke,
 docs/STRECKEN-SERVER.md). Rennen (Abo) und Forschung sind eigene Bausteine; hier liegen nur ihre Grundlagen.
+
+## iCloud (CloudKit), seit 29.11.2026 in der Dev-Fassung; Firebase vorerst aus
+
+Entscheidung (Falk, 29.11.2026): Die kostenlose Synchronisation zwischen den eigenen Apple-Geräten läuft über die
+**private CloudKit-Datenbank in der iCloud des Nutzers**. Zuerst nur in der Dev-Fassung (Target RowCoachDev,
+`EDITION_FULL`). Die **Firebase-Synchronisation ist vorerst aus**; ihr Code bleibt für Android (unten ab „Datenmodell
+(Firestore)“ beschrieben, gilt weiter, sobald `AppEdition.firebaseSyncEnabled` wieder `true` ist).
+
+```
+ SwiftData / UserDefaults ─ AppSyncStore ─ SyncEngine (Kit, unverändert) ─┬─ CloudKitSyncBackend ── iCloud, private DB,
+                                                │                         │    Container iCloud.com.falkue.RowCoach, Zone „RowCoach“
+                                                └─ CloudKitAuthProvider ──┘    (→ PlatformAccountAuthProvider im Kit)
+```
+
+iCloud ist **ein weiteres Ziel hinter derselben `SyncEngine`**: Merge, Konfliktregeln, Tombstones, Erststand, Stückelung
+und „ohne Konto keine Anfrage“ sind dieselben wie oben. Nur Lesen und Schreiben ist CloudKit-spezifisch.
+
+### Schalter und Fassungen
+
+| Schalter (`AppEdition`) | Dev | Basis (Store) |
+|---|---|---|
+| `iCloudSyncEnabled` | an | aus, nur vorbereitet (Dateien in `Sync/` sind dort nicht kompiliert, kein iCloud-Entitlement, keine Netzanfrage) |
+| `firebaseSyncEnabled` | **aus** (vorerst, Falk 29.11.2026; später für Android) | aus |
+| `firebaseAccountEnabled` (Konto für Online-Rennen) | an | aus |
+
+- Nutzerschalter „Mit iCloud synchronisieren“ (`icloud.enabled`, **Standard aus**), Einstellungen → Bereich
+  „iCloud-Synchronisation“ (`ICloudSyncSection`). Er ersetzt den Eintrag „Konto & Synchronisation“.
+- **Ohne Freigabe keine Anfrage:** Solange der Schalter aus ist, entsteht weder Engine noch `CKContainer`, und es gibt
+  keine CloudKit-Anfrage, auch kein `accountStatus`. `PlatformAccountAuthProvider` (Kit) ruft die Kontoabfrage nur bei
+  eingeschaltetem Schalter auf; `CloudKitSyncBackend` wirft ohne bekanntes Konto `notSignedIn`, bevor etwas hinausgeht.
+  Tests: `CloudKitSyncLogicTests.testICloudOffMeansNoAccountQueryAndNoRequest` (Kontoabfragen und Serveranfragen
+  bleiben 0, auch für `status()`, `rideCursor()`, Export, Löschen), `testNoICloudAccountMeansSignedOutWithoutRequest`.
+- Einwilligungsdialog: keiner. Die Daten liegen in der eigenen iCloud, wir haben keinen Zugriff (Text im Bereich:
+  „Nur du hast Zugriff, auch wir nicht.“). Die Firebase-Einwilligung (`consent/sync`) betrifft iCloud nicht.
+
+### Konto
+
+- Angemeldet ist, wer auf dem Gerät bei iCloud angemeldet ist (`CKContainer.accountStatus == .available`).
+- uid = `"icloud"` + 32 Hex-Zeichen von SHA-256 über die Record-ID des Nutzers (`fetchUserRecordID`, je Container
+  stabil). **Kein Name, keine E-Mail.** Der Abgleichsstand liegt wie bei Firebase je uid in
+  `Application Support/Sync/<uid>.json`; ein Firebase-Abgleichsstand daneben bleibt unberührt.
+- `CKAccountChanged` und jede Rückkehr in den Vordergrund verwerfen den zwischengespeicherten Schlüssel. Ein anderes
+  iCloud-Konto ergibt eine andere uid und damit einen eigenen Abgleichsstand (wie beim Kontowechsel oben); die Fahrten
+  des Geräts gehen dann auch in dieses Konto (Test `testICloudAccountSwitchStartsOwnLedger`).
+- Ohne Netz gilt der zuletzt bekannte Schlüssel (`icloud.lastAccountKey`), damit lokale Änderungen schon gestempelt
+  werden; `CKAccountChanged` löscht ihn.
+
+### Record-Schema (Zone „RowCoach“ in der privaten Datenbank)
+
+| Record-Typ | recordName | Felder |
+|---|---|---|
+| `Ride` | Fahrt-UUID (gross) | `schema` (Int, `SyncSchema.version`), `rideId`, `start` (Date), `distance`, `activeDuration` (Double), `recordJSON` (String, `WorkoutRecord` ohne Zeitreihe, ≤ 200 KB), `samples` (Bytes, `SampleCodec`) **oder** `samplesAsset` (CKAsset), `codec`, `thinned` (Int), `effortJSON`, `effortClock` (String, HLC), `deleted` (Int 0/1), `deletedClock` |
+| `Settings` | `settings-profile`, `settings-program`, `settings-motivation` | `schema`, `doc`, `fields` (String: `SettingsDocument` als JSON, je Feld Wert + HLC) |
+| `Consent` | `consent-sync`, `consent-research` | `schema`, `kind`, `granted` (0/1), `textVersion`, `locale`, `decidedAt` – heute nicht benutzt (Schnittstelle vollständig) |
+| `ConsentLog` | `consentlog-<UUID>` | wie `Consent` |
+
+- Die Feldnamen sind bewusst eigene (nicht `RideWire.Field`), damit keiner mit CloudKit-Systemfeldern kollidiert.
+- **Grösse:** CloudKit erlaubt 1 MB je Record ohne Assets. Die Zeitreihe liegt als Bytes im Record, solange
+  `recordJSON` + Zeitreihe + Belastung ≤ 800 KB sind (`CloudKitConfig.inlineRecordBudget`); sonst als ein CKAsset
+  (die Firestore-Stücke aus `RideWireCodec` werden dafür aneinandergehängt). Eine Stunde Fahrt ≈ 40–50 KB, also fast
+  immer im Record.
+- Ein Tombstone behält nur `schema`, `rideId`, `deleted = 1`, `deletedClock`; alle Trainingsdaten werden entfernt.
+
+### Ablauf
+
+- **Holen:** `CKDatabase.recordZoneChanges` (entspricht `CKFetchRecordZoneChangesOperation`) mit gespeichertem Change
+  Token. Die Engine fragt mit einem Zeit-Cursor (`fetchRides(since:)`); das `ChangeTokenBook` (Kit) legt nach jeder
+  Seite den neuen Token unter einem neuen, streng wachsenden Cursor ab, den die Engine wie bisher speichert. Kennt das
+  Backend einen Cursor nicht (Abgleichsstand nicht gespeichert, Absturz, Token verworfen), holt es alles von vorn –
+  das kostet nur Zeit, Zusammenführen ist idempotent. Tokens je uid in `Application Support/Sync/<uid>.tokens.json`
+  (nicht in UserDefaults, deren Änderungsmeldung würde einen Abgleich auslösen). Tests:
+  `testChangeTokenBookCursorsAreUniqueAndBounded`, `testChangeTokensLoseNothingWhenLedgerIsLost`.
+- **Senden:** `CKDatabase.modifyRecords` (entspricht `CKModifyRecordsOperation`), nicht atomar, immer mit
+  `savePolicy = .ifServerRecordUnchanged`:
+  - neue Fahrt: gibt es den Record schon (auch als Tombstone), meldet CloudKit `serverRecordChanged` → die vorhandene
+    bleibt (Fahrten unveränderlich, Entdoppeln über die id);
+  - Belastung und Tombstone: Record lesen, Regel anwenden (Belastung nur mit neuerem HLC, nie auf einem Tombstone;
+    Tombstone endgültig), schreiben; bei `serverRecordChanged` neu lesen und die Regel erneut anwenden (höchstens 4
+    Runden);
+  - Einstellungen: Record lesen, `SyncMerge.mergeSettings` (je Feld neuerer Zeitstempel), nur bei unverändertem
+    Server-Stand schreiben, sonst neu lesen – das ersetzt die Firestore-Transaktion.
+- **Zone:** wird beim ersten Schreiben angelegt (`save(CKRecordZone)`); fehlt sie beim Holen und hatte dieses Gerät
+  noch nie geholt, ist das Ergebnis einfach leer.
+- **Auslöser** (`ICloudSyncController`): Start (wenn eingeschaltet), Rückkehr in den Vordergrund, 15 s nach einer
+  gespeicherten Fahrt, 5 s nach einer geänderten Einstellung, „Jetzt abgleichen“, Einschalten, Kontowechsel.
+  **Keine Live-Aktualisierung:** kein `CKDatabaseSubscription`, also keine Push-Berechtigung (`aps-environment`)
+  nötig. Ein zweites Gerät sieht Änderungen beim nächsten Auslöser (z. B. wenn man es in die Hand nimmt).
+- **„Daten in iCloud löschen“** (mit Rückfrage): löscht die Zone; die Daten auf dem Gerät bleiben, die
+  Synchronisation geht aus (sonst lüde der nächste Abgleich alles wieder hoch). Ein anderes Gerät merkt beim nächsten
+  Holen, dass die Zone fehlt, obwohl es schon abgeglichen hatte, verwirft seinen Abgleichsstand und schaltet die
+  Synchronisation ebenfalls aus (Hinweis im Bereich). Dasselbe gilt, wenn man die Daten in den iOS-Einstellungen
+  (iCloud → Speicher verwalten) löscht.
+
+### Fehler
+
+| CloudKit | `SyncError` | Anzeige |
+|---|---|---|
+| `networkUnavailable`, `networkFailure` | `network` | „Keine Verbindung“ – nächster Auslöser |
+| `requestRateLimited`, `zoneBusy`, `serviceUnavailable` | `rateLimited(retryAfter:)` (aus `retryAfterSeconds`, sonst 30 s) | „Kurze Pause“, neuer Versuch nach `retryAfter` (5 s bis 1 h) |
+| `quotaExceeded` | `quotaExceeded` | „iCloud-Speicher voll“ + Hinweis, Speicher freizugeben |
+| `notAuthenticated`, `accountTemporarilyUnavailable`; `accountStatus` ≠ available | `notSignedIn` bzw. `signedOut` | „iCloud nicht angemeldet“ → „In den Einstellungen bei iCloud anmelden“; eingeschränkt / vorübergehend nicht verfügbar eigene Texte |
+| `zoneNotFound`, `userDeletedZone` | Zone anlegen bzw. „anderswo gelöscht“ (oben) | |
+| `serverRecordChanged` | intern: neu lesen, Regel erneut anwenden | |
+| `changeTokenExpired` | intern: Token verwerfen, alles neu holen | |
+| `limitExceeded` | intern: Anfrage halbieren | |
+| `partialFailure` | erster Einzelfehler | |
+| `incompatibleVersion`, neuere `schema` | `needsAppUpdate` | „Bitte RowCoach aktualisieren“ |
+
+`SyncError` hat dafür seit 29.11.2026 zwei neue Fälle: `quotaExceeded`, `rateLimited(retryAfter:)` (Test
+`testQuotaAndRateLimitArePassedThrough`).
+
+### Firebase vorerst aus – was bleibt
+
+- `AppEdition.firebaseSyncEnabled = false`: kein Abgleich, kein Schalter, keine Live-Aktualisierung, keine
+  Forschungs-Einwilligung in der Oberfläche; die Engine des `SyncController` meldet immer `.disabled`.
+- **Firebase startet beim App-Start nicht mehr**, auch nicht mit `sync.accountActive` von früher.
+- **Online-Rennen brauchen weiter das Firebase-Konto** (Realtime Database und Firestore-Regeln verlangen eine
+  bestätigte Anmeldung). Deshalb bleibt die Anmeldung, aber nur über „Rennen“: Hinweis „Für Online-Rennen anmelden“
+  → „Anmelden“ bzw. Menü → „Konto für Online-Rennen“ (`AccountSyncView` ohne Synchronisation und Forschung, mit
+  Abmelden, Export und Löschen früher synchronisierter Server-Daten, Konto löschen). Ein bestehendes Konto wird erst
+  beim Öffnen der Rennen oder dieser Ansicht geladen (`SyncController.activateIfSignedIn`); erst dann richtet sich
+  Firebase ein.
+- Ein vorhandener Firebase-Abgleichsstand (`Sync/<uid>.json`, `sync.enabled`) und die Daten in Firestore bleiben
+  unangetastet; wird `firebaseSyncEnabled` wieder `true`, geht es dort weiter.
+- App Check: hängt nur an `FirebaseBootstrap`, also nur noch an Rennen.
+
+### Am Mac und im Developer-Konto
+
+1. `cd App && xcodegen generate`. RowCoachDev bekommt jetzt `RowCoach/RowCoachDev.entitlements` (HealthKit + iCloud:
+   `com.apple.developer.icloud-services = [CloudKit]`, `com.apple.developer.icloud-container-identifiers =
+   [iCloud.com.falkue.RowCoach]`); die Store-Fassung behält `RowCoach.entitlements` ohne iCloud.
+2. **Container anlegen:** Xcode → Target RowCoachDev → Signing & Capabilities → iCloud: „CloudKit“ ist angehakt, der
+   Container `iCloud.com.falkue.RowCoach` steht in der Liste; ist er rot, mit dem Pfeil/„+“ anlegen lassen. Alternativ
+   im Portal (Certificates, Identifiers & Profiles → Identifiers → iCloud Containers → „+“), dann App-ID
+   `com.falkue.RowCoach` → Capability iCloud (CloudKit) einschalten und den Container zuweisen. Danach
+   `xcodebuild … -scheme RowCoachDev -allowProvisioningUpdates` (oder ein Build in Xcode) holt das neue Profil. Die
+   App-ID ist dieselbe wie für die Store-Fassung; das ist unschädlich, deren Entitlements fragen kein iCloud an.
+3. **Schema:** In der Development-Umgebung legt CloudKit Record-Typen und Felder beim ersten Speichern selbst an
+   (Debug-Build vom Mac). Abfragen nutzt die App keine, also keine Indizes nötig. Zum Ansehen der Records in der
+   CloudKit Console (icloud.developer.apple.com → Container → Development → Private Database → Zone „RowCoach“,
+   „Act as iCloud Account“ mit der Test-Apple-ID) für `Ride` und `Settings` den Index `recordName` = Queryable anlegen.
+4. **Vor TestFlight/Release: Schema auf Production** (CloudKit Console → Deploy Schema Changes…). TestFlight- und
+   App-Store-Builds sprechen die Production-Umgebung an, dort entstehen keine Typen von selbst; ohne Deploy schlägt
+   das erste Speichern fehl.
+5. **Beim ersten Start prüfen:** Einstellungen → „iCloud-Synchronisation“: Schalter aus, Status „Aus“. Mit dem
+   Network-Instrument bzw. dem Protokoll: keine Verbindung zu `*.icloud.com`/CloudKit, keine zu
+   `firestore.googleapis.com`/`identitytoolkit.googleapis.com` (auch mit früherem Firebase-Konto), bis man den
+   Schalter einschaltet bzw. die Rennen öffnet. Einschalten → „Läuft …“ → „Zuletzt abgeglichen um …“; in der Console
+   erscheint die Zone „RowCoach“ mit `Ride`- und `Settings`-Records. Ohne iCloud-Anmeldung (Simulator frisch):
+   „iCloud nicht angemeldet“ mit Hinweis.
+
+### Testen mit zwei Geräten (gleiche Apple-ID)
+
+1. Zwei Geräte (iPhone + iPad, oder zwei Simulatoren, in beiden in den Einstellungen bei iCloud mit derselben
+   Test-Apple-ID angemeldet), Debug-Build RowCoachDev auf beiden. Für Simulatorfahrten `-syncSimulatedRides 1`.
+2. Auf beiden „Mit iCloud synchronisieren“ einschalten. A: Fahrt speichern → nach ≈ 15 s hochgeladen. B in den
+   Vordergrund holen oder „Jetzt abgleichen“ → Fahrt erscheint, ohne zweites Training in Apple Health.
+3. A: Maximalpuls, Wochenziel, Figur ändern → nach ≈ 5 s hochgeladen; B in den Vordergrund → übernommen.
+   Gleichzeitig auf A Maximalpuls und auf B Bestzeit ändern → beide Werte bleiben (feldweise).
+4. Belastung einer Fahrt auf B ändern → A übernimmt. Fahrt auf A löschen → verschwindet auf B und kommt nie zurück.
+5. Neues drittes Gerät (oder App neu installiert) mit Standardwerten → holt Fahrten und Profil, überschreibt nichts.
+6. A offline (Flugmodus): Fahrt speichern → Status „Keine Verbindung“; wieder online, App in den Vordergrund → lädt.
+7. „Daten in iCloud löschen“ auf A → Console leer, A behält alles, Schalter aus. B: nächster Abgleich → Hinweis
+   „…auf einem anderen Gerät gelöscht“, Schalter aus, Daten bleiben.
+8. Auf B in den iOS-Einstellungen bei iCloud abmelden → Status „iCloud nicht angemeldet“; mit anderer Apple-ID anmelden
+   → eigener Abgleichsstand, die Fahrten von B gehen in dieses Konto, das erste bleibt unverändert.
+9. Rennen: früheres Firebase-Konto → Tab Strecken → Rennen öffnet und lädt das Konto (erst jetzt Firebase-Verbindungen);
+   ohne Konto „Für Online-Rennen anmelden“ → Kontoansicht ohne Synchronisationsschalter.
 
 ## Überblick
 
@@ -16,9 +184,9 @@ docs/STRECKEN-SERVER.md). Rennen (Abo) und Forschung sind eigene Bausteine; hier
 
 | Ort | Inhalt |
 |---|---|
-| `App/RowCoachKit/Sources/RowCoachKit/Sync/` | `HybridLogicalClock.swift` (Zeitstempel), `SampleCodec.swift` (Zeitreihe binär), `SyncModels.swift` (Serverform, Einstellungskatalog, Einwilligung, Berechtigung, Export), `SyncMerge.swift` (Konfliktregeln, Abgleichsstand `SyncLedger`), `SyncEngine.swift` (Ablauf), `SyncProviders.swift` (Schnittstellen + No-op + In-Memory) |
-| `App/RowCoachKit/Tests/RowCoachKitTests/SyncTests.swift` | 28 Tests (Linux): Uhr, Binärform, Stückelung, Merge, Konflikte, Löschung, Idempotenz, Abbruch, „ohne Konto keine Anfrage“ |
-| `App/RowCoach/Sync/` | `FirebaseBootstrap` (Firebase erst bei Bedarf), `FirebaseAuthProvider`, `FirestoreSyncBackend`, `AppSyncStore`, `SyncController`, `AccountSyncView` (Einstellungen → Konto & Synchronisation) |
+| `App/RowCoachKit/Sources/RowCoachKit/Sync/` | `HybridLogicalClock.swift` (Zeitstempel), `SampleCodec.swift` (Zeitreihe binär), `SyncModels.swift` (Serverform, Einstellungskatalog, Einwilligung, Berechtigung, Export), `SyncMerge.swift` (Konfliktregeln, Abgleichsstand `SyncLedger`), `SyncEngine.swift` (Ablauf), `SyncProviders.swift` (Schnittstellen + No-op + In-Memory), `PlatformAccount.swift` (iCloud: Plattform-Konto `PlatformAccountAuthProvider`, `ChangeTokenBook`) |
+| `App/RowCoachKit/Tests/RowCoachKitTests/SyncTests.swift` | 35 Tests (Linux): Uhr, Binärform, Stückelung, Merge, Konflikte, Löschung, Idempotenz, Abbruch, „ohne Konto keine Anfrage“; iCloud-Logik (`CloudKitSyncLogicTests`: ohne Freigabe keine Kontoabfrage, Kontowechsel, Change Tokens) |
+| `App/RowCoach/Sync/` | `FirebaseBootstrap` (Firebase erst bei Bedarf), `FirebaseAuthProvider`, `FirestoreSyncBackend`, `AppSyncStore`, `SyncController`, `AccountSyncView` (seit 29.11.2026: Konto für Online-Rennen, erreichbar über „Rennen“); iCloud: `CloudKitSyncBackend`, `CloudKitAuthProvider`, `ICloudSyncController`, `ICloudSyncSection` (Einstellungen → iCloud-Synchronisation) |
 | `firebase/firestore.rules`, `firebase/firestore.indexes.json` | Sicherheitsregeln, Index-Ausnahmen für grosse Felder |
 | `firebase/tests/` | Regeltests für den Emulator (siehe „Regeln testen“) |
 

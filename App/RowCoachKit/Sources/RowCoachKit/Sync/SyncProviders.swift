@@ -17,6 +17,10 @@ public enum SyncError: Error, Equatable, Sendable {
     case needsAppUpdate
     case network(String)
     case server(String)
+    /// Speicher des Kontos voll (iCloud: `CKError.quotaExceeded`)
+    case quotaExceeded
+    /// Server bittet um eine Pause (iCloud: `requestRateLimited`, `zoneBusy`, `serviceUnavailable`); in Sekunden
+    case rateLimited(retryAfter: Double)
 }
 
 // MARK: Konto
