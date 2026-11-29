@@ -19,11 +19,16 @@ final class WorkoutStore {
         if let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         }
+        // cloudKitDatabase: .none ist Pflicht: Mit dem iCloud-Entitlement (Dev, seit 29.11.2026) spiegelt SwiftData
+        // sonst automatisch in den CloudKit-Container – das scheitert an @Attribute(.unique) und liess die App beim
+        // Start abstürzen. Die iCloud-Synchronisation läuft über CloudKitSyncBackend, nicht über SwiftData.
+        // Gleicher Speicherort wie vorher (default.store), die Fahrten bleiben erhalten.
         do {
-            return try ModelContainer(for: StoredWorkout.self)
+            let config = ModelConfiguration(cloudKitDatabase: .none)
+            return try ModelContainer(for: StoredWorkout.self, configurations: config)
         } catch {
             // TODO: Fehler anzeigen; ohne Container kann die App nichts speichern
-            let memory = ModelConfiguration(isStoredInMemoryOnly: true)
+            let memory = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
             return try! ModelContainer(for: StoredWorkout.self, configurations: memory)
         }
     }
