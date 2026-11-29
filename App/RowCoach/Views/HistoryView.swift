@@ -330,36 +330,53 @@ struct HistoryDetailView: View {
                 .buttonStyle(PrimaryButtonStyle(compact: true))
                 .frame(maxWidth: 820)
             }
-            HStack(spacing: DS.Space.m) {
-                Button {
-                    showEffort = true
-                } label: {
-                    Label(item.effortScore == nil ? String(localized: "Anstrengung eintragen")
-                          : String(localized: "Anstrengung ändern"), systemImage: "flame")
-                        .lineLimit(1).minimumScaleFactor(0.7)
-                }
-                .buttonStyle(SecondaryButtonStyle(compact: true))
-                .disabled(busy)
-                if !isDemo, health.status != .unavailable {
-                    Button {
-                        if item.simulated { confirmSimulator = true } else { save() }
-                    } label: {
-                        HStack(spacing: 8) {
-                            if busy { ProgressView() } else { Image(systemName: "heart.text.square") }
-                            Text(item.savedToHealth ? String(localized: "Health prüfen")
-                                 : String(localized: "In Apple Health speichern"))
-                                .lineLimit(1).minimumScaleFactor(0.7)
-                        }
-                    }
-                    .buttonStyle(SecondaryButtonStyle(compact: true))
-                    .disabled(busy)
-                }
+            // Zwei Knöpfe nebeneinander; reicht die Breite nicht, kürzere Texte statt „Change eff…“
+            ViewThatFits(in: .horizontal) {
+                secondaryActions(isDemo: isDemo, short: false)
+                secondaryActions(isDemo: isDemo, short: true)
             }
             .frame(maxWidth: 820)
             if let resultText {
                 Text(resultText).font(.footnote).foregroundStyle(Theme.text2)
             }
         }
+    }
+
+    private func secondaryActions(isDemo: Bool, short: Bool) -> some View {
+        HStack(spacing: DS.Space.m) {
+            Button {
+                showEffort = true
+            } label: {
+                Label(short ? String(localized: "Anstrengung")
+                      : item.effortScore == nil ? String(localized: "Anstrengung eintragen")
+                      : String(localized: "Anstrengung ändern"), systemImage: "flame")
+                    .lineLimit(1)
+                    .fixedSize(horizontal: !short, vertical: false)
+                    .minimumScaleFactor(0.8)
+            }
+            .buttonStyle(SecondaryButtonStyle(compact: true))
+            .disabled(busy)
+            if !isDemo, health.status != .unavailable {
+                Button {
+                    if item.simulated { confirmSimulator = true } else { save() }
+                } label: {
+                    HStack(spacing: 8) {
+                        if busy { ProgressView() } else { Image(systemName: "heart.text.square") }
+                        Text(healthTitle(short: short))
+                            .lineLimit(1)
+                            .fixedSize(horizontal: !short, vertical: false)
+                            .minimumScaleFactor(0.8)
+                    }
+                }
+                .buttonStyle(SecondaryButtonStyle(compact: true))
+                .disabled(busy)
+            }
+        }
+    }
+
+    private func healthTitle(short: Bool) -> String {
+        if item.savedToHealth { return short ? String(localized: "Health") : String(localized: "Health prüfen") }
+        return short ? String(localized: "In Health") : String(localized: "In Apple Health speichern")
     }
 
     private func saveEffort(_ score: Int) {

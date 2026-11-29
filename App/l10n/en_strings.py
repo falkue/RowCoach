@@ -158,6 +158,8 @@ EN = {
     'Nicht in Apple Health gespeichert.': 'Not saved to Apple Health.',
     'Warte auf Apple Health …': 'Waiting for Apple Health …',
     'Health prüfen': 'Check Health',
+    'Health': 'Health',
+    'In Health': 'To Health',
     'In Apple Health speichern': 'Save to Apple Health',
     'Nicht in Health': 'Not in Health',
     'Aufzeichnung für Apple Health': 'Recording for Apple Health',

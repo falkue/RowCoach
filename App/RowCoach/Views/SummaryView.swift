@@ -369,33 +369,46 @@ struct SummaryView: View {
         if !record.splits.isEmpty {
             VStack(alignment: .leading, spacing: DS.Space.s) {
                 Text("Splits je 500 m").font(.title2.bold())
-                Grid(alignment: .trailing, horizontalSpacing: 18, verticalSpacing: 8) {
-                    GridRow {
-                        Text("Strecke").gridColumnAlignment(.leading)
-                        Text("Zeit")
-                        Text("Tempo /500 m")
-                        Text("SZ /min")
-                        Text("W")
-                        Text("Puls")
-                    }
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.text2)
-                    Divider().overlay(Theme.cardStroke)
-                    ForEach(record.splits) { s in
-                        GridRow {
-                            Text(splitLabel(s)).gridColumnAlignment(.leading)
-                            Text(Format.duration(s.duration, tenths: true))
-                            Text(Format.pace(s.pace)).fontWeight(.semibold)
-                            Text(s.averageStrokeRate > 0 ? DSFormat.decimal(s.averageStrokeRate, digits: 0) : "–")
-                            Text(s.averagePower > 0 ? "\(s.averagePower)" : "–")
-                            Text(s.averageHeartRate.map { "\($0)" } ?? "–")
-                        }
-                        .font(.body.monospacedDigit())
-                    }
+                // Volle Tabelle, wenn sie passt; sonst ohne Zeit (= Tempo bei 500-m-Splits) und Watt;
+                // zuletzt seitlich verschiebbar. Zellen nie umbrechen („2:42.6“ bleibt ganz).
+                ViewThatFits(in: .horizontal) {
+                    splitGrid(compact: false)
+                    splitGrid(compact: true)
+                    ScrollView(.horizontal, showsIndicators: false) { splitGrid(compact: false) }
                 }
             }
             .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
         }
+    }
+
+    private func splitGrid(compact: Bool) -> some View {
+        Grid(alignment: .trailing, horizontalSpacing: compact ? 14 : 18, verticalSpacing: 8) {
+            GridRow {
+                Text("Strecke").gridColumnAlignment(.leading)
+                if !compact { Text("Zeit") }
+                Text("Tempo /500 m")
+                Text("SZ /min")
+                if !compact { Text("W") }
+                Text("Puls")
+            }
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(Theme.text2)
+            .lineLimit(1)
+            Divider().overlay(Theme.cardStroke)
+            ForEach(record.splits) { s in
+                GridRow {
+                    Text(splitLabel(s)).gridColumnAlignment(.leading)
+                    if !compact { Text(Format.duration(s.duration, tenths: true)) }
+                    Text(Format.pace(s.pace)).fontWeight(.semibold)
+                    Text(s.averageStrokeRate > 0 ? DSFormat.decimal(s.averageStrokeRate, digits: 0) : "–")
+                    if !compact { Text(s.averagePower > 0 ? "\(s.averagePower)" : "–") }
+                    Text(s.averageHeartRate.map { "\($0)" } ?? "–")
+                }
+                .font(.body.monospacedDigit())
+                .lineLimit(1)
+            }
+        }
+        .fixedSize(horizontal: true, vertical: false)
     }
 
     /// „500 m“, „1000 m“ …; ein kürzerer letzter Split zeigt seine Länge („bis 1363 m“)
@@ -435,7 +448,7 @@ struct SummaryView: View {
                             RectangleMark(xStart: .value("Start", 0), xEnd: .value("Ende", maxMinute),
                                           yStart: .value("von", max(lower, Double(lo))),
                                           yEnd: .value("bis", min(upper, Double(hi))))
-                                .foregroundStyle(Theme.zoneColor(z).opacity(0.16))
+                                .foregroundStyle(Theme.zoneColor(z).opacity(0.22))
                         }
                     }
                     ForEach(points) { p in
@@ -445,6 +458,8 @@ struct SummaryView: View {
                     }
                 }
                 .chartYScale(domain: lo...hi)
+                // Achse endet mit dem Training (sonst rundet Charts auf und lässt rechts eine leere Fläche)
+                .chartXScale(domain: 0...max(maxMinute, 1))
                 .chartXAxis {
                     AxisMarks { v in
                         AxisGridLine()
@@ -453,7 +468,6 @@ struct SummaryView: View {
                         }
                     }
                 }
-                .chartXAxisLabel(String(localized: "Zeit"))
                 .chartYAxisLabel(String(localized: "Puls /min"))
                 .frame(height: 220)
                 .accessibilityLabel(Text("Pulsverlauf"))
@@ -481,16 +495,18 @@ struct SummaryView: View {
                 .frame(height: 14)
                 .clipShape(Capsule())
                 .accessibilityHidden(true)
-                HStack(spacing: 14) {
-                    ForEach(Array(secs.enumerated()), id: \.offset) { z, s in
-                        if s > 0 {
-                            HStack(spacing: 4) {
-                                Circle().fill(Theme.zoneColor(z)).frame(width: 8, height: 8)
-                                Text("\(Theme.zoneName(z)) \(Format.duration(s))")
-                                    .font(.caption.monospacedDigit())
-                                    .foregroundStyle(Theme.text2)
-                            }
+                // Legende im Raster: jede Zone in einer Zeile („● Zone 3  9:33“), nie zwischen Name und Zeit umbrochen
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 104), spacing: 10, alignment: .leading)],
+                          alignment: .leading, spacing: 6) {
+                    ForEach(Array(secs.enumerated()).filter { $0.element > 0 }, id: \.offset) { z, s in
+                        HStack(spacing: 5) {
+                            Circle().fill(Theme.zoneColor(z)).frame(width: 8, height: 8)
+                            Text(Theme.zoneName(z)).foregroundStyle(Theme.text2)
+                            Text(Format.duration(s)).foregroundStyle(Theme.text)
                         }
+                        .font(.caption.monospacedDigit())
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                     }
                 }
             }
