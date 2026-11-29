@@ -226,16 +226,19 @@ public struct WorkoutPhase: Codable, Equatable, Hashable, Sendable {
     public var endOnFailure: Bool?
     /// Rolle für die Testauswertung: "step", "timeTrial", "allOut3min", "ramp"
     public var testRole: String?
+    /// Puls führt (Falk 29.11.2026): Zielzone `hrZone` ist das Hauptziel, Tempo frei; grosse Kachel zeigt den Puls,
+    /// der Coach korrigiert nach oben und unten (mit Rücksicht auf den Nachlauf des Pulses)
+    public var hrLead: Bool?
 
     enum CodingKeys: String, CodingKey {
         case kind, durationS, distanceM, spmMin, spmMax, hrZone, paceOffsetMinS, paceOffsetMaxS, activeRest, label
-        case powerPctMin, powerPctMax, allOut, endOnFailure, testRole
+        case powerPctMin, powerPctMax, allOut, endOnFailure, testRole, hrLead
     }
 
     public init(kind: Kind, durationS: Double? = nil, distanceM: Double? = nil, spmMin: Int? = nil,
                 spmMax: Int? = nil, hrZone: Int? = nil, paceOffsetMinS: Double? = nil, paceOffsetMaxS: Double? = nil,
                 activeRest: Bool? = nil, label: String = "", powerPctMin: Double? = nil, powerPctMax: Double? = nil,
-                allOut: Bool? = nil, endOnFailure: Bool? = nil, testRole: String? = nil) {
+                allOut: Bool? = nil, endOnFailure: Bool? = nil, testRole: String? = nil, hrLead: Bool? = nil) {
         self.kind = kind
         let d = durationS.flatMap { $0 > 0 && $0.isFinite ? $0 : nil }
         self.durationS = d
@@ -252,6 +255,7 @@ public struct WorkoutPhase: Codable, Equatable, Hashable, Sendable {
         self.allOut = allOut
         self.endOnFailure = endOnFailure
         self.testRole = testRole
+        self.hrLead = hrLead == true ? true : nil
     }
 
     public init(from decoder: Decoder) throws {
@@ -279,7 +283,8 @@ public struct WorkoutPhase: Codable, Equatable, Hashable, Sendable {
                   powerPctMax: c.lenientDouble(.powerPctMax),
                   allOut: c.lenientBool(.allOut),
                   endOnFailure: c.lenientBool(.endOnFailure),
-                  testRole: c.lenientString(.testRole))
+                  testRole: c.lenientString(.testRole),
+                  hrLead: c.lenientBool(.hrLead))
     }
 
     // MARK: Abgeleitete Werte

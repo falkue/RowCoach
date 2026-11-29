@@ -29,6 +29,9 @@ struct RowingView: View {
     @AppStorage("profile.maxHR") private var maxHR = 185
     @AppStorage("profile.restHR") private var restHR = 55
     @AppStorage(TrainingSettings.best2kKey) private var best2k = PaceTargets.defaultBest2k
+    @AppStorage(HUDSettings.targetsInWattsKey) private var targetsInWatts = false
+    /// Rückfrage „Phase überspringen / direkt zum Ausrudern“ (Knopf im Phasenfenster)
+    @State private var showPhaseSkip = false
     /// Dialog „Fahrt beenden“ offen (die Fahrt ist dann angehalten)
     @State private var showEnd = false
     @State private var cue = TrainingCue()
@@ -109,6 +112,17 @@ struct RowingView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .confirmationDialog(String(localized: "Geht nicht mehr?"), isPresented: $showPhaseSkip, titleVisibility: .visible) {
+            if controller.canSkipPhase {
+                Button(String(localized: "Phase überspringen")) { controller.skipPhase() }
+            }
+            if controller.canSkipToCooldown {
+                Button(String(localized: "Direkt zum Ausrudern")) { controller.skipToCooldown() }
+            }
+            Button(String(localized: "Weiterrudern"), role: .cancel) {}
+        } message: {
+            Text("Übersprungene Phasen zählen als nicht geschafft.")
+        }
         .onAppear {
             if controller.phase == .idle || controller.course?.id != course.id || controller.plan?.id != plan?.id
                 || controller.paceTarget != paceLineModel?.pace || controller.programRef != programRef {
@@ -339,7 +353,7 @@ struct RowingView: View {
     private var phaseSkip: PhaseSkipActions? {
         guard controller.canSkipPhase || controller.canSkipToCooldown else { return nil }
         return PhaseSkipActions(canSkip: controller.canSkipPhase, canCooldown: controller.canSkipToCooldown,
-                                skip: { controller.skipPhase() }, cooldown: { controller.skipToCooldown() })
+                                request: { showPhaseSkip = true })
     }
     private var lap: Int {
         guard let laps = controller.lapTrack else { return 0 }
@@ -517,18 +531,18 @@ struct RowingView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     strokeTile(compact: false)
                         .frame(maxWidth: 280)
-                    paceTile(compact: false, size: tight ? 96 : nil)
+                    mainTile(compact: false, size: tight ? 96 : nil)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Color.clear.frame(width: 220, height: 1)
                 VStack(alignment: .trailing, spacing: 12) {
                     if let t = training {
-                        heartTile(compact: false)
+                        sideTile(compact: false)
                             .frame(maxWidth: 300)
                         remainingTile(t.status, compact: false, size: tight ? 96 : nil)
                     } else {
                         HStack(alignment: .bottom, spacing: 12) {
-                            heartTile(compact: false)
+                            sideTile(compact: false)
                             powerTile(compact: false)
                         }
                     }
@@ -553,7 +567,7 @@ struct RowingView: View {
                 HStack(alignment: .top, spacing: 8) {
                     VStack(alignment: .leading, spacing: 8) {
                         Spacer(minLength: 0)
-                        paceTile(compact: true)
+                        mainTile(compact: true)
                         strokeTile(compact: true)
                     }
                     .frame(width: side)
@@ -569,9 +583,9 @@ struct RowingView: View {
                         Spacer(minLength: 0)
                         if let t = training {
                             remainingTile(t.status, compact: true)
-                            heartTile(compact: true)
+                            sideTile(compact: true)
                         } else {
-                            heartTile(compact: true)
+                            sideTile(compact: true)
                             if controller.raceScene == nil { powerTile(compact: true) }
                         }
                     }
@@ -690,21 +704,21 @@ struct RowingView: View {
             Grid(horizontalSpacing: 8, verticalSpacing: 8) {
                 if let t = training {
                     GridRow {
-                        paceTile(compact: true)
+                        mainTile(compact: true)
                         remainingTile(t.status, compact: true)
                     }
                     GridRow {
                         strokeTile(compact: true)
-                        heartTile(compact: true)
+                        sideTile(compact: true)
                     }
                 } else {
                     GridRow {
-                        paceTile(compact: true)
+                        mainTile(compact: true)
                             .gridCellColumns(2)
                     }
                     GridRow {
                         strokeTile(compact: true)
-                        heartTile(compact: true)
+                        sideTile(compact: true)
                     }
                 }
             }
@@ -815,10 +829,45 @@ struct RowingView: View {
         return (p.paceRange(best2k: targetBest2k), p.spmRange, p.hrZone)
     }
 
+    /// Puls führt in dieser Phase (`hrLead`, Falk 29.11.2026): Puls in die grosse Kachel, Tempo klein daneben
+    private var heartLeads: Bool {
+        guard let p = training?.status.phase, !(training?.status.finished ?? true) else { return false }
+        return p.hrLead == true && p.hrZone != nil
+    }
+
+    /// Grosse Kachel: Tempo, in puls-geführten Phasen der Puls
+    @ViewBuilder
+    private func mainTile(compact: Bool, size: CGFloat? = nil) -> some View {
+        if heartLeads {
+            heartTile(compact: compact, size: size ?? DS.HUD.main(compact: compact))
+        } else {
+            paceTile(compact: compact, size: size)
+        }
+    }
+
+    /// Kleine Kachel: Puls, in puls-geführten Phasen das Tempo
+    @ViewBuilder
+    private func sideTile(compact: Bool) -> some View {
+        if heartLeads {
+            paceTile(compact: compact, size: DS.HUD.tile(compact: compact))
+        } else {
+            heartTile(compact: compact)
+        }
+    }
+
     /// Tempo /500 m: grösste Zahl; im Training mit Ziel und Ampel
     private func paceTile(compact: Bool, size: CGFloat? = nil) -> some View {
         let target = phaseTargets.pace
         let light: TargetLight? = target.map { TargetLight.pace(snapshot.pace, target: $0) }
+        if targetsInWatts {
+            // Watt statt Split (Einstellung): gleiche Ampel, Ziel aus dem Tempobereich umgerechnet (schneller = mehr W)
+            let watts = target.map { "\(RowingSnapshot.watts(pace500: $0.upperBound))–\(RowingSnapshot.watts(pace500: $0.lowerBound)) W" }
+            return HUDTile(title: String(localized: "Leistung"),
+                           value: snapshot.displayPower > 0 ? "\(snapshot.displayPower)" : "–", unit: "W",
+                           detail: watts.map { String(localized: "Ziel \($0)") },
+                           light: light, shouldIncrease: LightSymbol.paceDirection(snapshot.pace, target: target),
+                           size: size ?? DS.HUD.main(compact: compact), compact: compact)
+        }
         return HUDTile(title: String(localized: "Tempo"), value: Format.pace(snapshot.pace), unit: "/500 m",
                        detail: target.map { String(localized: "Ziel \(PlanFormat.paceRange($0))") },
                        light: light, shouldIncrease: LightSymbol.paceDirection(snapshot.pace, target: target),
@@ -853,11 +902,11 @@ struct RowingView: View {
     }
 
     /// Puls: Zahl weiss, Zone als Farbbalken; im Training mit Zielzone und Ampel
-    private func heartTile(compact: Bool) -> some View {
+    private func heartTile(compact: Bool, size: CGFloat? = nil) -> some View {
         let targetZone = phaseTargets.zone
         guard let hr = snapshot.heartRate else {
             return HUDTile(title: String(localized: "Puls"), value: "–", unit: "/min",
-                           detail: String(localized: "kein Gurt"), size: DS.HUD.tile(compact: compact),
+                           detail: String(localized: "kein Gurt"), size: size ?? DS.HUD.tile(compact: compact),
                            compact: compact)
         }
         let z = zones.zone(for: hr)
@@ -867,7 +916,7 @@ struct RowingView: View {
         let detail = targetZone.map { "\(current) → Z\($0)" } ?? Theme.zoneName(z)
         return HUDTile(title: String(localized: "Puls"), value: "\(hr)", unit: "/min", detail: detail, light: light,
                        shouldIncrease: targetZone.map { z < $0 }, accentBar: Theme.zoneColor(z),
-                       size: DS.HUD.tile(compact: compact), compact: compact)
+                       size: size ?? DS.HUD.tile(compact: compact), compact: compact)
     }
 
     // MARK: Hinweise in der Bildmitte

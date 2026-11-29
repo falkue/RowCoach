@@ -1,6 +1,116 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "Erster gemessener Wert – bisher galt nur ein Standardwert.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First measured value – until now only a default applied."
+          }
+        }
+      }
+    },
+    "Schwelle übernommen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Threshold adopted"
+          }
+        }
+      }
+    },
+    "Geht nicht mehr?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't keep going?"
+          }
+        }
+      }
+    },
+    "Übersprungene Phasen zählen als nicht geschafft.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skipped phases count as not completed."
+          }
+        }
+      }
+    },
+    "Nach Tempo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By pace"
+          }
+        }
+      }
+    },
+    "Nach Puls": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By heart rate"
+          }
+        }
+      }
+    },
+    "Nach Watt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By watts"
+          }
+        }
+      }
+    },
+    "Jede Steuerung": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any guidance"
+          }
+        }
+      }
+    },
+    "Tempo in Watt anzeigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show pace as watts"
+          }
+        }
+      }
+    },
+    "Sommernachmittag passt zu den vorgerechneten Schatten der Gebäude. Gilt ab der nächsten Fahrt. Watt statt Split: grosse Kachel und Ziele in Watt (auf dem Concept2 gleichwertig).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summer afternoon matches the pre-computed building shadows. Applies from the next row. Watts instead of split: main tile and targets in watts (equivalent on the Concept2)."
+          }
+        }
+      }
+    },
     "Ergebnis: Deine Schwelle bleibt bei %@.": {
       "extractionState": "manual",
       "localizations": {

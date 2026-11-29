@@ -32,6 +32,9 @@ public enum CoachScenario: String, Codable, Sendable, CaseIterable {
     case slowerThanPrev = "slower_than_prev"
     case bestInterval = "best_interval"
     case hrHighEasy = "hr_high_easy"
+    /// puls-geführte Phase (`hrLead`): Puls über bzw. unter der Zielzone
+    case hrHighLead = "hr_high_lead"
+    case hrLowLead = "hr_low_lead"
     case stopped
     case restTooHard = "rest_too_hard"
     case technique
@@ -75,7 +78,8 @@ public enum CoachScenario: String, Codable, Sendable, CaseIterable {
             return .safety
         case .fadeEnd, .last30s, .last250m, .last100m, .workoutFinal, .lastQuarter:
             return .endPush
-        case .fadeMid, .rateLow, .rateHigh, .paceSlow, .paceTooFastEarly, .hrHighEasy, .restTooHard:
+        case .fadeMid, .rateLow, .rateHigh, .paceSlow, .paceTooFastEarly, .hrHighEasy, .hrHighLead, .hrLowLead,
+             .restTooHard:
             return .correction
         case .prepHard, .restPrepare, .restRecover, .firstStrokes:
             return .prep

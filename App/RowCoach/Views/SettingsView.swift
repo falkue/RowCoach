@@ -22,6 +22,7 @@ struct SettingsView: View {
     @AppStorage(TrafficSettings.enabledKey) private var trafficEnabled = true
     @AppStorage(TrafficSettings.densityKey) private var trafficDensity = TrafficDensity.normal.rawValue
     @AppStorage(SunSettings.storageKey) private var sunPreset = SunPreset.summerAfternoon.rawValue
+    @AppStorage(HUDSettings.targetsInWattsKey) private var targetsInWatts = false
     @AppStorage(HistorySettings.showSimulatedKey) private var showSimulated = false
     @AppStorage(CourseDownloads.serverKey) private var courseServer = ""
     @State private var profileConfirmed = 0
@@ -145,10 +146,11 @@ struct SettingsView: View {
                     Text(SunSettings.label(p)).tag(p.rawValue)
                 }
             }
+            Toggle("Tempo in Watt anzeigen", isOn: $targetsInWatts)
         } header: {
             Text("Darstellung")
         } footer: {
-            Text("Sommernachmittag passt zu den vorgerechneten Schatten der Gebäude. Gilt ab der nächsten Fahrt.")
+            Text("Sommernachmittag passt zu den vorgerechneten Schatten der Gebäude. Gilt ab der nächsten Fahrt. Watt statt Split: grosse Kachel und Ziele in Watt (auf dem Concept2 gleichwertig).")
         }
     }
 

@@ -922,6 +922,8 @@ struct ThresholdResultCard: View {
     @State private var evaluation: ThresholdEvaluation?
     @State private var decision: ThresholdDecision?
     @State private var previousW: Double?
+    /// Vorheriger Wert war nur ein Standardwert (nie gemessen)
+    @State private var previousWasDefault = false
     @State private var evaluated = false
     /// Auswertung abgeschlossen (erst dann die Karte zeigen, sonst blitzt „nicht auswertbar“ auf)
     @State private var evaluationDone = false
@@ -965,7 +967,15 @@ struct ThresholdResultCard: View {
         let ev = await Task.detached(priority: .userInitiated) {
             ThresholdEvaluator.evaluate(ride, profile: profile)
         }.value
-        previousW = store.active?.powerW
+        // Vergleich mit dem Stand VOR dieser Fahrt: der Trainingsplan kann das Ergebnis schon eingetragen haben
+        // (ProgramStore → applyProgramReference), dann wäre „aktiv“ bereits diese Fahrt (Befund 29.11.2026: ±0 %)
+        let before = store.profile.estimates
+            .filter { $0.workoutId != record.id && $0.date <= record.header.startDate
+                && ($0.statusValue == .active || $0.statusValue == .superseded) }
+            .max { $0.date < $1.date }
+        let prev = store.active.flatMap { $0.workoutId == record.id ? nil : $0 } ?? before
+        previousW = prev?.powerW
+        previousWasDefault = prev?.details["default"] == 1
         evaluation = ev
         evaluationDone = true
         guard let ev, ev.estimate != nil else { return }
@@ -996,7 +1006,10 @@ struct ThresholdResultCard: View {
                 let t2kText = Format.duration(ThresholdMath.equivalentBest2k(threshold: e.powerW, b: store.profile.exponentB))
                 Text("entspricht 2000 m ≈ \(t2kText)").font(.subheadline).foregroundStyle(Theme.text2)
                 Text(ThresholdFormat.uncertainty(e.powerW, sigma: e.sigmaPct)).font(.subheadline.monospacedDigit())
-                if let prev = previousW, prev > 0 {
+                if previousWasDefault {
+                    Text("Erster gemessener Wert – bisher galt nur ein Standardwert.").font(.subheadline)
+                        .foregroundStyle(Theme.text2)
+                } else if let prev = previousW, prev > 0 {
                     let changeText = ThresholdFormat.change((e.powerW - prev) / prev * 100)
                     let prevText = ThresholdFormat.watts(prev)
                     Text("Bisher \(prevText) (\(changeText))").font(.subheadline).foregroundStyle(Theme.text2)
@@ -1055,9 +1068,16 @@ struct ThresholdResultCard: View {
             switch decision {
             case .adopt(let pct)?:
                 if current?.statusValue == .active || current == nil {
-                    let changeText = ThresholdFormat.change(pct)
-                    Label("Neue Schwelle übernommen (\(changeText))", systemImage: "checkmark.circle.fill")
-                        .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ok)
+                    // Änderung gegenüber dem Stand vor der Fahrt (submit meldet 0 %, wenn der Plan schon eingetragen hat)
+                    let shown = previousW.map { $0 > 0 ? (e.powerW - $0) / $0 * 100 : pct } ?? pct
+                    if previousWasDefault {
+                        Label("Schwelle übernommen", systemImage: "checkmark.circle.fill")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ok)
+                    } else {
+                        let changeText = ThresholdFormat.change(shown)
+                        Label("Neue Schwelle übernommen (\(changeText))", systemImage: "checkmark.circle.fill")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.ok)
+                    }
                     if store.undoTarget?.estimate == current?.id {
                         Button("Rückgängig") { store.undo() }.foregroundStyle(Theme.link)
                     }

@@ -65,6 +65,7 @@ Adaptiv (Werte):
   langsamer: Motivation fürs nächste.
 - `best_interval` – schnellstes Intervall der Einheit (ab 3 Intervallen).
 - `hr_high_easy` – in Grundlage/Regeneration Puls ≥ 1 Zone über Ziel ≥ 60 s: ruhiger.
+- `hr_high_lead` / `hr_low_lead` – puls-geführte Phase (`hrLead`), ab 150 s in der Phase: Puls über der Zielzone ≥ 60 s → ruhiger; unter der Zielzone ≥ 90 s (nicht bei Zone 1) → etwas mehr Druck (Falk 29.11.2026).
 - `stopped` – in einer Belastungsphase 5 s keine Schläge: „Weiter, dranbleiben!“ (nicht in Pausen).
 - `rest_too_hard` – in einer Pause deutlich zu hart gerudert: erholen.
 - `technique` – in langen ruhigen Phasen selten (alle 4–7 min): Technikimpuls (Beine–Körper–Arme, lange Rollphase,
@@ -197,6 +198,8 @@ Kurzes Mittel = letzte 6 s; Basiswert = Mittel 10–40 s nach Phasenbeginn; Phas
 | `pace_slow` | ≥ 2 s langsamer als der Zielbereich, 20 s (nicht am Ende harter Phasen) |
 | `strong_finish` | Belastung ≥ 60 s, letzte 20 %, kurzes Mittel ≥ 1 s schneller als Phasenmittel, 5 s, einmal |
 | `hr_high_easy` | Grundlage (nicht Einrudern) mit Zielzone, Puls ≥ 1 Zone darüber, 60 s |
+| `hr_high_lead` | Phase mit `hrLead`, ab 150 s, Puls über Zielzone 60 s (Abklingzeit 120 s) |
+| `hr_low_lead` | Phase mit `hrLead`, ab 150 s, Puls unter Zielzone (> 1) 90 s (Abklingzeit 180 s) |
 | `stopped` | Belastung, 5 s kein Schlag (nie in Pausen) |
 | `rest_too_hard` | Pause ab 10 s: Tempo ≤ 2k + 20 s oder Schlagzahl ≥ 26, 10 s |
 | `technique` | Phase ≥ 8 min, nicht hart, nicht Einrudern/Pause: erster Impuls 3–4 min nach Beginn, dann alle 4–7 min (Zufall); frei ab 2000 m Strecke |

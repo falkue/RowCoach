@@ -82,4 +82,13 @@ final class PlanSkipTests: XCTestCase {
         s = e.update(activeTime: 780, elapsedTime: 780, distance: 3320, speed: 4)
         XCTAssertTrue(s.showsPhaseDetails, "Distanzphase: 120 m vor Schluss bei 4 m/s = 30 s")
     }
+
+    func testHRLeadDecodes() throws {
+        let json = #"[{"id":"puls-x","name":"P","phases":[{"kind":"work","durationS":1800,"hrZone":2,"hrLead":true,"spmMin":18,"spmMax":22}]}]"#
+        let p = try XCTUnwrap(WorkoutPlanCatalog.decode(Data(json.utf8)).first)
+        XCTAssertEqual(p.phases[0].hrLead, true)
+        XCTAssertNil(p.phases[0].paceRange(best2k: 450))
+        let back = try JSONDecoder().decode(WorkoutPhase.self, from: JSONEncoder().encode(p.phases[0]))
+        XCTAssertEqual(back.hrLead, true)
+    }
 }

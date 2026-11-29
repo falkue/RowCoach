@@ -69,7 +69,9 @@ final class SceneRendererView: UIView {
         renderer.activeCamera = controller.cameraEntity
         controller.updateSubscription?.cancel()
         controller.updateSubscription = nil
-        SkyRig.log.info("Szene: RealityRenderer angelegt")
+        let gpu = device?.name ?? "?"
+        let apple7 = device?.supportsFamily(.apple7) ?? false
+        SkyRig.log.info("Szene: RealityRenderer angelegt (GPU \(gpu, privacy: .public), apple7 \(apple7, privacy: .public), Himmelsbild \(skyImage.map { "\($0.width)×\($0.height)" } ?? "fehlt", privacy: .public), Kuppel \(self.dome != nil, privacy: .public), Umgebungslicht \(skybox != nil, privacy: .public))")
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) not used") }
@@ -133,7 +135,11 @@ enum SkyDome {
     static let yawOffset: Float = 0
 
     @MainActor static func make(image: CGImage) -> Entity? {
-        guard let texture = try? TextureResource(image: image, options: .init(semantic: .color)) else { return nil }
+        let texture: TextureResource
+        do { texture = try TextureResource(image: image, options: .init(semantic: .color)) } catch {
+            SkyRig.log.error("Szene: Himmelskuppel-Textur: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
         var material = UnlitMaterial()
         material.color = .init(tint: .white, texture: .init(texture))
         material.faceCulling = .none   // Kamera sitzt innen; Spiegelung unten macht das Bild seitenrichtig

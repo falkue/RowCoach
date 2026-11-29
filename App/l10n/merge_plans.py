@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PLANS = ROOT / 'App/RowCoach/Resources/plans.json'
 RESEARCH = ROOT / 'docs/trainings-recherche.json'
-FAMILIES = ['grundlage', 'schwelle', 'intervalle', 'tests']
+FAMILIES = ['grundlage', 'schwelle', 'intervalle', 'tests', 'puls', 'schwellenprozent']
 
 CATEGORIES = [('Grundlage', 'Steady state'), ('Langdistanz', 'Long distance'), ('Schwelle', 'Threshold'),
               ('Intervalle', 'Intervals'), ('Sprint', 'Sprint'), ('Test', 'Test'),
@@ -25,7 +25,8 @@ LEVELS = [('Einsteiger', 'Beginner'), ('Fortgeschritten', 'Advanced'), ('Leistun
 INTENSITIES = ['easy', 'moderate', 'hard', 'max']
 TAGS = set(INTENSITIES) | {'aerobic', 'threshold', 'vo2max', 'anaerobic', 'power', 'technique', 'recovery',
                            'pyramid', 'ladder', 'rate-ladder', 'rate-cap', 'progressive', 'negative-split', 'fartlek',
-                           'over-under', 'race-pace', 'benchmark', 'c2-ranked', 'beginner-friendly', 'time-efficient'}
+                           'over-under', 'race-pace', 'benchmark', 'c2-ranked', 'beginner-friendly', 'time-efficient',
+                           'hr-led', 'power-based'}
 
 # Tags der ursprünglichen zehn Programme
 EXISTING_TAGS = {
@@ -91,6 +92,12 @@ def check(p, errors):
             v = ph.get(f)
             if v is not None and not (isinstance(v, (int, float)) and 0 < v <= 250):
                 errors.append(f'{pid}: Phase {i} {f} {v}')
+        if ph.get('hrLead') is not None:
+            if ph.get('hrLead') is not True or ph.get('hrZone') is None:
+                errors.append(f'{pid}: Phase {i} hrLead braucht true und hrZone')
+            if ph.get('kind') == 'work' and (ph.get('paceOffsetMinS') is not None or ph.get('paceOffsetMaxS') is not None
+                                             or ph.get('powerPctMin') is not None):
+                errors.append(f'{pid}: Phase {i} hrLead mit Tempoziel (Tempo soll frei sein)')
         if ph.get('testRole') is not None and ph.get('testRole') not in TEST_ROLES:
             errors.append(f'{pid}: Phase {i} testRole {ph.get("testRole")}')
     t = p.get('test')
@@ -98,6 +105,10 @@ def check(p, errors):
         errors.append(f'{pid}: test {t}')
     if not any(ph.get('kind') == 'work' for ph in phases):
         errors.append(f'{pid}: keine Belastungsphase')
+    if 'hr-led' in tags and not any(ph.get('hrLead') for ph in phases if ph.get('kind') == 'work'):
+        errors.append(f'{pid}: hr-led ohne puls-geführte Belastung')
+    if 'power-based' in tags and not all(ph.get('powerPctMin') is not None for ph in phases if ph.get('kind') == 'work'):
+        errors.append(f'{pid}: power-based ohne powerPct in jeder Belastung')
 
 
 def main():

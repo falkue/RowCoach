@@ -82,6 +82,7 @@ struct PlanListView: View {
     /// Intensitäten, Messarten und Dauerklassen, die in den Programmen vorkommen (Menüs nur bei Auswahl)
     private var intensities: [PlanIntensity] { PlanIntensity.allCases.filter { i in plans.contains { $0.intensity == i } } }
     private var metrics: [PlanMetric] { PlanMetric.allCases.filter { m in plans.contains { $0.metric == m } } }
+    private var guidances: [PlanGuidance] { PlanGuidance.allCases.filter { g in plans.contains { $0.guidance == g } } }
     private var durations: [PlanDurationClass] {
         PlanDurationClass.allCases.filter { d in plans.contains { $0.durationClass(best2k: best2k) == d } }
     }
@@ -189,6 +190,10 @@ struct PlanListView: View {
                 if metrics.count > 1 {
                     menu(filter.metric?.label ?? String(localized: "Zeit und Distanz"), active: filter.metric != nil,
                          options: metrics.map { ($0.label, $0) }, selected: $filter.metric)
+                }
+                if guidances.count > 1 {
+                    menu(filter.guidance?.label ?? String(localized: "Jede Steuerung"), active: filter.guidance != nil,
+                         options: guidances.map { ($0.label, $0) }, selected: $filter.guidance)
                 }
                 if durations.count > 1 {
                     menu(filter.duration?.label ?? String(localized: "Jede Dauer"), active: filter.duration != nil,

@@ -136,6 +136,29 @@ final class CoachEngineTests: XCTestCase {
         r.entries.filter { $0.utterance.scenario == s }
     }
 
+    /// Puls führt (hrLead): zu hoch → hr_high_lead erst nach dem Einschwingen, zu tief → hr_low_lead, kein hr_high_easy
+    func testHRLeadCorrections() throws {
+        let zones = HeartRateZones(maxHR: 185, restHR: 55)
+        func hr(inZone z: Int) throws -> Int { try XCTUnwrap((60...200).first { zones.zone(for: $0) == z }) + 2 }
+        let high = try hr(inZone: 3), low = try hr(inZone: 1)
+        let plan = WorkoutPlan(id: "puls-test", name: "Puls 30", phases: [
+            WorkoutPhase(kind: .work, durationS: 1800, spmMin: 18, spmMax: 22, hrZone: 2, hrLead: true),
+        ])
+        let r = replay(plan, zones: zones) { m in
+            var row = RideSim.Row(spm: 20, pace: 140, hr: nil)
+            row.hr = m.phaseT < 600 ? high : low
+            return row
+        }
+        let highs = entries(r, .hrHighLead), lows = entries(r, .hrLowLead)
+        XCTAssertFalse(highs.isEmpty, r.log)
+        XCTAssertGreaterThanOrEqual(highs.first?.utterance.time ?? 0, 150 + 60 - 1, "erst nach dem Einschwingen")
+        XCTAssertTrue(highs.allSatisfy { $0.utterance.time < 700 }, r.log)
+        XCTAssertFalse(lows.isEmpty, r.log)
+        XCTAssertTrue(lows.allSatisfy { $0.utterance.time >= 690 }, r.log)
+        XCTAssertTrue(entries(r, .hrHighEasy).isEmpty, r.log)
+        XCTAssertTrue(entries(r, .paceSlow).isEmpty, "Tempo ist frei")
+    }
+
     /// Kurzes Abflachen im letzten Viertel von Intervall 2 (12 s) → fade_end genau einmal, Stufe 1
     func testFadeEndShortDipOnce() {
         let plan = CoachPlans.intervals

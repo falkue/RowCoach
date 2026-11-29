@@ -11,7 +11,8 @@ public enum PlanTag {
     public static let focuses = ["aerobic", "threshold", "vo2max", "anaerobic", "power", "technique", "recovery"]
     /// Form des Programms
     public static let forms = ["pyramid", "ladder", "rate-ladder", "rate-cap", "progressive", "negative-split", "fartlek",
-                               "over-under", "race-pace", "benchmark", "c2-ranked", "beginner-friendly", "time-efficient"]
+                               "over-under", "race-pace", "benchmark", "c2-ranked", "beginner-friendly", "time-efficient",
+                               "hr-led", "power-based"]
     public static let all = Set(intensities + focuses + forms)
 }
 
@@ -48,6 +49,25 @@ public enum PlanMetric: String, CaseIterable, Sendable, Identifiable {
         case .time: return String(localized: "Nach Zeit")
         case .distance: return String(localized: "Nach Distanz")
         case .mixed: return String(localized: "Gemischt")
+        }
+    }
+}
+
+/// Wonach man sich während der Belastung richtet (Falk 29.11.2026)
+public enum PlanGuidance: String, CaseIterable, Sendable, Identifiable {
+    /// Tempo (Split) und Schlagzahl
+    case pace
+    /// Puls führt (`hrLead`), Tempo frei
+    case heartRate
+    /// Watt in % der Schwelle (`powerPct*`)
+    case power
+    public var id: String { rawValue }
+
+    public var label: String {
+        switch self {
+        case .pace: return String(localized: "Nach Tempo")
+        case .heartRate: return String(localized: "Nach Puls")
+        case .power: return String(localized: "Nach Watt")
         }
     }
 }
@@ -89,6 +109,15 @@ extension WorkoutPlan {
         return .mixed
     }
 
+    /// Steuerung der Belastungsphasen: Puls, wenn eine davon puls-geführt ist; Watt, wenn alle `powerPct*` haben
+    /// (Schwellentests ausgenommen); sonst Tempo
+    public var guidance: PlanGuidance {
+        let work = phases.filter { $0.kind == .work }
+        if work.contains(where: { $0.hrLead == true }) { return .heartRate }
+        if test == nil, !work.isEmpty, work.allSatisfy({ $0.powerPctRange != nil }) { return .power }
+        return .pace
+    }
+
     public func durationClass(best2k: Double) -> PlanDurationClass {
         .of(seconds: estimatedDuration(best2k: best2k))
     }
@@ -103,21 +132,23 @@ public struct PlanFilter: Equatable, Sendable {
     public var intensity: PlanIntensity?
     public var metric: PlanMetric?
     public var duration: PlanDurationClass?
+    public var guidance: PlanGuidance?
     /// Freitext: Name, Kurzbeschreibung, Zweck, Art
     public var text = ""
 
     public init(level: String = "", category: String = "", intensity: PlanIntensity? = nil, metric: PlanMetric? = nil,
-                duration: PlanDurationClass? = nil, text: String = "") {
+                duration: PlanDurationClass? = nil, guidance: PlanGuidance? = nil, text: String = "") {
         self.level = level
         self.category = category
         self.intensity = intensity
         self.metric = metric
         self.duration = duration
+        self.guidance = guidance
         self.text = text
     }
 
     public var isActive: Bool {
-        !level.isEmpty || !category.isEmpty || intensity != nil || metric != nil || duration != nil
+        !level.isEmpty || !category.isEmpty || intensity != nil || metric != nil || duration != nil || guidance != nil
             || !text.trimmingCharacters(in: .whitespaces).isEmpty
     }
 
@@ -127,6 +158,7 @@ public struct PlanFilter: Equatable, Sendable {
         if let intensity, p.intensity != intensity { return false }
         if let metric, p.metric != metric { return false }
         if let duration, p.durationClass(best2k: best2k) != duration { return false }
+        if let guidance, p.guidance != guidance { return false }
         let q = text.trimmingCharacters(in: .whitespaces)
         if !q.isEmpty {
             let hay = [p.name, p.summary, p.purpose, p.category, p.id].joined(separator: " ")

@@ -4513,6 +4513,128 @@
      }
     }
    }
+  },
+  "hr_high_lead": {
+   "dynamic": false,
+   "levels": {
+    "1": {
+     "calm": {
+      "de": [
+       "Puls über der Zielzone. Etwas weniger Druck.",
+       "Der Puls ist zu hoch. Ruhiger rudern.",
+       "Puls zurück in die Zone. Tempo darf sinken.",
+       "Etwas herausnehmen, der Puls führt heute.",
+       "Puls hoch. Druck und Schlagzahl etwas senken.",
+       "Langsamer ist hier richtig. Puls zurück in die Zone."
+      ],
+      "en": [
+       "Heart rate above the zone. A little less pressure.",
+       "Heart rate is too high. Row easier.",
+       "Back into the zone. Your split may drop.",
+       "Ease off a little, heart rate leads today.",
+       "Heart rate high. Lower pressure and rate a bit.",
+       "Slower is right here. Back into the zone."
+      ]
+     },
+     "motivating": {
+      "de": [
+       "Ruhig bleiben, der Puls gibt heute den Takt vor!",
+       "Etwas sanfter, so trainierst du genau richtig!",
+       "Lass das Tempo los, der Puls zählt!",
+       "Gönn dir etwas weniger Druck, das wirkt!",
+       "Kontrolle ist heute deine Stärke!",
+       "Locker lassen, die Zone ist dein Ziel!"
+      ],
+      "en": [
+       "Stay calm, heart rate sets the beat today!",
+       "A bit gentler, that's exactly right!",
+       "Let the split go, heart rate counts!",
+       "Allow a little less pressure, it works!",
+       "Control is your strength today!",
+       "Stay loose, the zone is your goal!"
+      ]
+     },
+     "cox": {
+      "de": [
+       "Druck raus! Puls zu hoch!",
+       "Ruhiger! Zurück in die Zone!",
+       "Leichter! Puls runter!",
+       "Weniger Druck! Zone halten!",
+       "Langsamer! Puls beachten!",
+       "Ruhig! Puls führt!"
+      ],
+      "en": [
+       "Ease off! Heart rate high!",
+       "Calmer! Back in the zone!",
+       "Lighter! Bring it down!",
+       "Less pressure! Hold the zone!",
+       "Slower! Watch the heart rate!",
+       "Settle! Heart rate leads!"
+      ]
+     }
+    }
+   }
+  },
+  "hr_low_lead": {
+   "dynamic": false,
+   "levels": {
+    "1": {
+     "calm": {
+      "de": [
+       "Puls unter der Zielzone. Etwas mehr Druck.",
+       "Der Puls ist zu tief. Etwas zügiger rudern.",
+       "Ein wenig mehr Druck, bis der Puls in der Zone ist.",
+       "Puls noch unter dem Ziel. Langsam steigern.",
+       "Etwas mehr Druck pro Schlag, die Zone liegt höher.",
+       "Sanft steigern, der Puls braucht etwas Zeit."
+      ],
+      "en": [
+       "Heart rate below the zone. A little more pressure.",
+       "Heart rate is low. Row a bit firmer.",
+       "A bit more pressure until you reach the zone.",
+       "Still below target. Build gradually.",
+       "A bit more pressure per stroke, the zone is higher.",
+       "Build gently, heart rate needs a moment."
+      ]
+     },
+     "motivating": {
+      "de": [
+       "Da geht noch etwas, leg ein wenig zu!",
+       "Etwas mehr Druck, du bist fast in der Zone!",
+       "Schön steigern, gleich passt es!",
+       "Du hast Reserven, nutz sie sanft!",
+       "Ein bisschen mehr, dann bist du genau richtig!",
+       "Komm, etwas zügiger, die Zone wartet!"
+      ],
+      "en": [
+       "There's more in you, add a little!",
+       "A bit more pressure, almost in the zone!",
+       "Build nicely, nearly there!",
+       "You have reserves, use them gently!",
+       "A little more and you're spot on!",
+       "Come on, a bit firmer, the zone awaits!"
+      ]
+     },
+     "cox": {
+      "de": [
+       "Mehr Druck! Puls zu tief!",
+       "Etwas zulegen! Rein in die Zone!",
+       "Druck rauf! Zone holen!",
+       "Zügiger! Puls hoch!",
+       "Mehr pro Schlag! Zone!",
+       "Steigern! Puls zu niedrig!"
+      ],
+      "en": [
+       "More pressure! Heart rate low!",
+       "Pick it up! Into the zone!",
+       "Press on! Reach the zone!",
+       "Firmer! Lift the heart rate!",
+       "More per stroke! Zone!",
+       "Build! Heart rate low!"
+      ]
+     }
+    }
+   }
   }
  }
 }

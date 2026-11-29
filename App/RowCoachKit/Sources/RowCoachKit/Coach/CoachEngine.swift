@@ -564,8 +564,22 @@ public struct CoachEngine: Sendable {
             _ = held(.strongFinish, false, t)
         }
 
-        // Puls zu hoch in Grundlage/Regeneration
-        if isEasy, kind != .warmup, let target = phase.hrZone, let z = currentZone() {
+        // Puls führt: über bzw. unter der Zielzone, erst wenn der Puls nachgezogen hat
+        let hrLeads = phase.hrLead == true && kind != .rest
+        if hrLeads, let target = phase.hrZone, let z = currentZone(), tIn >= config.hrLeadSettle, rowingNow {
+            if held(.hrHighLead, z > target, t) >= config.hrHold {
+                out.append(Candidate(scenario: .hrHighLead))
+            }
+            if held(.hrLowLead, target > 1 && z < target, t) >= config.hrLowHold {
+                out.append(Candidate(scenario: .hrLowLead))
+            }
+        } else {
+            _ = held(.hrHighLead, false, t)
+            _ = held(.hrLowLead, false, t)
+        }
+
+        // Puls zu hoch in Grundlage/Regeneration (nicht in puls-geführten Phasen, dort gilt die Regel oben)
+        if isEasy, !hrLeads, kind != .warmup, let target = phase.hrZone, let z = currentZone() {
             if held(.hrHighEasy, z >= target + config.hrZoneOver, t) >= config.hrHold {
                 out.append(Candidate(scenario: .hrHighEasy))
             }

@@ -32,7 +32,8 @@ public struct CoachConfig: Equatable, Sendable {
         .praise: 90, .correction: 30, .endPush: 20, .prep: 30, .technique: 240, .safety: 15, .phase: 0, .info: 0, .test: 0,
     ]
     /// Abweichende Abklingzeiten einzelner Szenarien
-    public var cooldownByScenario: [CoachScenario: Double] = [.hrHighEasy: 120, .paceLineAhead: 120,
+    public var cooldownByScenario: [CoachScenario: Double] = [.hrHighEasy: 120, .hrHighLead: 120, .hrLowLead: 180,
+                                                              .paceLineAhead: 120,
                                                               .paceLineBehind: 120, .restTooHard: 45]
     /// Lob in Grundlage und beim freien Rudern: gleiches Szenario frühestens wieder nach …
     public var easyPraiseCooldown: Double = 360
@@ -136,6 +137,10 @@ public struct CoachConfig: Equatable, Sendable {
     /// `hr_high_easy`: Puls ≥ … Zonen über Ziel, anhaltend
     public var hrZoneOver: Int = 1
     public var hrHold: Double = 60
+    /// puls-geführte Phasen: erst nach … s in der Phase korrigieren (Puls läuft 1–3 min nach), dann zu hoch ab
+    /// `hrHold`, zu tief ab `hrLowHold` anhaltend
+    public var hrLeadSettle: Double = 150
+    public var hrLowHold: Double = 90
     /// `stopped`: so lange kein Schlag in einer Belastungsphase; nach Stufe 2 Wiederholung höchstens alle … s
     public var stoppedAfter: Double = 5
     public var stoppedRepeat: Double = 60

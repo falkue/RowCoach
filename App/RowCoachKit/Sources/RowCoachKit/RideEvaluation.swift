@@ -92,6 +92,8 @@ public struct IntervalResult: Equatable, Sendable, Identifiable {
     public var paceLight: TargetLight
     public var strokeRateLight: TargetLight
     public var completed: Bool
+    /// Phase per „Überspringen“ beendet (aus `PlanPhaseResult.skipped`); nil = nicht übersprungen
+    public var skipped: Bool? = nil
 
     public var id: Int { index }
 
@@ -120,7 +122,7 @@ public enum IntervalEvaluation {
                                   averageStrokeRate: p.averageStrokeRate, averagePower: power,
                                   averageHeartRate: p.averageHeartRate, targetPace: targetPace,
                                   targetStrokeRate: targetSpm, paceLight: paceLight, strokeRateLight: spmLight,
-                                  completed: p.completed)
+                                  completed: p.completed, skipped: p.skipped)
         }
     }
 

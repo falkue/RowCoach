@@ -28,7 +28,7 @@ SCENARIOS = [
     "last_100m", "last_interval", "interval_done", "rest_recover", "rest_prepare", "workout_half",
     "workout_final", "workout_done", "fade_end", "fade_mid", "rate_low", "rate_high", "pace_on_target",
     "pace_too_fast_early", "pace_slow", "strong_finish", "consistent", "slower_than_prev", "best_interval",
-    "hr_high_easy", "stopped", "rest_too_hard", "technique", "free_half", "free_500_left", "paceline_ahead",
+    "hr_high_easy", "hr_high_lead", "hr_low_lead", "stopped", "rest_too_hard", "technique", "free_half", "free_500_left", "paceline_ahead",
     "paceline_behind", "post_ride",
     # Schwellentests (docs/schwelle/SPEC.md 10)
     "test_intro", "test_step_next", "test_step_hold", "test_talk_check", "test_hr_reached", "test_tt_pacing",

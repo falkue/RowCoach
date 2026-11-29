@@ -4,6 +4,12 @@ import Observation
 import RowCoachKit
 
 /// Einstellungen für den Trainingsbereich (UserDefaults bzw. @AppStorage)
+/// Anzeige im Ruderbildschirm (Einstellungen → Darstellung)
+enum HUDSettings {
+    /// Watt statt Split in der grossen Kachel und bei den Tempozielen (Falk 29.11.2026)
+    static let targetsInWattsKey = "hud.targetsInWatts"
+}
+
 enum TrainingSettings {
     /// 2000-m-Bestzeit in Sekunden (Einstellungen → Profil); Grundlage der Tempo-Ziele
     static let best2kKey = "profile.best2k"
