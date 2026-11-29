@@ -124,6 +124,7 @@ def main():
 
 # Deutsche Mehrzahl für Schlüssel mit Mehrzahl im Englischen
 GERMAN_PLURAL = {
+    '%lld Fahrten · %@': {'one': '%lld Fahrt · %@', 'other': '%lld Fahrten · %@'},
     'Noch %lld Sekunden – gleich geschafft.': {'one': 'Noch %lld Sekunde – gleich geschafft.',
                                               'other': 'Noch %lld Sekunden – gleich geschafft.'},
     'Noch %lld Sekunden – gleich Intervall.': {'one': 'Noch %lld Sekunde – gleich Intervall.',

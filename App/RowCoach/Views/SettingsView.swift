@@ -2,7 +2,7 @@ import SwiftUI
 import RowCoachKit
 
 /// Einstellungen als Sheet (Zahnrad in Kopf bzw. Toolbar): Profil, Training (Ansagen, Countdown-Ton), Motivation
-/// (Erfolgszeilen, Meilensteine, Wann ruderst du?, Wochenziel und Pause), Rudern, Darstellung, Apple Health,
+/// (Erfolgszeilen, Meilensteine, Wann ruderst du?, Wochenziel und Pause), Rudern, Darstellung, Apple Health, Daten (Export),
 /// iCloud-Synchronisation (nur Dev-Fassung; früher Konto & Synchronisation über Firebase, docs/SYNC.md), Über (mit Datenschutz und Hilfe), Quellen. Der Entwicklerbereich (Simulator, Diagnose) gibt es nur in
 /// Debug-Builds.
 struct SettingsView: View {
@@ -48,6 +48,7 @@ struct SettingsView: View {
                 rowingSection
                 displaySection
                 healthSection
+                dataSection
                 #if EDITION_FULL
                 if AppEdition.iCloudSyncEnabled { ICloudSyncSection() }
                 #endif
@@ -187,6 +188,17 @@ struct SettingsView: View {
             Text("Apple Health")
         } footer: {
             Text("Jede Fahrt als Training „Rudern (indoor)“ mit Puls, Distanz und – falls freigegeben – der Strecke als virtuelle Route. Dazu die Anstrengung (1–10) und der Vorschlag der App als geschätzte Anstrengung.")
+        }
+    }
+
+    /// Alle Daten als ZIP mit Dokumentation (docs/EXPORT.md), in beiden Fassungen, rein lokal
+    private var dataSection: some View {
+        Section {
+            NavigationLink { DataExportView() } label: { Text("Daten exportieren") }
+        } header: {
+            Text("Daten")
+        } footer: {
+            Text("Alle Fahrten, Einstellungen und Profilwerte als Datei für Tabellen, andere Apps und KI-Assistenten.")
         }
     }
 

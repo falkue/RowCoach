@@ -1,0 +1,1266 @@
+{
+  "_note": "Shortened example with synthetic data: samples, RR intervals and power curves are cut; sampleCount gives the full length. Not a valid export (sample counts do not match).",
+  "app": {
+    "build": "42",
+    "edition": "basic",
+    "language": "de",
+    "name": "RowCoach",
+    "platform": "iOS",
+    "version": "1.0"
+  },
+  "bestEfforts": [
+    {
+      "date": "2026-11-27T17:00:00+01:00",
+      "distance_m": 500,
+      "kind": "distance",
+      "pace_s_per_500m": 106.97,
+      "target": "500m",
+      "time_s": 107,
+      "workoutId": "5E6F7A8B-0000-4000-8000-000000000002"
+    },
+    {
+      "date": "2026-11-27T17:00:00+01:00",
+      "distance_m": 1000,
+      "kind": "distance",
+      "pace_s_per_500m": 123.04,
+      "target": "1000m",
+      "time_s": 246.1,
+      "workoutId": "5E6F7A8B-0000-4000-8000-000000000002"
+    },
+    {
+      "date": "2026-11-26T17:00:00+01:00",
+      "distance_m": 2000,
+      "kind": "distance",
+      "pace_s_per_500m": 127.22,
+      "target": "2000m",
+      "time_s": 508.9,
+      "workoutId": "1A2B3C4D-0000-4000-8000-000000000001"
+    },
+    {
+      "date": "2026-11-26T17:00:00+01:00",
+      "distance_m": 5000,
+      "kind": "distance",
+      "pace_s_per_500m": 127.22,
+      "target": "5000m",
+      "time_s": 1272.2,
+      "workoutId": "1A2B3C4D-0000-4000-8000-000000000001"
+    },
+    {
+      "date": "2026-11-26T17:00:00+01:00",
+      "distance_m": 6000,
+      "kind": "distance",
+      "pace_s_per_500m": 127.37,
+      "target": "6000m",
+      "time_s": 1528.4,
+      "workoutId": "1A2B3C4D-0000-4000-8000-000000000001"
+    }
+  ],
+  "courses": {
+    "available": [
+      {
+        "bundled": true,
+        "id": "rotsee",
+        "title": "Rotsee"
+      }
+    ]
+  },
+  "exportedAt": "2026-11-28T18:00:00+01:00",
+  "format": "rowcoach-export",
+  "formatVersion": 1,
+  "omitted": [
+    {
+      "item": "Apple Health data",
+      "reason": "Workouts written to Apple Health and weight read from it stay in Apple Health; export them there (Health app → profile → Export All Health Data)."
+    },
+    {
+      "item": "Account credentials, tokens and keys",
+      "reason": "Secrets (Firebase sign-in, iCloud tokens, App Check) are never exported."
+    },
+    {
+      "item": "Sync state (Firebase ledger, iCloud change tokens, device sync id)",
+      "reason": "Technical bookkeeping of synchronisation; meaningless outside the app."
+    },
+    {
+      "item": "Metrics cache (metrics-digests.json)",
+      "reason": "Derived data. The per-workout metrics in this export are recomputed from the stored workouts."
+    },
+    {
+      "item": "Recovery checkpoint of a workout in progress",
+      "reason": "Temporary file; an interrupted workout is saved as a normal workout (interrupted = true) on the next start."
+    },
+    {
+      "item": "3D course packages, maps and images",
+      "reason": "Large downloadable assets; only the list of available courses is exported."
+    },
+    {
+      "item": "Bluetooth identifiers of paired devices",
+      "reason": "Only valid on this device; the export says whether a rowing machine or heart-rate strap is paired."
+    },
+    {
+      "item": "Other participants of races and tournaments",
+      "reason": "Names and results of other people (or virtual rowers) are not yours to export; only your own results are included."
+    },
+    {
+      "item": "Bundled catalogues (courses, training plans, workout programmes, coach phrases)",
+      "reason": "Part of the app, not your data; workouts carry the programme id and name."
+    },
+    {
+      "item": "Test launch arguments and developer settings",
+      "reason": "Not user data."
+    },
+    {
+      "item": "Demo and simulator workouts",
+      "reason": "Excluded by the export option (default)."
+    }
+  ],
+  "options": {
+    "includesDemoAndSimulator": false,
+    "includesSamples": true,
+    "includesTCX": true,
+    "period": "all"
+  },
+  "overview": {
+    "firstWorkoutAt": "2025-10-24T18:00:00+02:00",
+    "lastWorkoutAt": "2026-11-27T17:00:00+01:00",
+    "totalActiveDuration_s": 3200,
+    "totalDistance_m": 12482.9,
+    "unreadableWorkouts": 0,
+    "workoutCount": 3,
+    "workoutsNotExported": 1
+  },
+  "profile": {
+    "appearance": {
+      "boatStyleId": "",
+      "characterId": "char-01",
+      "flagOnBoat": false,
+      "flagOnShirt": false
+    },
+    "best2kIsDefault": false,
+    "best2kPace_s_per_500m": 107.5,
+    "best2k_s": 430,
+    "birthYear": 1975,
+    "bodyWeightFromAppleHealth": true,
+    "bodyWeightValidFrom": "2026-11-18T18:00:00+01:00",
+    "bodyWeight_kg": 78.5,
+    "displayName": "Alex",
+    "heartRateZones": {
+      "basis": "lthr",
+      "model": "lthr",
+      "zones": [
+        {
+          "lowerBound_bpm": 118,
+          "upperBound_bpm": 135,
+          "zone": 1
+        },
+        {
+          "lowerBound_bpm": 136,
+          "upperBound_bpm": 150,
+          "zone": 2
+        },
+        {
+          "lowerBound_bpm": 151,
+          "upperBound_bpm": 157,
+          "zone": 3
+        },
+        {
+          "lowerBound_bpm": 158,
+          "upperBound_bpm": 167,
+          "zone": 4
+        },
+        {
+          "lowerBound_bpm": 168,
+          "zone": 5
+        }
+      ]
+    },
+    "maxHeartRateSource": "measured",
+    "maxHeartRate_bpm": 188,
+    "nationality": "CH",
+    "restHeartRateIsDefault": false,
+    "restHeartRate_bpm": 52,
+    "thresholdHeartRateDate": "2026-10-19T19:00:00+02:00",
+    "thresholdHeartRateSource": "test30",
+    "thresholdHeartRate_bpm": 168
+  },
+  "races": {
+    "myOnlineRaceIds": [
+      "race-abc"
+    ],
+    "results": [
+      {
+        "courseId": "rotsee",
+        "date": "2026-11-23T18:00:00+01:00",
+        "distance_m": 1000,
+        "fieldSize": 8,
+        "finished": true,
+        "place": 2,
+        "raceId": "t-1",
+        "targetDistance_m": 1000,
+        "targetKind": "distance",
+        "time_s": 210.4,
+        "tournamentId": "cup"
+      }
+    ]
+  },
+  "settings": {
+    "app": {
+      "onboardingDone": false,
+      "profileBannerDismissed": false,
+      "testDoctorHintShown": false,
+      "thresholdRetestCardsDismissedAt": {
+        "reentry": "2026-11-27T18:00:00+01:00"
+      },
+      "virtualParticipantsInfoSeen": false
+    },
+    "devices": {
+      "heartRateStrapPaired": false,
+      "rowingMachineKind": "pm5",
+      "rowingMachinePaired": true
+    },
+    "display": {
+      "otherBoats": true,
+      "otherBoatsDensity": "normal",
+      "sceneQuality": "auto",
+      "showWattsInsteadOfPace": true,
+      "sunPosition": "summerAfternoon"
+    },
+    "explicitlySet": [
+      "app.thresholdRetestCardsDismissedAt",
+      "devices.rowingMachineKind",
+      "devices.rowingMachinePaired",
+      "display.showWattsInsteadOfPace",
+      "metrics.heartRateMetricsOff",
+      "motivation.goalPauses",
+      "motivation.remindersDeliveredAt",
+      "motivation.rowingIntention",
+      "motivation.weeklyGoalRides",
+      "sync.researchConsent",
+      "training.autoPauseAfter_s",
+      "training.coachStyle"
+    ],
+    "metrics": {
+      "heartRateMetricsOff": false,
+      "showSimulatorRides": false
+    },
+    "motivation": {
+      "goalPauses": [
+        {
+          "end": "2026-11-12T00:00:00+01:00",
+          "id": "B8967D72-3A0C-4632-BD69-AFAB7E31623C",
+          "reason": "ill",
+          "start": "2026-11-08T00:00:00+01:00"
+        }
+      ],
+      "milestones": true,
+      "remindersDeliveredAt": [
+        "2026-11-25T18:00:00+01:00"
+      ],
+      "rowingIntention": {
+        "cue": "morning",
+        "hour": 7,
+        "minute": 0,
+        "obstaclePlan": true,
+        "remindersOn": true,
+        "usePlanDays": true,
+        "weekdays": [
+          "monday",
+          "thursday"
+        ]
+      },
+      "successLines": true,
+      "weeklyGoalKind": "rides",
+      "weeklyGoalMinutes": 90,
+      "weeklyGoalRides": 4
+    },
+    "sync": {
+      "iCloudSyncEnabled": false,
+      "researchConsent": false
+    },
+    "training": {
+      "autoPauseAfter_s": 8,
+      "coachFrequency": "normal",
+      "coachStyle": "cox",
+      "countdownSound": true,
+      "paceLineEnabled": false,
+      "spokenCues": true
+    }
+  },
+  "threshold": {
+    "active": {
+      "date": "2026-10-19T19:00:00+02:00",
+      "details": {
+        "p": 215,
+        "t": 1200
+      },
+      "firstOfKind": false,
+      "id": "D084946C-6BED-43E0-96BB-8B9417490CFC",
+      "notes": [
+        "extrapolated"
+      ],
+      "source": "timeTrial",
+      "status": "active",
+      "testPlanId": "schwelle-test-20min",
+      "thresholdPace_s_per_500m": 119.52,
+      "threshold_w": 205,
+      "uncertainty_pct": 4,
+      "workoutId": "33333333-0000-4000-8000-000000000004"
+    },
+    "activeIsDefault": false,
+    "equivalent2k_s": 445.9,
+    "estimates": [
+      {
+        "date": "2026-10-19T19:00:00+02:00",
+        "details": {
+          "p": 215,
+          "t": 1200
+        },
+        "firstOfKind": false,
+        "id": "D084946C-6BED-43E0-96BB-8B9417490CFC",
+        "notes": [
+          "extrapolated"
+        ],
+        "source": "timeTrial",
+        "status": "active",
+        "testPlanId": "schwelle-test-20min",
+        "thresholdPace_s_per_500m": 119.52,
+        "threshold_w": 205,
+        "uncertainty_pct": 4,
+        "workoutId": "33333333-0000-4000-8000-000000000004"
+      },
+      {
+        "date": "2026-08-30T19:00:00+02:00",
+        "details": {
+          "t2k": 445
+        },
+        "firstOfKind": false,
+        "id": "6B0C406A-6B33-4B0C-AF3B-594C73935534",
+        "notes": [],
+        "source": "manual2k",
+        "status": "superseded",
+        "thresholdPace_s_per_500m": 122.59,
+        "threshold_w": 190,
+        "uncertainty_pct": 6
+      }
+    ],
+    "exponentB": 0.15,
+    "exponentBSource": "default",
+    "rampFactor": 0.75,
+    "startSafety": {
+      "answeredAt": "2026-10-18T19:00:00+02:00",
+      "answers": {
+        "chestPain": false,
+        "heart": false,
+        "medication": true
+      },
+      "anyYes": true,
+      "blocksMaximalTests": false,
+      "medicalClearanceAt": "2026-10-18T19:00:00+02:00"
+    }
+  },
+  "timeZone": "Europe/Zurich",
+  "trainingProgram": {
+    "allowAnyDay": false,
+    "autoPaused": false,
+    "effortRuleTriggeredAt": {},
+    "forceDeloadNextWeek": false,
+    "notices": [
+      {
+        "date": "2026-11-27T18:00:00+01:00",
+        "id": "953505E0-3651-4CB5-8B73-7F936C0C0A94",
+        "kind": "paceLowered",
+        "value": 2,
+        "week": 1
+      }
+    ],
+    "paceAdjustment_s_per_500m": 0,
+    "programId": "plan-2k-8w",
+    "programTitle": "2000 m in 8 Wochen",
+    "sessions": [
+      {
+        "completedAt": "2026-11-27T18:00:00+01:00",
+        "date": "2026-11-27T18:00:00+01:00",
+        "effort": 8,
+        "event": false,
+        "id": "1-1",
+        "intensity": "hard",
+        "note": "",
+        "optional": false,
+        "originalDate": "2026-11-27T18:00:00+01:00",
+        "originalIntensity": "hard",
+        "originalWorkoutPlanId": "intervalle-2x100s",
+        "programId": "plan-2k-8w",
+        "run": 1,
+        "slot": 1,
+        "status": "done",
+        "week": 1,
+        "workPace_s_per_500m": 101.5,
+        "workoutId": "5E6F7A8B-0000-4000-8000-000000000002",
+        "workoutPlanId": "intervalle-2x100s"
+      },
+      {
+        "date": "2026-11-29T18:00:00+01:00",
+        "event": false,
+        "id": "1-2",
+        "intensity": "easy",
+        "note": "locker",
+        "optional": false,
+        "originalIntensity": "easy",
+        "originalWorkoutPlanId": "grundlage-30",
+        "programId": "plan-2k-8w",
+        "run": 1,
+        "slot": 2,
+        "status": "planned",
+        "week": 1,
+        "workoutPlanId": "grundlage-30"
+      }
+    ],
+    "startDate": "2026-11-22T18:00:00+01:00",
+    "state": "active",
+    "weekdays": [
+      "monday",
+      "wednesday",
+      "saturday"
+    ],
+    "weeks": [
+      {
+        "closed": false,
+        "cycle": 0,
+        "deload": false,
+        "end": "2026-11-29T18:00:00+01:00",
+        "extendedDays": 0,
+        "programId": "plan-2k-8w",
+        "repeated": false,
+        "rescheduledHard": 0,
+        "run": 1,
+        "start": "2026-11-22T18:00:00+01:00",
+        "week": 1
+      }
+    ]
+  },
+  "units": {
+    "bpm": "heart beats per minute",
+    "j": "joules",
+    "kcal": "kilocalories",
+    "kg": "kilograms",
+    "m": "metres",
+    "m_per_s": "metres per second",
+    "ms": "milliseconds",
+    "pct": "percent (0–100)",
+    "s": "seconds",
+    "s_per_500m": "seconds per 500 metres (rowing split / pace; 120 = 2:00.0 /500 m)",
+    "spm": "strokes per minute (rowing stroke rate)",
+    "w": "watts",
+    "w_per_bpm": "watts per heart beat per minute"
+  },
+  "workouts": [
+    {
+      "appVersion": "1.0",
+      "course": {
+        "id": "rotsee",
+        "length_m": 2000,
+        "title": "Rotsee"
+      },
+      "device": {
+        "heartRateSensorName": "HRM-Pro",
+        "heartRateSource": "strap",
+        "machineKind": "pm5",
+        "machineName": "PM5 430000000",
+        "source": "pm5"
+      },
+      "end": "2025-10-24T18:14:59+02:00",
+      "heartRateCheck": "checkedAtExport",
+      "heartRateUnreliable": false,
+      "id": "33333333-0000-4000-8000-000000000004",
+      "interrupted": false,
+      "localDate": "2025-10-24",
+      "metrics": {
+        "aerobicComparable": false,
+        "bestEfforts": {
+          "1000m": 259.6,
+          "2000m": 519.2,
+          "500m": 129.8
+        },
+        "distancePerStroke_m": 10.5,
+        "efficiency_w_per_bpm": 1.143,
+        "heartRateCoverage_pct": 100,
+        "heartRateZoneModel": "lthr",
+        "heartRateZones_s": {
+          "zone0": 60,
+          "zone1": 300,
+          "zone2": 600,
+          "zone3": 400,
+          "zone4": 100,
+          "zone5": 0
+        },
+        "intensityAreas_s": {
+          "easy": 0,
+          "hard": 0,
+          "moderate": 900
+        },
+        "intensityFactor": 0.78,
+        "loadPoints": 15.2,
+        "pacingFirstHalf_s_per_500m": 129.81,
+        "pacingSecondHalf_s_per_500m": 129.81,
+        "powerCurve": [
+          {
+            "duration_s": 10,
+            "power_w": 160
+          },
+          {
+            "duration_s": 30,
+            "power_w": 160
+          },
+          {
+            "duration_s": 60,
+            "power_w": 160
+          },
+          {
+            "duration_s": 120,
+            "power_w": 160
+          }
+        ],
+        "powerVariation_pct": 0,
+        "powerZones_s": {
+          "zone1": 0,
+          "zone2": 0,
+          "zone3": 900,
+          "zone4": 0,
+          "zone5": 0
+        },
+        "threshold_w": 205,
+        "unavailable": {
+          "decoupling_pct": "tooShort",
+          "heartRateRecoveryDrop_bpm": "noRecoveryPause",
+          "intervals": "noIntervals"
+        },
+        "variabilityIndex": 1,
+        "weightedPower_w": 160,
+        "workPerHeartbeat_j": 68.6,
+        "workPerStroke_j": 436.4
+      },
+      "origin": "real",
+      "phases": [],
+      "rrIntervals_s": [
+        0.41,
+        0.42,
+        0.405
+      ],
+      "sampleCount": 900,
+      "samples": [
+        {
+          "distance_m": 0,
+          "heartRate_bpm": 137,
+          "pace_s_per_500m": 129.81,
+          "power_w": 160,
+          "strokeRate_spm": 22,
+          "time_s": 0
+        },
+        {
+          "distance_m": 3.9,
+          "heartRate_bpm": 138,
+          "pace_s_per_500m": 129.81,
+          "power_w": 160,
+          "strokeRate_spm": 22,
+          "time_s": 1
+        },
+        {
+          "distance_m": 7.7,
+          "heartRate_bpm": 139,
+          "pace_s_per_500m": 129.81,
+          "power_w": 160,
+          "strokeRate_spm": 22,
+          "time_s": 2
+        },
+        {
+          "distance_m": 11.6,
+          "heartRate_bpm": 140,
+          "pace_s_per_500m": 129.81,
+          "power_w": 160,
+          "strokeRate_spm": 22,
+          "time_s": 3
+        },
+        {
+          "distance_m": 15.4,
+          "heartRate_bpm": 141,
+          "pace_s_per_500m": 129.81,
+          "power_w": 160,
+          "strokeRate_spm": 22,
+          "time_s": 4
+        }
+      ],
+      "samplesFile": "workouts/2025-10-24_33333333.csv",
+      "splits": [
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 160,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 130,
+          "endDistance_m": 500,
+          "index": 1,
+          "length_m": 500,
+          "pace_s_per_500m": 130
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 160,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 130,
+          "endDistance_m": 1000,
+          "index": 2,
+          "length_m": 500,
+          "pace_s_per_500m": 130
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 160,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 130,
+          "endDistance_m": 1500,
+          "index": 3,
+          "length_m": 500,
+          "pace_s_per_500m": 130
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 160,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 130,
+          "endDistance_m": 2000,
+          "index": 4,
+          "length_m": 500,
+          "pace_s_per_500m": 130
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 160,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 130,
+          "endDistance_m": 2500,
+          "index": 5,
+          "length_m": 500,
+          "pace_s_per_500m": 130
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 160,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 129,
+          "endDistance_m": 3000,
+          "index": 6,
+          "length_m": 500,
+          "pace_s_per_500m": 129
+        }
+      ],
+      "start": "2025-10-24T18:00:00+02:00",
+      "summary": {
+        "activeDuration_s": 900,
+        "activeEnergySource": "recorded",
+        "activeEnergy_kcal": 250,
+        "averageHeartRate_bpm": 139,
+        "averagePace_s_per_500m": 129.96,
+        "averagePower_w": 160,
+        "averageSpeed_m_per_s": 3.847,
+        "averageStrokeRate_spm": 22,
+        "completedCourse": true,
+        "distance_m": 3462.7,
+        "heartRateZones_s": {
+          "zone0": 60,
+          "zone1": 300,
+          "zone2": 600,
+          "zone3": 400,
+          "zone4": 100,
+          "zone5": 0
+        },
+        "machineCalories_kcal": 300,
+        "maxHeartRate_bpm": 143,
+        "maxPower_w": 160,
+        "pauseCount": 0,
+        "strokeCount": 330,
+        "totalDuration_s": 899
+      },
+      "tcxFile": "workouts/2025-10-24_33333333.tcx"
+    },
+    {
+      "appVersion": "1.0",
+      "course": {
+        "id": "rotsee",
+        "length_m": 2000,
+        "title": "Rotsee"
+      },
+      "device": {
+        "heartRateSensorName": "HRM-Pro",
+        "heartRateSource": "strap",
+        "machineKind": "pm5",
+        "machineName": "PM5 430000000",
+        "source": "pm5"
+      },
+      "effort": {
+        "appEstimate": 5,
+        "appEstimateBasis": "heartRate",
+        "userRatedAt": "2026-11-26T18:00:00+01:00",
+        "userRating": 6
+      },
+      "end": "2026-11-26T17:29:59+01:00",
+      "heartRateCheck": "checkedAtExport",
+      "heartRateUnreliable": false,
+      "id": "1A2B3C4D-0000-4000-8000-000000000001",
+      "interrupted": false,
+      "localDate": "2026-11-26",
+      "metrics": {
+        "aerobicComparable": true,
+        "bestEfforts": {
+          "1000m": 254.4,
+          "2000m": 508.9,
+          "5000m": 1272.2,
+          "500m": 127.2,
+          "6000m": 1528.4
+        },
+        "decoupling_pct": 0,
+        "distancePerStroke_m": 10.61,
+        "efficiency_w_per_bpm": 1.18,
+        "heartRateCoverage_pct": 100,
+        "heartRateZoneModel": "lthr",
+        "heartRateZones_s": {
+          "zone0": 60,
+          "zone1": 300,
+          "zone2": 600,
+          "zone3": 400,
+          "zone4": 100,
+          "zone5": 0
+        },
+        "intensityAreas_s": {
+          "easy": 300,
+          "hard": 0,
+          "moderate": 1500
+        },
+        "intensityFactor": 0.811,
+        "loadPoints": 32.8,
+        "pacingFirstHalf_s_per_500m": 129.9,
+        "pacingSecondHalf_s_per_500m": 127.22,
+        "powerCurve": [
+          {
+            "duration_s": 10,
+            "power_w": 170
+          },
+          {
+            "duration_s": 30,
+            "power_w": 170
+          },
+          {
+            "duration_s": 60,
+            "power_w": 170
+          },
+          {
+            "duration_s": 120,
+            "power_w": 170
+          }
+        ],
+        "powerVariation_pct": 6.6,
+        "powerZones_s": {
+          "zone1": 0,
+          "zone2": 300,
+          "zone3": 1500,
+          "zone4": 0,
+          "zone5": 0
+        },
+        "threshold_w": 205,
+        "unavailable": {
+          "heartRateRecoveryDrop_bpm": "noRecoveryPause",
+          "intervals": "noIntervals"
+        },
+        "variabilityIndex": 1.007,
+        "weightedPower_w": 166.2,
+        "workPerHeartbeat_j": 70.8,
+        "workPerStroke_j": 450
+      },
+      "origin": "real",
+      "phases": [],
+      "rrIntervals_s": [
+        0.41,
+        0.42,
+        0.405
+      ],
+      "sampleCount": 1800,
+      "samples": [
+        {
+          "distance_m": 0,
+          "heartRate_bpm": 117,
+          "pace_s_per_500m": 135.72,
+          "power_w": 140,
+          "strokeRate_spm": 22,
+          "time_s": 0
+        },
+        {
+          "distance_m": 3.7,
+          "heartRate_bpm": 118,
+          "pace_s_per_500m": 135.72,
+          "power_w": 140,
+          "strokeRate_spm": 22,
+          "time_s": 1
+        },
+        {
+          "distance_m": 7.4,
+          "heartRate_bpm": 119,
+          "pace_s_per_500m": 135.72,
+          "power_w": 140,
+          "strokeRate_spm": 22,
+          "time_s": 2
+        },
+        {
+          "distance_m": 11.1,
+          "heartRate_bpm": 120,
+          "pace_s_per_500m": 135.72,
+          "power_w": 140,
+          "strokeRate_spm": 22,
+          "time_s": 3
+        },
+        {
+          "distance_m": 14.7,
+          "heartRate_bpm": 121,
+          "pace_s_per_500m": 135.72,
+          "power_w": 140,
+          "strokeRate_spm": 22,
+          "time_s": 4
+        }
+      ],
+      "samplesFile": "workouts/2026-11-26_1a2b3c4d.csv",
+      "splits": [
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 136,
+          "endDistance_m": 500,
+          "index": 1,
+          "length_m": 500,
+          "pace_s_per_500m": 136
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 136,
+          "endDistance_m": 1000,
+          "index": 2,
+          "length_m": 500,
+          "pace_s_per_500m": 136
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 129,
+          "endDistance_m": 1500,
+          "index": 3,
+          "length_m": 500,
+          "pace_s_per_500m": 129
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 2000,
+          "index": 4,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 2500,
+          "index": 5,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 128,
+          "endDistance_m": 3000,
+          "index": 6,
+          "length_m": 500,
+          "pace_s_per_500m": 128
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 3500,
+          "index": 7,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 4000,
+          "index": 8,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 4500,
+          "index": 9,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 5000,
+          "index": 10,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 128,
+          "endDistance_m": 5500,
+          "index": 11,
+          "length_m": 500,
+          "pace_s_per_500m": 128
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 6000,
+          "index": 12,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 165,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 127,
+          "endDistance_m": 6500,
+          "index": 13,
+          "length_m": 500,
+          "pace_s_per_500m": 127
+        }
+      ],
+      "start": "2026-11-26T17:00:00+01:00",
+      "summary": {
+        "activeDuration_s": 1800,
+        "activeEnergySource": "recorded",
+        "activeEnergy_kcal": 250,
+        "averageHeartRate_bpm": 140,
+        "averagePace_s_per_500m": 128.63,
+        "averagePower_w": 165,
+        "averageSpeed_m_per_s": 3.887,
+        "averageStrokeRate_spm": 22,
+        "completedCourse": true,
+        "distance_m": 6996.8,
+        "heartRateZones_s": {
+          "zone0": 60,
+          "zone1": 300,
+          "zone2": 600,
+          "zone3": 400,
+          "zone4": 100,
+          "zone5": 0
+        },
+        "machineCalories_kcal": 300,
+        "maxHeartRate_bpm": 148,
+        "maxPower_w": 170,
+        "pauseCount": 0,
+        "strokeCount": 660,
+        "totalDuration_s": 1799
+      },
+      "tcxFile": "workouts/2026-11-26_1a2b3c4d.tcx"
+    },
+    {
+      "appVersion": "1.0",
+      "course": {
+        "id": "rotsee",
+        "length_m": 2000,
+        "title": "Rotsee"
+      },
+      "device": {
+        "heartRateSensorName": "HRM-Pro",
+        "heartRateSource": "strap",
+        "machineKind": "pm5",
+        "machineName": "PM5 430000000",
+        "source": "pm5"
+      },
+      "effort": {
+        "appEstimate": 8,
+        "appEstimateBasis": "heartRate"
+      },
+      "end": "2026-11-27T17:09:19+01:00",
+      "heartRateCheck": "checkedAtExport",
+      "heartRateUnreliable": false,
+      "id": "5E6F7A8B-0000-4000-8000-000000000002",
+      "interrupted": false,
+      "localDate": "2026-11-27",
+      "metrics": {
+        "aerobicComparable": false,
+        "bestEfforts": {
+          "1000m": 246.1,
+          "2000m": 552.5,
+          "500m": 107
+        },
+        "distancePerStroke_m": 9.66,
+        "heartRateCoverage_pct": 100,
+        "heartRateZoneModel": "lthr",
+        "heartRateZones_s": {
+          "zone0": 60,
+          "zone1": 300,
+          "zone2": 600,
+          "zone3": 400,
+          "zone4": 100,
+          "zone5": 0
+        },
+        "intensityAreas_s": {
+          "easy": 300,
+          "hard": 200,
+          "moderate": 0
+        },
+        "intensityFactor": 1.167,
+        "intervalFade_pct": 0,
+        "intervalMeanPower_w": 300,
+        "loadPoints": 18.9,
+        "powerCurve": [
+          {
+            "duration_s": 10,
+            "power_w": 300
+          },
+          {
+            "duration_s": 30,
+            "power_w": 300
+          },
+          {
+            "duration_s": 60,
+            "power_w": 300
+          },
+          {
+            "duration_s": 120,
+            "power_w": 271.7
+          }
+        ],
+        "powerZones_s": {
+          "zone1": 0,
+          "zone2": 300,
+          "zone3": 0,
+          "zone4": 0,
+          "zone5": 200
+        },
+        "threshold_w": 205,
+        "unavailable": {
+          "decoupling_pct": "tooShort",
+          "efficiency_w_per_bpm": "tooShort",
+          "heartRateRecoveryDrop_bpm": "noRecoveryPause",
+          "pacing": "structuredWorkout",
+          "variabilityIndex": "tooShort",
+          "workPerHeartbeat_j": "tooShort"
+        },
+        "weightedPower_w": 239.2,
+        "workPerStroke_j": 471.4
+      },
+      "origin": "real",
+      "phases": [
+        {
+          "averageHeartRate_bpm": 118,
+          "averagePace_s_per_500m": 136.36,
+          "averageStrokeRate_spm": 20,
+          "completed": true,
+          "distance_m": 1100,
+          "duration_s": 300,
+          "endDistance_m": 1100,
+          "endTime_s": 300,
+          "index": 0,
+          "kind": "warmup",
+          "label": "Einrudern",
+          "skipped": false,
+          "startDistance_m": 0,
+          "startTime_s": 0
+        },
+        {
+          "averageHeartRate_bpm": 165,
+          "averagePace_s_per_500m": 125,
+          "averageStrokeRate_spm": 30,
+          "completed": true,
+          "distance_m": 400,
+          "duration_s": 100,
+          "endDistance_m": 1500,
+          "endTime_s": 400,
+          "index": 1,
+          "kind": "work",
+          "label": "Intervall 1",
+          "skipped": false,
+          "startDistance_m": 1100,
+          "startTime_s": 300
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "completed": true,
+          "distance_m": 0,
+          "duration_s": 60,
+          "endDistance_m": 1500,
+          "endTime_s": 460,
+          "index": 2,
+          "kind": "rest",
+          "label": "Pause",
+          "skipped": false,
+          "startDistance_m": 1500,
+          "startTime_s": 400
+        },
+        {
+          "averageHeartRate_bpm": 168,
+          "averagePace_s_per_500m": 125,
+          "averageStrokeRate_spm": 30,
+          "completed": true,
+          "distance_m": 400,
+          "duration_s": 100,
+          "endDistance_m": 1900,
+          "endTime_s": 560,
+          "index": 3,
+          "kind": "work",
+          "label": "Intervall 2",
+          "skipped": false,
+          "startDistance_m": 1500,
+          "startTime_s": 460
+        }
+      ],
+      "rrIntervals_s": [
+        0.41,
+        0.42,
+        0.405
+      ],
+      "sampleCount": 560,
+      "samples": [
+        {
+          "distance_m": 0,
+          "heartRate_bpm": 115,
+          "pace_s_per_500m": 139.12,
+          "power_w": 130,
+          "strokeRate_spm": 22,
+          "time_s": 0
+        },
+        {
+          "distance_m": 3.6,
+          "heartRate_bpm": 116,
+          "pace_s_per_500m": 139.12,
+          "power_w": 130,
+          "strokeRate_spm": 22,
+          "time_s": 1
+        },
+        {
+          "distance_m": 7.2,
+          "heartRate_bpm": 117,
+          "pace_s_per_500m": 139.12,
+          "power_w": 130,
+          "strokeRate_spm": 22,
+          "time_s": 2
+        },
+        {
+          "distance_m": 10.8,
+          "heartRate_bpm": 118,
+          "pace_s_per_500m": 139.12,
+          "power_w": 130,
+          "strokeRate_spm": 22,
+          "time_s": 3
+        },
+        {
+          "distance_m": 14.4,
+          "heartRate_bpm": 119,
+          "pace_s_per_500m": 139.12,
+          "power_w": 130,
+          "strokeRate_spm": 22,
+          "time_s": 4
+        }
+      ],
+      "samplesFile": "workouts/2026-11-27_5e6f7a8b.csv",
+      "splits": [
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 198,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 140,
+          "endDistance_m": 500,
+          "index": 1,
+          "length_m": 500,
+          "pace_s_per_500m": 140
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 198,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 139,
+          "endDistance_m": 1000,
+          "index": 2,
+          "length_m": 500,
+          "pace_s_per_500m": 139
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 198,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 110,
+          "endDistance_m": 1500,
+          "index": 3,
+          "length_m": 500,
+          "pace_s_per_500m": 110
+        },
+        {
+          "averageHeartRate_bpm": 140,
+          "averagePower_w": 198,
+          "averageStrokeRate_spm": 22,
+          "duration_s": 166,
+          "endDistance_m": 2000,
+          "index": 4,
+          "length_m": 500,
+          "pace_s_per_500m": 166
+        }
+      ],
+      "start": "2026-11-27T17:00:00+01:00",
+      "summary": {
+        "activeDuration_s": 500,
+        "activeEnergySource": "recorded",
+        "activeEnergy_kcal": 250,
+        "averageHeartRate_bpm": 137,
+        "averagePace_s_per_500m": 123.55,
+        "averagePower_w": 198,
+        "averageSpeed_m_per_s": 4.047,
+        "averageStrokeRate_spm": 22,
+        "completedCourse": true,
+        "distance_m": 2023.4,
+        "heartRateZones_s": {
+          "zone0": 60,
+          "zone1": 300,
+          "zone2": 600,
+          "zone3": 400,
+          "zone4": 100,
+          "zone5": 0
+        },
+        "machineCalories_kcal": 300,
+        "maxHeartRate_bpm": 171,
+        "maxPower_w": 300,
+        "pauseCount": 1,
+        "strokeCount": 183,
+        "totalDuration_s": 559
+      },
+      "tcxFile": "workouts/2026-11-27_5e6f7a8b.tcx",
+      "workoutPlan": {
+        "id": "intervalle-2x100s",
+        "name": "2 × 100 s"
+      }
+    }
+  ]
+}
