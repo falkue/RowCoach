@@ -102,7 +102,8 @@ final class AdvancedMetricsTests: XCTestCase {
 
     func testEfficiencyAndDecoupling() {
         let m = AdvancedMetrics.compute(record: record(samples(steadyDrift)), threshold: 200, zones: zones)
-        let meanHR = (300.0 * 110 + 900 * 130 + 900 * 140) / 2100
+        let hrSum: Double = 300.0 * 110 + 900.0 * 130 + 900.0 * 140
+        let meanHR: Double = hrSum / 2100
         XCTAssertEqual(m.efficiency.value ?? 0, 150 / meanHR, accuracy: 1e-9)
         XCTAssertEqual(m.workPerHeartbeat.value ?? 0, 150 * 60 / meanHR, accuracy: 1e-9)
         let d = m.decoupling.value

@@ -449,6 +449,13 @@ public struct ExportCourses: Codable, Equatable, Sendable {
         /// true = in der App mitgeliefert; false = geladen
         public var bundled: Bool
         public var version: Int?
+
+        public init(id: String, title: String, bundled: Bool, version: Int? = nil) {
+            self.id = id
+            self.title = title
+            self.bundled = bundled
+            self.version = version
+        }
     }
 }
 

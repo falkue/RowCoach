@@ -136,7 +136,7 @@ final class RaceOnlineTests: XCTestCase {
                           pool: pool, clock: now)
     }
 
-    func waitUntil(_ timeout: TimeInterval = 2, _ cond: () -> Bool) async {
+    func waitUntil(_ timeout: TimeInterval = 2, _ cond: @escaping () -> Bool) async {
         let end = Date().addingTimeInterval(timeout)
         while !cond() && Date() < end { try? await Task.sleep(nanoseconds: 10_000_000) }
     }
