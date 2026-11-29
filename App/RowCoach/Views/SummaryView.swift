@@ -319,7 +319,12 @@ struct SummaryView: View {
                 if !compact { Text("Ziel") }
                 Text(compact ? String(localized: "SZ") : String(localized: "SZ /min"))
                 if !compact { Text("W") }
-                Text("Puls")
+                // schmal: Herz statt „Puls“/„Heart rate“ (EN-Kopf machte die Tabelle ~10 pt zu breit)
+                if compact {
+                    Image(systemName: "heart.fill").accessibilityLabel(Text("Puls"))
+                } else {
+                    Text("Puls")
+                }
                 if compact { Color.clear.frame(width: 1, height: 1) } else { Text("Ampel") }
             }
             .font(.caption.weight(.semibold))
@@ -374,7 +379,7 @@ struct SummaryView: View {
         let skipped = Image(systemName: "forward.end")
         let aborted = Image(systemName: "xmark.circle")
         return VStack(alignment: .leading, spacing: 2) {
-            Text("Tempo je 500 m, SZ = Schläge je Minute")
+            Text("Tempo je 500 m, SZ = Schläge je Minute, \(Image(systemName: "heart.fill")) Puls je Minute")
             Text("\(skipped) übersprungen · \(aborted) abgebrochen")
         }
         .font(.caption2).foregroundStyle(Theme.text3)

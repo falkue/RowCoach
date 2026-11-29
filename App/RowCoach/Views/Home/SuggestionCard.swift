@@ -143,7 +143,8 @@ struct SuggestionCard: View {
         if words.count > 2, words.last == "min", Int(words[words.count - 2]) != nil {
             words.removeLast(2)
         }
-        return words.joined(separator: " ")
+        // „Recovery row, 20 min“ → „Recovery row“ (kein hängendes Komma nach dem Kürzen)
+        return words.joined(separator: " ").trimmingCharacters(in: CharacterSet(charactersIn: ",;:–- "))
     }
 
     var body: some View {

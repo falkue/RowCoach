@@ -158,7 +158,7 @@ EN = {
     'Nicht in Apple Health gespeichert.': 'Not saved to Apple Health.',
     'Warte auf Apple Health …': 'Waiting for Apple Health …',
     'Health prüfen': 'Check Health',
-    'Tempo je 500 m, SZ = Schläge je Minute': 'Split per 500 m, rate = strokes per minute',
+    'Tempo je 500 m, SZ = Schläge je Minute, %@ Puls je Minute': 'Split per 500 m, rate = strokes per minute, %@ heart rate in bpm',
     '%@ übersprungen · %@ abgebrochen': '%@ skipped · %@ stopped early',
     'übersprungen': 'skipped',
     'abgebrochen': 'stopped early',
