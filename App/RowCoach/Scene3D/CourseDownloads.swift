@@ -56,9 +56,26 @@ final class CourseDownloads {
             library.storeCatalog(c)
             catalogError = nil
             log.info("Katalog geladen: \(c.courses.count, privacy: .public) Strecken")
+        } catch where Self.isOffline(error) {
+            // Offline/kein Empfang: still bleiben, der zuletzt geladene Katalog gilt weiter (Falk 29.11.2026:
+            // keine Fehlermeldung, wenn die App im Hintergrund nachschaut und kein Netz hat)
+            catalogError = nil
+            log.info("Katalog: offline, letzter Stand bleibt")
         } catch {
-            catalogError = Self.message(for: error)
+            catalogError = Self.message(for: error)   // nur im Log/Entwicklerbereich, nie als Meldung
             log.error("Katalog laden fehlgeschlagen: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// Kein Netz, Flugmodus, Server nicht erreichbar, Zeitüberschreitung: kein Fehler, nur „später“
+    static func isOffline(_ error: Error) -> Bool {
+        guard let u = error as? URLError else { return false }
+        switch u.code {
+        case .notConnectedToInternet, .networkConnectionLost, .timedOut, .cannotFindHost, .cannotConnectToHost,
+             .dnsLookupFailed, .internationalRoamingOff, .dataNotAllowed, .callIsActive:
+            return true
+        default:
+            return false
         }
     }
 
@@ -106,6 +123,7 @@ final class CourseDownloads {
     }
 
     private static func message(for error: Error) -> String {
+        if isOffline(error) { return String(localized: "Gerade keine Internetverbindung. Laden geht, sobald du wieder online bist.") }
         switch error as? CoursePackageError {
         case .noServer?: return String(localized: "Der Strecken-Server ist noch nicht verfügbar.")
         case .checksumMismatch?, .sizeMismatch?: return String(localized: "Die Datei kam beschädigt an. Bitte erneut laden.")

@@ -7935,6 +7935,17 @@
         }
       }
     },
+    "Gerade keine Internetverbindung. Laden geht, sobald du wieder online bist.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection right now. You can download once you're back online."
+          }
+        }
+      }
+    },
     "Laden fehlgeschlagen. Bitte Internetverbindung prüfen.": {
       "extractionState": "manual",
       "localizations": {
