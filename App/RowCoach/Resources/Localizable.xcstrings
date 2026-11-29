@@ -1,6 +1,28 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "Ergebnis: Deine Schwelle bleibt bei %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result: your threshold stays at %@."
+          }
+        }
+      }
+    },
+    "Ergebnis: Noch keine Schwelle gespeichert. Wiederhole den Test, wenn du dich fit fühlst.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result: no threshold saved yet. Repeat the test when you feel fit."
+          }
+        }
+      }
+    },
     "(übersprungen)": {
       "extractionState": "manual",
       "localizations": {

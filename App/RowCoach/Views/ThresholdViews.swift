@@ -923,13 +923,27 @@ struct ThresholdResultCard: View {
     @State private var decision: ThresholdDecision?
     @State private var previousW: Double?
     @State private var evaluated = false
+    /// Auswertung abgeschlossen (erst dann die Karte zeigen, sonst blitzt „nicht auswertbar“ auf)
+    @State private var evaluationDone = false
 
     private var plan: WorkoutPlan? { record.header.workoutPlanId.flatMap { PlanLibrary.plan(id: $0) } }
 
+    /// Angezeigte Auswertung; ohne Schätzung und ohne Hinweis gilt die Fahrt als nicht auswertbar
+    private var shown: ThresholdEvaluation {
+        guard let ev = evaluation else { return ThresholdEvaluation(notes: [.notEvaluable]) }
+        if ev.estimate == nil && ev.notes.isEmpty {
+            var e = ev
+            e.notes = [.notEvaluable]
+            return e
+        }
+        return ev
+    }
+
     var body: some View {
         Group {
-            if let ev = evaluation, ev.estimate != nil || !ev.notes.isEmpty, !ev.bestMarkOnly {
-                content(ev)
+            // Ein Test hat immer ein Ergebnis (Falk 29.11.2026): auch „nicht auswertbar – Schwelle bleibt“
+            if evaluationDone {
+                content(shown)
                     .dsCard()
             }
         }
@@ -953,6 +967,7 @@ struct ThresholdResultCard: View {
         }.value
         previousW = store.active?.powerW
         evaluation = ev
+        evaluationDone = true
         guard let ev, ev.estimate != nil else { return }
         if live {
             decision = store.submit(ev)
@@ -994,6 +1009,16 @@ struct ThresholdResultCard: View {
             }
             ForEach(ev.notes, id: \.self) { n in
                 Label(n.title, systemImage: "exclamationmark.triangle").font(.footnote).foregroundStyle(Theme.warn)
+            }
+            if ev.estimate == nil {
+                // Ergebnis ohne neue Schätzung: die Schwelle bleibt
+                if let w = store.active?.powerW, w > 0 {
+                    let wText = ThresholdFormat.watts(w)
+                    Text("Ergebnis: Deine Schwelle bleibt bei \(wText).").font(.subheadline.weight(.semibold))
+                } else {
+                    Text("Ergebnis: Noch keine Schwelle gespeichert. Wiederhole den Test, wenn du dich fit fühlst.")
+                        .font(.subheadline.weight(.semibold))
+                }
             }
             actions(ev)
             if let lthr = ev.lthrSuggestion, store.heart.lthr != lthr {
