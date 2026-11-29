@@ -46,6 +46,21 @@ def hr_zone(bpm):
 random.seed(11)
 
 
+def pace_s(w):
+    """Concept2: W = 2,80 / (s/m)^3 → s/500 m"""
+    return 500 * (2.80 / w) ** (1 / 3)
+
+
+def fmt_pace(sec, tenths=False):
+    m, r = divmod(sec, 60)
+    return f"{int(m)}:{r:04.1f}".replace(".", ",") if tenths else f"{int(m)}:{int(round(r)):02d}"
+
+
+def fmt_time(sec):
+    m, r = divmod(int(round(sec)), 60)
+    return f"{m}:{r:02d}"
+
+
 # ---------------------------------------------------------------- SVG-Helfer (Breite je Gerät, Schrift fest)
 def P(points):
     return " ".join(("M" if i == 0 else "L") + f"{x:.1f},{y:.1f}" for i, (x, y) in enumerate(points))
@@ -79,7 +94,8 @@ def base_ride():
     avg_p = sum(pw[i] for i in seg) / len(seg)
     avg_h = sum(hr[i] for i in seg) / len(seg)
     joule = avg_p * 60 / avg_h
-    return dict(pw=pw, hr=hr, seg=seg, half=half, drift=drift, avg_p=avg_p, avg_h=avg_h, joule=joule,
+    dist = sum(500 / pace_s(max(p, 10)) for p in pw)
+    return dict(pw=pw, hr=hr, seg=seg, half=half, drift=drift, avg_p=avg_p, avg_h=avg_h, joule=joule, dist=dist,
                 load=round(1.0 * (avg_p / T) ** 2 * 100))
 
 
@@ -123,8 +139,8 @@ def three_bar(shares, labels=("locker", "mittel", "hart"), cols=(C["easy"], C["m
 
 
 # ---------------------------------------------------------------- Intervalle
-INTERVALS = [  # Watt, Split, Schlagzahl, Spitzenpuls
-    (148, "2:00,8", 26, 151), (147, "2:01,1", 26, 155), (145, "2:01,7", 27, 157), (141, "2:02,9", 27, 159)]
+INTERVALS = [(w, fmt_pace(pace_s(w), True), r, h) for w, r, h in
+             ((148, 26, 151), (147, 26, 155), (145, 27, 157), (141, 27, 159))]
 HISTORY = [("15.11.", 139), ("22.11.", 142), ("heute", 145)]   # Schnitt Watt derselben Einheit
 
 
@@ -285,7 +301,7 @@ def row(label, value, tap=True):
 
 SAFETY = ("Kennzahlen sind Trainingshilfen, keine medizinische Auswertung. Brich das Training ab und lass dich "
           "ärztlich untersuchen bei Brustschmerz, Atemnot, die nicht zur Belastung passt, Herzstolpern, Schwindel "
-          "oder Ohnmachtsgefühl.")
+          "oder Ohnmachtsgefühl. Bei anhaltendem Brustschmerz den Notruf wählen (144 / 112).")
 
 
 def css():
@@ -339,7 +355,7 @@ table.iv th:first-child, table.iv td:first-child {{ text-align:left; }}
 .compact .val {{ font-size:34px; }} .compact h1 {{ font-size:25px; }} .compact .lead {{ font-size:18px; }}
 .compact .page, .compact .nav {{ padding-left:16px; padding-right:16px; }}
 .compact .tile {{ display:grid; grid-template-columns: 1fr auto; align-items:center; }}
-.compact .tile .ct {{ grid-column:1 / 3; }} .compact .tile .note {{ grid-column:1 / 3; margin-bottom:6px; }}
+.compact .tile .ct {{ grid-column:1 / 3; }} .compact .tile .chip {{ justify-self:start; grid-column:1 / 3; }} .compact .tile .note {{ grid-column:1 / 3; margin-bottom:6px; }}
 """
 
 
@@ -358,7 +374,7 @@ def screen_base(compact):
     body = f'''
     <div class="kick">Kennzahlen <span class="badge">Beispieldaten</span></div>
     <h1>Grundlage nach Puls, 60 min</h1>
-    <div class="sub">Sonntag, 29. November · Amstel · 10 980 m · Ø {r["avg_p"]:.0f} W · Puls Ø {r["avg_h"]:.0f}</div>
+    <div class="sub">Sonntag, 29. November · Amstel · {r["dist"]:,.0f} m · Ø {r["avg_p"]:.0f} W ({fmt_pace(pace_s(r["avg_p"]))}/500 m) · Puls Ø {r["avg_h"]:.0f}</div>
     <div class="lead">Lockere Grundlage, wie geplant: der Puls blieb bei gleicher Leistung fast flach.
       <span class="small">Leistung je Herzschlag 5 % besser als in deinen letzten ähnlichen Fahrten.</span></div>
     <div class="g3">{tiles}</div>
@@ -367,9 +383,9 @@ def screen_base(compact):
     <div style="height:12px"></div>
     <div class="g2e">
       {card("Intensität", three_bar([92, 8, 0]) , "Nach Leistung: 92 % locker. Ziel der Einheit war locker.", tap=True)}
-      {card("Mehr Kennzahlen", row("Schlagzahl und Tempo", "20/min · 2:24") + row("Gleichmässigkeit", "sehr gleichmässig") + row("Widerstandsklappe", "Drag 118", tap=False), None)}
+      {card("Mehr Kennzahlen", row("Schlagzahl und Tempo", f"20/min · {fmt_pace(pace_s(r['avg_p']))}") + row("Gleichmässigkeit", "sehr gleichmässig") + row("Widerstandsklappe", "Drag 118", tap=False), None)}
     </div>
-    <div class="safety">ⓘ Puls-Werte setzen einen Brustgurt voraus. Nimmst du Medikamente, die den Puls senken (z. B. Betablocker), schalte die Puls-Kennzahlen in den Einstellungen aus.</div>
+    <div class="safety">ⓘ Puls-Werte setzen einen Brustgurt voraus. Nimmst du Medikamente, die den Puls senken (z. B. Betablocker), schalte die Puls-Kennzahlen in den Einstellungen aus. {SAFETY}</div>
     '''
     return body
 
@@ -387,14 +403,14 @@ def screen_intervals(compact):
     <div class="kick">Kennzahlen <span class="badge">Beispieldaten</span></div>
     <h1>4 × 4 min</h1>
     <div class="sub">Freitag, 27. November · Themse · Plan: 140–150 W, Schlagzahl 26–28 · Anstrengung 8 von 10</div>
-    <div class="lead">Alle vier Wiederholungen im Ziel, die letzte knapp darunter – und 3 W stärker als letzte Woche.
+    <div class="lead">Alle vier Wiederholungen im Ziel – und im Schnitt 3 W stärker als letzte Woche.
       <span class="small">Der Puls stieg von Wiederholung zu Wiederholung; das ist bei 4 × 4 normal.</span></div>
     <div class="g3">{tiles}</div>
     <div class="g2e">
       {card("Je Wiederholung", table, "Grün wäre im Ziel, gelb knapp daneben – hier alle im Ziel (140–150 W).")}
       {card("Dieselbe Einheit, die letzten 3 Male", interval_compare(W, 190), "Schnitt der Wiederholungen in Watt.", tap=True)}
     </div>
-    {card("Mehr Kennzahlen", row("Intensität", "locker 61 % · mittel 9 % · hart 30 %") + row("Erholungspuls nach Wiederholung 4", "−31 in 60 s · dein Schnitt −28") + row("Schlagzahl und Tempo", "26–27/min · 2:01"))}
+    {card("Mehr Kennzahlen", row("Intensität", "locker 61 % · mittel 9 % · hart 30 %") + row("Erholungspuls nach Wiederholung 4", "−31 in 60 s · dein Schnitt −28") + row("Schlagzahl und Tempo", f"26–27/min · {fmt_pace(pace_s(145))}") + row("Puls bei gleicher Leistung wie letzte Woche", "154 statt 158 – besser"))}
     <div class="safety">ⓘ {SAFETY}</div>
     '''
     return body

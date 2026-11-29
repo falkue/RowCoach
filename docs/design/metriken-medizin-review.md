@@ -149,3 +149,37 @@ Software eine Lizenz.
 Recherche: Zotero (`zrag`) war blockiert (Zotero-API belegt), deshalb Fundus und Web. Alle neuen Fundus-Einträge
 unverified. Foster 2001 und Riebe 2015 sind aus dem Gedächtnis zitiert und nicht online geprüft. Vor einer
 Veröffentlichung DOI und Seiten nachprüfen.
+
+## Runde 2 (v2, 29.11.2026)
+
+**Urteil:** Fast alle Muss-Punkte aus Runde 1 sind gelöst. Gelöst sind der Erholungspuls (nach der 4. Wiederholung,
+verglichen mit dem eigenen Schnitt), die Zonen (84 W = 69 % T, Puls 114 = 67 % HFmax, beides Zone 2), die Joule je
+Herzschlag (84 × 60 / 114 = 44 J), der Sicherheitstext, der Hinweis auf Betablocker und Brustgurt sowie Frische
+(33 − 40 = −7). Offen bleibt die Rampenregel aus Befund 3: v2 zeigt nur „+1,0 pro Woche“, die Hinweisregel samt Text
+fehlt in Spezifikation und Mockup. Die neuen Elemente sind medizinisch vertretbar, wenn die vier Muss-Änderungen unten
+umgesetzt werden.
+
+**Muss-Änderungen:**
+1. **„Bereit für den Test?“ braucht eine kurze Selbstprüfung, nicht nur Frische.** Ein Maximaltest ist die
+   belastendste Einheit. Gerechnete Frische sagt nichts über Infekte. Vor dem Start fragen: *„Fühlst du dich gesund?
+   Kein Fieber oder Infekt in den letzten Tagen, keine Beschwerden beim letzten Training?“* Lautet die Antwort nein:
+   *„Dann heute locker oder Pause – den Test holst du nach, wenn du wieder ganz fit bist.“* Beim ersten Maximaltest
+   einmal ergänzen: *„Warst du lange inaktiv oder hast du eine Herz- oder Kreislauferkrankung, sprich vorher mit deiner
+   Ärztin oder deinem Arzt.“* (ACSM-Vorsorge, Riebe 2015).
+2. **„Einordnung Ausdauer (Bevölkerung)“ ohne Gesundheitsdeutung.** Die Normen nach Väisänen 2024 beziehen sich nach
+   meinem Verständnis auf die maximale Sauerstoffaufnahme je kg Körpergewicht; das bitte an der Quelle prüfen. Ist es
+   so, braucht die Schätzung aus der 2000-m-Zeit Körpergewicht und Geschlecht, und ihr Fehler ist gross. Weil niedrige
+   Ausdauer mit Sterblichkeit zusammenhängt, liest man ein „untere Hälfte“ leicht als Gesundheitsurteil. Deshalb nur
+   grobe Bänder (Drittel), ohne Zahl und ohne Perzentil. Den Wert nur zeigen, wenn Gewicht und Geschlecht eingegeben
+   sind. Für das untere Band nie „unterdurchschnittlich“ schreiben, sondern: *„Hier holst du mit regelmässigem Training
+   am meisten heraus.“* Ein Info-Satz gehört dazu: *„Grobe Schätzung, kein Gesundheitstest.“*
+3. **Prognose und Leistungskurve stimmen nicht überein, und die Spanne ist zu eng.** 8:55 für 2000 m entspricht etwa
+   146 W. Die Kurve zeigt bei 9 min rund 135 W, also eher 9:10. Die Spanne von ±2 % deckt nur die Tagesform ab. Die
+   Unsicherheit des Modells (Hochrechnung aus Fahrten, die nicht maximal waren) liegt nach SPEC bei 5–6 %. Die Spanne
+   aus σ der Schwellenschätzung rechnen und kennzeichnen, wenn kein echter Maximalwert nahe 7–10 min vorliegt.
+4. **Den Sicherheitstext auf allen Kennzahlen-Seiten gleich zeigen.** a1 hat nur den Hinweis auf den Brustgurt. Den
+   Satz aus Runde 1 ergänzen: „Bei Brustschmerz, der nicht nach wenigen Minuten nachlässt, den Notruf wählen.“
+
+**Ohne Einwand:** Altersbereinigung (Fair 2025) als Sportvergleich mit Gewichtsklasse und Geschlecht wie bei Concept2.
+Das Kriterium „Abfall 1. → 4. < 5 %“ als Trainer-Faustwert. Die Belastung je Woche mit der 80/20-Formulierung.
+Leistung je Herzschlag mit dem Hinweis auf Störgrössen.

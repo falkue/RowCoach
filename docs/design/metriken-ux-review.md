@@ -66,3 +66,39 @@ Gut und beibehalten: der Satz „Ziel war Zone 2: 81 % der Zeit lagst du dort“
 - **VoiceOver:** Jede Kachel ist ein Element („Puls-Drift, 3,9 Prozent, gut. Doppeltippen für Details“). Diagramme bekommen `accessibilityChartDescriptor` (Audio Graphs) und als Label die Hauptaussage.
 - **Glossar ergänzen** (in `ux-review-rowing.md` Abschnitt 5): Belastungspunkte (nie „Belastung“ allein), Leistung je Herzschlag (statt Effizienz), Puls-Drift (Fachbegriff „aerobe Entkopplung“ nur im Detail), Trainingsstand / Ermüdung / Frische (statt Fitness/Form), Puls immer mit Wort („Puls 134“), „/min“ allein nur für die Schlagzahl.
 - **Erholungspuls:** nur nach dem letzten Intervall bzw. am Fahrtende zeigen, als Trend gegen eigene Werte, ohne klinische Wertung im Text.
+
+## Runde 2 (v2, 29.11.2026)
+
+Geprüft: `design/metriken/v2/` (a1-grundlage, a2-intervalle, b-verlauf, je iPad und iPhone).
+
+**Gelöst:**
+- Hauptaussage als Satz oben (2) und lesbare iPhone-Diagramme (1). Die Einheit Joule je Schlag ist richtig (3).
+- Die Kacheln wechseln je Fahrtyp. iPhone einspaltig, Chevrons an Karten und Zeilen, neutrale Chips mit Symbol.
+- Leistung weiss, Puls rosé. Intensität als locker/mittel/hart, Belastungspunkte je Woche mit Achse, Frische als Skala.
+- Neue Begriffe (Puls-Drift, Trainingsstand), Zeitraum ohne „Woche“, Erklärtexte heller.
+- Gut neu: die Tabelle je Wiederholung und die Leistungskurve mit 2000-m-Prognose und Spanne.
+
+**Urteil: bereit zur Umsetzung, sobald diese Muss-Änderungen drin sind** (alle klein):
+1. **iPhone a1:** Die y-Achsenwerte links sind angeschnitten, „80 W“ liest sich als „30 W“. Die Werte brauchen eigenen Rand, und rechts fehlt die Einheit „/min“.
+2. **a2 „Dieselbe Einheit, die letzten 3 Male“:** Die Balken beginnen bei rund 115 W, 139 gegen 145 W wirkt wie +30 %. Entweder Achse ab 0 oder Punkte mit Differenz. Die Aussage +3 W steht ausserdem dreimal da (Hauptaussage, Kachel, Diagramm). Die Kachel durch „Erholungspuls“ ersetzen.
+3. **b:** Leistungskurve und Leistung je Herzschlag sind wieder in Kobalt hell (Interaktionsfarbe), wie in v1 Punkt 6. Sie gehören in Weiss bzw. Grau. Die Beschriftung „Schwelle 121 W“ ist gelb (Gelb = du) in `text2` ändern. Auf dem iPhone liegt sie auf der Kurve.
+4. **Leer- und Unsicher-Zustände fehlen weiter (13).** „Nicht berechnet“ ist ganz weggefallen. Vor der Umsetzung braucht es je Karte einen Zustand: Fahrt zu kurz oder ungleichmässig für Puls-Drift, kein Brustgurt, weniger als die Mindestzahl Punkte im Trend.
+5. **Texte stimmig machen:**
+   - Die Hauptaussage in b sagt „eher müde“, der Marker steht auf „im Training“.
+   - „Abfall 1. → 4. −4,7 %“ ist eine doppelte Verneinung; besser „Abfall 4,7 %“.
+   - Kacheltitel „Belastungspunkte“ statt „Belastung“ (Glossar).
+   - Die x-Achse der Leistungskurve braucht Einheiten („2 min … 60 min“).
+   - Der Titel „Bereit für den Test?“ passt nur, wenn ein Test ansteht; sonst „Frische“.
+6. **a2-Tabelle:** Der Satz „Grün wäre im Ziel, gelb knapp daneben“ spricht von Farben, die Zeilen zeigen aber keine. Also ✓ bzw. ▲ je Zeile setzen und den Satz kürzen.
+
+**Klein:**
+- Der Kicker doppelt den Titel der Navigationsleiste und bricht auf dem iPhone in b um.
+- Puls-Drift ist auf dem iPad 2,2 %, auf dem iPhone 2,4 %.
+- „Drag 118“ besser als „Widerstand (Drag-Faktor) 118“.
+- Der Intensitätsbalken in a1 („Grundlage nach Puls“) zählt nach Leistung und nicht nach Puls.
+- Den medizinischen Hinweis einmal je Screen klein lassen, die Langfassung hinter ⓘ.
+
+**Für die Umsetzung festhalten:**
+- VoiceOver-Labels je Kachel und `accessibilityChartDescriptor`.
+- Dynamic Type bis AX2, Diagramme dabei höher statt kleiner.
+- „Im Vergleich“ (Altersbestleistung, Bevölkerung) nur mit Quelle und Band anzeigen, wie im Mockup.

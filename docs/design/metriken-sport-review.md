@@ -64,3 +64,29 @@ Zotero (`zrag`) war während der Prüfung blockiert (Zeitüberschreitung). Die B
 - Fundus 1072: Schabort et al. (1999), *J Sports Sci* 17:627–632, https://doi.org/10.1080/026404199365650
 - Cheng et al. (2012), *Eur J Appl Physiol* 112:1251–1260, https://doi.org/10.1007/s00421-011-2081-2 (über `docs/schwelle/RECHERCHE.md`)
 - Paul's Law und die Watt-Tempo-Formel: `docs/schwelle/RECHERCHE.md`, `SPEC.md`
+
+## Runde 2 (v2)
+
+Geprüft: `design/metriken/v2/` (a1-grundlage, a2-intervalle, b-verlauf, iPad).
+
+**Urteil: Die drei Fragen sind jetzt beantwortet, und das ist ein grosser Schritt.**
+- **Wo stehe ich?** Leistungskurve gegen das Vorjahr und die 2k-Prognose mit Spanne beantworten das.
+- **Werde ich schneller?** Die Tabelle je Wiederholung, „dieselbe Einheit, die letzten 3 Male“ und die Leistung je Herzschlag in Joule (jetzt richtig benannt) beantworten das.
+- **Bin ich frisch?** Die Karte „Bereit für den Test?“ mit Frische, Ermüdung und Rampenrate beantwortet das.
+
+Die Seite passt sich dem Typ der Einheit an, der Drag Factor steht da, „Meter pro Schlag“ ist weg. Gut.
+
+**Muss vor dem Bau korrigiert werden:**
+1. **Tempo passt nicht zu den Watt** (W = 2,80/(s/m)³).
+   - Intervalle: 148 W sind etwa 2:13/500 m, nicht 2:00,8. Die Spalte /500 m und die Zeile „26–27/min · 2:01“ gehören zu etwa 200 W.
+   - Grundlage: 84 W sind etwa 2:41, nicht 2:24 (10 980 m in 60 min ergeben 2:44).
+   - Eine Ruderin sieht das sofort, und die ganze Seite verliert ihr Vertrauen. Watt und Tempo im Generator aus einer einzigen Formel rechnen.
+2. **Die Prognose passt nicht zur Kurve.** 8:55 über 2000 m verlangen etwa 146 W, die Kurve zeigt bei etwa 9 min rund 133 W (das wären 9:12). Die Prognose muss aus der gezeigten Kurve folgen, und der 2000-m-Marker gehört an die Dauer der Prognose.
+3. **Wasser fehlt weiterhin.** „Zählt nur Fahrten auf dem Rudergerät“ ist ehrlich, macht die Karte aber für jemanden falsch, der 2–3× pro Woche im Boot sitzt. Die Ermüdung wird unterschätzt, und dann steht „frisch“ zu früh da. Pflicht: Einheiten aus Apple Health übernehmen, ohne Watt bewertet nach Puls. Bis dahin auf der Karte zeigen, wie viele Einheiten fehlen (z. B. „2 Einheiten aus Health nicht gezählt“).
+4. **Kurve mit Herkunft.** Je Punkt oder für die ganze Kurve angeben, ob der Wert aus einem Maximalversuch stammt und wie alt er ist („letzter harter Test vor 41 Tagen“). Sonst wirkt eine Prognose aus Grundlagenfahrten genauer, als sie ist.
+5. **Die Woche in 3 Zonen klar benennen.** Die Balken zeigen Punkte, die Angabe „78 % locker“ muss aber nach **Zeit** gerechnet sein, sonst ist sie keine 80/20-Zahl. Das im Text sagen. „Das sich für Ausdauer bewährt hat“ ersetzen durch eine neutrale Aussage, denn polarisiert war bei Ruderern nicht besser als pyramidal (Fundus 1052).
+
+**Wünschenswert (nicht nötig für den Bau):**
+- Bei „dieselbe Einheit“ auch den Puls bei gleicher Leistung zeigen: gleiche Watt bei weniger Puls ist ebenfalls Fortschritt.
+- Ein Rauschband im Effizienztrend.
+- Einordnung zusätzlich gegen die Concept2-Rangliste nach Alter und Gewicht. Ruderer kennen diesen Massstab besser als Bevölkerungsnormen.

@@ -1,0 +1,71 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><style>
+@font-face { font-family: Archivo; src: url('file:///home/falkue/Projects/Software/RowCoach/App/RowCoach/Resources/Fonts/ArchivoExpandedDisplay-Italic.ttf'); }
+@font-face { font-family: InterL; src: url('file:///home/falkue/.local/share/fonts/firn/Inter.ttf'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background:#080F1A; color:#FFFFFF; font-family: InterL, -apple-system, sans-serif; }
+.nav { display:flex; align-items:center; justify-content:space-between; padding: 30px 24px 10px; font-size:17px; }
+.nav .back, .nav .act { color:#9AA8FF; } .nav .title { font-weight:600; }
+.page { padding: 4px 24px 40px; }
+.kick { color:#FFD60A; font-weight:700; letter-spacing:2px; font-size:14px; text-transform:uppercase; display:flex; align-items:center; gap:8px; }
+.kick::before { content:''; width:18px; height:4px; background:#FFD60A; border-radius:2px; transform:skewX(-20deg); }
+h1 { font-family: Archivo; font-size: 30px; margin: 6px 0 2px; }
+.sub { color:rgba(255,255,255,0.68); font-size:15px; margin-bottom: 14px; }
+.lead { background:#1C2638; border-radius:18px; padding:16px 20px; font-size:20px; line-height:1.4; margin-bottom:14px; border-left:4px solid #FFD60A; }
+.lead .small { display:block; color:rgba(255,255,255,0.68); font-size:15px; margin-top:4px; }
+.g3 { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; margin-bottom:12px; }
+.g2 { display:grid; grid-template-columns: 1.25fr 1fr; gap:12px; margin-bottom:12px; }
+.g2e { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:12px; }
+.card { background:#121A29; border:1px solid rgba(255,255,255,0.07); border-radius:18px; padding:16px 18px; }
+.ct { color:rgba(255,255,255,0.68); font-size:14px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; }
+.chev { color:rgba(255,255,255,0.45); font-size:20px; line-height:14px; margin-left:8px; font-weight:400; }
+.val { font-size:40px; font-weight:700; font-variant-numeric: tabular-nums; letter-spacing:-0.5px; }
+.unit { font-size:16px; color:rgba(255,255,255,0.68); font-weight:500; margin-left:6px; }
+.note { color:rgba(255,255,255,0.68); font-size:15px; margin:4px 0 10px; line-height:1.35; }
+.chip { display:inline-block; border:1px solid; border-radius:99px; font-size:14px; font-weight:600; padding:3px 11px; }
+.info { color:rgba(255,255,255,0.68); font-size:14px; line-height:1.4; margin-top:10px; }
+.keys { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; color:rgba(255,255,255,0.68); margin-bottom:6px; }
+.keys i { display:inline-block; width:16px; height:3px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+.zbar { display:flex; height:16px; border-radius:8px; overflow:hidden; gap:2px; margin:6px 0 8px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; color:rgba(255,255,255,0.68); }
+.lg i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
+.row { display:flex; justify-content:space-between; align-items:center; padding:11px 0; border-bottom:1px solid rgba(255,255,255,0.07); font-size:16px; gap:12px; }
+.row:last-child { border-bottom:none; } .row b { font-variant-numeric: tabular-nums; font-weight:600; }
+.seg-c { display:inline-flex; background:#1C2638; border-radius:10px; padding:3px; margin-bottom:14px; }
+.seg-c span { padding:7px 16px; font-size:15px; border-radius:8px; color:rgba(255,255,255,0.68); }
+.seg-c span.on { background:#2340FF; color:#fff; font-weight:600; }
+.big { font-size:24px; font-weight:700; margin-bottom:6px; } .big .m { color:rgba(255,255,255,0.68); font-size:16px; font-weight:500; }
+.scale { position:relative; display:flex; height:30px; border-radius:8px; overflow:hidden; margin:8px 0 12px; font-size:13px; }
+.scale .seg { display:flex; align-items:center; justify-content:center; color:#0E1236; font-weight:600; }
+.s1 { flex:20; background:#C9D3E3; } .s2 { flex:20; background:#8FA2C4; color:#fff !important; } .s3 { flex:15; background:#4DD973; }
+.scale .mark { position:absolute; top:-3px; width:4px; height:36px; background:#FFD60A; border-radius:2px; box-shadow:0 0 0 2px #080F1A; }
+table.iv { width:100%; border-collapse:collapse; font-size:16px; font-variant-numeric: tabular-nums; }
+table.iv th { color:rgba(255,255,255,0.68); font-size:13px; font-weight:600; text-align:right; padding:6px 4px; text-transform:uppercase; letter-spacing:0.5px; }
+table.iv td { text-align:right; padding:9px 4px; border-top:1px solid rgba(255,255,255,0.07); }
+table.iv th:first-child, table.iv td:first-child { text-align:left; }
+.na { color:rgba(255,255,255,0.68); font-size:14px; margin-top:10px; font-style:italic; }
+.safety { color:rgba(255,255,255,0.68); font-size:14px; line-height:1.45; padding:14px 4px 0; }
+.badge { display:inline-block; background:#1C2638; color:rgba(255,255,255,0.68); border-radius:8px; font-size:13px; padding:3px 8px; margin-left:6px; }
+.compact .g3 { grid-template-columns: 1fr; } .compact .g2, .compact .g2e { grid-template-columns: 1fr; }
+.compact .val { font-size:34px; } .compact h1 { font-size:25px; } .compact .lead { font-size:18px; }
+.compact .page, .compact .nav { padding-left:16px; padding-right:16px; }
+.compact .tile { display:grid; grid-template-columns: 1fr auto; align-items:center; }
+.compact .tile .ct { grid-column:1 / 3; } .compact .tile .chip { justify-self:start; grid-column:1 / 3; } .compact .tile .note { grid-column:1 / 3; margin-bottom:6px; }
+</style></head>
+<body class="compact"><div class="nav"><span class="back">‹ Zusammenfassung</span><span class="title">Kennzahlen</span><span class="act">ⓘ</span></div>
+<div class="page">
+    <div class="kick">Intervalle <span class="badge">Beispieldaten</span></div>
+    <h1>4 × 4 min</h1>
+    <div class="sub">Freitag, 27. November · Themse · Plan: 140–150 W, Schlagzahl 26–28 · Anstrengung 8 von 10</div>
+    <div class="lead">Alle vier Wiederholungen im Ziel – und im Schnitt 3 W stärker als letzte Woche.
+      <span class="small">Der Puls stieg von Wiederholung zu Wiederholung; das ist bei 4 × 4 normal.</span></div>
+    <div class="g3"><div class="card tile tap"><div class="ct">Belastungspunkte<span class="chev">›</span></div>
+      <div class="val">71<span class="unit"></span></div><div class="note">Intervalle bei 120 % deiner Schwelle, dazu Ein- und Ausrudern.</div><span class="chip" style="color:rgba(255,255,255,0.68);border-color:rgba(255,255,255,0.68)">•&nbsp;hart</span></div><div class="card tile tap"><div class="ct">Leistungsabfall<span class="chev">›</span></div>
+      <div class="val">4,7<span class="unit">%</span></div><div class="note">Von 148 W (1.) auf 141 W (4.). Unter 5 % gilt als gut eingeteilt.</div><span class="chip" style="color:#4DD973;border-color:#4DD973">✓&nbsp;gut eingeteilt</span></div><div class="card tile tap"><div class="ct">Erholungspuls<span class="chev">›</span></div>
+      <div class="val">−31<span class="unit">/min</span></div><div class="note">Abfall 60 s nach Wiederholung 4 · dein Schnitt −28. Nur mit dir selbst vergleichen.</div><span class="chip" style="color:rgba(255,255,255,0.68);border-color:rgba(255,255,255,0.68)">•&nbsp;wie üblich</span></div></div>
+    <div class="g2e">
+      <div class="card  "><div class="ct">Je Wiederholung</div><table class="iv"><tr><th>#</th><th>Watt</th><th>/500 m</th><th>Schlag&shy;zahl</th><th>Puls max</th></tr><tr><td><span style="color:#4DD973">●</span> 1</td><td>148</td><td>2:13,2</td><td>26</td><td>151</td></tr><tr><td><span style="color:#4DD973">●</span> 2</td><td>147</td><td>2:13,5</td><td>26</td><td>155</td></tr><tr><td><span style="color:#4DD973">●</span> 3</td><td>145</td><td>2:14,1</td><td>27</td><td>157</td></tr><tr><td><span style="color:#4DD973">●</span> 4</td><td>141</td><td>2:15,4</td><td>27</td><td>159</td></tr></table><div class="info">● grün = im Ziel (140–150 W), gelb = knapp daneben.</div></div>
+      <div class="card  tap"><div class="ct">Dieselbe Einheit, die letzten 3 Male<span class="chev">›</span></div><svg viewBox="0 0 340 190" width="340" height="190" style="max-width:100%;height:auto"><line x1="44" x2="330" y1="117.6470588235294" y2="117.6470588235294" stroke="rgba(255,255,255,0.06)"/><text x="38.0" y="121.6" fill="rgba(255,255,255,0.45)" font-size="12" text-anchor="end" font-weight="400">50 W</text><line x1="44" x2="330" y1="75.29411764705881" y2="75.29411764705881" stroke="rgba(255,255,255,0.06)"/><text x="38.0" y="79.3" fill="rgba(255,255,255,0.45)" font-size="12" text-anchor="end" font-weight="400">100 W</text><line x1="44" x2="330" y1="32.94117647058824" y2="32.94117647058824" stroke="rgba(255,255,255,0.06)"/><text x="38.0" y="36.9" fill="rgba(255,255,255,0.45)" font-size="12" text-anchor="end" font-weight="400">150 W</text><rect x="67.83333333333333" y="42.25882352941177" width="47.666666666666664" height="117.74117647058823" rx="5" fill="rgba(255,255,255,0.45)" opacity="0.55"/><text x="91.7" y="36.3" fill="#FFFFFF" font-size="14" text-anchor="middle" font-weight="600">139</text><text x="91.7" y="182.0" fill="rgba(255,255,255,0.45)" font-size="13" text-anchor="middle" font-weight="400">15.11.</text><rect x="163.16666666666666" y="39.71764705882353" width="47.666666666666664" height="120.28235294117647" rx="5" fill="rgba(255,255,255,0.45)" opacity="0.55"/><text x="187.0" y="33.7" fill="#FFFFFF" font-size="14" text-anchor="middle" font-weight="600">142</text><text x="187.0" y="182.0" fill="rgba(255,255,255,0.45)" font-size="13" text-anchor="middle" font-weight="400">22.11.</text><rect x="258.5" y="37.17647058823529" width="47.666666666666664" height="122.82352941176471" rx="5" fill="#FFD60A" opacity="1"/><text x="282.3" y="31.2" fill="#FFFFFF" font-size="14" text-anchor="middle" font-weight="600">145</text><text x="282.3" y="182.0" fill="rgba(255,255,255,0.45)" font-size="13" text-anchor="middle" font-weight="400">heute</text></svg><div class="info">Schnitt der Wiederholungen in Watt.</div></div>
+    </div>
+    <div class="card  "><div class="ct">Mehr Kennzahlen</div><div class="row"><span>Intensität</span><span><b>locker 61 % · mittel 9 % · hart 30 %</b><span class=chev>›</span></span></div><div class="row"><span>Schlagzahl und Tempo</span><span><b>26–27/min · 2:14</b><span class=chev>›</span></span></div><div class="row"><span>Puls bei gleicher Leistung wie letzte Woche</span><span><b>154 statt 158 – besser</b><span class=chev>›</span></span></div></div>
+    <div class="safety">ⓘ Trainingshilfe, keine medizinische Auswertung. Bei Brustschmerz, Atemnot, Herzstolpern oder Schwindel: Training abbrechen, ärztlich abklären; bei anhaltendem Brustschmerz Notruf 144 / 112. <span style="color:#9AA8FF">Mehr dazu</span></div>
+    </div></body></html>

@@ -1,0 +1,67 @@
+<title>RowCoach Kennzahlen-Mockups</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: eine Spalte, je Screen iPad gross und iPhone daneben; dunkel wie die App (bewusst ein Thema) */
+:root { --bg:#080F1A; --card:#121A29; --raised:#1C2638; --fg:#FFFFFF; --fg2:rgba(255,255,255,.68); --accent:#FFD60A; --link:#9AA8FF; --ok:#4DD973; color-scheme: dark; }
+body { background:var(--bg); color:var(--fg); font:16px/1.5 Inter, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width:1180px; margin:0 auto; padding-block:32px 48px; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); }
+.kick { color:var(--accent); font-weight:700; letter-spacing:2px; font-size:13px; text-transform:uppercase; }
+h1 { font-size:clamp(26px,4vw,36px); margin:6px 0 8px; text-wrap:balance; }
+h2 { font-size:22px; margin:0 0 6px; }
+p { color:var(--fg2); max-width:70ch; margin:0 0 12px; }
+.screen { display:grid; grid-template-columns: minmax(0,3fr) minmax(0,1fr); gap:16px; align-items:start; margin:18px 0 40px; }
+.screen figure { margin:0; background:var(--card); border-radius:16px; padding:10px; }
+.screen img { width:100%; height:auto; display:block; border-radius:10px; }
+figcaption { color:var(--fg2); font-size:13px; padding:6px 4px 0; }
+.box { background:var(--raised); border-radius:16px; padding:16px 20px; margin:16px 0 28px; }
+.box ul { margin:6px 0 0; padding-left:20px; color:var(--fg2); }
+.box li { margin:4px 0; }
+.box b { color:var(--fg); }
+@media (max-width:700px) { .screen { grid-template-columns:1fr; } }
+</style>
+<div class="wrap">
+  <div class="kick">RowCoach · Mockups v3 · 29.11.2026</div>
+  <h1>Kennzahlen je Training und im Verlauf</h1>
+  <p>Drei Screens im Look der App, nach zwei Prüfrunden mit UX-Design, Sportmedizin und Leistungssport. Die Zahlen sind Beispieldaten, passend zu deinem Profil (Schwelle 121 W, Puls max 170). Gebaut wird erst nach deiner Freigabe.</p>
+
+  <div class="box"><b>Was die Prüfrunden geändert haben</b>
+    <ul>
+      <li>Je Screen oben ein Satz als Hauptaussage, darunter höchstens drei Kacheln, der Rest eine Ebene tiefer.</li>
+      <li>Die Ansicht passt sich der Einheit an: Grundlage zeigt die Puls-Drift, Intervalle zeigen eine Tabelle je Wiederholung und den Vergleich mit den letzten drei Malen.</li>
+      <li>Verständliche Begriffe: Leistung je Herzschlag (in Joule), Puls-Drift, Trainingsstand, Ermüdung und Frische.</li>
+      <li>Im Verlauf: Leistungskurve mit 2000-m-Prognose aus der Kurve (±5 %), Frische mit Hinweis vor Tests, Belastungspunkte je Woche in locker, mittel und hart.</li>
+      <li>Medizin: fester Sicherheitshinweis statt automatischer Warnungen, Erholungspuls nur nach harter Belastung und nur im Vergleich mit dir selbst, Hinweis zu Brustgurt und Betablockern.</li>
+      <li>Vergleich mit anderen: altersbereinigt nach den Weltrekorden je Alter (Fair 2025) und ein grobes Band gegenüber der Bevölkerung (Väisänen 2024). Concept2-Ranglisten nur mit schriftlicher Erlaubnis von Concept2.</li>
+    </ul>
+  </div>
+
+  <h2>Training: Grundlage</h2>
+  <p>Aus der Zusammenfassung einer Fahrt im Verlauf. Bei Grundlage zählen Puls-Drift und Leistung je Herzschlag.</p>
+  <div class="screen">
+    <figure><img src="a1-grundlage-ipad.png" alt="iPad: Kennzahlen einer 60-Minuten-Grundlage nach Puls"><figcaption>iPad quer</figcaption></figure>
+    <figure><img src="a1-grundlage-iphone.png" alt="iPhone: dieselbe Ansicht einspaltig"><figcaption>iPhone</figcaption></figure>
+  </div>
+
+  <h2>Training: Intervalle</h2>
+  <p>Bei Intervallen zählen die Wiederholungen: Leistung, Tempo, Schlagzahl, Spitzenpuls und der Vergleich mit denselben Einheiten vorher.</p>
+  <div class="screen">
+    <figure><img src="a2-intervalle-ipad.png" alt="iPad: Kennzahlen einer 4 × 4 min Intervalleinheit"><figcaption>iPad quer</figcaption></figure>
+    <figure><img src="a2-intervalle-iphone.png" alt="iPhone: Intervalleinheit einspaltig"><figcaption>iPhone</figcaption></figure>
+  </div>
+
+  <h2>Verlauf</h2>
+  <p>Aus dem Tab Verlauf. Zeitraum 4 Wochen, 3 Monate oder Jahr.</p>
+  <div class="screen">
+    <figure><img src="b-verlauf-ipad.png" alt="iPad: Kennzahlen im Verlauf mit Leistungskurve, Frische, Belastung je Woche"><figcaption>iPad quer</figcaption></figure>
+    <figure><img src="b-verlauf-iphone.png" alt="iPhone: Verlauf einspaltig"><figcaption>iPhone</figcaption></figure>
+  </div>
+
+  <div class="box"><b>Offen für deine Entscheidung</b>
+    <ul>
+      <li>Concept2 um Erlaubnis für die Ranglisten bitten (echte Quartile unter Ruderern nach Alter, Geschlecht, Gewicht)?</li>
+      <li>Einheiten aus Apple Health (Rudern auf dem Wasser, anderer Sport) für Trainingsstand und Ermüdung mitzählen?</li>
+      <li>Geschlecht im Profil (aus Apple Health oder freiwillig), nötig für jeden Vergleich mit anderen.</li>
+      <li>Widerstand (Drag-Faktor) je Fahrt speichern; das braucht eine kleine Änderung im Datenformat.</li>
+    </ul>
+  </div>
+</div>
