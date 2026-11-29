@@ -1,6 +1,61 @@
 {
   "sourceLanguage": "de",
   "strings": {
+    "(übersprungen)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(skipped)"
+          }
+        }
+      }
+    },
+    "Phase überspringen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip phase"
+          }
+        }
+      }
+    },
+    "Direkt zum Ausrudern": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to cool-down"
+          }
+        }
+      }
+    },
+    "Geht nicht mehr? Übersprungene Phasen zählen als nicht geschafft.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't keep going? Skipped phases count as not completed."
+          }
+        }
+      }
+    },
+    "Zeigt Phase und was als Nächstes kommt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the phase and what comes next"
+          }
+        }
+      }
+    },
     "Geladen": {
       "extractionState": "manual",
       "localizations": {

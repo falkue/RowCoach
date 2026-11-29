@@ -335,6 +335,12 @@ struct RowingView: View {
         guard let p = controller.plan, let st = controller.planStatus else { return nil }
         return (p, st)
     }
+    /// Phase überspringen / direkt zum Ausrudern (nicht in Schwellentests, nicht in der letzten Phase)
+    private var phaseSkip: PhaseSkipActions? {
+        guard controller.canSkipPhase || controller.canSkipToCooldown else { return nil }
+        return PhaseSkipActions(canSkip: controller.canSkipPhase, canCooldown: controller.canSkipToCooldown,
+                                skip: { controller.skipPhase() }, cooldown: { controller.skipToCooldown() })
+    }
     private var lap: Int {
         guard let laps = controller.lapTrack else { return 0 }
         return Laps.split(distance: session?.distance ?? 0, lapLength: laps.lapLength).lap
@@ -491,7 +497,7 @@ struct RowingView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 10) {
                     if let t = training {
-                        PhasePanel(plan: t.plan, status: t.status)
+                        PhasePanel(plan: t.plan, status: t.status, skip: phaseSkip)
                             .frame(width: 400)
                     } else if let line = paceLineModel, let gap = paceGap {
                         PaceLinePanel(pace: line.pace, gap: gap)
@@ -575,7 +581,7 @@ struct RowingView: View {
                 Group {
                     if let t = training {
                         if !calloutVisible {
-                            PhasePanel(plan: t.plan, status: t.status, compact: true)
+                            PhasePanel(plan: t.plan, status: t.status, compact: true, skip: phaseSkip)
                         }
                     } else if let line = paceLineModel, let gap = paceGap {
                         PaceLinePanel(pace: line.pace, gap: gap, compact: true)
@@ -669,7 +675,7 @@ struct RowingView: View {
             HStack(alignment: .top, spacing: 8) {
                 VStack(alignment: .leading, spacing: 8) {
                     if let t = training {
-                        PhasePanel(plan: t.plan, status: t.status, compact: true)
+                        PhasePanel(plan: t.plan, status: t.status, compact: true, skip: phaseSkip)
                     } else if let line = paceLineModel, let gap = paceGap {
                         PaceLinePanel(pace: line.pace, gap: gap, compact: true)
                     }

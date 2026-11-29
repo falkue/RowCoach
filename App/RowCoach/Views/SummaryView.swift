@@ -277,7 +277,11 @@ struct SummaryView: View {
                                                                ? plan?.phases[r.index] : nil))
                                         .frame(width: 5, height: 18)
                                     Text(rowTitle(r)).lineLimit(1)
-                                    if !r.completed { Text("(abgebrochen)").foregroundStyle(Theme.text2) }
+                                    if r.skipped == true {
+                                        Text("(übersprungen)").foregroundStyle(Theme.text2)
+                                    } else if !r.completed {
+                                        Text("(abgebrochen)").foregroundStyle(Theme.text2)
+                                    }
                                 }
                                 .gridColumnAlignment(.leading)
                                 Text(Format.duration(r.duration))

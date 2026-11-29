@@ -105,6 +105,12 @@ public struct WorkoutPlan: Codable, Equatable, Hashable, Sendable, Identifiable 
 
     /// Anzahl der Belastungsphasen
     public var workCount: Int { phases.filter { $0.kind == .work }.count }
+
+    /// Schwellentest: Testangaben oder Testphasen (Rampe, Stufen, Abbruch bei Versagen). Dort wird nicht übersprungen,
+    /// weil die Auswertung ganze Phasen braucht.
+    public var hasTestPhases: Bool {
+        test != nil || phases.contains { $0.testRole != nil || $0.endOnFailure == true }
+    }
 }
 
 /// Angaben zu einem Testprogramm (Feld `test` in plans.json)

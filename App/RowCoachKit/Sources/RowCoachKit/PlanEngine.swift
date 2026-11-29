@@ -28,6 +28,8 @@ public struct PlanStatus: Equatable, Sendable {
     /// geschätzte Restdauer des ganzen Trainings (s)
     public var estimatedRemaining: Double
     public var finished: Bool
+    /// Gefahrene Distanz in der laufenden Phase (m)
+    public var phaseDistance: Double = 0
 
     public init(phaseIndex: Int, phaseCount: Int, phase: WorkoutPhase?, nextPhase: WorkoutPhase?,
                 phaseProgress: Double, remainingTime: Double?, remainingDistance: Double?, secondsToChange: Double?,
@@ -48,6 +50,28 @@ public struct PlanStatus: Equatable, Sendable {
         self.estimatedRemaining = estimatedRemaining
         self.finished = finished
     }
+}
+
+extension PlanStatus {
+    func with(phaseDistance d: Double) -> PlanStatus {
+        var s = self
+        s.phaseDistance = d
+        return s
+    }
+
+    /// Phasenanzeige gross zeigen (Falk 29.11.2026): die ersten `PlanStatus.expandedStartMeters` einer Phase und
+    /// rechtzeitig vor dem Wechsel (`expandedLeadSeconds`, bei unbekanntem Tempo die letzten 150 m), dazwischen klein,
+    /// damit mehr Sicht auf die Strecke bleibt.
+    public var showsPhaseDetails: Bool {
+        if finished { return false }
+        if phaseDistance < Self.expandedStartMeters { return true }
+        if let s = secondsToChange { return s <= Self.expandedLeadSeconds }
+        if let d = remainingDistance { return d <= 150 }
+        return false
+    }
+
+    public static let expandedStartMeters: Double = 300
+    public static let expandedLeadSeconds: Double = 30
 }
 
 /// Beginn und Ende einer abgeschlossenen Phase (für die Auswertung je Phase).
@@ -94,6 +118,8 @@ public struct PlanEngine: Sendable {
     public private(set) var speedEstimate: Double?
     public private(set) var finished = false
     public private(set) var boundaries: [PhaseBoundary] = []
+    /// Phasen, die per Knopf übersprungen wurden (Auswertung: nicht geschafft)
+    public private(set) var skipped: Set<Int> = []
 
     private var lastActive: Double?
     private var lastElapsed: Double?
@@ -190,6 +216,48 @@ public struct PlanEngine: Sendable {
         return true
     }
 
+    /// Laufende Phase per Knopf überspringen (Falk 29.11.2026: Intervall nicht geschafft → weiter mit der nächsten
+    /// Phase). Nicht in der letzten Phase (dort endet das Training regulär) und nicht in Schwellentests (die Auswertung
+    /// braucht ganze Phasen; dort gibt es `endTestPart`). Liefert true, wenn gesprungen wurde.
+    @discardableResult
+    public mutating func skipPhase() -> Bool {
+        guard canSkipPhase else { return false }
+        skipped.insert(index)
+        advance(endTime: planTime, endDistance: distance)
+        return true
+    }
+
+    /// Alle Phasen bis zum abschliessenden Ausrudern überspringen („leichter weiter“). Liefert true, wenn gesprungen wurde.
+    @discardableResult
+    public mutating func skipToCooldown() -> Bool {
+        guard !plan.hasTestPhases, let target = cooldownStart, target > index, !finished else { return false }
+        while index < target {
+            skipped.insert(index)
+            advance(endTime: planTime, endDistance: distance)
+        }
+        return true
+    }
+
+    /// Überspringen möglich: läuft, nicht die letzte Phase, kein Schwellentest
+    public var canSkipPhase: Bool {
+        !finished && !plan.hasTestPhases && index + 1 < phases.count
+    }
+
+    /// Sprung zum Ausrudern möglich: es gibt ein abschliessendes Ausrudern, und davor liegt mehr als nur die laufende
+    /// Phase (sonst reicht „überspringen“)
+    public var canSkipToCooldown: Bool {
+        guard !finished, !plan.hasTestPhases, let target = cooldownStart else { return false }
+        return target > index + 1
+    }
+
+    /// Beginn des abschliessenden Ausruderns (letzte zusammenhängende Ausrudern-Phasen), nil ohne Ausrudern
+    private var cooldownStart: Int? {
+        guard phases.last?.kind == .cooldown else { return nil }
+        var i = phases.count - 1
+        while i > 0, phases[i - 1].kind == .cooldown { i -= 1 }
+        return i
+    }
+
     private mutating func advance(endTime: Double, endDistance: Double) {
         boundaries.append(PhaseBoundary(index: index, startTime: phaseStartTime, endTime: endTime,
                                         startDistance: phaseStartDistance, endDistance: endDistance))
@@ -245,6 +313,7 @@ public struct PlanEngine: Sendable {
         progress = min(max(progress, 0), 1)
         let done = weights[..<index].reduce(0, +)
         let overall = totalWeight > 0 ? min((done + weights[index] * progress) / totalWeight, 1) : 0
+        let inPhase = max(distance - phaseStartDistance, 0)
         let later = weights[(index + 1)...].reduce(0, +)
         let currentLeft = toChange ?? weights[index] * (1 - progress)
         let countdown = toChange.map { $0 > 0 && $0 <= Self.countdownSeconds } ?? false
@@ -253,6 +322,7 @@ public struct PlanEngine: Sendable {
                           secondsToChange: toChange, countdownActive: countdown, nextChangeDistance: changeAt,
                           nextChangeIsExact: exact, overallProgress: overall,
                           estimatedRemaining: currentLeft + later, finished: false)
+            .with(phaseDistance: inPhase)
     }
 
     /// Relativer Anteil jeder Phase an der geschätzten Gesamtdauer (für Phasenleisten), Summe 1
@@ -287,8 +357,10 @@ public struct PlanPhaseResult: Codable, Equatable, Sendable, Identifiable {
     public var endDistance: Double
     public var averageStrokeRate: Double?
     public var averageHeartRate: Int?
-    /// false = Phase wurde nicht zu Ende gerudert (Training vorzeitig beendet)
+    /// false = Phase wurde nicht zu Ende gerudert (Training vorzeitig beendet oder Phase übersprungen)
     public var completed: Bool
+    /// true = Phase per Knopf übersprungen (fehlt in älteren Trainings)
+    public var skipped: Bool?
 
     public var id: Int { index }
     public var phaseKind: WorkoutPhase.Kind { WorkoutPhase.Kind(rawValue: kind) ?? .other }
@@ -298,7 +370,8 @@ public struct PlanPhaseResult: Codable, Equatable, Sendable, Identifiable {
     public var averagePace: Double? { distance >= 10 ? duration / distance * 500 : nil }
 
     public init(index: Int, kind: String, label: String, startTime: Double, endTime: Double, startDistance: Double,
-                endDistance: Double, averageStrokeRate: Double?, averageHeartRate: Int?, completed: Bool) {
+                endDistance: Double, averageStrokeRate: Double?, averageHeartRate: Int?, completed: Bool,
+                skipped: Bool? = nil) {
         self.index = index
         self.kind = kind
         self.label = label
@@ -309,12 +382,14 @@ public struct PlanPhaseResult: Codable, Equatable, Sendable, Identifiable {
         self.averageStrokeRate = averageStrokeRate
         self.averageHeartRate = averageHeartRate
         self.completed = completed
+        self.skipped = skipped
     }
 
     /// Ergebnisse aus den Phasenanfängen und der Zeitreihe. Die letzte begonnene Phase endet bei `endTime`;
-    /// sie gilt als abgeschlossen, wenn `planFinished` true ist.
+    /// sie gilt als abgeschlossen, wenn `planFinished` true ist. Phasen in `skipped` gelten als nicht geschafft.
     public static func compute(plan: WorkoutPlan, marks: [PlanPhaseMark], samples: [WorkoutSample],
-                               endTime: Double, endDistance: Double, planFinished: Bool) -> [PlanPhaseResult] {
+                               endTime: Double, endDistance: Double, planFinished: Bool,
+                               skipped: Set<Int> = []) -> [PlanPhaseResult] {
         let sorted = marks.filter { $0.index >= 0 && $0.index < plan.phases.count }.sorted { $0.index < $1.index }
         var out: [PlanPhaseResult] = []
         for (i, m) in sorted.enumerated() {
@@ -330,7 +405,8 @@ public struct PlanPhaseResult: Codable, Equatable, Sendable, Identifiable {
             out.append(PlanPhaseResult(index: m.index, kind: p.kind.rawValue, label: p.title, startTime: m.startTime,
                                        endTime: tEnd, startDistance: m.startDistance, endDistance: dEnd,
                                        averageStrokeRate: spm, averageHeartRate: hr,
-                                       completed: !last || planFinished))
+                                       completed: (!last || planFinished) && !skipped.contains(m.index),
+                                       skipped: skipped.contains(m.index) ? true : nil))
         }
         return out
     }

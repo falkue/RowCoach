@@ -609,6 +609,7 @@ final class SessionController {
     }
 
     private static let safetyLog = Logger(subsystem: "com.falkue.RowCoach", category: "Threshold")
+    private static let sessionLog = Logger(subsystem: "com.falkue.RowCoach", category: "Session")
 
     /// Läuft gerade ein Testteil, der vorzeitig enden darf (Rampe, Stufen)?
     var canEndTestPart: Bool {
@@ -625,6 +626,23 @@ final class SessionController {
         planStatus = engine.status
         markBoundaries(engine, before: before, elapsed: s.totalTime(at: Date()), at: Date())
         hrAboveSince = nil
+    }
+
+    /// Laufende Phase überspringen bzw. direkt zum Ausrudern (Falk 29.11.2026: Intervall nicht geschafft, leichter weiter)
+    var canSkipPhase: Bool { planEngine?.canSkipPhase ?? false }
+    var canSkipToCooldown: Bool { planEngine?.canSkipToCooldown ?? false }
+
+    func skipPhase() { skip { $0.skipPhase() } }
+    func skipToCooldown() { skip { $0.skipToCooldown() } }
+
+    private func skip(_ action: (inout PlanEngine) -> Bool) {
+        guard var engine = planEngine, let s = session else { return }
+        let before = engine.boundaries.count
+        guard action(&engine) else { return }
+        planEngine = engine
+        planStatus = engine.status
+        markBoundaries(engine, before: before, elapsed: s.totalTime(at: Date()), at: Date())
+        Self.sessionLog.info("Training: Phase übersprungen, weiter mit Phase \(engine.index + 1, privacy: .public)")
     }
 
     /// Antwort im Talk-Test für die aktuelle (bzw. gerade beendete) Stufe
@@ -669,7 +687,7 @@ final class SessionController {
             rec.summary.completedCourse = finished
             rec.planPhases = PlanPhaseResult.compute(plan: plan, marks: phaseMarks, samples: rec.samples,
                                                      endTime: s.totalTime(at: now), endDistance: s.distance,
-                                                     planFinished: finished)
+                                                     planFinished: finished, skipped: planEngine?.skipped ?? [])
         }
         return rec
     }

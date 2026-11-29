@@ -42,15 +42,27 @@ enum PhaseText {
 
 /// Phasenanzeige während eines Trainings (links oben): Art mit Nummer, Bezeichnung, Fortschritt der Phase und was
 /// als Nächstes kommt. Restzeit sowie Ziele und Ampeln stehen in den grossen Kacheln unten.
+///
+/// Klein (nur Art, Härte und Fortschritt) nach den ersten 300 m einer Phase, gross wieder rechtzeitig vor dem Wechsel
+/// (`PlanStatus.showsPhaseDetails`, Falk 29.11.2026: mehr Sicht beim Rudern). Antippen zeigt die Angaben kurz gross.
+/// Knopf rechts oben: Phase überspringen bzw. direkt zum Ausrudern (nur wenn `skip` gesetzt ist).
 struct PhasePanel: View {
     let plan: WorkoutPlan
     let status: PlanStatus
     var compact = false
+    var skip: PhaseSkipActions?
 
-    init(plan: WorkoutPlan, status: PlanStatus, compact: Bool = false) {
+    @State private var peekUntil: Date?
+
+    init(plan: WorkoutPlan, status: PlanStatus, compact: Bool = false, skip: PhaseSkipActions? = nil) {
         self.plan = plan
         self.status = status
         self.compact = compact
+        self.skip = skip
+    }
+
+    private var expanded: Bool {
+        status.showsPhaseDetails || (peekUntil.map { $0 > Date() } ?? false)
     }
 
     private var phase: WorkoutPhase? { status.phase }
@@ -71,15 +83,18 @@ struct PhasePanel: View {
                         .foregroundStyle(Theme.text2)
                 }
                 Spacer(minLength: 0)
+                if skip != nil { Color.clear.frame(width: compact ? 32 : 40, height: 1) }   // Platz für den Knopf
             }
+            if expanded {
             Text(PhaseText.title(phase))
                 .font(.system(size: compact ? 16 : 22, weight: .semibold))
                 .foregroundStyle(Theme.text)
                 .lineLimit(2)
                 .minimumScaleFactor(0.8)
+            }
             ProgressView(value: min(max(status.phaseProgress, 0), 1))
                 .tint(tint)
-            if let next = status.nextPhase {
+            if expanded, let next = status.nextPhase {
                 HStack(spacing: 6) {
                     Circle().fill(Theme.phaseColor(next)).frame(width: 10, height: 10)
                     Text("Als Nächstes: \(PhaseText.kind(plan: plan, index: status.phaseIndex + 1)) · \(PlanFormat.length(next))")
@@ -88,7 +103,7 @@ struct PhasePanel: View {
                 }
                 .font(.system(size: compact ? 15 : 20, weight: .semibold))
                 .foregroundStyle(Theme.text.opacity(0.92))
-            } else if !status.finished {
+            } else if expanded, !status.finished {
                 Text("Als Nächstes: Ende des Trainings")
                     .font(.system(size: compact ? 15 : 20, weight: .semibold))
                     .foregroundStyle(Theme.text.opacity(0.92))
@@ -97,7 +112,66 @@ struct PhasePanel: View {
         .padding(.horizontal, compact ? 12 : 18)
         .padding(.vertical, compact ? 10 : 14)
         .hudPanel()
+        .contentShape(Rectangle())
+        .onTapGesture { peek() }
+        .animation(.easeInOut(duration: 0.35), value: expanded)
         .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(Text("Zeigt Phase und was als Nächstes kommt"))
+        .overlay(alignment: .topTrailing) {
+            if let skip, skip.canSkip || skip.canCooldown {
+                PhaseSkipMenu(actions: skip, compact: compact)
+                    .padding(compact ? 6 : 10)
+            }
+        }
+    }
+
+    /// Angaben für 6 s gross zeigen
+    private func peek() {
+        let until = Date().addingTimeInterval(6)
+        peekUntil = until
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(6.1))
+            if peekUntil == until { peekUntil = nil }
+        }
+    }
+}
+
+/// Aktionen „Phase überspringen“ / „Direkt zum Ausrudern“ für `PhasePanel`
+struct PhaseSkipActions {
+    var canSkip: Bool
+    var canCooldown: Bool
+    var skip: () -> Void
+    var cooldown: () -> Void
+}
+
+/// Kleiner Knopf im Phasenfenster; das Menü schützt vor versehentlichem Antippen beim Rudern.
+struct PhaseSkipMenu: View {
+    let actions: PhaseSkipActions
+    var compact = false
+
+    var body: some View {
+        Menu {
+            Section(String(localized: "Geht nicht mehr? Übersprungene Phasen zählen als nicht geschafft.")) {
+                if actions.canSkip {
+                    Button { actions.skip() } label: {
+                        Label(String(localized: "Phase überspringen"), systemImage: "forward.end")
+                    }
+                }
+                if actions.canCooldown {
+                    Button { actions.cooldown() } label: {
+                        Label(String(localized: "Direkt zum Ausrudern"), systemImage: "tortoise")
+                    }
+                }
+            }
+        } label: {
+            Image(systemName: "forward.end.fill")
+                .font(.system(size: compact ? 14 : 17, weight: .semibold))
+                .foregroundStyle(Theme.text)
+                .frame(width: compact ? 32 : 40, height: compact ? 32 : 40)
+                .background(Circle().fill(Color.white.opacity(0.14)))
+        }
+        .accessibilityLabel(Text("Phase überspringen"))
     }
 }
 
