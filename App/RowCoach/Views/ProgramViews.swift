@@ -508,7 +508,11 @@ struct ProgramDetailView: View {
                 ForEach(Array(program.sources.enumerated()), id: \.offset) { _, s in
                     VStack(alignment: .leading, spacing: 2) {
                         if let u = s.url, let url = URL(string: u) {
-                            Link(s.title.isEmpty ? u : s.title, destination: url).foregroundStyle(Theme.link)
+                            // linksbündig: ein mehrzeiliger Link wäre sonst zentriert (Falk 29.11.2026)
+                            Link(destination: url) {
+                                Text(s.title.isEmpty ? u : s.title).multilineTextAlignment(.leading)
+                            }
+                            .foregroundStyle(Theme.link)
                         } else {
                             Text(s.title)
                         }
@@ -518,6 +522,7 @@ struct ProgramDetailView: View {
                         }
                     }
                     .font(.subheadline)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
         }

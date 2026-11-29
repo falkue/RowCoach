@@ -426,11 +426,21 @@ struct PlanDetailView: View {
 
     private var actions: some View {
         DSFooterBar {
+            // schmal (iPhone): Streckenname nicht abschneiden – „Los“ mit Strecke, daneben nur das Kartensymbol
+            ViewThatFits(in: .horizontal) {
+                footerButtons(compactSecondary: false)
+                footerButtons(compactSecondary: true)
+            }
+            .frame(maxWidth: 820)
+        }
+    }
+
+    private func footerButtons(compactSecondary: Bool) -> some View {
             HStack(spacing: DS.Space.m) {
                 if let c = startCourse, launch != nil {
                     Button { startTest(courseId: c.id) } label: {
                         Label("Los auf \(HomeFormat.courseShort(c.title))", systemImage: "play.fill")
-                            .lineLimit(1).minimumScaleFactor(0.7)
+                            .lineLimit(1).minimumScaleFactor(0.85)
                     }
                     .buttonStyle(PrimaryButtonStyle(compact: true))
                     .keyboardShortcut(.defaultAction)
@@ -438,12 +448,15 @@ struct PlanDetailView: View {
                               && testGate.blockReason != nil && !testGate.needsHealthScreen)
                 }
                 NavigationLink(value: RowingRoute.courses(planId: plan.id)) {
-                    Label("Andere Strecke", systemImage: "map").lineLimit(1).minimumScaleFactor(0.7)
+                    if compactSecondary {
+                        Image(systemName: "map").accessibilityLabel(Text("Andere Strecke"))
+                    } else {
+                        Label("Andere Strecke", systemImage: "map").lineLimit(1)
+                    }
                 }
-                .buttonStyle(SecondaryButtonStyle(compact: true))
+                .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: !compactSecondary))
+                .fixedSize(horizontal: compactSecondary, vertical: false)
             }
-            .frame(maxWidth: 820)
-        }
     }
 
     private var header: some View {
@@ -523,7 +536,11 @@ struct PlanDetailView: View {
                 ForEach(Array(plan.sources.enumerated()), id: \.offset) { _, s in
                     VStack(alignment: .leading, spacing: 2) {
                         if let u = s.url, let url = URL(string: u) {
-                            Link(s.title.isEmpty ? u : s.title, destination: url).foregroundStyle(Theme.link)
+                            // linksbündig: ein mehrzeiliger Link wäre sonst zentriert (Falk 29.11.2026)
+                            Link(destination: url) {
+                                Text(s.title.isEmpty ? u : s.title).multilineTextAlignment(.leading)
+                            }
+                            .foregroundStyle(Theme.link)
                         } else {
                             Text(s.title)
                         }
@@ -533,6 +550,7 @@ struct PlanDetailView: View {
                         }
                     }
                     .font(.subheadline)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
         }
