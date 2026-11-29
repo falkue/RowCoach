@@ -54,6 +54,8 @@ final class CourseLibrary {
     private(set) var bundledIds: Set<String> = []
     /// geladene Strecken und ihre Fassung
     private(set) var installedVersions: [String: Int] = [:]
+    /// Grösse je geladener Strecke in Bytes (Summe der Dateien laut Manifest; geteilte Dateien zählen bei jeder Strecke)
+    private(set) var installedSizes: [String: Int64] = [:]
     /// Kartenordner je fahrbarer Strecke
     @ObservationIgnored private var rootById: [String: URL] = [:]
     /// Fehler beim Lesen einzelner Strecken (für die Diagnose in der Oberfläche)
@@ -115,11 +117,13 @@ final class CourseLibrary {
         } else {
             errors.append("Ordner Courses fehlt im App-Bundle (install_courses.py ausführen).")
         }
-        // Geladene Strecken: nur, was installed.json als vollständig führt (Basis-Fassung: nur das App-Bundle)
+        // Geladene Strecken: nur, was installed.json als vollständig führt
         var versions: [String: Int] = [:]
+        var sizes: [String: Int64] = [:]
         if AppEdition.courseDownloadsEnabled, let dl = downloadsURL, let data = try? Data(contentsOf: dl.appendingPathComponent("installed.json")),
            let reg = try? JSONDecoder().decode(CourseInstaller.Registry.self, from: data) {
             versions = reg.versions
+            sizes = reg.manifests.mapValues { $0.files.reduce(Int64(0)) { $0 + $1.size } }
             for c in Self.scan(dl, errors: &errors) where versions[c.id] != nil && !bundled.contains(c.id) {
                 found[c.id] = c
                 roots[c.id] = dl
@@ -129,6 +133,7 @@ final class CourseLibrary {
         rootById = roots
         bundledIds = bundled
         installedVersions = versions.filter { found[$0.key] != nil }
+        installedSizes = sizes.filter { versions[$0.key] != nil && found[$0.key] != nil }
         catalog = Self.loadCatalog(bundle: baseURL, downloads: downloadsURL)
         loadErrors = errors
     }

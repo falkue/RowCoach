@@ -190,9 +190,22 @@ struct SettingsView: View {
     }
 
     /// Alle Daten als ZIP mit Dokumentation (docs/EXPORT.md), in beiden Fassungen, rein lokal
+    private var downloadedSummary: String {
+        let n = library.installedSizes.count
+        guard n > 0 else { return String(localized: "keine") }
+        return DSFormat.bytes(library.installedSizes.values.reduce(0, +))
+    }
+
     private var dataSection: some View {
         Section {
             NavigationLink { DataExportView() } label: { Text("Daten exportieren") }
+            if AppEdition.courseDownloadsEnabled {
+                NavigationLink { DownloadedCoursesView() } label: {
+                    LabeledContent("Geladene Strecken") {
+                        Text(downloadedSummary).foregroundStyle(.secondary)
+                    }
+                }
+            }
         } header: {
             Text("Daten")
         } footer: {
@@ -263,7 +276,7 @@ struct SettingsView: View {
             Text("Über RowCoach")
         } footer: {
             if !AppEdition.syncEnabled {
-                Text("RowCoach erfasst keine Daten: Trainings, Puls und Einstellungen bleiben auf deinen Geräten, in Apple Health (wenn du es erlaubst) und in deiner privaten iCloud (wenn du die iCloud-Synchronisation einschaltest). Wir haben keinen Zugriff darauf.")
+                Text("RowCoach erfasst keine Daten: Trainings, Puls und Einstellungen bleiben auf deinen Geräten, in Apple Health (wenn du es erlaubst) und in deiner privaten iCloud (wenn du die iCloud-Synchronisation einschaltest). Wir haben keinen Zugriff darauf. Strecken lädt die App ohne Konto und ohne deine Daten von unserem Strecken-Server.")
             }
         }
     }

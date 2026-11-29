@@ -1,9 +1,10 @@
 import Foundation
 
 /// Fassung der App (docs/APPSTORE.md „Editionen“). Zwei Targets in project.yml teilen sich die Quellen:
-/// - `RowCoach` (Kompilier-Bedingung `EDITION_BASIC`): Store-Fassung 1.0 „Basis“, kostenlos, ohne Server. Firebase und
-///   GoogleSignIn sind nicht gelinkt, die Ordner `Sync/` und `Race/` sowie `RacesView.swift` nicht kompiliert. Die
-///   App stellt keine einzige Netzanfrage (ausser Apple-Diensten wie HealthKit).
+/// - `RowCoach` (Kompilier-Bedingung `EDITION_BASIC`): Store-Fassung 1.0 „Basis“, kostenlos, ohne eigenes Konto.
+///   Firebase und GoogleSignIn sind nicht gelinkt, Firebase-Sync, `Race/` und `RacesView.swift` nicht kompiliert.
+///   Netzanfragen: Streckenkatalog und Strecken-Downloads (courses.rowcoach.uk, ohne Personendaten) und, nur nach dem
+///   Einschalten, die eigene iCloud.
 /// - `RowCoachDev` (`EDITION_FULL`): voller Entwicklungsstand mit Konto, Synchronisation, Online-Rennen und
 ///   Strecken-Download.
 ///
@@ -44,9 +45,11 @@ enum AppEdition {
     /// der Store-Fassung, und nur nach dem Einschalten, an die eigene iCloud des Nutzers.
     static let iCloudSyncEnabled = true
 
-    /// Strecken vom Server: Katalog laden, ausgegraute „ladbar“-Kacheln, Download, Strecken-Server in den
-    /// Entwicklereinstellungen. Basis: aus – die Streckenauswahl zeigt nur die mitgelieferten Strecken.
-    static let courseDownloadsEnabled = isFull
+    /// Strecken vom Server (courses.rowcoach.uk, Cloudflare R2, öffentliche statische Dateien ohne Konto): Katalog
+    /// laden, ausgegraute „ladbar“-Kacheln, Download, Entfernen (Streckenauswahl, Einstellungen → Geladene Strecken).
+    /// In beiden Fassungen (Store ab Build 6, Falk 29.11.2026), vorerst ohne Kauf: alle Strecken frei. Vor einem
+    /// App-Store-Release mit dem Strecken-Paket (einmalig) hier an `purchasesEnabled`/den Kauf koppeln.
+    static let courseDownloadsEnabled = true
 
     /// Käufe und Abo (StoreKit). Heute in keiner Fassung aktiv; Platzhalter für die Freischaltung später.
     static let purchasesEnabled = false
