@@ -1265,6 +1265,17 @@
         }
       }
     },
+    "1 Strecke · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 course · %@"
+          }
+        }
+      }
+    },
     "1 Tag": {
       "extractionState": "manual",
       "localizations": {
@@ -1581,17 +1592,6 @@
         }
       }
     },
-    "Abgesagt": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelled"
-          }
-        }
-      }
-    },
     "abgesagt": {
       "extractionState": "manual",
       "localizations": {
@@ -1599,6 +1599,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "cancelled"
+          }
+        }
+      }
+    },
+    "Abgesagt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
           }
         }
       }
@@ -1775,6 +1786,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "All rows, settings and profile values as a file for spreadsheets, other apps and AI assistants."
+          }
+        }
+      }
+    },
+    "Alle Fahrten, Einstellungen und Profilwerte als Datei für Tabellen, andere Apps und KI-Assistenten. Geladene Strecken: Speicherplatz ansehen und Strecken vom Gerät entfernen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All rows, settings and profile values as a file for spreadsheets, other apps and AI assistants. Downloaded courses: see the storage used and remove courses from this device."
           }
         }
       }
@@ -2054,17 +2076,6 @@
         }
       }
     },
-    "am Abend": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in the evening"
-          }
-        }
-      }
-    },
     "Am Abend": {
       "extractionState": "manual",
       "localizations": {
@@ -2072,6 +2083,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "In the evening"
+          }
+        }
+      }
+    },
+    "am Abend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in the evening"
           }
         }
       }
@@ -3132,17 +3154,6 @@
         }
       }
     },
-    "Bereit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ready"
-          }
-        }
-      }
-    },
     "bereit": {
       "extractionState": "manual",
       "localizations": {
@@ -3150,6 +3161,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "ready"
+          }
+        }
+      }
+    },
+    "Bereit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready"
           }
         }
       }
@@ -4100,17 +4122,6 @@
         }
       }
     },
-    "DEIN PLAN": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "YOUR PLAN"
-          }
-        }
-      }
-    },
     "Dein Plan": {
       "extractionState": "manual",
       "localizations": {
@@ -4118,6 +4129,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your plan"
+          }
+        }
+      }
+    },
+    "DEIN PLAN": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "YOUR PLAN"
           }
         }
       }
@@ -6621,17 +6643,6 @@
         }
       }
     },
-    "frisch": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "fresh"
-          }
-        }
-      }
-    },
     "Frisch": {
       "extractionState": "manual",
       "localizations": {
@@ -6639,6 +6650,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fresh"
+          }
+        }
+      }
+    },
+    "frisch": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fresh"
           }
         }
       }
@@ -7600,17 +7622,6 @@
         }
       }
     },
-    "Hart": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hard"
-          }
-        }
-      }
-    },
     "hart": {
       "extractionState": "manual",
       "localizations": {
@@ -7618,6 +7629,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "hard"
+          }
+        }
+      }
+    },
+    "Hart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard"
           }
         }
       }
@@ -7853,17 +7875,6 @@
         }
       }
     },
-    "heute": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "today"
-          }
-        }
-      }
-    },
     "Heute": {
       "extractionState": "manual",
       "localizations": {
@@ -7871,6 +7882,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
+          }
+        }
+      }
+    },
+    "heute": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "today"
           }
         }
       }
@@ -8625,17 +8647,6 @@
         }
       }
     },
-    "im Training": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "in training"
-          }
-        }
-      }
-    },
     "Im Training": {
       "extractionState": "manual",
       "localizations": {
@@ -8643,6 +8654,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "In training"
+          }
+        }
+      }
+    },
+    "im Training": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in training"
           }
         }
       }
@@ -8823,17 +8845,6 @@
         }
       }
     },
-    "in der Mittagspause": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "at lunchtime"
-          }
-        }
-      }
-    },
     "In der Mittagspause": {
       "extractionState": "manual",
       "localizations": {
@@ -8841,6 +8852,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "At lunchtime"
+          }
+        }
+      }
+    },
+    "in der Mittagspause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at lunchtime"
           }
         }
       }
@@ -9516,17 +9538,6 @@
         }
       }
     },
-    "Keine": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "None"
-          }
-        }
-      }
-    },
     "keine": {
       "extractionState": "manual",
       "localizations": {
@@ -9534,6 +9545,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "none"
+          }
+        }
+      }
+    },
+    "Keine": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
           }
         }
       }
@@ -11540,17 +11562,6 @@
         }
       }
     },
-    "müde": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tired"
-          }
-        }
-      }
-    },
     "Müde": {
       "extractionState": "manual",
       "localizations": {
@@ -11558,6 +11569,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tired"
+          }
+        }
+      }
+    },
+    "müde": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tired"
           }
         }
       }
@@ -11606,17 +11628,6 @@
         }
       }
     },
-    "Nach der Arbeit": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After work"
-          }
-        }
-      }
-    },
     "nach der Arbeit": {
       "extractionState": "manual",
       "localizations": {
@@ -11624,6 +11635,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "after work"
+          }
+        }
+      }
+    },
+    "Nach der Arbeit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After work"
           }
         }
       }
@@ -11826,17 +11848,6 @@
         }
       }
     },
-    "Nein": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No"
-          }
-        }
-      }
-    },
     "nein": {
       "extractionState": "manual",
       "localizations": {
@@ -11844,6 +11855,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "no"
+          }
+        }
+      }
+    },
+    "Nein": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
           }
         }
       }
@@ -17808,17 +17830,6 @@
         }
       }
     },
-    "Vor dem Frühstück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before breakfast"
-          }
-        }
-      }
-    },
     "vor dem Frühstück": {
       "extractionState": "manual",
       "localizations": {
@@ -17826,6 +17837,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "before breakfast"
+          }
+        }
+      }
+    },
+    "Vor dem Frühstück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before breakfast"
           }
         }
       }
@@ -17863,17 +17885,6 @@
         }
       }
     },
-    "Vorbei": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over"
-          }
-        }
-      }
-    },
     "vorbei": {
       "extractionState": "manual",
       "localizations": {
@@ -17881,6 +17892,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "over"
+          }
+        }
+      }
+    },
+    "Vorbei": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over"
           }
         }
       }
@@ -18435,17 +18457,6 @@
         }
       }
     },
-    "Wenig": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Low"
-          }
-        }
-      }
-    },
     "wenig": {
       "extractionState": "manual",
       "localizations": {
@@ -18453,6 +18464,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "light"
+          }
+        }
+      }
+    },
+    "Wenig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
           }
         }
       }
@@ -19562,17 +19584,6 @@
         }
       }
     },
-    "Zurück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back"
-          }
-        }
-      }
-    },
     "zurück": {
       "extractionState": "manual",
       "localizations": {
@@ -19580,6 +19591,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "behind"
+          }
+        }
+      }
+    },
+    "Zurück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         }
       }

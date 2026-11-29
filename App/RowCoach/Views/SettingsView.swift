@@ -209,7 +209,9 @@ struct SettingsView: View {
         } header: {
             Text("Daten")
         } footer: {
-            Text("Alle Fahrten, Einstellungen und Profilwerte als Datei für Tabellen, andere Apps und KI-Assistenten.")
+            Text(AppEdition.courseDownloadsEnabled
+                 ? String(localized: "Alle Fahrten, Einstellungen und Profilwerte als Datei für Tabellen, andere Apps und KI-Assistenten. Geladene Strecken: Speicherplatz ansehen und Strecken vom Gerät entfernen.")
+                 : String(localized: "Alle Fahrten, Einstellungen und Profilwerte als Datei für Tabellen, andere Apps und KI-Assistenten."))
         }
     }
 

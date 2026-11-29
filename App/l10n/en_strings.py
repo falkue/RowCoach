@@ -158,6 +158,8 @@ EN = {
     'Nicht in Apple Health gespeichert.': 'Not saved to Apple Health.',
     'Warte auf Apple Health …': 'Waiting for Apple Health …',
     'Health prüfen': 'Check Health',
+    '1 Strecke · %@': '1 course · %@',
+    'Alle Fahrten, Einstellungen und Profilwerte als Datei für Tabellen, andere Apps und KI-Assistenten. Geladene Strecken: Speicherplatz ansehen und Strecken vom Gerät entfernen.': 'All rows, settings and profile values as a file for spreadsheets, other apps and AI assistants. Downloaded courses: see the storage used and remove courses from this device.',
     'Geladene Strecken': 'Downloaded courses',
     'keine': 'none',
     'Noch keine Strecke geladen. Weitere Strecken findest du in der Streckenauswahl; sie lassen sich dort mit einem Tipp laden.': 'No courses downloaded yet. You will find more courses in the course list; tap one there to download it.',

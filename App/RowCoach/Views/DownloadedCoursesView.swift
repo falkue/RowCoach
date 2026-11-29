@@ -45,7 +45,8 @@ struct DownloadedCoursesView: View {
                         }
                     }
                 } header: {
-                    Text("\(downloaded.count) Strecken · \(DSFormat.bytes(total))")
+                    Text(downloaded.count == 1 ? String(localized: "1 Strecke · \(DSFormat.bytes(total))")
+                         : String(localized: "\(downloaded.count) Strecken · \(DSFormat.bytes(total))"))
                 } footer: {
                     Text("Nach links wischen zum Entfernen. Deine Fahrten bleiben erhalten, und jede Strecke lässt sich jederzeit wieder laden. Die Standardstrecken gehören zur App und erscheinen hier nicht.")
                 }
