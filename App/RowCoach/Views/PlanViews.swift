@@ -444,6 +444,7 @@ struct PlanDetailView: View {
         VStack(alignment: .leading, spacing: DS.Space.s + 2) {
             HStack(alignment: .firstTextBaseline) {
                 Text(plan.shortName).font(DSFont.pageTitle)
+                    .lineLimit(2).minimumScaleFactor(0.5)  // lieber kleiner als mitten im Wort getrennt
                 Spacer(minLength: DS.Space.s)
                 if !plan.level.isEmpty { LevelBadge(level: plan.level) }
             }

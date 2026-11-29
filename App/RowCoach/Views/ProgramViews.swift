@@ -417,6 +417,7 @@ struct ProgramDetailView: View {
         VStack(alignment: .leading, spacing: DS.Space.s + 2) {
             HStack(alignment: .firstTextBaseline) {
                 Text(program.name).font(DSFont.pageTitle)
+                    .lineLimit(2).minimumScaleFactor(0.5)  // lieber kleiner als mitten im Wort getrennt (DE, grosse Schrift)
                 Spacer(minLength: DS.Space.s)
                 if !program.level.isEmpty { LevelBadge(level: program.level) }
             }

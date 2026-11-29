@@ -326,7 +326,7 @@ struct CoursePickerView: View {
             .padding(DS.Space.l)
         }
         .dsPageBackground()
-        .navigationTitle(plan.map { Text("Strecke für „\($0.shortName)“") } ?? Text("Strecke wählen"))
+        .navigationTitle(Text("Strecke wählen"))  // Programmname steht schon auf der Seite davor; sonst abgeschnitten
         .navigationBarTitleDisplayMode(.inline)
     }
 }
