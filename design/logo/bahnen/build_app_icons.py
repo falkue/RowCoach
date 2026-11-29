@@ -58,17 +58,39 @@ def render(bg, lane, accent, dev_band=False, size=SIZE):
     return img.resize((size, size), Image.LANCZOS)
 
 
+# Alle Grössen als einzelne PNGs (klassisches Icon-Set für iPhone/iPad): Xcode legt sie dann auch als lose Dateien
+# (CFBundleIconFiles) ins Bundle. Fitness/Health zeigen das Symbol fremder Apps in Listen offenbar nur damit; mit dem
+# Einzelbild-Set (nur 1024 px) fehlte es in der Sitzungsliste der Fitness-App (Falk 28./29.11.2026), obwohl die
+# Kachel es zeigte. Dunkel/getönt bleiben als 1024er-Varianten.
+SIZES = [  # (idiom, Punktgrösse, Skalen)
+    ('iphone', 20, (2, 3)), ('iphone', 29, (2, 3)), ('iphone', 40, (2, 3)), ('iphone', 60, (2, 3)),
+    ('ipad', 20, (1, 2)), ('ipad', 29, (1, 2)), ('ipad', 40, (1, 2)), ('ipad', 76, (1, 2)), ('ipad', 83.5, (2,)),
+]
+
+
 def icon_set(name, dev_band=False):
     folder = ASSETS / f'{name}.appiconset'
     folder.mkdir(parents=True, exist_ok=True)
     images = []
+    master = {}
     for variant, (bg, lane, accent) in VARIANTS.items():
+        master[variant] = render(bg, lane, accent, dev_band=dev_band)
         fn = f'{name}-{variant}-1024.png'
-        render(bg, lane, accent, dev_band=dev_band).save(folder / fn, optimize=True)
-        entry = {'filename': fn, 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}
-        if variant != 'light':
-            entry = {'appearances': [{'appearance': 'luminosity', 'value': variant}], **entry}
+        master[variant].save(folder / fn, optimize=True)
+        if variant == 'light':
+            images.append({'filename': fn, 'idiom': 'ios-marketing', 'scale': '1x', 'size': '1024x1024'})
+            entry = {'filename': fn, 'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}
+        else:
+            entry = {'appearances': [{'appearance': 'luminosity', 'value': variant}], 'filename': fn,
+                     'idiom': 'universal', 'platform': 'ios', 'size': '1024x1024'}
         images.append(entry)
+    for idiom, pt, scales in SIZES:
+        for sc in scales:
+            px = round(pt * sc)
+            pts = f'{pt:g}'
+            fn = f'{name}-{idiom}-{pts}@{sc}x.png'
+            master['light'].resize((px, px), Image.LANCZOS).save(folder / fn, optimize=True)
+            images.append({'filename': fn, 'idiom': idiom, 'scale': f'{sc}x', 'size': f'{pts}x{pts}'})
     for old in folder.glob('*.png'):
         if old.name not in {i['filename'] for i in images}:
             old.unlink()
