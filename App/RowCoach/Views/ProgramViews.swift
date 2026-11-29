@@ -574,13 +574,21 @@ struct ProgramSessionRow: View {
                 HStack(alignment: .firstTextBaseline, spacing: DS.Space.s) {
                     Text(ProgramFormat.sessionName(planId)).font(.subheadline.weight(.semibold))
                         .italic(optional)
-                    if event { DSChip(String(localized: "Zieleinheit"), tone: .warn, systemImage: "flag.checkered") }
-                    if optional { DSChip(String(localized: "freiwillig")) }
-                    if replaced { DSChip(String(localized: "leichter"), tone: .hint) }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .layoutPriority(1)
                     Spacer(minLength: DS.Space.s)
                     Text(ProgramFormat.sessionLength(planId, best2k: best2k))
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(Theme.text2)
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+                if event || optional || replaced {
+                    HStack(spacing: DS.Space.s) {
+                        if event { DSChip(String(localized: "Zieleinheit"), tone: .warn, systemImage: "flag.checkered") }
+                        if optional { DSChip(String(localized: "freiwillig")) }
+                        if replaced { DSChip(String(localized: "leichter"), tone: .hint) }
+                    }
                 }
                 if let plan = PlanLibrary.plan(id: planId) {
                     PhaseBar(plan: plan, best2k: best2k, height: 16)
@@ -1050,30 +1058,45 @@ struct ProgramDayRow: View {
         .background(isToday ? Theme.accent.opacity(0.06) : Color.clear)
     }
 
+    /// Status und Knöpfe in einer eigenen Zeile unter der Einheit: auf dem iPhone bleibt so die ganze Breite für den
+    /// Namen, und die Knöpfe brechen nicht mitten im Wort um (Falk 29.11.2026, TestFlight-Build 5)
     @ViewBuilder
     private func sessionView(_ s: ScheduledProgramSession) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            HStack(alignment: .top) {
-                NavigationLink(value: RowingRoute.plan(s.planId)) {
-                    ProgramSessionRow(planId: s.planId, intensity: s.intensity, optional: s.optional, event: s.event,
-                                      note: s.note, best2k: best2k, replaced: s.isReplaced)
-                }
-                .buttonStyle(.plain)
-                statusChip(s)
+            NavigationLink(value: RowingRoute.plan(s.planId)) {
+                ProgramSessionRow(planId: s.planId, intensity: s.intensity, optional: s.optional, event: s.event,
+                                  note: s.note, best2k: best2k, replaced: s.isReplaced)
             }
-            if s.status == .planned {
+            .buttonStyle(.plain)
+            ViewThatFits(in: .horizontal) {
                 HStack(spacing: DS.Space.s) {
-                    Button { onStart(s) } label: { Label("Starten", systemImage: "play.fill") }
-                        .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
-                    if s.isReplaced {
-                        Button { onRestore(s) } label: { Label("Wie geplant", systemImage: "arrow.uturn.backward") }
-                            .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
-                    } else if !s.event {
-                        Button { onSwap(s) } label: { Label("Leichter", systemImage: "arrow.down.circle") }
-                            .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
-                            .accessibilityHint(Text("Gegen eine leichte Variante tauschen"))
-                    }
+                    statusChip(s)
+                    Spacer(minLength: 0)
+                    actions(s)
                 }
+                VStack(alignment: .leading, spacing: DS.Space.s) {
+                    statusChip(s)
+                    HStack(spacing: DS.Space.s) { actions(s) }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func actions(_ s: ScheduledProgramSession) -> some View {
+        if s.status == .planned {
+            Button { onStart(s) } label: { Label("Starten", systemImage: "play.fill").lineLimit(1) }
+                .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
+                .fixedSize()
+            if s.isReplaced {
+                Button { onRestore(s) } label: { Label("Wie geplant", systemImage: "arrow.uturn.backward").lineLimit(1) }
+                    .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
+                    .fixedSize()
+            } else if !s.event {
+                Button { onSwap(s) } label: { Label("Leichter", systemImage: "arrow.down.circle").lineLimit(1) }
+                    .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
+                    .fixedSize()
+                    .accessibilityHint(Text("Gegen eine leichte Variante tauschen"))
             }
         }
     }
