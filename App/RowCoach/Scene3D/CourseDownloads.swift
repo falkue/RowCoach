@@ -122,31 +122,6 @@ final class CourseDownloads {
         library.reload()
     }
 
-    /// Eine geladene Strecke für die Speicher-Übersicht: was beim Entfernen frei würde (geteilte Dateien zählen nur,
-    /// wenn keine andere geladene Strecke sie braucht)
-    struct StoredCourse: Identifiable, Equatable {
-        let id: String
-        let bytes: Int64
-    }
-
-    /// Geladene Strecken mit freiwerdendem Speicher, grösste zuerst
-    func storedCourses() async -> [StoredCourse] {
-        guard let root = library.downloadsURL else { return [] }
-        let reg = await CourseInstaller(root: root, source: source).registry()
-        return reg.manifests.map { id, m in
-            let others = reg.manifests.filter { $0.key != id }.map(\.value)
-            let free = Set(CourseDownloadPlanner.removableFiles(removing: m, keeping: others))
-            return StoredCourse(id: id, bytes: m.files.filter { free.contains($0.path) }.reduce(0) { $0 + $1.size })
-        }
-        .filter { !library.bundledIds.contains($0.id) }
-        .sorted { $0.bytes > $1.bytes }
-    }
-
-    /// Alle geladenen Strecken entfernen (Standardstrecken bleiben)
-    func removeAll() async {
-        for c in await storedCourses() { await remove(c.id) }
-    }
-
     private static func message(for error: Error) -> String {
         if isOffline(error) { return String(localized: "Gerade keine Internetverbindung. Laden geht, sobald du wieder online bist.") }
         switch error as? CoursePackageError {
