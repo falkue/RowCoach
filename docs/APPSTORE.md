@@ -81,7 +81,8 @@ open RowCoach.xcodeproj
 - [ ] Identifier `com.falkue.RowCoach` mit Capability **HealthKit** (legt Xcode bei automatischer Signierung an).
 - [ ] Datenschutz- und Support-Seite veröffentlichen: Repo → Settings → Pages → Source **GitHub Actions**, dann
       läuft `.github/workflows/pages.yml` beim nächsten Push auf `docs/site/**` (oder von Hand „Run workflow“).
-      Adressen: https://falkue.github.io/RowCoach/privacy.html und https://falkue.github.io/RowCoach/support.html
+      Adressen: https://rowcoach.uk/privacy.html und https://rowcoach.uk/support.html
+      Eigene Domain seit 29.11.2026: https://rowcoach.uk (GitHub Pages Custom Domain, DNS in Cloudflare „DNS only“; falkue.github.io/RowCoach leitet um).
       (stehen auch in der App: Einstellungen → Über RowCoach). Kontakt-E-Mail auf `support.html`: support@rowcoach.uk (admin@ bleibt als zweite Adresse)
       (Cloudflare Email Routing auf rowcoach.uk, eingerichtet 28.11.2026).
 
@@ -102,7 +103,7 @@ open RowCoach.xcodeproj
 - Content Rights: enthält keine Inhalte Dritter, für die Rechte fehlen (Geodaten: offene Lizenzen, Quellen in der App
   unter Einstellungen → Quellen und Lizenzen, siehe `docs/LIZENZEN-GEODATEN.md`).
 - Age Rating: alle Fragen „None“/„No“ → **4+**. (Keine Nutzerinhalte, kein Web, kein Chat.)
-- Privacy Policy URL: https://falkue.github.io/RowCoach/privacy.html
+- Privacy Policy URL: https://rowcoach.uk/privacy.html
 
 ### 3.4 App Privacy
 - „Do you or your third-party partners collect data from this app?“ → **No, we do not collect data from this app.**
@@ -127,7 +128,7 @@ open RowCoach.xcodeproj
   - Vorschlag: Ruderbildschirm auf einer Strecke (Venedig, Geirangerfjord), Seen-Pass, Programm mit Phasen, Statistik/
     Verlauf, Zusammenfassung nach der Fahrt. Keine Rennen, kein Konto zeigen.
 - Promotional Text, Description, Keywords: Abschnitt 4.
-- Support URL: https://falkue.github.io/RowCoach/support.html · Marketing URL (optional): https://falkue.github.io/RowCoach/
+- Support URL: https://rowcoach.uk/support.html · Marketing URL (optional): https://rowcoach.uk/
 - Version: 1.0 · Copyright: `2026 Falk Uebernickel`
 - Build: den hochgeladenen Build wählen.
 - App Review Information: Sign-in required **No**; Kontakt (Name, Telefon, E-Mail); Notes: Abschnitt 4.5.

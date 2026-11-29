@@ -69,7 +69,7 @@ enum AppEdition {
 /// Öffentliche Seiten der App (GitHub Pages aus `docs/site/`, docs/APPSTORE.md). Dieselben Adressen stehen in App
 /// Store Connect (Datenschutz-URL, Support-URL). Öffnen im Browser, keine Netzanfrage der App selbst.
 enum AppLinks {
-    static let site = URL(string: "https://falkue.github.io/RowCoach/")!
-    static let privacy = URL(string: "https://falkue.github.io/RowCoach/privacy.html")!
-    static let support = URL(string: "https://falkue.github.io/RowCoach/support.html")!
+    static let site = URL(string: "https://rowcoach.uk/")!
+    static let privacy = URL(string: "https://rowcoach.uk/privacy.html")!
+    static let support = URL(string: "https://rowcoach.uk/support.html")!
 }
