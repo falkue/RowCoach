@@ -43,6 +43,8 @@ its sources in course.json ("attribution") and the app shows them. Sources used 
 - Italy: elevation Regione Lombardia – DTM 5x5 (ed. 2015), CC BY 4.0, modified; Regione Toscana – DSM 2021 1 m (CC BY)
   and Ortofoto 2024/2025 20 cm (CC BY 4.0), modified; Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023),
   TINITALY 1.1, INGV, https://doi.org/10.13127/tinitaly/1.1, CC BY 4.0, modified
+- Australia: elevation Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of
+  Australia (Geoscience Australia) 2025, CC BY 4.0, modified
 - New Zealand: elevation and surface model New Zealand LiDAR 1m DEM/DSM, licensed by Toitū Te Whenua Land Information
   New Zealand (LINZ) for re-use under CC BY 4.0, modified; aerial imagery hosted by LINZ (registry.opendata.aws/nz-imagery),
   licensed by the respective councils named in course.json (e.g. Queenstown Lakes District Council, Otago Regional

@@ -16,7 +16,8 @@ Jedes neue Gebiet rechnet in einem **UTM-System in Metern** (Feld `"crs"` der Ge
 | Nordamerika (USA, Kanada) | NAD83 / UTM Zone 1–23 N | 26901–26923 (Boston 26919, St. Catharines 26917, Vancouver/Victoria 26910) |
 | Island (ETRS89 / UTM 27N gibt es nicht; ISN2016 kennt die App nicht) | WGS84 / UTM Zone 27/28 N | 32627 (Reykjavík, Þingvellir), 32628 (Osten) |
 | Neuseeland (NZGD2000/NZTM 2193 kennt die App nicht) | WGS84 / UTM Zone 59/60 S | 32759 (Queenstown), 32760 (Karāpiro) |
-| sonst (z. B. Australien) | WGS84 / UTM | 326zz (Nord), 327zz (Süd) |
+| Australien (GDA2020/MGA 7855–7856 kennt die App nicht) | WGS84 / UTM Zone 49–56 S | 32756 (Sydney) |
+| sonst | WGS84 / UTM | 326zz (Nord), 327zz (Süd) |
 
 Die Zone folgt aus der Länge: `zone = floor((lon + 180) / 6) + 1`. Daten in anderen Systemen (British National Grid
 27700, Lambert-93 2154, JGD2011 geographisch 6697 von PLATEAU, Web-Mercator-Kacheln, WGS84) rechnet `geofetch.py`
@@ -53,7 +54,7 @@ Schritte für einen Länder-Agenten:
    `far_lv95` (± 5–7 km), `buildings_lv95`, `"water_source": "osm"`, `raster_dirs` (`alti_core: dgm`,
    `alti_far: dgm_far` oder `dgm`), `"buildings_source": "footprints"` falls kein LoD2, `trees`, `tree_mix`,
    `summer_grade`, `water_level_ref_lv95` (zwei Punkte im Wasser nahe der Strecke).
-3. Block `fetch_world` mit den Quellen des Landes füllen (Typen `wcs`, `cog`/`scheme`, `xyz`, `sentinel2`, `arcgis`,
+3. Block `fetch_world` mit den Quellen des Landes füllen (Typen `wcs`, `wcs10`, `cog`/`scheme`, `xyz`, `sentinel2`, `arcgis`, `arcgis_image`,
    `file`, `synthetic`; je Quelle `source` und `licence`). Neues Kachelschema → Funktion in `geofetch.TILE_SCHEMES`.
 4. `fetch_world.py` laufen lassen; nennt es andere `copernicus_tiles`, diese in die Gebietsdatei übernehmen.
 5. Nach `prepare.py` die Strecke festlegen. Schmale Flüsse: `via_lv95` entlang der Mittellinie (alle 30–40 m ein
@@ -110,13 +111,14 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
 | Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
+| Australien (NSW) | Geoscience Australia DEM 5 m aus LiDAR (WCS 1.0.0, GDA94 geographisch 4283, AHD) | – (kein offenes DSM abrufbar) | synthetisch (NSW Imagery Lizenz unklar, teils CC BY-ND) | OSM-Umrisse, Höhe aus Geschossen/Attributen, sonst Voreinstellung | „© Commonwealth of Australia (Geoscience Australia) 2025“, CC BY 4.0, bearbeitet |
 | Neuseeland | LINZ New Zealand LiDAR 1m DEM (COG je NZTopo50-Blatt, s3://nz-elevation, 2193, NZVD2016), Umgebung auf 5 m | LINZ New Zealand LiDAR 1m DSM | LINZ-Luftbilder der Regionen/Städte 7,5–20 cm (COG je 1:5000-Kachel, s3://nz-imagery) | OSM-Umrisse (in NZ weitgehend aus LINZ Building Outlines) + DSM-Höhe | „Toitū Te Whenua Land Information New Zealand“ bzw. der Lizenzgeber der Befliegung (STAC-Collection), CC BY 4.0, bearbeitet |
 | überall | Copernicus DEM GLO-30 (Umgebung, Lücken) | | Sentinel-2 L2A (Umgebung) | | „© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018 …“; „Contains modified Copernicus Sentinel data <Jahr>“ |
 
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
-Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25), Slowenien (Abschnitt 26) und
-Neuseeland (Abschnitt 27) sind geprüft.
+Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25), Slowenien (Abschnitt 26),
+Neuseeland (Abschnitt 27) und Australien (Abschnitt 28) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -750,4 +752,37 @@ Vorlage `areas/queenstown-wakatipu.json`. Lizenzprüfung LIZENZEN-GEODATEN.md, A
   `steep_rock`, `tree_max_slope_deg` 58, `terrain_err_scale` hoch 2,2, `trees_budget` hoch 300 000. Verkehr: TSS Earnslaw
   als `raddampfer` (der echte Dampfer hat Schrauben, keine Radkästen; näher kommt kein vorhandener Typ), Kursschiffe,
   Motorboote. standard 0,77 Mio. Dreiecke/23 MB, hoch 1,55 Mio./48 MB.
+
+## 28. Australien: Sydney Harbour (Geoscience Australia, synthetisches Luftbild; WGS84 / UTM 56S)
+
+GDA2020 / MGA Zone 56 (EPSG:7856) ist ein UTM-artiges System, aber der App unbekannt → WGS84 / UTM 56S (EPSG:32756;
+GDA2020 und WGS84 liegen < 1 m auseinander). Flagge aus `"country": "AU"`. Vorlage `areas/sydney-harbour.json`.
+Lizenzprüfung LIZENZEN-GEODATEN.md, Abschnitt „Australien“.
+- Höhen: Geoscience Australia, „Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid“ (236
+  Befliegungen 2001–2015, Küstenzone und Städte, AHD), CC BY 4.0. Der ArcGIS-WCS
+  `services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer` liefert in GDA94 geographisch (EPSG:4283) und
+  lehnt WCS-2.0.1-`subset` mit HTTP 400 ab; neuer Quellentyp `"type": "wcs10"` (`geofetch.wcs10_tiles`: WCS 1.0.0 mit
+  BBOX/RESX/RESY in Grad, Coverage `1`). Kern in 4 m angefragt und bilinear auf 1 m, Umgebung 5 m. Der Server blockt
+  zeitweise mit CloudFront-403. Über dem Hafen liegt das DEM bei 0,6–1,6 m (interpoliert) → `"water_level_m": 0.0`, Meer
+  aus OSM-Küstenlinien, Gezeiten (~1–2 m) nicht modelliert.
+- Nicht verwendet: das NSW-LiDAR 1 m (DEM/Punktwolke, CC BY 4.0, nur über das ELVIS-Bestellportal
+  elevation.fsdf.org.au; dessen Anwendung lädt von der Spark nicht, keine direkten Kachel-URLs) und das 5-m-DEM aus
+  Stereobildern der NSW Spatial Services (`maps.six.nsw.gov.au/…/NSW_5M_Elevation/ImageServer`, Lizenzangaben
+  uneinheitlich). **NSW Imagery** (SIX Maps): das Infoblatt nennt „Creative Commons Australia Attribution 4.0“, verlinkt
+  aber CC BY-ND 4.0, die Katalogeinträge nennen CC BY 3.0 oder keine Lizenz → nicht offen genug, Luftbild synthetisch
+  (Sentinel-2 Januar 2025 + OSM).
+- Gebäude: 5113 Gebäude aus 7233 OSM-Umrissen im Kern (3,8 × 4,2 km bis in die CBD), Höhe bei gut der Hälfte aus
+  `building:levels`/`height`, sonst `footprint_defaults` 7/12 m; ohne Oberflächenmodell keine Dachformen aus Messdaten. Bäume aus dem synthetischen
+  Luftbild (`chm_from: ortho`) und OSM-Wald (`chm_osm_wood`, Royal Botanic Garden).
+- Wahrzeichen (landmarks.py, zwei neue Typen): `steel_arch_bridge` für die **Harbour Bridge** (zwei Bogenfachwerke
+  503 m Spannweite, Obergurt bis 134 m, Untergurt bis 116 m, Pfosten/Diagonalen in 28 Feldern, Querverbände, Fahrbahn
+  49 m lichte Höhe an Hängern bzw. auf Stützen, je Ufer zwei Granitpylone 89 m mit Portalsturz, fünf Vorlandfelder als
+  Fachwerkträger; Lage und Achse 26,7° aus den OSM-Pylonumrissen) und `opera_shells` für das **Opernhaus** (Granitsockel
+  mit Treppe zur Stadt, drei Schalengruppen: Konzertsaal, Joan Sutherland Theatre, Restaurant; je Schale zwei gewölbte
+  Hälften mit Grat und Glaswand an der offenen Stirn; Lage aus OSM relation 9596872, Achse 12°). Die Brücke ist ganz
+  Wahrzeichen (kein Eintrag in `bridges`).
+- `sydney-harbour` (dataset:894): out_and_back 2 × 2,19 km von Goat Island ostwärts zwischen Balmain/Blues Point und
+  Barangaroo, mittig unter dem Hauptbogen der Harbour Bridge (nach ~1,1 km), vor Circular Quay und östlich an Bennelong
+  Point vorbei in die Farm Cove (Wende vor dem Botanischen Garten), Uferabstand ≥ 72 m. Verkehr Kursschiffe (Fähren),
+  Segel- und Motorboote. `preview_views` [30, 700, 1250, 3000]. standard 0,43 Mio. Dreiecke/21 MB, hoch 0,94 Mio./44 MB.
 

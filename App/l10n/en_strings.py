@@ -932,6 +932,8 @@ EN = {
         'Elevation and surface model: Toitū Te Whenua Land Information New Zealand (LINZ) – New Zealand LiDAR 1m DEM and DSM, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modified',
     'Luftbild: Queenstown 0.1m Urban Aerial Photos (2026), Lizenzgeber Queenstown Lakes District Council, und Otago 0.1m Urban Aerial Photos (2023–2024), Lizenzgeber Otago Regional Council, bereitgestellt von LINZ, CC BY 4.0, bearbeitet':
         'Aerial imagery: Queenstown 0.1m Urban Aerial Photos (2026), licensed by Queenstown Lakes District Council, and Otago 0.1m Urban Aerial Photos (2023–2024), licensed by Otago Regional Council, provided by LINZ, CC BY 4.0, modified',
+    'Höhen: Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of Australia (Geoscience Australia) 2025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet':
+        'Elevation: Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of Australia (Geoscience Australia) 2025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modified',
     'Umgebungsfarben: Contains modified Copernicus Sentinel data 2025':
         'Surrounding colours: Contains modified Copernicus Sentinel data 2025',
     'Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA':

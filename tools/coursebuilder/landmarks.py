@@ -22,7 +22,9 @@ Typen: eiffel_tower, cathedral (Notre-Dame), tower (Big Ben, Victoria Tower, Cam
 ferris_wheel (London Eye), tower_bridge (Aufbauten auf einer Brücke aus bridges.py), arch_bridge (Steinbogen, optional
 mit Ladenzeilen wie Rialto), truss_arch_bridge (Holzbogen Accademia), domed_church (Salute, St Paul's),
 drawbridge_gallows (Galgen der Magere Brug), shop_bridge (Ponte Vecchio: mehrbogige Steinbrücke mit Häusern und
-Vasari-Korridor).
+Vasari-Korridor), steel_arch_bridge (Sydney Harbour Bridge: Stahlbogen mit Fahrbahn, Granitpylonen und Vorlandfeldern),
+opera_shells (Sydney Opera House: Sockel und Segelschalen), parliament (Országház Budapest: Flügel mit Satteldächern,
+Risalite, Rippenkuppel), gate_pylon (Pylon der Kettenbrücke als Triumphbogen; Deck und Ketten aus bridges.py).
 
 Ergebnis (für alle Stufen gleich): build/<area>/landmarks/landmarks.npz (je Wahrzeichen lm_<slug>__v/__f/__n/__uv),
 lm_<slug>.jpg (Texturatlas), meta.json. export.py hängt sie unter /Scene/Landmarks an.
@@ -402,9 +404,18 @@ def cathedral(lb, c):
         lb.box(x0, -fd, x1, 0, 45.0, tw, F)
         lb.box(x0 - 0.4, -fd - 0.4, x1 + 0.4, 0.4, tw - 1.2, tw, F)       # Gesims oben
         for k in (-1, 1):                                                  # Schallöffnungen
-            lb.opening([(x0 + x1) / 2 + k * 3.4, 0, 49.0], (0, 1, 0), (0, 0, 1), 2.4, 15.0, M["dark"], "pointed")
-            lb.opening([x0 if s < 0 else x1, -fd / 2 + k * 3.0, 49.0], (s, 0, 0), (0, 0, 1), 2.4, 15.0,
+            zo = min(49.0, tw - 20.0)                                      # niedrigere Türme: Öffnungen tiefer
+            lb.opening([(x0 + x1) / 2 + k * 3.4, 0, zo], (0, 1, 0), (0, 0, 1), 2.4, 15.0, M["dark"], "pointed")
+            lb.opening([x0 if s < 0 else x1, -fd / 2 + k * 3.0, zo], (s, 0, 0), (0, 0, 1), 2.4, 15.0,
                        M["dark"], "pointed")
+        if c.get("tower_spire_m"):        # Spitzhelme auf den Westtürmen (Veitsdom; neu 30.11.2026)
+            cx_, cy_ = (x0 + x1) / 2, -fd / 2
+            r_ = min(x1 - x0, fd) / 2 * 1.02
+            lb.cone(cx_, cy_, r_, tw, c["tower_spire_m"], 8, R, rot=np.pi / 8)
+            for kx in (-1, 1):
+                for ky in (-1, 1):
+                    lb.cone(cx_ + kx * (r_ - 0.6), cy_ + ky * (r_ - 0.6), 0.7, tw, tw + 6.0, 4, F)
+            lb.beam([cx_, cy_, c["tower_spire_m"] - 0.5], [cx_, cy_, c["tower_spire_m"] + 2.0], 0.2, 0.2, M["gold"])
     # Portale, Königsgalerie, Rose, Galerie
     for xx, ww in ((-13.2, 7.5), (0, 8.5), (13.2, 7.5)):
         lb.opening([xx, 0, 0.0], (0, 1, 0), (0, 0, 1), ww, 13.0, M["dark"], "pointed")
@@ -1045,11 +1056,293 @@ def shop_bridge(lb, c):
     return mats
 
 
+def steel_arch_bridge(lb, c):
+    """Stahlbogenbrücke mit Granitpylonen (Sydney Harbour Bridge, 1932; neu 30.11.2026): lokale y = Brückenachse,
+    Fuss (z = 0) = Wasserspiegel. Zwei Bogenfachwerke bei x = ±"rib_x_m" über die Spannweite "span_m" (503 m):
+    Untergurt parabolisch vom Lager "bearing_m" bis "crown_low_m" (Scheitel unten), Obergurt von "end_top_m" am
+    Pylon bis "crown_top_m" (134 m); Pfosten und Diagonalen je Feld ("panels"), Querverbände zwischen den Bögen.
+    Fahrbahn (Oberkante "deck_m", Dicke "deck_t_m", Breite "width_m") an Hängern unter dem Bogen bzw. auf Stützen,
+    wo der Untergurt darunter liegt. Je Ufer zwei Granitpylone ("pylon": {"h", "x", "lx", "ly", "y_off"}) links und
+    rechts der Fahrbahn mit Portalsturz, dahinter "approach": {"spans", "len_m", "drop_m"} Vorlandfelder als
+    Fachwerkträger auf Pfeilern bis z = −2 (verschwinden im Gelände)."""
+    mats, M = mat_table({"steel": {"color": c.get("steel_color", (0.50, 0.52, 0.53)), "pattern": "plain"},
+                         "granite": {"color": c.get("granite_color", (0.80, 0.75, 0.66)), "pattern": "stone"},
+                         "deck": {"color": (0.42, 0.43, 0.44), "pattern": "truss", "t_z0": 0.0, "t_h": 6.0,
+                                  "t_dx": 9.0},
+                         "road": {"color": (0.30, 0.30, 0.31)}, "dark": {"color": DARK}}, c)
+    St = M["steel"]
+    span = c.get("span_m", 503.0)
+    rx = c.get("rib_x_m", 15.0)
+    zb, zl = c.get("bearing_m", 8.0), c.get("crown_low_m", 116.0)
+    ze, zt = c.get("end_top_m", 66.0), c.get("crown_top_m", 134.0)
+    zd, dt, W = c.get("deck_m", 55.0), c.get("deck_t_m", 6.0), c.get("width_m", 49.0) / 2
+    n = int(c.get("panels", 28))
+    hs = span / 2
+    low = lambda y: zb + (zl - zb) * (1 - (y / hs) ** 2)  # noqa: E731
+    up = lambda y: ze + (zt - ze) * (1 - (y / hs) ** 2) ** 0.85  # noqa: E731
+    ys = np.linspace(-hs, hs, n + 1)
+    for x in (-rx, rx):
+        for y0, y1 in zip(ys[:-1], ys[1:]):
+            lb.beam([x, y0, low(y0)], [x, y1, low(y1)], 4.5, 6.5, St)                 # Untergurt
+            lb.beam([x, y0, up(y0)], [x, y1, up(y1)], 3.6, 4.5, St)                   # Obergurt
+            k = int(round((y0 + hs) / (span / n)))
+            ya, yb = (y0, y1) if k % 2 == 0 else (y1, y0)
+            lb.beam([x, ya, low(ya)], [x, yb, up(yb)], 2.0, 2.4, St)                  # Diagonale
+        for y in ys:
+            lb.beam([x, y, low(y)], [x, y, up(y)], 2.4, 2.8, St)                      # Pfosten
+            if low(y) > zd + 1.0:                                                     # Hänger zur Fahrbahn
+                lb.beam([x, y, zd], [x, y, low(y)], 0.7, 0.7, St)
+            elif low(y) < zd - dt - 1.0:                                              # Stütze unter der Fahrbahn
+                lb.beam([x, y, low(y)], [x, y, zd - dt], 1.4, 1.4, St)
+    for k, y in enumerate(ys):                                                        # Querverbände
+        if up(y) - low(y) > 10 or abs(y) < hs - 1:
+            lb.beam([-rx, y, up(y) - 1.0], [rx, y, up(y) - 1.0], 1.0, 1.4, St)
+            if low(y) > zd + 6.0:
+                lb.beam([-rx, y, low(y) + 1.0], [rx, y, low(y) + 1.0], 1.0, 1.4, St)
+        if k < n:
+            y1 = ys[k + 1]
+            lb.beam([-rx, y, up(y) - 1.0], [rx, y1, up(y1) - 1.0], 0.6, 0.6, St)
+            lb.beam([rx, y, up(y) - 1.0], [-rx, y1, up(y1) - 1.0], 0.6, 0.6, St)
+    # Fahrbahn über das Hauptfeld bis zu den Pylonen
+    p = c.get("pylon", {})
+    ph, px, plx, ply = p.get("h", 89.0), p.get("x", 24.0), p.get("lx", 13.0), p.get("ly", 30.0)
+    yoff = p.get("y_off", 18.0)
+    yend = hs + yoff + ply / 2
+    lb.box(-W, -yend, W, yend, zd - dt, zd, M["deck"], bottom=True)
+    lb.box(-W + 1.0, -yend, W - 1.0, yend, zd, zd + 0.15, M["road"])
+    for s in (-1, 1):
+        for x in (-W, W):                                                             # Geländer
+            lb.beam([x, -yend, zd + 0.6], [x, yend, zd + 0.6], 0.3, 1.2, St)
+        yc = s * (hs + yoff)
+        for sx in (-1, 1):                                                            # Pylone
+            cx = sx * px
+            lb.boxc(cx, yc, plx / 2, ply / 2, -2.0, ph - 10.0, M["granite"])
+            lb.boxc(cx, yc, plx / 2 - 1.2, ply / 2 - 1.2, ph - 10.0, ph - 3.0, M["granite"])
+            lb.boxc(cx, yc, plx / 2 - 2.6, ply / 2 - 2.6, ph - 3.0, ph, M["granite"])
+            for zz in (zd + 12.0, zd + 20.0):                                          # Fensterschlitze
+                for sy in (-1, 1):
+                    lb.opening([cx, yc + sy * ply / 2, zz], (0, sy, 0), (0, 0, 1), 2.4, 5.0, M["dark"], "round")
+        lb.box(-px + plx / 2, yc - ply / 2 + 3.0, px - plx / 2, yc + ply / 2 - 3.0, zd + 14.0, zd + 19.0,
+               M["granite"], bottom=True)                                             # Portalsturz
+        lb.box(-W, yc - ply / 2, W, yc + ply / 2, -2.0, zd - dt, M["granite"])        # Widerlager unter der Fahrbahn
+    # Vorlandfelder
+    a = c.get("approach", {})
+    na, la, drop = int(a.get("spans", 5)), a.get("len_m", 250.0), a.get("drop_m", 8.0)
+    for s in (-1, 1):
+        y0 = s * yend
+        for k in range(na):
+            ya, yb = y0 + s * la * k / na, y0 + s * la * (k + 1) / na
+            za, zb_ = zd - drop * k / na, zd - drop * (k + 1) / na
+            lo, hi = sorted((ya, yb))
+            zt0, zt1 = (za, zb_) if lo == ya else (zb_, za)
+            for x in (-W + 2.0, W - 2.0):                                             # Fachwerkträger
+                lb.beam([x, lo, zt0 - 1.0], [x, hi, zt1 - 1.0], 1.2, 2.0, St)
+                lb.beam([x, lo, zt0 - dt - 3.0], [x, hi, zt1 - dt - 3.0], 1.2, 1.6, St)
+                lb.beam([x, lo, zt0 - dt - 3.0], [x, (lo + hi) / 2, (zt0 + zt1) / 2 - 1.0], 0.8, 0.8, St)
+                lb.beam([x, hi, zt1 - dt - 3.0], [x, (lo + hi) / 2, (zt0 + zt1) / 2 - 1.0], 0.8, 0.8, St)
+            lb.quad([-W, lo, zt0], [W, lo, zt0], [W, hi, zt1], [-W, hi, zt1], [0, 0, 1], M["road"])
+            lb.quad([-W, lo, zt0 - dt], [W, lo, zt0 - dt], [W, hi, zt1 - dt], [-W, hi, zt1 - dt], [0, 0, -1],
+                    M["deck"])
+            for x in (-W, W):
+                sx = 1 if x > 0 else -1
+                lb.quad([x, lo, zt0 - dt], [x, hi, zt1 - dt], [x, hi, zt1], [x, lo, zt0], [sx, 0, 0], M["deck"])
+            pz = zb_ - dt - 3.0
+            lb.boxc(0, yb, W - 3.0, 3.0, -2.0, pz, M["granite"])                        # Pfeiler
+    return mats
+
+
+def _shell(lb, base_back, tip, feet_y, half_w, bulge, m_out, m_in, m_glass, n_t=10, n_u=6, glass=True):
+    """Eine Segelschale (Opernhaus): First von base_back (x = 0, y, z) zur Spitze tip (x = 0, y, z); Seitenkanten
+    von der Spitze zu den Füssen (±half_w, feet_y, z_base); Fläche je Hälfte als gewölbte Coons-Fläche, aussen
+    m_out (Kacheln), unten m_in; die offene Stirn zwischen Füssen und Spitze als Glaswand m_glass."""
+    B, T = np.asarray(base_back, float), np.asarray(tip, float)
+    zb, cx = B[2], B[0]
+    for sx in (-1, 1):
+        F = np.array([cx + sx * half_w, feet_y, zb])
+        grid = []
+        for i in range(n_t + 1):
+            t = i / n_t
+            # First (leicht nach oben gewölbt) und Seitenkante (nach innen geschwungen)
+            r = B + (T - B) * t + np.array([0, 0, 0.12 * np.linalg.norm(T - B) * math.sin(math.pi * t)])
+            s = F + (T - F) * (t ** 0.8) + np.array([0, 0, -0.10 * np.linalg.norm(T - F) * math.sin(math.pi * t)])
+            s[0] = cx + sx * half_w * (1 - t) ** 0.65
+            row = []
+            for j in range(n_u + 1):
+                u = j / n_u
+                p = r * (1 - u) + s * u
+                p = p + np.array([sx * bulge * math.sin(math.pi * u) * (1 - t) ** 0.6, 0,
+                                  0.6 * bulge * math.sin(math.pi * u) * (1 - t) ** 0.6])
+                p[2] = max(p[2], zb)
+                row.append(p)
+            grid.append(row)
+        for i in range(n_t):
+            for j in range(n_u):
+                a, b, c_, d = grid[i][j], grid[i][j + 1], grid[i + 1][j + 1], grid[i + 1][j]
+                out = np.array([sx * 1.0, 0, 0.8])
+                lb.quad(a, b, c_, d, out, m_out)
+                lb.quad([*a[:2], a[2] - 0.4], [*b[:2], b[2] - 0.4], [*c_[:2], c_[2] - 0.4], [*d[:2], d[2] - 0.4],
+                        -out, m_in)
+        if glass:                                                   # Glaswand: Fächer von der Spitze zur Kante
+            edge = [grid[i][n_u] for i in range(n_t + 1)]
+            cen = np.array([cx, feet_y + (T[1] - feet_y) * 0.15, zb])
+            fwd = np.sign(T[1] - B[1]) or 1.0
+            for p0, p1 in zip(edge[:-1], edge[1:]):
+                lb.tri(cen, p0, p1, [0, fwd, 0.2], m_glass)
+
+
+def opera_shells(lb, c):
+    """Sydney Opera House (Utzon, 1973; neu 30.11.2026): Sockel "podium" {"lx", "ly", "h"} (Granit, Treppe an der
+    Landseite −y) und Schalengruppen "halls": je {"x", "y0", "w", "shells": [[y_back, y_tip, h], …]} – Schalen
+    öffnen sich zur Spitze (y_tip > y_back: nach +y = Hafen, sonst zur Stadt), Höhe h über dem Sockel; Kacheln
+    weiss-cremefarben, Glaswände dunkel bronze. Lokale y = Längsachse (Spitze von Bennelong Point)."""
+    mats, M = mat_table({"tiles": {"color": c.get("tile_color", (0.95, 0.94, 0.90)), "pattern": "tiles"},
+                         "under": {"color": (0.80, 0.78, 0.72)},
+                         "glass": {"color": (0.36, 0.34, 0.31)},
+                         "granite": {"color": c.get("granite_color", (0.74, 0.62, 0.54)), "pattern": "stone"},
+                         "step": {"color": (0.70, 0.60, 0.53)}}, c)
+    p = c.get("podium", {"lx": 120.0, "ly": 185.0, "h": 6.0})
+    hx, hy, ph = p["lx"] / 2, p["ly"] / 2, p["h"]
+    ring = [(-hx, -hy), (hx, -hy), (hx * 0.92, hy * 0.82), (hx * 0.55, hy), (-hx * 0.55, hy), (-hx * 0.92, hy * 0.82)]
+    lb.prism(ring, -2.0, ph, M["granite"])
+    for k in range(6):                                              # Monumentaltreppe zur Stadt
+        y0 = -hy - (k + 1) * 3.0
+        lb.box(-hx * 0.75, y0, hx * 0.75, y0 + 3.0, -2.0, ph - (k + 1) * ph / 7, M["step"])
+    for hall in c.get("halls", []):
+        x, w = hall["x"], hall["w"] / 2
+        for yb, yt, h in hall["shells"]:
+            d = 1 if yt > yb else -1
+            feet = yt - d * min(abs(yt - yb) * 0.25, 10.0)
+            _shell(lb, [x, yb, ph], [x, yt, ph + h], feet, w, w * 0.32, M["tiles"], M["under"], M["glass"])
+    return mats
+
+
+def parliament(lb, c):
+    """Neugotisches Parlament mit Mittelkuppel (Országház, Budapest, 1904; neu 30.11.2026): lokale x = Längsachse,
+    Hauptfassade nach +y (zum Fluss). Vorderflügel (Länge length_m, Tiefe front_d_m), Rückflügel, Endpavillons und
+    Mittelbau verbinden zu einem Rechteck (width_m tief); steile Satteldächer, Risalite mit Walmdach und Fialen in
+    "pavilions_x", Mittelkuppel: 16-eckiger Tambour mit Fialenkranz, spitze Rippenkuppel, Laterne und Nadel bis
+    dome_top_m. Masse in m."""
+    mats, M = mat_table({
+        "wall": {"color": c.get("wall_color", (0.90, 0.86, 0.76)), "pattern": "windows", "rib_dx": 1.5,
+                 "win": [[3.6, 1.6, 3.0, 8.0], [3.6, 1.6, 10.5, 16.5], [3.6, 1.6, 18.5, 22.0]]},
+        "stone": {"color": c.get("wall_color", (0.90, 0.86, 0.76)), "pattern": "ribs", "rib_dx": 1.4},
+        "roof": {"color": c.get("roof_color", (0.56, 0.27, 0.21)), "pattern": "tiles"},
+        "dome": {"color": c.get("dome_color", (0.55, 0.30, 0.24)), "pattern": "roof"},
+        "dark": {"color": DARK}, "gold": {"color": (0.80, 0.66, 0.34)}}, c)
+    W, S, R = M["wall"], M["stone"], M["roof"]
+    L = c.get("length_m", 268.0) / 2
+    D = c.get("width_m", 118.0) / 2
+    fd = c.get("front_d_m", 26.0)
+    h = c.get("wall_m", 24.0)
+    rh = c.get("roof_h_m", 13.0)
+    cw = c.get("center_w_m", 70.0) / 2
+    ew = c.get("end_w_m", 26.0)
+    # Flügel: vorn, hinten (entlang x), Endpavillons und Mittelbau (entlang y)
+    for x0, y0, x1, y1, rd in ((-L, D - fd, L, D, "x"), (-L + ew, -D, L - ew, -D + fd * 0.9, "x"),
+                               (-L, -D, -L + ew, D - fd, "y"), (L - ew, -D, L, D - fd, "y"),
+                               (-cw, -D + fd * 0.9, cw, D - fd, "y")):
+        lb.box(x0, y0, x1, y1, -1.0, h, W, top=False)
+        lb.gable(x0, y0, x1, y1, h, rh, R, W, ridge=rd)
+    # Risalite an der Flussfassade
+    for px in c.get("pavilions_x", [-122.0, -88.0, -52.0, 52.0, 88.0, 122.0]):
+        pw = c.get("pavilion_w_m", 14.0) / 2
+        lb.box(px - pw, D - 4.0, px + pw, D + 3.0, -1.0, h + 6.0, S)
+        lb.pyramid_rect(px, D - 0.5, pw + 0.3, 3.8, h + 6.0, h + 6.0 + c.get("pavilion_roof_m", 11.0), R)
+        for sx in (-1, 1):
+            for sy in (D - 4.0, D + 3.0):
+                lb.boxc(px + sx * pw, sy, 0.7, 0.7, h + 4.0, h + 10.0, S, top=False)
+                lb.pyramid_rect(px + sx * pw, sy, 0.75, 0.75, h + 10.0, h + 15.0, S)
+        lb.beam([px, D - 0.5, h + 6.0 + c.get("pavilion_roof_m", 11.0) - 0.5],
+                [px, D - 0.5, h + 6.0 + c.get("pavilion_roof_m", 11.0) + 3.0], 0.25, 0.25, M["gold"])
+    # Mittelrisalit (Haupteingang zum Fluss) und Ecktürme der Endpavillons
+    lb.box(-cw * 0.55, D - 6.0, cw * 0.55, D + 4.0, -1.0, h + 8.0, S)
+    lb.gable(-cw * 0.55, D - 6.0, cw * 0.55, D + 4.0, h + 8.0, rh, R, S, ridge="y")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x, y = sx * (L - 2.0), D - 2.0 if sy > 0 else -D + 2.0
+            lb.cyl(x, y, 2.4, -1.0, h + 9.0, 8, S, rot=np.pi / 8)
+            lb.cone(x, y, 2.6, h + 9.0, h + 19.0, 8, R, rot=np.pi / 8)
+    # Fialen entlang der Traufe vorn
+    for x in np.arange(-L + 4.0, L, c.get("pinnacle_dx_m", 7.5)):
+        lb.boxc(x, D + 0.2, 0.4, 0.4, h - 0.5, h + 3.5, S, top=False)
+        lb.pyramid_rect(x, D + 0.2, 0.45, 0.45, h + 3.5, h + 6.5, S)
+    # Mittelkuppel
+    dr = c.get("drum_r_m", 16.0)
+    z0 = h + rh - 2.0
+    zd = c.get("drum_top_m", 52.0)
+    zt = c.get("dome_top_m", 96.0)
+    lb.cyl(0, 0, dr, h, zd, 16, S, rot=np.pi / 16)
+    for k in range(16):                                        # Spitzbogenfenster und Fialen am Tambour
+        a = k * 2 * np.pi / 16
+        p = np.array([math.cos(a), math.sin(a)])
+        lb.opening([p[0] * dr, p[1] * dr, z0 + 3.0], [p[0], p[1], 0], (0, 0, 1), 3.0, zd - z0 - 7.0, M["dark"],
+                   "pointed")
+        lb.boxc(p[0] * (dr + 0.6), p[1] * (dr + 0.6), 0.55, 0.55, zd - 4.0, zd + 3.0, S, top=False)
+        lb.pyramid_rect(p[0] * (dr + 0.6), p[1] * (dr + 0.6), 0.6, 0.6, zd + 3.0, zd + 9.0, S)
+    zl = zt - c.get("spire_m", 12.0) - 5.0                    # Laterne
+    prof = [(dr * (1 - t ** 1.7) + 3.0 * t ** 1.7, zd + (zl - zd) * t) for t in np.linspace(0, 1, 7)]
+    lb.loft([(LB.ngon(0, 0, r, 16, np.pi / 16), z) for r, z in prof], M["dome"], cap_top=True)
+    for k in range(16):                                        # helle Rippen
+        a = np.pi / 16 + k * 2 * np.pi / 16
+        p = np.array([math.cos(a), math.sin(a)])
+        for (r0, za), (r1, zb) in zip(prof[:-1], prof[1:]):
+            lb.beam([p[0] * (r0 + 0.15), p[1] * (r0 + 0.15), za], [p[0] * (r1 + 0.15), p[1] * (r1 + 0.15), zb], 0.5,
+                    0.35, S)
+    lb.cyl(0, 0, 3.0, zl, zl + 5.0, 8, S, rot=np.pi / 8)
+    lb.cone(0, 0, 3.2, zl + 5.0, zt, 8, M["dome"], rot=np.pi / 8)
+    lb.beam([0, 0, zt - 0.4], [0, 0, zt + 2.0], 0.25, 0.25, M["gold"])
+    return mats
+
+
+def gate_pylon(lb, c):
+    """Steinerner Pylon einer Kettenbrücke als Triumphbogen (Széchenyi lánchíd, Budapest, 1849; neu 30.11.2026):
+    lokale y = Brückenachse, Fuss auf base_m (Pfeilerkopf). Breite w_m quer, Tiefe t_m längs, Höhe h_m; Torbogen
+    für die Fahrbahn (arch_w_m breit, Scheitel arch_top_m über dem Fuss, Kämpfer arch_spring_m), Sockel, Gesimse,
+    Attika und Pilaster. Deck, Ketten und Hänger kommen aus bridges.py (Brückenart "suspension")."""
+    mats, M = mat_table({"stone": {"color": c.get("stone_color", (0.78, 0.74, 0.66)), "pattern": "stone"},
+                         "dark": {"color": DARK}}, c)
+    S = M["stone"]
+    hw, ht = c.get("w_m", 24.0) / 2, c.get("t_m", 10.0) / 2
+    H = c.get("h_m", 48.0)
+    aw = c.get("arch_w_m", 12.0) / 2
+    ztop = c.get("arch_top_m", 34.0)
+    zsp = c.get("arch_spring_m", ztop - aw)
+    zb = c.get("deck_m", 11.0) - 0.5
+    lb.box(-hw - 1.0, -ht - 1.0, hw + 1.0, ht + 1.0, -2.0, zb, S)            # Sockel bis zur Fahrbahn
+    for s in (-1, 1):                                                          # Seitenpfeiler
+        x0, x1 = sorted((s * aw, s * hw))
+        lb.box(x0, -ht, x1, ht, zb, H - 4.0, S)
+        for xx in (x0 + 1.2, x1 - 1.2):                                        # Pilaster
+            for sy in (-1, 1):
+                lb.boxc(xx, sy * (ht + 0.35), 0.8, 0.35, zb, H - 6.0, S, top=False)
+        lb.opening([s * (hw + aw) / 2, ht, zb + (ztop - zb) * 0.55], (0, 1, 0), (0, 0, 1), 2.4, 6.0, M["dark"],
+                   "round")
+        lb.opening([s * (hw + aw) / 2, -ht, zb + (ztop - zb) * 0.55], (0, -1, 0), (0, 0, 1), 2.4, 6.0, M["dark"],
+                   "round")
+    # Bogen: Rundbogen aus Keilsteinen zwischen Kämpfer und Scheitel, Block darüber
+    n = 10
+    for k in range(n):
+        a0, a1 = np.pi * k / n, np.pi * (k + 1) / n
+        xa, xb = aw * math.cos(a0), aw * math.cos(a1)
+        za, zb_ = zsp + aw * math.sin(a0), zsp + aw * math.sin(a1)
+        lo = min(za, zb_)
+        x0, x1 = sorted((xa, xb))
+        lb.box(x0, -ht, x1, ht, lo, ztop + 0.01, S, top=False, bottom=True)
+    lb.box(-aw, -ht, aw, ht, ztop, H - 4.0, S)
+    # Gesimse und Attika
+    lb.box(-hw - 0.8, -ht - 0.8, hw + 0.8, ht + 0.8, H - 6.0, H - 4.0, S)
+    lb.box(-hw + 0.5, -ht + 0.3, hw - 0.5, ht - 0.3, H - 4.0, H, S)
+    lb.box(-hw - 0.5, -ht - 0.5, hw + 0.5, ht + 0.5, zb - 1.2, zb, S)
+    return mats
+
+
 TYPES = {"eiffel_tower": (eiffel_tower, (70, 70)), "cathedral": (cathedral, (26, 70)), "tower": (tower, (9, 9)),
          "gothic_block": (gothic_block, None), "ferris_wheel": (ferris_wheel, (12, 64)),
          "tower_bridge": (tower_bridge, (15, 30)), "arch_bridge": (arch_bridge, (0, 0)),
          "truss_arch_bridge": (truss_arch_bridge, (0, 0)), "domed_church": (domed_church, (30, 30)),
-         "drawbridge_gallows": (drawbridge_gallows, (0, 0)), "shop_bridge": (shop_bridge, (0, 0))}
+         "drawbridge_gallows": (drawbridge_gallows, (0, 0)), "shop_bridge": (shop_bridge, (0, 0)),
+         "steel_arch_bridge": (steel_arch_bridge, (32, 300)), "opera_shells": (opera_shells, (64, 100)),
+         "parliament": (parliament, (140, 66)), "gate_pylon": (gate_pylon, (14, 7))}
 
 
 # ----------------------------------------------------------------------------- Lage und Freistellung

@@ -380,6 +380,25 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
 - Nicht verwendet: CLSS 2023–2025 (GURS, clss.si; nur Betrachter mit Download-Grenze, Lizenz dort nicht genannt).
 - Gebiet: bled. Übrige Quellen: Copernicus DEM GLO-30, OSM.
 
+### Australien (Sydney Harbour) – Geoscience Australia DEM 5 m aus LiDAR (CC BY 4.0), Stand 30.11.2026
+
+- **Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid**: WCS
+  `services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer`, GetCapabilities AccessConstraints: „© Commonwealth
+  of Australia (Geoscience Australia) 2025. This product is released under the Creative Commons Attribution 4.0
+  International Licence. http://creativecommons.org/licenses/by/4.0/legalcode“, Fees NONE. In `attribution`: „Höhen:
+  Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of
+  Australia (Geoscience Australia) 2025, CC BY 4.0, bearbeitet“. Bewertung: grün.
+- **NSW Spatial Services – NSW Imagery (SIX Maps)**: Infoblatt „NSW Imagery“ (spatial.nsw.gov.au) nennt „Creative Commons
+  Australia Attribution 4.0“, verlinkt aber http://creativecommons.org/licenses/by-nd/4.0/ (keine Bearbeitungen); die
+  Katalogeinträge auf data.nsw.gov.au nennen „Creative Commons Attribution“ ohne Version, CC BY 3.0 oder „License Not
+  Specified“; die allgemeine Seite spatial.nsw.gov.au/copyright nimmt Bilder und Fotos von CC BY 4.0 aus → **nicht
+  verwendet**, Luftbild synthetisch. Bei Bedarf bei Spatial Services (Customer Hub) klären.
+- **NSW Spatial Services – Elevation (LiDAR 1 m/2 m DEM über ELVIS, 5-m-DEM)**: Produktblatt und data.gov.au nennen CC BY
+  3.0 AU bzw. Creative Commons ohne Version (Bearbeitung erlaubt), Namensnennung „© State of New South Wales (Spatial
+  Services, a business unit of the Department of Customer Service NSW)“. Nicht verwendet, weil ELVIS keine von der Spark
+  abrufbaren Kachel-URLs bietet (Bestellportal); die GA-Daten enthalten die NSW-Befliegungen bis 2015 in 5 m.
+- Gebiet: sydney-harbour. Übrige Quellen: Copernicus DEM GLO-30, Sentinel-2, OSM.
+
 ### Neuseeland (Lake Wakatipu, Lake Karāpiro) – LINZ Elevation und Imagery auf AWS Open Data (CC BY 4.0), Stand 30.11.2026
 
 - **Toitū Te Whenua LINZ – New Zealand LiDAR 1m DEM und DSM** (landesweite Mosaike, s3://nz-elevation): STAC-Collection

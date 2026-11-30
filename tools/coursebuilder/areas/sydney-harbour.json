@@ -1,0 +1,418 @@
+{
+  "id": "sydney-harbour",
+  "title": "Sydney Harbour",
+  "country": "AU",
+  "city": "Sydney",
+  "crs": "EPSG:32756",
+  "data_dir": "../../data/raw/sydney-harbour",
+  "attribution": "Höhen: Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of Australia (Geoscience Australia) 2025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet; Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2025 und OpenStreetMap; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    332600,
+    6250000,
+    336400,
+    6254200
+  ],
+  "far_lv95": [
+    327000,
+    6245000,
+    343000,
+    6260000
+  ],
+  "buildings_lv95": [
+    332600,
+    6250000,
+    336400,
+    6254200
+  ],
+  "water_source": "osm",
+  "water_level_m": 0.0,
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "osm_split": 2,
+  "fetch_world": {
+    "dtm": {
+      "type": "wcs10",
+      "url": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer",
+      "coverage": "1",
+      "crs": "EPSG:4283",
+      "native_res": 5,
+      "source": "Geoscience Australia, Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid (WCS DEM_LiDAR_5m_2025, GDA94 geographisch, AHD)",
+      "url_info": "https://services.ga.gov.au/gis/services/DEM_LiDAR_5m_2025/MapServer/WCSServer?service=WCS&request=GetCapabilities",
+      "licence": "© Commonwealth of Australia (Geoscience Australia) 2025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    "dtm_far": {
+      "res": 5,
+      "source": "Geoscience Australia DEM 5 m aus LiDAR (Umgebung)"
+    },
+    "ortho": {
+      "type": "synthetic"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        1,
+        2,
+        12,
+        3
+      ],
+      "years": [
+        2025,
+        2026,
+        2024
+      ],
+      "max_scenes": 6,
+      "n_rate": 30,
+      "greedy": true,
+      "max_cloud": 40
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "chm_from": "ortho",
+  "chm_osm_wood": true,
+  "footprint_defaults": {
+    "small": 7.0,
+    "large": 12.0
+  },
+  "water_level_ref_lv95": [
+    [
+      334300,
+      6252850
+    ],
+    [
+      335200,
+      6252300
+    ]
+  ],
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_S34_00_E151_00_DEM"
+  ],
+  "routes": [
+    {
+      "id": "sydney-harbour",
+      "title": "Sydney Harbour – unter der Harbour Bridge hindurch am Opernhaus vorbei in die Farm Cove",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          333400,
+          6252780
+        ],
+        [
+          333600,
+          6252830
+        ],
+        [
+          333800,
+          6252870
+        ],
+        [
+          334050,
+          6252870
+        ],
+        [
+          334270,
+          6252840
+        ],
+        [
+          334470,
+          6252780
+        ],
+        [
+          334700,
+          6252630
+        ],
+        [
+          334970,
+          6252490
+        ],
+        [
+          335090,
+          6252330
+        ],
+        [
+          335140,
+          6252150
+        ],
+        [
+          335150,
+          6252000
+        ]
+      ],
+      "smooth_m": 120,
+      "avoid": true,
+      "obstacle_dist_m": 30,
+      "note": "Hin und zurück: Start östlich von Goat Island vor Balmain East, ostwärts zwischen Blues Point/Lavender Bay und Barangaroo/Millers Point, mittig unter dem Hauptbogen der Harbour Bridge hindurch, vor Circular Quay und an der Ostseite von Bennelong Point (Opernhaus) vorbei in die Farm Cove vor den Royal Botanic Garden. Meer aus OSM-Küstenlinien, Wasser 0 m (Gezeiten ~1–2 m nicht modelliert).",
+      "course_texts": {
+        "description": {
+          "de": "Mitten im Hafen von Sydney: Von Goat Island geht es ostwärts zwischen den Uferhängen von Balmain und North Sydney auf die Harbour Bridge zu, deren Stahlbogen schon beim Start den Blick füllt. Unter dem Bogen hindurch öffnet sich Circular Quay mit den Fähranlegern, gleich daneben stehen auf Bennelong Point die weissen Segelschalen des Opernhauses. Am Opernhaus vorbei biegt die Strecke in die Farm Cove vor dem Botanischen Garten, wo gewendet wird – auf dem Rückweg liegen Oper und Brücke wieder voraus. Fähren, Segel- und Motorboote kreuzen ständig.",
+          "en": "Right in the middle of Sydney Harbour: from Goat Island you head east between the shores of Balmain and North Sydney towards the Harbour Bridge, whose steel arch fills the view from the start. Beyond the arch Circular Quay and its ferry wharves open up, and right next to it the white sail shells of the Opera House rise on Bennelong Point. Past the Opera House the course turns into Farm Cove below the Royal Botanic Garden, where you turn – on the way back the Opera House and the bridge are ahead again. Ferries, sailing yachts and motorboats cross all the time."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Harbour Bridge",
+              "en": "Sydney Harbour Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Stahlbogen 134 m über dem Wasser, Durchfahrt nach gut 1 km",
+              "en": "steel arch 134 m above the water, passage after about 1 km"
+            }
+          },
+          {
+            "name": {
+              "de": "Luna Park und Lavender Bay",
+              "en": "Luna Park and Lavender Bay"
+            },
+            "side": "links",
+            "note": {
+              "de": "am Nordufer vor der Brücke",
+              "en": "on the northern shore before the bridge"
+            }
+          },
+          {
+            "name": {
+              "de": "Barangaroo und The Rocks",
+              "en": "Barangaroo and The Rocks"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Hochhäuser und Altstadt am Südufer",
+              "en": "towers and old town on the southern shore"
+            }
+          },
+          {
+            "name": {
+              "de": "Circular Quay",
+              "en": "Circular Quay"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Fähranleger hinter der Brücke",
+              "en": "ferry wharves beyond the bridge"
+            }
+          },
+          {
+            "name": {
+              "de": "Opernhaus",
+              "en": "Sydney Opera House"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Segelschalen auf Bennelong Point",
+              "en": "sail shells on Bennelong Point"
+            }
+          },
+          {
+            "name": {
+              "de": "Kirribilli",
+              "en": "Kirribilli"
+            },
+            "side": "links",
+            "note": {
+              "de": "Admiralty House am Nordufer",
+              "en": "Admiralty House on the northern shore"
+            }
+          },
+          {
+            "name": {
+              "de": "Farm Cove",
+              "en": "Farm Cove"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Wende vor dem Botanischen Garten",
+              "en": "turn below the Royal Botanic Garden"
+            }
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        30,
+        700,
+        1250,
+        3000
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "steel_arch_bridge",
+      "name": "Sydney Harbour Bridge",
+      "slug": "harbour_bridge",
+      "at_lv95": [
+        334464,
+        6252782
+      ],
+      "axis_deg": 26.7,
+      "base_m": 0.0,
+      "span_m": 503.0,
+      "rib_x_m": 15.0,
+      "crown_top_m": 134.0,
+      "crown_low_m": 116.0,
+      "bearing_m": 8.0,
+      "end_top_m": 66.0,
+      "deck_m": 55.0,
+      "width_m": 44.0,
+      "pylon": {
+        "h": 89.0,
+        "x": 24.0,
+        "lx": 11.0,
+        "ly": 27.0,
+        "y_off": 26.0
+      },
+      "approach": {
+        "spans": 5,
+        "len_m": 260.0,
+        "drop_m": 10.0
+      },
+      "clear_box_m": [
+        32,
+        300
+      ],
+      "source": "Bogen 503 m Spannweite, Scheitel 134 m, Fahrbahn 49 m lichte Höhe, 49 m breit, Pylone 89 m (Wikipedia „Sydney Harbour Bridge“, Transport for NSW); Lage aus den OSM-Pylonumrissen way 156584774/382401361 (Achse 26,7°)"
+    },
+    {
+      "type": "opera_shells",
+      "name": "Sydney Opera House",
+      "slug": "opera_house",
+      "at_lv95": [
+        334888,
+        6252254
+      ],
+      "axis_deg": 12.0,
+      "podium": {
+        "lx": 118.0,
+        "ly": 180.0,
+        "h": 6.0
+      },
+      "halls": [
+        {
+          "x": -24,
+          "w": 46,
+          "shells": [
+            [
+              50,
+              92,
+              52
+            ],
+            [
+              20,
+              72,
+              61
+            ],
+            [
+              -5,
+              45,
+              50
+            ],
+            [
+              -62,
+              -80,
+              32
+            ]
+          ]
+        },
+        {
+          "x": 24,
+          "w": 40,
+          "shells": [
+            [
+              48,
+              88,
+              46
+            ],
+            [
+              18,
+              68,
+              55
+            ],
+            [
+              -6,
+              42,
+              44
+            ],
+            [
+              -58,
+              -76,
+              28
+            ]
+          ]
+        },
+        {
+          "x": -38,
+          "w": 20,
+          "shells": [
+            [
+              -72,
+              -95,
+              22
+            ],
+            [
+              -50,
+              -82,
+              18
+            ]
+          ]
+        }
+      ],
+      "clear_box_m": [
+        64,
+        100
+      ],
+      "source": "Sockel ca. 183 × 120 m, höchste Schale 67 m über dem Meer (Sydney Opera House Trust, Wikipedia); Lage aus OSM relation 9596872 (Ausdehnung 132 × 183 m), Achse aus den OSM-Dachflächen"
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "kursschiff",
+      "segelboot",
+      "motorboot"
+    ],
+    "density": 0.9
+  },
+  "wall_palette": [
+    [
+      0.86,
+      0.82,
+      0.74
+    ],
+    [
+      0.72,
+      0.56,
+      0.44
+    ],
+    [
+      0.92,
+      0.9,
+      0.86
+    ],
+    [
+      0.62,
+      0.66,
+      0.7
+    ],
+    [
+      0.8,
+      0.72,
+      0.6
+    ],
+    [
+      0.55,
+      0.6,
+      0.64
+    ]
+  ]
+}

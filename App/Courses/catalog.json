@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T08:19:41Z",
+ "generated_at": "2026-11-30T08:30:17Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -854,6 +854,25 @@
    },
    "manifest": "packages/stcatharines-henley/manifest-{quality}.json",
    "preview": "previews/stcatharines-henley.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "sydney-harbour",
+   "version": 2026113008,
+   "title": "Sydney Harbour – unter der Harbour Bridge hindurch am Opernhaus vorbei in die Farm Cove",
+   "region": "Sydney Harbour",
+   "country": "AU",
+   "city": "Sydney",
+   "shape": "out_and_back",
+   "length_m": 4385.8,
+   "total_bytes": 22095737,
+   "bytes_by_quality": {
+    "standard": 22095737,
+    "hoch": 44837127
+   },
+   "manifest": "packages/sydney-harbour/manifest-{quality}.json",
+   "preview": "previews/sydney-harbour.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },
