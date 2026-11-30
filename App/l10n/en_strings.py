@@ -782,6 +782,7 @@ EN = {
     'Canal Grande – von der Ferrovia bis San Marco': 'Grand Canal – from the Ferrovia to San Marco',
     'Comer See – von der Villa Melzi um die Punta Spartivento nach Varenna':
         'Lake Como – from Villa Melzi around Punta Spartivento to Varenna',
+    'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
     'Encontro das Águas – entlang der Grenze zwischen Rio Negro und Solimões':
         'Meeting of the Waters – along the boundary between the Rio Negro and the Solimões',
     'Anavilhanas – am Inselrand entlang durch den Kanal': 'Anavilhanas – through the channel along the island edge',
@@ -834,6 +835,7 @@ EN = {
     'Amstel und Grachten, Amsterdam': 'Amstel and canals, Amsterdam',
     'Canal Grande, Venedig': 'Grand Canal, Venice',
     'Comer See, Bellagio': 'Lake Como, Bellagio',
+    'Arno, Florenz': 'Arno, Florence',
     'Encontro das Águas, Manaus': 'Meeting of the Waters, Manaus',
     'Arquipélago de Anavilhanas, Novo Airão': 'Anavilhanas Archipelago, Novo Airão',
     'Río Itaya, Iquitos': 'Río Itaya, Iquitos',
@@ -844,6 +846,7 @@ EN = {
     'Wien': 'Vienna',
     'Warszawa': 'Warsaw',
     'Venedig': 'Venice',
+    'Florenz': 'Florence',
     # Quellenangaben (course.json „attribution“, Teile zwischen „;“; CourseText.attribution). Eigennamen,
     # Lizenznamen und fremdsprachige Teile (FR/PL/JA/EN) bleiben wie sie sind.
     'Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2024 und OpenStreetMap':
@@ -898,6 +901,12 @@ EN = {
         'Surroundings outside Lombardy: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA',
     'Gebäudeumrisse, Wege, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright':
         'Building outlines, paths, land use, water and piers © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright',
+    'Höhen: Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), TINITALY 1.1, INGV, https://doi.org/10.13127/tinitaly/1.1, CC BY 4.0, bearbeitet':
+        'Elevation: Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), TINITALY 1.1, INGV, https://doi.org/10.13127/tinitaly/1.1, CC BY 4.0, modified',
+    'Oberflächenmodell: Regione Toscana – DSM 2021 1 m, CC BY, bearbeitet':
+        'Surface model: Regione Toscana – DSM 2021 1 m, CC BY, modified',
+    'Orthofoto: Regione Toscana – Ortofoto 2024/2025 20 cm (Geoscopio), CC BY 4.0, bearbeitet':
+        'Orthophoto: Regione Toscana – Ortofoto 2024/2025 20 cm (Geoscopio), CC BY 4.0, modified',
     'Höhen: Natural Resources Canada, High Resolution Digital Elevation Model (HRDEM, CanElevation) DTM/DSM 1 m, Contains information licensed under the Open Government Licence – Canada, bearbeitet':
         'Elevation: Natural Resources Canada, High Resolution Digital Elevation Model (HRDEM, CanElevation) DTM/DSM 1 m, Contains information licensed under the Open Government Licence – Canada, modified',
     'Höhen: © Kartverket, Høydedata DTM1 und DOM1 1 m (hoydedata.no), CC BY 4.0, bearbeitet':

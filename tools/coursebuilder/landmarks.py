@@ -21,7 +21,8 @@ Gebietsdatei, Feld "landmarks": Liste, je Wahrzeichen
 Typen: eiffel_tower, cathedral (Notre-Dame), tower (Big Ben, Victoria Tower, Campanile), gothic_block (Parlament),
 ferris_wheel (London Eye), tower_bridge (Aufbauten auf einer Brücke aus bridges.py), arch_bridge (Steinbogen, optional
 mit Ladenzeilen wie Rialto), truss_arch_bridge (Holzbogen Accademia), domed_church (Salute, St Paul's),
-drawbridge_gallows (Galgen der Magere Brug).
+drawbridge_gallows (Galgen der Magere Brug), shop_bridge (Ponte Vecchio: mehrbogige Steinbrücke mit Häusern und
+Vasari-Korridor).
 
 Ergebnis (für alle Stufen gleich): build/<area>/landmarks/landmarks.npz (je Wahrzeichen lm_<slug>__v/__f/__n/__uv),
 lm_<slug>.jpg (Texturatlas), meta.json. export.py hängt sie unter /Scene/Landmarks an.
@@ -936,11 +937,119 @@ def drawbridge_gallows(lb, c):
     return mats
 
 
+def shop_bridge(lb, c):
+    """Mehrbogige Steinbrücke mit Häusern (Ponte Vecchio, Florenz; neu 30.11.2026): lokale y = Brückenachse.
+    Flache Segmentbögen "spans_m" (z. B. [27, 30, 27]) mit Pfeilern "pier_m" (Stärke längs) und Vorköpfen,
+    Bogenstich "rise_m" je Feld, Kämpfer "spring_m" über dem Wasser, Gehweg auf "deck_m"; Mauerwerk |x| < "width_m"/2.
+    Ladenzeilen beidseits |x| in "shop_x_m" [innen, aussen], aussen auf Holzkonsolen über das Wasser auskragend,
+    Höhe je Haus aus "shop_h_m" [min, max] (ortsfest zufällig), bunte Putzfarben, Ziegeldächer; in der Mitte
+    (|y| < "gap_hy_m") offen mit Arkaden. "corridor": {"side": +1|-1, "h": 4.5, "w": 4.0, "base_m": 6.0} setzt den
+    Vasari-Korridor auf die Häuser der Seite (dort alle base_m hoch und bündig; über der Lücke als Loggia mit drei
+    Bögen)."""
+    pal = c.get("plaster", [(0.86, 0.66, 0.40), (0.90, 0.78, 0.50), (0.74, 0.44, 0.31), (0.86, 0.62, 0.50),
+                            (0.91, 0.85, 0.72), (0.80, 0.56, 0.36)])
+    defs = {"stone": {"color": c.get("stone_color", (0.64, 0.57, 0.46)), "pattern": "stone"},
+            "roof": {"color": c.get("roof_color", (0.64, 0.38, 0.27)), "pattern": "tiles"},
+            "dark": {"color": DARK}, "wood": {"color": (0.36, 0.26, 0.18), "pattern": "wood"},
+            "pave": {"color": (0.55, 0.52, 0.48), "pattern": "stone"},
+            "corr": {"color": c.get("corridor_color", (0.88, 0.76, 0.54)), "pattern": "plain"}}
+    for k, col in enumerate(pal):
+        defs[f"p{k}"] = {"color": col, "pattern": "plain"}
+    mats, M = mat_table(defs, c)
+    S = M["stone"]
+    spans = c.get("spans_m", [27.0, 30.0, 27.0])
+    rises = c.get("rise_m", [3.9, 4.4, 3.9])
+    pier = c.get("pier_m", 6.0)
+    abut = c.get("abutment_m", 4.0)
+    spring, zd = c.get("spring_m", 1.5), c.get("deck_m", 9.0)
+    W = c.get("width_m", 20.0) / 2
+    L = sum(spans) + pier * (len(spans) - 1) + 2 * abut
+    y = -L / 2 + abut
+    fields = []
+    for k, sp in enumerate(spans):
+        fields.append((y, y + sp, rises[k] if k < len(rises) else rises[-1]))
+        y += sp + pier
+
+    def soffit(yy):
+        for a, b, r in fields:
+            if a <= yy <= b:
+                u = (yy - (a + b) / 2) / ((b - a) / 2)
+                R = ((b - a) / 2) ** 2 / (2 * r) + r / 2                 # Segmentbogen: Radius aus Spannweite, Stich
+                return spring + r - R + math.sqrt(max(R * R - (u * (b - a) / 2) ** 2, 0.0))
+        return None
+    ys = [-L / 2]
+    for a, b, _ in fields:
+        ys += list(np.linspace(a, b, 17))
+    ys += [L / 2]
+    ys = np.unique(np.round(ys, 4))
+    for y0, y1 in zip(ys[:-1], ys[1:]):
+        b0, b1 = soffit(y0), soffit(y1)
+        ym = (y0 + y1) / 2
+        if soffit(ym) is None:                                        # Pfeiler bzw. Widerlager: Vollmauerwerk
+            continue
+        for s in (-1, 1):
+            lb.quad([s * W, y0, b0], [s * W, y1, b1], [s * W, y1, zd], [s * W, y0, zd], [s, 0, 0], S)
+        lb.quad([-W, y0, b0], [W, y0, b0], [W, y1, b1], [-W, y1, b1], [0, 0, -1], S)
+    edges = [(-L / 2, fields[0][0])] + [(fields[k][1], fields[k + 1][0]) for k in range(len(fields) - 1)] + \
+            [(fields[-1][1], L / 2)]
+    for k, (a, b) in enumerate(edges):
+        lb.box(-W, a, W, b, -2.0, zd, S, top=False)
+        if 0 < k < len(edges) - 1:                                    # Vorköpfe (spitz) beidseits
+            for s in (-1, 1):
+                ring = [(s * W, a), (s * (W + (b - a) * 0.6), (a + b) / 2), (s * W, b)]
+                lb.prism(ring[::s], -2.0, spring + 0.8, S)
+                lb.loft([(ring[::s], spring + 0.8), ([(s * W, (a + b) / 2)] * 3, spring + 2.6)], S, cap_top=False)
+    lb.box(-W, -L / 2, W, L / 2, zd - 0.05, zd, M["pave"])
+    # Häuser
+    xi, xo = c.get("shop_x_m", [5.0, 13.0])
+    hmin, hmax = c.get("shop_h_m", [6.0, 11.0])
+    gap = c.get("gap_hy_m", 9.0)
+    dy = c.get("shop_dy_m", 4.5)
+    corr = c.get("corridor")
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            e = np.arange(gap, L / 2 - 0.5, dy)
+            for k, (a, b) in enumerate(zip(e[:-1], e[1:])):
+                ya, yb = sorted((sy * a, sy * b))
+                r = _rng(k * 3.1 + sx, sy * 7.7)
+                h = hmin + (hmax - hmin) * r
+                xo_k = xo - 1.5 * _rng(k * 1.7, sx * 5.3 + sy)
+                if corr and sx == corr.get("side", 1):                # unter dem Korridor: gleiche Höhe, bündig
+                    h, xo_k = corr.get("base_m", hmin), xo
+                xa, xb = sorted((sx * xi, sx * xo_k))
+                m = M[f"p{int(_rng(k, sx * 2 + sy) * len(pal)) % len(pal)}"]
+                z0 = zd - (2.2 if abs(xo_k) > W else 0.0)
+                lb.box(xa, ya, xb, yb, z0, zd + h, m, bottom=True)
+                lb.gable(xa, ya, xb, yb, zd + h, 1.4, M["roof"], m, ridge="y", over=0.35)
+                lb.opening([sx * xi, (ya + yb) / 2, zd + 0.2], (-sx, 0, 0), (0, 0, 1), (yb - ya) * 0.7, 2.8,
+                           M["wood"], "flat")                         # Ladentür (Holzläden) zur Gasse
+                for zz in np.arange(zd + 3.6, zd + h - 1.5, 3.0):     # Fenster zum Fluss und zur Gasse
+                    for xf, nrm in ((sx * xi, -sx), (sx * xo_k, sx)):
+                        lb.opening([xf, (ya + yb) / 2, zz], (nrm, 0, 0), (0, 0, 1), 1.0, 1.6, M["dark"], "flat")
+                if abs(xo_k) > W:                                     # Holzkonsolen unter dem Erker
+                    for yy in (ya + 0.5, yb - 0.5):
+                        lb.beam([sx * W, yy, zd - 4.5], [sx * xo_k, yy, z0], 0.3, 0.3, M["wood"])
+    if corr:
+        s, ch, cw = corr.get("side", 1), corr.get("h", 4.5), corr.get("w", 4.0)
+        zc = zd + corr.get("base_m", hmin)                            # Korridor sitzt auf den Häusern der Seite
+        xa, xb = sorted((s * (xo - cw), s * xo))
+        lb.box(xa, -L / 2, xb, L / 2, zc, zc + ch, M["corr"], bottom=True)
+        lb.gable(xa, -L / 2, xb, L / 2, zc + ch, 1.2, M["roof"], M["corr"], ridge="y", over=0.3)
+        for yy in np.arange(-L / 2 + 3, L / 2 - 2, 4.0):
+            lb.opening([s * xo, yy, zc + 1.4], (s, 0, 0), (0, 0, 1), 0.9, 1.4, M["dark"], "round")
+        lb.box(xa, -gap, xb, gap, zd, zc, M["corr"], top=False)       # Loggia über der Lücke
+        for yy in (-gap * 0.6, 0.0, gap * 0.6):
+            for xf, nrm in ((s * xo, s), (s * (xo - cw), -s)):
+                lb.opening([xf, yy, zd + 0.1], (nrm, 0, 0), (0, 0, 1), gap * 0.42, (zc - zd) * 0.8, M["dark"],
+                           "round")
+    return mats
+
+
 TYPES = {"eiffel_tower": (eiffel_tower, (70, 70)), "cathedral": (cathedral, (26, 70)), "tower": (tower, (9, 9)),
          "gothic_block": (gothic_block, None), "ferris_wheel": (ferris_wheel, (12, 64)),
          "tower_bridge": (tower_bridge, (15, 30)), "arch_bridge": (arch_bridge, (0, 0)),
          "truss_arch_bridge": (truss_arch_bridge, (0, 0)), "domed_church": (domed_church, (30, 30)),
-         "drawbridge_gallows": (drawbridge_gallows, (0, 0))}
+         "drawbridge_gallows": (drawbridge_gallows, (0, 0)), "shop_bridge": (shop_bridge, (0, 0))}
 
 
 # ----------------------------------------------------------------------------- Lage und Freistellung

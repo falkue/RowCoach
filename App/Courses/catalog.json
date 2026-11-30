@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T07:09:35Z",
+ "generated_at": "2026-11-30T07:28:34Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -246,6 +246,25 @@
    },
    "manifest": "packages/durham-wear/manifest-{quality}.json",
    "preview": "previews/durham-wear.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "firenze-arno",
+   "version": 2026113007,
+   "title": "Arno Florenz – unter dem Ponte Vecchio hindurch",
+   "region": "Arno, Florenz",
+   "country": "IT",
+   "city": "Florenz",
+   "shape": "out_and_back",
+   "length_m": 3220.8,
+   "total_bytes": 22785998,
+   "bytes_by_quality": {
+    "standard": 22785998,
+    "hoch": 52102941
+   },
+   "manifest": "packages/firenze-arno/manifest-{quality}.json",
+   "preview": "previews/firenze-arno.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },
@@ -543,10 +562,10 @@
    "city": "Luzern",
    "shape": "out_and_back",
    "length_m": 4000.0,
-   "total_bytes": 36423450,
+   "total_bytes": 36738708,
    "bytes_by_quality": {
-    "standard": 36423450,
-    "hoch": 89238205
+    "standard": 36738708,
+    "hoch": 89553463
    },
    "manifest": "packages/luzern-rotsee/manifest-{quality}.json",
    "preview": "previews/luzern-rotsee.jpg",

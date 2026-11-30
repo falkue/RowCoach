@@ -688,3 +688,23 @@ Mittelmeridian 15° O; `geofetch.py` rechnet um. Vorlage `areas/bled.json`.
   der Burg, vor dem Ort herum, Südufer westwärts, westlich an der Insel vorbei. Wahrzeichen: Glockenturm der Marienkirche
   (`tower`, 54 m, Spitzhelm); Kirche und Burg aus Grundriss + DSM. `steep_rock` (Burgfelsen, Wände der Julischen Alpen),
   `tree_max_slope_deg` 58. Verkehr: Pletna-Boote als `weidling`, Tretboote (Motorboote sind auf dem See verboten).
+- `firenze-arno` (dataset:891): out_and_back 2 × 1,61 km zwischen den Wehren (Start ~110 m unterhalb der Pescaia di San
+  Niccolò, Wende ~95 m vor der Pescaia di Santa Rosa – länger geht es zwischen den Wehren nicht), Hinweg 6 m rechts der
+  Flussmitte (Mitte aus dem OSM-Wasser alle 35 m quer zentriert), Rückfahrt 12 m links. Geländemodell TINITALY (10 m;
+  die Kaimauern werden zu steilen Böschungen), Gebäude OSM-Umrisse mit Höhe aus DSM 2021 − TINITALY
+  (`buildings_max_route_m` 700), Bäume aus DSM − TINITALY, Orthofoto 2024/2025. Wasser fest 42,0 m (`water_level_m`,
+  Median des DSM zwischen den Wehren; das DSM ist über Wasser verrauscht); Ober- (≈ 45,5 m) und Unterwasser (≈ 36,6 m)
+  sind nicht getrennt und liegen in der Szene auf derselben Höhe, die Wehre selbst sind nicht modelliert.
+  Brücken (bridges.py, Deck aus dem DSM): Ponte alle Grazie und Ponte alla Carraia (je fünf Bögen) und Ponte Santa
+  Trinita (drei Bögen); OSM hat keine Pfeiler, deshalb `piers_s` mit einem 32-m-Mittelfeld genau um die Bahn (Hin- und
+  Rückfahrt ≥ 6 m vom Pfeiler) und `route_shift: false` – sonst schob routes.py die Bahn hin und her, weil bei
+  gleichmässig geschätzten Feldern (~23 m frei) Hin- und Rückfahrt (12 m auseinander) nie beide 6 m Abstand halten.
+  Santa Trinita passt zum Luftbild, bei Carraia und Grazie liegen die echten Pfeiler etwas anders.
+  Wahrzeichen (landmarks.py): neuer Typ `shop_bridge` für den **Ponte Vecchio** (drei Segmentbögen 27/30/27 m mit
+  Vorköpfen, bunte Ladenhäuser mit Erkern auf Holzkonsolen, Vasari-Korridor auf der Ostseite, offene Mitte mit Loggia;
+  Gehweg und Dachhöhen aus dem DSM; OSM hat dort nur den Fussweg, kein Brückenumriss), dazu der Turm des Palazzo
+  Vecchio (`tower`, 94 m, Lage aus dem DSM-Maximum) und die Domkuppel (`domed_church`, Langhaus als OSM-Grundriss mit
+  height 25). Die Kuppel ist vom Fluss aus hinter den Häusern kaum zu sehen, der Turm ragt über die Uffizien.
+  lanes.py findet mit den üblichen und engen Abständen keine geschlossenen Ruderer-Bahnen (Wende zu eng) und legt wie in
+  Oxford offene Linien (−9 m, +21 m Gegenrichtung). Verkehr nur Motorboote. `preview_views` [60, 450, 950, 2080].
+  standard 0,27 Mio. Dreiecke/22 MB, hoch 0,49 Mio./51 MB.

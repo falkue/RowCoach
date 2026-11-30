@@ -1,0 +1,710 @@
+{
+  "id": "firenze-arno",
+  "title": "Arno, Florenz",
+  "country": "IT",
+  "city": "Florenz",
+  "crs": "EPSG:25832",
+  "data_dir": "../../data/raw/firenze-arno",
+  "attribution": "Höhen: Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), TINITALY 1.1, INGV, https://doi.org/10.13127/tinitaly/1.1, CC BY 4.0, bearbeitet; Oberflächenmodell: Regione Toscana – DSM 2021 1 m, CC BY, bearbeitet; Orthofoto: Regione Toscana – Ortofoto 2024/2025 20 cm (Geoscopio), CC BY 4.0, bearbeitet; Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Gebäudeumrisse, Wasserflächen, Stege und Brücken © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    679600,
+    4847300,
+    683200,
+    4850000
+  ],
+  "far_lv95": [
+    674000,
+    4842000,
+    689000,
+    4857000
+  ],
+  "buildings_lv95": [
+    679600,
+    4847300,
+    683200,
+    4850000
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "wcs",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs",
+      "coverage": "TINItaly_1_1__tinitaly_dem",
+      "crs": "EPSG:32632",
+      "axes": [
+        "E",
+        "N"
+      ],
+      "native_res": 10,
+      "nodata_below": -1000,
+      "source": "TINITALY 1.1 (INGV), 10 m, WCS 2.0.1 (EPSG:32632)",
+      "url_info": "https://tinitaly.pi.ingv.it/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Tarquini et al. (2023), TINITALY 1.1, INGV, doi:10.13127/tinitaly/1.1"
+    },
+    "dsm": {
+      "type": "wms",
+      "url": "https://www502.regione.toscana.it/wmsraster/com.rt.wms.RTmap/wms",
+      "params": {
+        "map": "wmsmorfologia"
+      },
+      "layer": "rt_morfologia.iddsm2021.1m.rt",
+      "crs": "EPSG:25832",
+      "format": "image/tiff",
+      "max_px": 2000,
+      "source": "Regione Toscana DSM 2021 1 m (aus Bildkorrelation, Geoscopio WMS wmsmorfologia, float32-TIFF)",
+      "url_info": "https://www502.regione.toscana.it/geoscopio/geometa/html/r_toscan_c5c907bf-50cc-4a76-8787-abc547509c8d.htm",
+      "licence": "CC BY (Metadaten r_toscan:c5c907bf-50cc-4a76-8787-abc547509c8d: „liberamente accessibile e usabile con licenza CC BY“); Regione Toscana"
+    },
+    "dtm_far": {
+      "res": 10,
+      "source": "TINITALY 1.1 (Umgebung, 10 m)",
+      "block_m": 4000
+    },
+    "ortho": {
+      "type": "wms",
+      "url": "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms",
+      "params": {
+        "map": "owsofc_rt"
+      },
+      "layer": "rt_ofc.5k24.32bit",
+      "crs": "EPSG:25832",
+      "format": "image/jpeg",
+      "res": 0.2,
+      "max_px": 2000,
+      "margin_m": 10,
+      "source": "Regione Toscana Ortofoto 2024/2025 20 cm (Geoscopio WMS owsofc_rt, rt_ofc.5k24.32bit)",
+      "url_info": "https://www502.regione.toscana.it/geoscopio/ortofoto.html (Metadaten r_toscan:de032cbd-a3d9-45dd-bdfe-338ee729e424)",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Regione Toscana"
+    },
+    "ortho_far": {
+      "type": "wms",
+      "url": "https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms",
+      "params": {
+        "map": "owsofc_rt"
+      },
+      "layer": "rt_ofc.5k24.32bit",
+      "crs": "EPSG:25832",
+      "format": "image/jpeg",
+      "res": 2,
+      "max_px": 2000,
+      "margin_m": 60,
+      "source": "Regione Toscana Ortofoto 2024/2025 (Geoscopio WMS, 2 m)",
+      "url_info": "https://www502.regione.toscana.it/geoscopio/ortofoto.html",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Regione Toscana"
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "wall_palette": [
+    [
+      0.9,
+      0.84,
+      0.7
+    ],
+    [
+      0.86,
+      0.74,
+      0.56
+    ],
+    [
+      0.82,
+      0.66,
+      0.5
+    ],
+    [
+      0.93,
+      0.9,
+      0.82
+    ],
+    [
+      0.78,
+      0.6,
+      0.44
+    ],
+    [
+      0.88,
+      0.8,
+      0.66
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      681450,
+      4848500
+    ],
+    [
+      681000,
+      4848780
+    ]
+  ],
+  "routes": [
+    {
+      "id": "firenze-arno",
+      "title": "Arno Florenz – unter dem Ponte Vecchio hindurch",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          682320.6,
+          4848376.1
+        ],
+        [
+          682297.3,
+          4848378.8
+        ],
+        [
+          682262.3,
+          4848382.5
+        ],
+        [
+          682227.3,
+          4848385.8
+        ],
+        [
+          682192.3,
+          4848388.7
+        ],
+        [
+          682157.2,
+          4848391.3
+        ],
+        [
+          682122.1,
+          4848392.8
+        ],
+        [
+          682087.1,
+          4848393.6
+        ],
+        [
+          682052.0,
+          4848394.2
+        ],
+        [
+          682022.0,
+          4848394.7
+        ],
+        [
+          681991.6,
+          4848395.2
+        ],
+        [
+          681960.6,
+          4848395.6
+        ],
+        [
+          681923.9,
+          4848395.5
+        ],
+        [
+          681886.6,
+          4848393.5
+        ],
+        [
+          681849.7,
+          4848391.7
+        ],
+        [
+          681814.0,
+          4848392.6
+        ],
+        [
+          681780.0,
+          4848399.0
+        ],
+        [
+          681746.8,
+          4848408.9
+        ],
+        [
+          681713.8,
+          4848420.2
+        ],
+        [
+          681681.3,
+          4848432.7
+        ],
+        [
+          681648.9,
+          4848445.7
+        ],
+        [
+          681616.7,
+          4848459.3
+        ],
+        [
+          681584.3,
+          4848472.6
+        ],
+        [
+          681552.2,
+          4848486.3
+        ],
+        [
+          681520.4,
+          4848500.7
+        ],
+        [
+          681488.9,
+          4848515.7
+        ],
+        [
+          681457.8,
+          4848532.0
+        ],
+        [
+          681426.7,
+          4848548.5
+        ],
+        [
+          681395.4,
+          4848564.8
+        ],
+        [
+          681363.8,
+          4848579.6
+        ],
+        [
+          681332.2,
+          4848594.2
+        ],
+        [
+          681300.6,
+          4848608.8
+        ],
+        [
+          681268.7,
+          4848623.3
+        ],
+        [
+          681236.7,
+          4848637.7
+        ],
+        [
+          681204.7,
+          4848651.9
+        ],
+        [
+          681172.8,
+          4848666.3
+        ],
+        [
+          681141.0,
+          4848680.9
+        ],
+        [
+          681109.5,
+          4848696.1
+        ],
+        [
+          681078.3,
+          4848711.9
+        ],
+        [
+          681047.6,
+          4848728.3
+        ],
+        [
+          681017.0,
+          4848745.2
+        ],
+        [
+          680986.5,
+          4848762.5
+        ],
+        [
+          680955.9,
+          4848779.7
+        ],
+        [
+          680924.3,
+          4848795.4
+        ],
+        [
+          680892.5,
+          4848810.5
+        ],
+        [
+          680860.6,
+          4848825.0
+        ],
+        [
+          680829.2,
+          4848840.4
+        ],
+        [
+          680808.2,
+          4848850.6
+        ]
+      ],
+      "smooth_m": 70,
+      "avoid": true,
+      "obstacle_dist_m": 8,
+      "note": "Hin und zurück zwischen den Wehren: Start ~110 m unterhalb der Pescaia di San Niccolò, flussab unter Ponte alle Grazie, Ponte Vecchio, Ponte Santa Trinita und Ponte alla Carraia hindurch bis ~95 m vor die Pescaia di Santa Rosa; Hinweg 6 m rechts der Flussmitte (Mitte aus dem OSM-Wasser, alle 35 m quer zentriert), Rückfahrt 12 m links. Fluss 70–135 m breit. Wasser fest 42,0 m (Median des DSM 2021 zwischen den Wehren; Ober- und Unterwasser nicht getrennt).",
+      "course_texts": {
+        "description": {
+          "de": "Mitten durch Florenz auf dem Arno, zwischen den beiden Wehren: flussab unter dem Ponte alle Grazie hindurch, vorbei am Ruderclub unter den Uffizien, dann durch den Mittelbogen des Ponte Vecchio mit seinen Goldschmiedeläden und dem Vasari-Korridor, unter dem eleganten Ponte Santa Trinita und dem Ponte alla Carraia hindurch bis vor die Pescaia di Santa Rosa, dort wenden und zurück. Über den Dächern ragt der Turm des Palazzo Vecchio auf, im Süden steigen die Gärten von Oltrarno an.",
+          "en": "Right through the middle of Florence on the Arno, between the two weirs: downstream under the Ponte alle Grazie, past the rowing club below the Uffizi, then through the central arch of the Ponte Vecchio with its goldsmiths' shops and the Vasari Corridor, under the elegant Ponte Santa Trinita and the Ponte alla Carraia to just before the Santa Rosa weir, then turn and head back. The tower of the Palazzo Vecchio rises above the rooftops, with the gardens of the Oltrarno climbing to the south."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Ponte alle Grazie",
+              "en": "Ponte alle Grazie"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "erste Brücke",
+              "en": "first bridge"
+            }
+          },
+          {
+            "name": {
+              "de": "Società Canottieri Firenze",
+              "en": "Società Canottieri Firenze"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Ruderclub unter den Uffizien",
+              "en": "rowing club below the Uffizi"
+            }
+          },
+          {
+            "name": {
+              "de": "Palazzo Vecchio",
+              "en": "Palazzo Vecchio"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Turm über den Uffizien",
+              "en": "tower above the Uffizi"
+            }
+          },
+          {
+            "name": {
+              "de": "Ponte Vecchio",
+              "en": "Ponte Vecchio"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "durch den Mittelbogen",
+              "en": "through the central arch"
+            }
+          },
+          {
+            "name": {
+              "de": "Ponte Santa Trinita",
+              "en": "Ponte Santa Trinita"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Renaissancebrücke von Ammannati",
+              "en": "Ammannati's Renaissance bridge"
+            }
+          },
+          {
+            "name": {
+              "de": "Ponte alla Carraia",
+              "en": "Ponte alla Carraia"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "vor der Wende",
+              "en": "before the turn"
+            }
+          },
+          {
+            "name": {
+              "de": "Oltrarno",
+              "en": "Oltrarno"
+            },
+            "side": "links",
+            "note": {
+              "de": "Südufer mit den Hügeln von Boboli",
+              "en": "south bank below the Boboli hills"
+            }
+          }
+        ],
+        "bridges": [
+          "Ponte alle Grazie",
+          "Ponte Vecchio",
+          "Ponte Santa Trinita",
+          "Ponte alla Carraia"
+        ]
+      },
+      "pier_edge_min_m": 3.0,
+      "pier_center_min_m": 5.0,
+      "preview_views": [
+        60,
+        450,
+        950,
+        2080
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "motorboot"
+    ],
+    "density": 0.5
+  },
+  "water_level_m": 42.0,
+  "bridges": [
+    {
+      "name": "Ponte alle Grazie",
+      "slug": "grazie",
+      "osm_outline": 167368139,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spring_m": 2.0,
+      "crown_m": 1.2,
+      "pier_t_m": 4.0,
+      "pier_nose_m": 3.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.72,
+        0.66,
+        0.56
+      ],
+      "pier_source": "fünf flache Bögen (Neubau 1957); Pfeiler geschätzt, Mittelfeld 32 m auf der Flussmitte (Bahn mittig); Umriss OSM way 167368139; Deck aus dem DSM 2021",
+      "piers_s": [
+        31.0,
+        59.0,
+        91.0,
+        117.0
+      ],
+      "route_shift": false
+    },
+    {
+      "name": "Ponte Santa Trinita",
+      "slug": "santa_trinita",
+      "osm_outline": 167367668,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spring_m": 2.0,
+      "crown_m": 1.0,
+      "pier_t_m": 6.0,
+      "pier_nose_m": 4.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.74,
+        0.68,
+        0.57
+      ],
+      "pier_source": "drei Korbbögen (Ammannati 1569, wiederaufgebaut 1958), Mittelfeld 32 m (Wikipedia) auf die Flussmitte gelegt; Umriss OSM way 167367668; Deck aus dem DSM 2021",
+      "route_shift": false,
+      "piers_s": [
+        37.1,
+        69.1
+      ]
+    },
+    {
+      "name": "Ponte alla Carraia",
+      "slug": "carraia",
+      "osm_outline": 167595838,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spring_m": 2.0,
+      "crown_m": 1.0,
+      "pier_t_m": 4.0,
+      "pier_nose_m": 3.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.74,
+        0.68,
+        0.58
+      ],
+      "pier_source": "fünf flache Bögen (Neubau 1952); Pfeiler geschätzt, Mittelfeld 32 m auf der Flussmitte (Bahn mittig); Umriss OSM way 167595838; Deck aus dem DSM 2021",
+      "piers_s": [
+        22.0,
+        47.2,
+        79.2,
+        106.0
+      ],
+      "route_shift": false
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "shop_bridge",
+      "name": "Ponte Vecchio",
+      "slug": "ponte_vecchio",
+      "at_lv95": [
+        681350.7,
+        4848579.0
+      ],
+      "axis_deg": 26.3,
+      "base_m": 0.0,
+      "spans_m": [
+        27.0,
+        30.0,
+        27.0
+      ],
+      "rise_m": [
+        3.5,
+        4.4,
+        3.5
+      ],
+      "pier_m": 5.5,
+      "abutment_m": 2.5,
+      "spring_m": 2.4,
+      "deck_m": 8.5,
+      "width_m": 18.0,
+      "shop_x_m": [
+        4.5,
+        12.5
+      ],
+      "shop_h_m": [
+        5.0,
+        8.5
+      ],
+      "gap_hy_m": 9.0,
+      "corridor": {
+        "side": 1,
+        "h": 3.5,
+        "w": 4.5,
+        "base_m": 8.0
+      },
+      "clear_box_m": [
+        14,
+        50
+      ],
+      "source": "Steinbrücke (1345) mit drei Segmentbögen 27/30/27 m (Stich 3,5–4,4 m), Ladenzeilen mit Erkern auf Holzkonsolen, Vasari-Korridor (1565) auf der Ostseite, offene Mitte (Wikipedia); Achse aus OSM way 24999532, Lage auf der Flussmitte; Gehweg 50,5 m und Dachhöhen 56–62 m aus dem DSM 2021"
+    },
+    {
+      "type": "tower",
+      "name": "Torre di Arnolfo (Palazzo Vecchio)",
+      "slug": "torre_arnolfo",
+      "at_lv95": [
+        681572.0,
+        4848727.0
+      ],
+      "axis_deg": 10.0,
+      "w": 8.0,
+      "wall_color": [
+        0.64,
+        0.54,
+        0.42
+      ],
+      "wall_pattern": "stone",
+      "upper_color": [
+        0.66,
+        0.56,
+        0.44
+      ],
+      "roof_color": [
+        0.42,
+        0.4,
+        0.38
+      ],
+      "stages": [
+        {
+          "h": 50
+        },
+        {
+          "h": 4,
+          "w": 10.0,
+          "cornice": 0.5
+        },
+        {
+          "h": 18,
+          "w": 6.4,
+          "openings": [
+            1,
+            1.6,
+            4.0
+          ],
+          "arch": "round",
+          "clock": 1.4
+        },
+        {
+          "h": 5,
+          "w": 8.0,
+          "cornice": 0.4
+        },
+        {
+          "h": 5,
+          "w": 4.2,
+          "openings": [
+            1,
+            1.6,
+            3.2
+          ],
+          "arch": "round"
+        }
+      ],
+      "roof": {
+        "type": "pyramid",
+        "h": 8,
+        "finial": 4
+      },
+      "clear_box_m": [
+        0,
+        0
+      ],
+      "source": "Turm des Palazzo Vecchio (Arnolfo di Cambio, um 1310), 94 m, Wehrgang mit Zinnen auf ~50 m, Uhr, Glockenstube (Wikipedia); Lage aus dem höchsten Punkt im DSM 2021 (121 m ü. M.)"
+    },
+    {
+      "type": "domed_church",
+      "name": "Kuppel von Santa Maria del Fiore",
+      "slug": "duomo_kuppel",
+      "at_lv95": [
+        681638.0,
+        4849150.0
+      ],
+      "axis_deg": 284.0,
+      "body": {
+        "type": "octagon",
+        "r": 22.0,
+        "h": 40.0
+      },
+      "drums": [
+        {
+          "r": 21.0,
+          "h": 13.0,
+          "windows": 8
+        }
+      ],
+      "dome": {
+        "r": 22.5,
+        "h": 34.0
+      },
+      "lantern": {
+        "r": 4.5,
+        "h": 15.0
+      },
+      "finial_m": 6.0,
+      "stone_color": [
+        0.88,
+        0.86,
+        0.8
+      ],
+      "dome_color": [
+        0.72,
+        0.4,
+        0.28
+      ],
+      "clear_box_m": [
+        0,
+        0
+      ],
+      "source": "Brunelleschis Kuppel (1436): Achteck, Tambour auf ~55 m, Kuppel bis ~91 m, Laterne bis 114,5 m, rote Ziegel mit weissen Rippen (Wikipedia); Lage aus dem höchsten Punkt im DSM 2021 (154,8 m ü. M.); Langhaus als OSM-Grundriss (height 25)"
+    }
+  ],
+  "buildings_max_route_m": 700
+}
