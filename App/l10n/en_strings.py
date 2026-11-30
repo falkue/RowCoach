@@ -786,6 +786,7 @@ EN = {
     'Lago Maggiore – von Stresa zu den Borromäischen Inseln': 'Lake Maggiore – from Stresa to the Borromean Islands',
     'Lago di Paola – auf der Lagune von Sabaudia Richtung Monte Circeo':
         'Lago di Paola – across the Sabaudia lagoon towards Monte Circeo',
+    'Loch Ness – aus der Urquhart Bay an Urquhart Castle vorbei': 'Loch Ness – out of Urquhart Bay past Urquhart Castle',
     'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
     'Moldau Prag – unter dem Vyšehrad auf die Prager Burg zu': 'Vltava, Prague – beneath Vyšehrad towards Prague Castle',
     'Cam Cambridge – die Bumps-Strecke von Baits Bite Lock': 'Cam, Cambridge – the Bumps course from Baits Bite Lock',
@@ -852,6 +853,7 @@ EN = {
     'Comer See, Bellagio': 'Lake Como, Bellagio',
     'Lago Maggiore, Stresa': 'Lake Maggiore, Stresa',
     'Lago di Paola, Sabaudia': 'Lago di Paola, Sabaudia',
+    'Loch Ness, Urquhart Castle': 'Loch Ness, Urquhart Castle',
     'Arno, Florenz': 'Arno, Florence',
     'Moldau, Prag': 'Vltava, Prague',
     'Cam, Cambridge': 'Cam, Cambridge',

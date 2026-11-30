@@ -496,6 +496,8 @@ def main(area_file, levels):
         for key in ("country", "city"):  # Land (ISO) und Stadt für die Gruppierung in der Streckenauswahl
             if area.get(key):
                 course[key] = area[key]
+        if area.get("creatures"):  # Wesen im Wasser (Loch Ness: ["nessie"]); nur Strecken mit dem Feld
+            course["creatures"] = list(area["creatures"])
         if area_crs(area) == "EPSG:2056":
             course["origin_lv95"] = origin  # Schweiz: wie bisher (ältere App-Stände lesen nur dieses Feld)
         if area.get("app_qualities"):

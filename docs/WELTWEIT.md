@@ -98,6 +98,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Land | Höhe | Oberfläche | Luftbild | Gebäude | Namensnennung |
 |---|---|---|---|---|---|
 | Grossbritannien | EA LIDAR Composite DTM 1 m (WCS, 27700) | EA First Return DSM 1 m | keins offen → synthetisch (Sentinel-2 + OSM) | OSM-Umrisse + DSM-Höhe | „© Environment Agency copyright and/or database right <Jahr>“, OGL v3; Copernicus Sentinel; © OSM (ODbL) |
+| Schottland (Loch Ness) | Copernicus GLO-30 (SRSP-LiDAR deckt Loch Ness nicht ab) | – | synthetisch (Sentinel-2 + OSM) | OSM-Umrisse, Voreinstellungshöhen | Copernicus; Copernicus Sentinel; © OSM (ODbL) |
 | Norwegen | Kartverket Høydedata DTM1 1 m (COG 15 × 15 km, 25833), Umgebung auf 4 m | Kartverket DOM1 1 m | Norge i bilder nicht offen → synthetisch (Sentinel-2 + OSM) | OSM-Umrisse + DOM-Höhe | „© Kartverket“, CC BY 4.0, bearbeitet |
 | Frankreich | IGN LiDAR HD MNT 1 m, Ersatz RGE ALTI (WMS-R, 2154); Umgebung RGE ALTI 4 m | LiDAR HD MNS 1 m | BD ORTHO 20 cm (WMS-R), Umgebung 2 m | BD TOPO V3 batiment (WFS), Höhe = altitude_maximale_toit − altitude_minimale_sol | „Source : IGN – BD ORTHO®, LiDAR HD, BD TOPO® (Jahr), Licence Ouverte Etalab 2.0, données modifiées“ |
 | Japan | GSI DEM5A PNG z15 (Umgebung DEM10B z14) | – (kein offenes DSM) | GSI seamlessphoto z18 (0,4 m), Umgebung z16 | PLATEAU LoD1/LoD2 (6697), sonst GSI-Vektorkacheln building | „出典：国土地理院（地理院タイル）“; „出典：国土交通省 3D都市モデル（Project PLATEAU）<Stadt>（<Jahr>年度）“ |
@@ -122,7 +123,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
 Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25), Slowenien (Abschnitt 26),
-Neuseeland (Abschnitt 27), Australien (Abschnitt 28), Tschechien (Abschnitt 29) und Ungarn (Abschnitt 30) sind geprüft.
+Neuseeland (Abschnitt 27), Australien (Abschnitt 28), Tschechien (Abschnitt 29), Ungarn (Abschnitt 30) und Schottland (Abschnitt 31) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -919,3 +920,27 @@ LIZENZEN-GEODATEN.md, Abschnitt „Ungarn“) → Copernicus GLO-30, Sentinel-2 
   (`domed_church`), Glockenturm der Matthiaskirche (`tower`, 78 m). Ohne Oberflächenmodell stehen alle mit festem
   `base_m` (Grundhöhe aus dem eingeebneten Copernicus). Verkehr Ausflugsschiffe und Motorboote; Ruderer-Bahnen −9/+22 m.
   `preview_views` [150, 1700, 2600, 3250]. standard 0,45 Mio. Dreiecke/33 MB, hoch 0,82 Mio./61 MB.
+
+## 31. Schottland: Loch Ness mit Urquhart Castle (Copernicus, synthetisches Luftbild; ETRS89 / UTM 30N)
+
+ETRS89 / UTM 30N (EPSG:25830, wie die übrigen britischen Gebiete), Flagge aus `"country": "GB"`, Stadt „Drumnadrochit“.
+- LiDAR: Das Scottish Remote Sensing Portal legt die Scottish Public Sector LiDAR Phasen 1–6, das National LiDAR
+  Programme, HES- und Küstenbefliegungen offen auf AWS ab (`s3://srsp-open-data/lidar/…/dtm/27700/gridded/`, OGL v3;
+  Phase-2-LAZ nur nicht kommerziell). Geprüft 30.11.2026 mit der Bucket-Liste: um Loch Ness gibt es nur NH43/NH53
+  (Phase 1, Inverness, bis N 834 000); Urquhart und das Loch (NH52) sind in keiner Phase, im National LiDAR Programme
+  (bisher NG–NY ohne NH), HES oder den Küstenbefliegungen. Das Scottish Land LiDAR Programme 2025–2027 ist noch nicht
+  frei abrufbar → Copernicus GLO-30 für Kern und Umgebung (`"alti_far": "dgm"`), auf 1 m interpoliert; Loch Ness 16,0 m.
+  OS Terrain 50 (OGL) wäre gröber (50 m) – nicht verwendet.
+- Luftbild synthetisch (Sentinel-2 14.05.2025 + OSM) wie die übrigen britischen Gebiete; Bäume aus dem Luftbild und
+  OSM-Wald (`chm_osm_wood`), `tree_mix` alpine (Nadel- und Laubwald an den Hängen).
+- `loch-ness` (dataset:902): out_and_back 2 × 2,77 km von der Mitte der Urquhart Bay südwärts, ~190 m östlich am Grant
+  Tower vorbei, dann südwestwärts am Nordwestufer entlang; Uferabstand ≥ 163 m (Nessie taucht 10–13 m seitlich auf).
+  Kern 5,8 × 6 km, Umgebung 34 × 34 km (Great Glen, Hänge bis ~600 m). **`"creatures": ["nessie"]`** in der
+  Gebietsdatei; export.py schreibt das Feld seit 30.11.2026 in course.json (nur Strecken mit dem Feld; App:
+  `Course.creatures`, `NessieSystem`).
+  Wahrzeichen (landmarks.py): neuer Typ `ruin_walls` für die Mauern von **Urquhart Castle** (Umfassungsmauer, Burgmauern,
+  Torhaus, Gebäudereste aus OSM, je Punkt mit Bodenhöhe aus dem geglätteten Höhenmodell, ruinenhaft gezackte Kronen,
+  Zinnen), dazu der **Grant Tower** als `tower` (11,5 m, drei Geschosse bis ~21 m, Ecktürmchen, ohne Dach).
+  Verkehr Ausflugsschiffe, Motor- und Segelboote. standard 0,67 Mio. Dreiecke/19 MB, hoch 1,25 Mio./41 MB
+  (`far_step_m` hoch 60).
+

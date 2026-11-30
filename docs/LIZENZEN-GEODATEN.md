@@ -493,6 +493,13 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
   bereits genehmigt erstellt; nach GSI-FAQ Q1-24 braucht die weitere Nutzung genehmigter Ergebnisse keinen neuen Antrag.
 - Bewertung: grün; Namensnennung gelb (Bearbeitungshinweis fehlt).
 
+### Schottland (Loch Ness) – Scottish Remote Sensing Portal geprüft, nicht verwendet, Stand 30.11.2026
+
+- **Scottish Public Sector LiDAR** (Phasen 1–6, National LiDAR Programme, HES, Küste) auf AWS Open Data
+  (`s3://srsp-open-data`, registry.opendata.aws/scottish-lidar): Open Government Licence v3 (Phase-2-LAZ nur nicht
+  kommerziell) – wäre grün, deckt aber Loch Ness/Urquhart (OS-Quadrat NH52) nicht ab (Bucket-Liste geprüft).
+- Gebiet loch-ness daher nur mit Copernicus DEM GLO-30, Sentinel-2 und OSM (Lizenzen siehe unten).
+
 ### Environment Agency (UK) – Open Government Licence v3.0 (LIDAR Composite DTM, First Return DSM)
 
 - Lizenz: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/ – „You are free to: copy, publish,

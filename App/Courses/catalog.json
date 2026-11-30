@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T09:57:37Z",
+ "generated_at": "2026-11-30T09:58:48Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -607,6 +607,25 @@
    },
    "manifest": "packages/linz-ottensheim/manifest-{quality}.json",
    "preview": "previews/linz-ottensheim.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "loch-ness",
+   "version": 2026113009,
+   "title": "Loch Ness – aus der Urquhart Bay an Urquhart Castle vorbei",
+   "region": "Loch Ness, Urquhart Castle",
+   "country": "GB",
+   "city": "Drumnadrochit",
+   "shape": "out_and_back",
+   "length_m": 5532.8,
+   "total_bytes": 19445592,
+   "bytes_by_quality": {
+    "standard": 19445592,
+    "hoch": 41238140
+   },
+   "manifest": "packages/loch-ness/manifest-{quality}.json",
+   "preview": "previews/loch-ness.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },

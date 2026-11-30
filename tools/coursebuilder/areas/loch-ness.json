@@ -1,0 +1,1409 @@
+{
+  "id": "loch-ness",
+  "title": "Loch Ness, Urquhart Castle",
+  "country": "GB",
+  "city": "Drumnadrochit",
+  "crs": "EPSG:25830",
+  "data_dir": "../../data/raw/loch-ness",
+  "attribution": "Höhen: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2025 und OpenStreetMap; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    410200,
+    6351300,
+    416000,
+    6357300
+  ],
+  "far_lv95": [
+    396000,
+    6337000,
+    430000,
+    6371000
+  ],
+  "buildings_lv95": [
+    410200,
+    6351300,
+    416000,
+    6357300
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "cog",
+      "urls": [
+        "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N57_00_W005_00_DEM/Copernicus_DSM_COG_10_N57_00_W005_00_DEM.tif"
+      ],
+      "source": "Copernicus DEM GLO-30 (auf 1 m interpoliert; kein offenes LiDAR über Loch Ness/Urquhart)",
+      "url_info": "https://registry.opendata.aws/copernicus-dem/",
+      "licence": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    },
+    "ortho": {
+      "type": "synthetic"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        7,
+        6,
+        8,
+        5
+      ],
+      "years": [
+        2025,
+        2024
+      ],
+      "max_scenes": 6,
+      "n_rate": 40,
+      "greedy": true,
+      "max_cloud": 60
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "alpine",
+  "summer_grade": true,
+  "chm_from": "ortho",
+  "chm_osm_wood": true,
+  "footprint_defaults": {
+    "small": 9.0,
+    "large": 13.0
+  },
+  "wall_palette": [
+    [
+      0.62,
+      0.6,
+      0.56
+    ],
+    [
+      0.9,
+      0.88,
+      0.82
+    ],
+    [
+      0.55,
+      0.52,
+      0.48
+    ],
+    [
+      0.82,
+      0.78,
+      0.7
+    ],
+    [
+      0.7,
+      0.66,
+      0.6
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      413800,
+      6354000
+    ],
+    [
+      412800,
+      6352800
+    ]
+  ],
+  "routes": [
+    {
+      "id": "loch-ness",
+      "title": "Loch Ness – aus der Urquhart Bay an Urquhart Castle vorbei",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          413380,
+          6355200
+        ],
+        [
+          413400,
+          6354700
+        ],
+        [
+          413390,
+          6354380
+        ],
+        [
+          413200,
+          6353940
+        ],
+        [
+          412720,
+          6353220
+        ],
+        [
+          412420,
+          6352680
+        ]
+      ],
+      "smooth_m": 200,
+      "avoid": true,
+      "obstacle_dist_m": 30,
+      "note": "Hin und zurück: Start in der Mitte der Urquhart Bay vor Drumnadrochit, südwärts aus der Bucht, ~190 m östlich am Grant Tower von Urquhart Castle (Strone Point) vorbei und dann südwestwärts entlang des Nordwestufers. Uferabstand ≥ 163 m (Nessie taucht 10–13 m seitlich auf). Wasser 16,0 m (Copernicus GLO-30).",
+      "course_texts": {
+        "description": {
+          "de": "Auf Loch Ness vor Urquhart Castle: aus der Urquhart Bay bei Drumnadrochit hinaus, an der Burgruine auf Strone Point mit dem Grant Tower vorbei und dann am Nordwestufer entlang nach Südwesten. Das lange, schmale und tiefe Loch füllt den Great Glen; zu beiden Seiten steigen dunkle, bewaldete Hänge steil aus dem Wasser, darüber Heide und Moor. Ausflugsschiffe fahren zur Burg. Und halte Ausschau nach Nessie – manchmal taucht sie neben dem Boot auf.",
+          "en": "On Loch Ness off Urquhart Castle: out of Urquhart Bay by Drumnadrochit, past the castle ruin on Strone Point with its Grant Tower and then south-west along the north-western shore. The long, narrow and deep loch fills the Great Glen; dark wooded slopes rise steeply from the water on both sides, with heather and moorland above. Tour boats run to the castle. And keep an eye out for Nessie – now and then she surfaces next to the boat."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Urquhart Bay",
+              "en": "Urquhart Bay"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Bucht vor Drumnadrochit, beim Start",
+              "en": "bay off Drumnadrochit, at the start"
+            }
+          },
+          {
+            "name": {
+              "de": "Urquhart Castle",
+              "en": "Urquhart Castle"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Burgruine auf Strone Point, in den ersten Minuten",
+              "en": "castle ruin on Strone Point, in the first minutes"
+            }
+          },
+          {
+            "name": {
+              "de": "Grant Tower",
+              "en": "Grant Tower"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Turm der Burg, fünf Geschosse",
+              "en": "the castle's five-storey tower"
+            }
+          },
+          {
+            "name": {
+              "de": "Great Glen",
+              "en": "Great Glen"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "das Loch zieht sich nach Südwesten",
+              "en": "the loch stretches away to the south-west"
+            }
+          },
+          {
+            "name": {
+              "de": "Halte Ausschau nach Nessie",
+              "en": "Keep an eye out for Nessie"
+            },
+            "side": "links",
+            "note": {
+              "de": "sie taucht manchmal neben dem Boot auf",
+              "en": "she sometimes surfaces next to the boat"
+            }
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        80,
+        450,
+        1400,
+        4700
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "kursschiff",
+      "motorboot",
+      "segelboot"
+    ],
+    "density": 0.5
+  },
+  "far_step_m": {
+    "standard": 70,
+    "hoch": 60
+  },
+  "far_tex": {
+    "standard": 3072,
+    "hoch": 4096
+  },
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N57_00_W005_00_DEM"
+  ],
+  "creatures": [
+    "nessie"
+  ],
+  "landmarks": [
+    {
+      "type": "ruin_walls",
+      "name": "Urquhart Castle (Mauern)",
+      "slug": "urquhart_mauern",
+      "at_lv95": [
+        413165.0,
+        6354390.0
+      ],
+      "axis_deg": 0.0,
+      "base_m": 0.0,
+      "walls": [
+        {
+          "pts_lv95": [
+            [
+              413214.8,
+              6354448.5,
+              0.6
+            ],
+            [
+              413187.5,
+              6354438.6,
+              8.3
+            ],
+            [
+              413171.0,
+              6354425.5,
+              9.0
+            ],
+            [
+              413164.0,
+              6354413.2,
+              9.2
+            ],
+            [
+              413159.8,
+              6354412.2,
+              9.0
+            ],
+            [
+              413151.5,
+              6354401.8,
+              9.8
+            ],
+            [
+              413151.4,
+              6354398.2,
+              10.1
+            ],
+            [
+              413141.3,
+              6354389.5,
+              11.7
+            ],
+            [
+              413133.5,
+              6354379.9,
+              14.7
+            ],
+            [
+              413122.8,
+              6354373.1,
+              18.0
+            ],
+            [
+              413113.1,
+              6354345.7,
+              17.9
+            ],
+            [
+              413117.4,
+              6354338.1,
+              16.0
+            ],
+            [
+              413115.7,
+              6354330.5,
+              13.5
+            ],
+            [
+              413119.1,
+              6354326.9,
+              12.1
+            ],
+            [
+              413125.5,
+              6354326.1,
+              12.3
+            ],
+            [
+              413135.5,
+              6354331.6,
+              13.7
+            ],
+            [
+              413150.0,
+              6354331.4,
+              9.7
+            ],
+            [
+              413154.5,
+              6354333.4,
+              8.7
+            ],
+            [
+              413159.6,
+              6354328.9,
+              6.2
+            ],
+            [
+              413173.5,
+              6354341.7,
+              4.6
+            ],
+            [
+              413173.5,
+              6354350.0,
+              5.6
+            ],
+            [
+              413168.4,
+              6354351.0,
+              7.1
+            ],
+            [
+              413163.5,
+              6354365.7,
+              10.1
+            ],
+            [
+              413166.7,
+              6354374.0,
+              9.7
+            ],
+            [
+              413196.4,
+              6354380.4,
+              4.9
+            ],
+            [
+              413211.3,
+              6354397.7,
+              1.3
+            ],
+            [
+              413207.9,
+              6354427.2,
+              3.0
+            ],
+            [
+              413210.7,
+              6354432.7,
+              1.8
+            ],
+            [
+              413212.8,
+              6354439.7,
+              1.1
+            ],
+            [
+              413216.9,
+              6354441.8,
+              0.4
+            ],
+            [
+              413214.8,
+              6354448.5,
+              0.6
+            ]
+          ],
+          "h": [
+            2.5,
+            6.0
+          ],
+          "t": 2.0,
+          "closed": true,
+          "merlons": false,
+          "note": "Umfassungsmauer (OSM historic=castle, way 1006531166)"
+        },
+        {
+          "pts_lv95": [
+            [
+              413152.5,
+              6354398.9,
+              10.1
+            ],
+            [
+              413141.6,
+              6354388.7,
+              11.9
+            ],
+            [
+              413134.8,
+              6354382.3,
+              13.9
+            ],
+            [
+              413132.8,
+              6354379.9,
+              14.9
+            ],
+            [
+              413130.8,
+              6354375.6,
+              16.2
+            ],
+            [
+              413127.1,
+              6354374.9,
+              16.9
+            ],
+            [
+              413122.4,
+              6354372.8,
+              18.2
+            ],
+            [
+              413116.2,
+              6354353.1,
+              20.1
+            ],
+            [
+              413113.4,
+              6354344.9,
+              17.6
+            ],
+            [
+              413117.5,
+              6354339.9,
+              16.3
+            ],
+            [
+              413115.9,
+              6354330.5,
+              13.5
+            ],
+            [
+              413119.1,
+              6354326.8,
+              12.1
+            ],
+            [
+              413124.4,
+              6354326.9,
+              12.2
+            ],
+            [
+              413135.3,
+              6354333.0,
+              14.0
+            ],
+            [
+              413146.9,
+              6354332.1,
+              11.2
+            ],
+            [
+              413155.1,
+              6354333.4,
+              8.4
+            ],
+            [
+              413159.2,
+              6354329.1,
+              6.4
+            ],
+            [
+              413174.2,
+              6354343.2,
+              4.6
+            ],
+            [
+              413173.9,
+              6354351.2,
+              5.9
+            ],
+            [
+              413168.3,
+              6354351.0,
+              7.1
+            ],
+            [
+              413162.7,
+              6354365.6,
+              10.3
+            ],
+            [
+              413165.8,
+              6354373.9,
+              9.8
+            ],
+            [
+              413172.1,
+              6354377.0,
+              8.8
+            ],
+            [
+              413195.6,
+              6354381.4,
+              5.3
+            ],
+            [
+              413210.2,
+              6354398.3,
+              1.5
+            ],
+            [
+              413209.1,
+              6354402.2,
+              1.9
+            ],
+            [
+              413207.9,
+              6354427.5,
+              3.0
+            ],
+            [
+              413209.6,
+              6354435.5,
+              2.0
+            ]
+          ],
+          "h": [
+            4.0,
+            7.5
+          ],
+          "t": 1.8,
+          "merlons": true,
+          "note": "castle_wall (OSM)"
+        },
+        {
+          "pts_lv95": [
+            [
+              413198.8,
+              6354441.5,
+              5.4
+            ],
+            [
+              413188.7,
+              6354438.5,
+              8.2
+            ],
+            [
+              413187.1,
+              6354437.5,
+              8.5
+            ],
+            [
+              413181.6,
+              6354434.4,
+              8.9
+            ],
+            [
+              413170.0,
+              6354422.8,
+              9.2
+            ],
+            [
+              413166.2,
+              6354415.2,
+              9.2
+            ],
+            [
+              413163.4,
+              6354410.4,
+              9.3
+            ]
+          ],
+          "h": [
+            4.0,
+            7.5
+          ],
+          "t": 1.8,
+          "merlons": true,
+          "note": "castle_wall (OSM)"
+        },
+        {
+          "pts_lv95": [
+            [
+              413117.5,
+              6354339.9,
+              16.3
+            ],
+            [
+              413123.8,
+              6354334.9,
+              14.9
+            ],
+            [
+              413128.5,
+              6354342.3,
+              16.5
+            ],
+            [
+              413131.6,
+              6354354.2,
+              18.4
+            ],
+            [
+              413132.7,
+              6354362.5,
+              18.5
+            ],
+            [
+              413136.3,
+              6354378.6,
+              14.5
+            ],
+            [
+              413132.8,
+              6354379.9,
+              14.9
+            ]
+          ],
+          "h": [
+            4.0,
+            7.5
+          ],
+          "t": 1.8,
+          "merlons": true,
+          "note": "castle_wall (OSM)"
+        },
+        {
+          "pts_lv95": [
+            [
+              413164.1,
+              6354389.1,
+              10.3
+            ],
+            [
+              413171.1,
+              6354384.2,
+              9.6
+            ],
+            [
+              413172.1,
+              6354377.0,
+              8.8
+            ]
+          ],
+          "h": [
+            1.5,
+            3.0
+          ],
+          "t": 1.2
+        },
+        {
+          "pts_lv95": [
+            [
+              413170.7,
+              6354387.3,
+              9.9
+            ],
+            [
+              413171.1,
+              6354384.2,
+              9.6
+            ],
+            [
+              413172.1,
+              6354377.0,
+              8.8
+            ],
+            [
+              413195.6,
+              6354381.4,
+              5.3
+            ],
+            [
+              413210.2,
+              6354398.3,
+              1.5
+            ],
+            [
+              413206.7,
+              6354400.9,
+              3.0
+            ],
+            [
+              413197.9,
+              6354407.5,
+              7.0
+            ],
+            [
+              413197.4,
+              6354402.0,
+              6.7
+            ],
+            [
+              413193.4,
+              6354396.8,
+              7.9
+            ],
+            [
+              413196.9,
+              6354394.7,
+              6.6
+            ],
+            [
+              413190.2,
+              6354387.6,
+              7.7
+            ],
+            [
+              413186.2,
+              6354389.5,
+              8.8
+            ],
+            [
+              413170.7,
+              6354387.3,
+              9.9
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413155.1,
+              6354333.4,
+              8.4
+            ],
+            [
+              413159.2,
+              6354329.1,
+              6.4
+            ],
+            [
+              413174.2,
+              6354343.2,
+              4.6
+            ],
+            [
+              413173.9,
+              6354351.2,
+              5.9
+            ],
+            [
+              413168.3,
+              6354351.0,
+              7.1
+            ],
+            [
+              413168.5,
+              6354346.0,
+              6.4
+            ],
+            [
+              413155.1,
+              6354333.4,
+              8.4
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413197.9,
+              6354407.5,
+              7.0
+            ],
+            [
+              413196.7,
+              6354426.3,
+              7.7
+            ],
+            [
+              413207.9,
+              6354427.5,
+              3.0
+            ],
+            [
+              413209.1,
+              6354402.2,
+              1.9
+            ],
+            [
+              413206.7,
+              6354400.9,
+              3.0
+            ],
+            [
+              413197.9,
+              6354407.5,
+              7.0
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413181.6,
+              6354434.4,
+              8.9
+            ],
+            [
+              413187.1,
+              6354437.5,
+              8.5
+            ],
+            [
+              413193.7,
+              6354425.8,
+              8.9
+            ],
+            [
+              413190.8,
+              6354424.2,
+              9.8
+            ],
+            [
+              413188.1,
+              6354422.7,
+              10.3
+            ],
+            [
+              413181.6,
+              6354434.4,
+              8.9
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413178.1,
+              6354417.4,
+              10.2
+            ],
+            [
+              413183.4,
+              6354413.5,
+              10.6
+            ],
+            [
+              413176.1,
+              6354403.8,
+              10.0
+            ],
+            [
+              413170.8,
+              6354407.7,
+              9.8
+            ],
+            [
+              413178.1,
+              6354417.4,
+              10.2
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413132.8,
+              6354379.9,
+              14.9
+            ],
+            [
+              413130.8,
+              6354375.6,
+              16.2
+            ],
+            [
+              413127.1,
+              6354374.9,
+              16.9
+            ],
+            [
+              413125.2,
+              6354364.2,
+              19.6
+            ],
+            [
+              413132.7,
+              6354362.5,
+              18.5
+            ],
+            [
+              413136.3,
+              6354378.6,
+              14.5
+            ],
+            [
+              413132.8,
+              6354379.9,
+              14.9
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413116.2,
+              6354353.1,
+              20.1
+            ],
+            [
+              413128.5,
+              6354342.3,
+              16.5
+            ],
+            [
+              413123.6,
+              6354335.1,
+              15.2
+            ],
+            [
+              413117.5,
+              6354339.9,
+              16.3
+            ],
+            [
+              413113.4,
+              6354344.9,
+              17.6
+            ],
+            [
+              413116.2,
+              6354353.1,
+              20.1
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413144.0,
+              6354339.5,
+              13.1
+            ],
+            [
+              413143.7,
+              6354340.3,
+              13.6
+            ],
+            [
+              413143.7,
+              6354341.1,
+              13.7
+            ],
+            [
+              413144.0,
+              6354341.9,
+              13.4
+            ],
+            [
+              413144.5,
+              6354342.5,
+              13.5
+            ],
+            [
+              413145.2,
+              6354342.9,
+              13.2
+            ],
+            [
+              413146.0,
+              6354343.1,
+              13.0
+            ],
+            [
+              413146.8,
+              6354343.1,
+              13.0
+            ],
+            [
+              413147.5,
+              6354342.7,
+              12.5
+            ],
+            [
+              413148.1,
+              6354342.2,
+              12.2
+            ],
+            [
+              413148.5,
+              6354341.5,
+              12.0
+            ],
+            [
+              413148.6,
+              6354340.7,
+              11.9
+            ],
+            [
+              413148.5,
+              6354339.9,
+              11.7
+            ],
+            [
+              413148.1,
+              6354339.2,
+              11.7
+            ],
+            [
+              413147.5,
+              6354338.7,
+              11.9
+            ],
+            [
+              413146.8,
+              6354338.3,
+              12.3
+            ],
+            [
+              413146.0,
+              6354338.3,
+              12.3
+            ],
+            [
+              413145.2,
+              6354338.4,
+              12.6
+            ],
+            [
+              413144.5,
+              6354338.9,
+              13.0
+            ],
+            [
+              413144.0,
+              6354339.5,
+              13.1
+            ]
+          ],
+          "h": [
+            1.2,
+            4.5
+          ],
+          "t": 0.9,
+          "closed": true
+        },
+        {
+          "pts_lv95": [
+            [
+              413158.9,
+              6354406.1,
+              9.4
+            ],
+            [
+              413156.9,
+              6354407.7,
+              9.3
+            ],
+            [
+              413157.1,
+              6354409.4,
+              9.1
+            ],
+            [
+              413159.2,
+              6354411.6,
+              9.0
+            ],
+            [
+              413161.7,
+              6354411.7,
+              9.1
+            ],
+            [
+              413163.4,
+              6354410.4,
+              9.3
+            ],
+            [
+              413167.8,
+              6354406.4,
+              9.7
+            ],
+            [
+              413163.9,
+              6354402.0,
+              9.8
+            ],
+            [
+              413157.4,
+              6354394.6,
+              10.4
+            ],
+            [
+              413152.5,
+              6354398.9,
+              10.1
+            ],
+            [
+              413151.5,
+              6354399.8,
+              10.0
+            ],
+            [
+              413151.5,
+              6354402.3,
+              9.7
+            ],
+            [
+              413152.9,
+              6354404.2,
+              9.5
+            ],
+            [
+              413154.9,
+              6354404.7,
+              9.5
+            ],
+            [
+              413156.7,
+              6354403.3,
+              9.6
+            ],
+            [
+              413158.9,
+              6354406.1,
+              9.4
+            ]
+          ],
+          "h": [
+            7.0,
+            10.5
+          ],
+          "t": 1.6,
+          "closed": true,
+          "note": "Torhaus (OSM way 1006530011)"
+        }
+      ],
+      "clear_lv95": [
+        [
+          413214.8,
+          6354448.5
+        ],
+        [
+          413187.5,
+          6354438.6
+        ],
+        [
+          413171.0,
+          6354425.5
+        ],
+        [
+          413164.0,
+          6354413.2
+        ],
+        [
+          413159.8,
+          6354412.2
+        ],
+        [
+          413151.5,
+          6354401.8
+        ],
+        [
+          413151.4,
+          6354398.2
+        ],
+        [
+          413141.3,
+          6354389.5
+        ],
+        [
+          413133.5,
+          6354379.9
+        ],
+        [
+          413122.8,
+          6354373.1
+        ],
+        [
+          413113.1,
+          6354345.7
+        ],
+        [
+          413117.4,
+          6354338.1
+        ],
+        [
+          413115.7,
+          6354330.5
+        ],
+        [
+          413119.1,
+          6354326.9
+        ],
+        [
+          413125.5,
+          6354326.1
+        ],
+        [
+          413135.5,
+          6354331.6
+        ],
+        [
+          413150.0,
+          6354331.4
+        ],
+        [
+          413154.5,
+          6354333.4
+        ],
+        [
+          413159.6,
+          6354328.9
+        ],
+        [
+          413173.5,
+          6354341.7
+        ],
+        [
+          413173.5,
+          6354350.0
+        ],
+        [
+          413168.4,
+          6354351.0
+        ],
+        [
+          413163.5,
+          6354365.7
+        ],
+        [
+          413166.7,
+          6354374.0
+        ],
+        [
+          413196.4,
+          6354380.4
+        ],
+        [
+          413211.3,
+          6354397.7
+        ],
+        [
+          413207.9,
+          6354427.2
+        ],
+        [
+          413210.7,
+          6354432.7
+        ],
+        [
+          413212.8,
+          6354439.7
+        ],
+        [
+          413216.9,
+          6354441.8
+        ],
+        [
+          413214.8,
+          6354448.5
+        ]
+      ],
+      "source": "Burgruine Urquhart Castle auf Strone Point (13.–16. Jh., gesprengt 1692): Umfassungsmauer, Burgmauern, Torhaus und Gebäudereste aus OSM (historic=castle way 1006531166, castle_wall, ruins=building), Höhen geschätzt (Mauern 2,5–7,5 m, Torhaus bis 10,5 m), Boden aus Copernicus GLO-30 (geglättet)"
+    },
+    {
+      "type": "tower",
+      "name": "Grant Tower",
+      "slug": "grant_tower",
+      "at_lv95": [
+        413205.0,
+        6354440.0
+      ],
+      "axis_deg": 74.7,
+      "base_m": 3.0,
+      "w": 11.5,
+      "wall_color": [
+        0.47,
+        0.43,
+        0.37
+      ],
+      "wall_pattern": "stone",
+      "upper_color": [
+        0.45,
+        0.41,
+        0.35
+      ],
+      "stages": [
+        {
+          "h": 5.0,
+          "openings": [
+            1,
+            1.2,
+            1.8
+          ],
+          "arch": "round"
+        },
+        {
+          "h": 12.0,
+          "openings": [
+            2,
+            1.0,
+            1.6
+          ],
+          "arch": "round"
+        },
+        {
+          "h": 3.5,
+          "openings": [
+            1,
+            0.9,
+            1.2
+          ],
+          "arch": "round"
+        }
+      ],
+      "turrets": {
+        "r": 1.5,
+        "h": 2.8,
+        "below": 4.0,
+        "cap": 0.01
+      },
+      "roof": {
+        "type": "flat"
+      },
+      "clear_box_m": [
+        7,
+        7
+      ],
+      "source": "Grant Tower (16. Jh., auf Fundamenten des 14. Jh.), 12 × 11 m (Wikipedia), ursprünglich fünf Geschosse, heute Ruine ohne Dach mit Ecktürmchen (Bartizans); Grundriss und Ausrichtung aus OSM way 1006530012, Höhe ~21 m geschätzt"
+    }
+  ]
+}

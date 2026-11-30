@@ -1639,6 +1639,68 @@ def terrace_garden(lb, c):
 TYPES["terrace_garden"] = (terrace_garden, (0, 0))   # Freistellung über clear_box_m
 
 
+def _wall_seg(lb, p0, p1, t, zb, zt0, zt1, m):
+    """Mauerstück p0→p1 (lokal xy), Dicke t, Fuss zb, Krone zt0 (bei p0) bis zt1 (bei p1) – schräge Krone am Hang."""
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    d = p1 - p0
+    L = float(np.hypot(*d))
+    if L < 0.05:
+        return
+    n = np.array([-d[1], d[0]]) / L * t / 2
+    a0, a1, b0, b1 = p0 + n, p1 + n, p0 - n, p1 - n
+    A = lambda p, z: [p[0], p[1], z]  # noqa: E731
+    nn = (n[0], n[1], 0)
+    lb.quad(A(a0, zb), A(a1, zb), A(a1, zt1), A(a0, zt0), nn, m)
+    lb.quad(A(b1, zb), A(b0, zb), A(b0, zt0), A(b1, zt1), (-n[0], -n[1], 0), m)
+    lb.quad(A(a0, zt0), A(a1, zt1), A(b1, zt1), A(b0, zt0), (0, 0, 1), m)
+    lb.quad(A(b0, zb), A(a0, zb), A(a0, zt0), A(b0, zt0), (-d[0], -d[1], 0), m)
+    lb.quad(A(a1, zb), A(b1, zb), A(b1, zt1), A(a1, zt1), (d[0], d[1], 0), m)
+
+
+def ruin_walls(lb, c):
+    """Mauerreste einer Burgruine (Urquhart Castle, Loch Ness; neu 30.11.2026) aus OSM-Linien: "walls" = Liste von
+    {"pts_lv95": [[E, N, Boden], …] (Boden = Geländehöhe über dem See, aus dem Höhenmodell), "h": [min, max] Kronenhöhe
+    über Boden (je Stück zufällig, ruinenhaft gezackt), "t": Dicke, "closed": true für Ringe (Gebäudereste),
+    "merlons": true für Zinnen}. Die Mauern stecken 1 m im Gelände; base_m ist 0 (Seehöhe), weil jeder Punkt seine
+    eigene Bodenhöhe trägt. Grant Tower und andere Türme als eigener Eintrag (Typ tower)."""
+    mats, M = mat_table({"stone": {"color": c.get("stone_color", (0.50, 0.46, 0.40)), "pattern": "stone"},
+                         "dark": {"color": (0.36, 0.33, 0.29), "pattern": "stone"}}, c)
+    S = M["stone"]
+    seed = 0
+    for w in c.get("walls", []):
+        P = np.asarray(w["pts_lv95"], float)
+        loc = to_local(c, P[:, :2])
+        g = P[:, 2]
+        if w.get("closed") and np.hypot(*(loc[0] - loc[-1])) > 0.1:
+            loc, g = np.vstack([loc, loc[:1]]), np.append(g, g[0])
+        hmin, hmax = w.get("h", [3.0, 6.0])
+        t = float(w.get("t", 1.5))
+        # Krone je Stützpunkt (Stücke ≤ 4 m), ruinenhaft zwischen hmin und hmax
+        pts, gs = [loc[0]], [g[0]]
+        for k in range(len(loc) - 1):
+            L = float(np.hypot(*(loc[k + 1] - loc[k])))
+            nseg = max(1, int(math.ceil(L / 4.0)))
+            for j in range(1, nseg + 1):
+                f = j / nseg
+                pts.append(loc[k] + (loc[k + 1] - loc[k]) * f)
+                gs.append(g[k] + (g[k + 1] - g[k]) * f)
+        hs = []
+        for k in range(len(pts)):
+            seed += 1
+            hs.append(hmin + (hmax - hmin) * _rng(seed * 0.37, k * 1.13))
+        for k in range(len(pts) - 1):
+            zb = min(gs[k], gs[k + 1]) - 1.0
+            _wall_seg(lb, pts[k], pts[k + 1], t, zb, gs[k] + hs[k], gs[k + 1] + hs[k + 1], S)
+            if w.get("merlons") and k % 2 == 0:
+                mid = (pts[k] + pts[k + 1]) / 2
+                zt = (gs[k] + hs[k] + gs[k + 1] + hs[k + 1]) / 2
+                lb.boxc(mid[0], mid[1], t * 0.45, t * 0.45, zt, zt + 0.9, M["dark"])
+    return mats
+
+
+TYPES["ruin_walls"] = (ruin_walls, (0, 0))   # Freistellung über clear_lv95 bzw. clear_box_m
+
+
 class _Ref:
     def __init__(self, slug):
         self.slug = slug
