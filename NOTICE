@@ -43,6 +43,10 @@ its sources in course.json ("attribution") and the app shows them. Sources used 
 - Italy: elevation Regione Lombardia – DTM 5x5 (ed. 2015), CC BY 4.0, modified; Regione Toscana – DSM 2021 1 m (CC BY)
   and Ortofoto 2024/2025 20 cm (CC BY 4.0), modified; Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023),
   TINITALY 1.1, INGV, https://doi.org/10.13127/tinitaly/1.1, CC BY 4.0, modified
+- New Zealand: elevation and surface model New Zealand LiDAR 1m DEM/DSM, licensed by Toitū Te Whenua Land Information
+  New Zealand (LINZ) for re-use under CC BY 4.0, modified; aerial imagery hosted by LINZ (registry.opendata.aws/nz-imagery),
+  licensed by the respective councils named in course.json (e.g. Queenstown Lakes District Council, Otago Regional
+  Council, CoLAB) under CC BY 4.0, modified
 - Copernicus DEM GLO-30: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and
   Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
   The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability

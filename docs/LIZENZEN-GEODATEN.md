@@ -1,4 +1,4 @@
-# Lizenzprüfung der Geodaten (Stand 26.11.2026, Österreich, USA, Norwegen, Island, Kanada, Amazonas, Niederlande und Italien 27.11.2026, Lombardei/Toskana/TINITALY 30.11.2026)
+# Lizenzprüfung der Geodaten (Stand 26.11.2026, Österreich, USA, Norwegen, Island, Kanada, Amazonas, Niederlande und Italien 27.11.2026, Lombardei/Toskana/TINITALY, Neuseeland und Australien 30.11.2026)
 
 Auftrag Falk (26.11.2026): „Prüfe auf jeden Fall, ob wir die Geodaten so nutzen dürfen.“ Sorgfältige, belegte Prüfung je
 Quelle anhand der Lizenztexte im Original, **keine Rechtsberatung**. Wo etwas offen ist, steht es als offen da.
@@ -379,6 +379,23 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
   Slovenije, DOF025/DOF050, CC BY 4.0, bearbeitet“. Bewertung: grün.
 - Nicht verwendet: CLSS 2023–2025 (GURS, clss.si; nur Betrachter mit Download-Grenze, Lizenz dort nicht genannt).
 - Gebiet: bled. Übrige Quellen: Copernicus DEM GLO-30, OSM.
+
+### Neuseeland (Lake Wakatipu, Lake Karāpiro) – LINZ Elevation und Imagery auf AWS Open Data (CC BY 4.0), Stand 30.11.2026
+
+- **Toitū Te Whenua LINZ – New Zealand LiDAR 1m DEM und DSM** (landesweite Mosaike, s3://nz-elevation): STAC-Collection
+  `new-zealand/new-zealand/dem_1m/2193/collection.json` bzw. `dsm_1m`: `"license": "CC-BY-4.0"`, Lizenzgeber
+  „Toitū Te Whenua Land Information New Zealand“. AWS Registry (registry.opendata.aws/nz-elevation): „Licensed for re-use
+  under CC-BY-4.0“, Zitierweise „Licensed by (insert the licensor) for re-use under CC-BY-4.0“; die Lizenzgeber stehen in
+  der STAC-Collection jeder Befliegung. In `attribution`: „Höhen und Oberflächenmodell: Toitū Te Whenua Land Information
+  New Zealand (LINZ) – New Zealand LiDAR 1m DEM und DSM, CC BY 4.0, bearbeitet“. Bewertung: grün.
+- **LINZ-Luftbilder** (s3://nz-imagery), je Befliegung CC BY 4.0 mit eigenem Lizenzgeber (STAC `providers`, Rolle
+  `licensor`): Queenstown 0.1m Urban Aerial Photos (2026) – Queenstown Lakes District Council; Otago 0.1m Urban Aerial
+  Photos (2023–2024) – Otago Regional Council; Waipā 0.1m Urban Aerial Photos (2026) und Waikato 0.1m Urban Aerial Photos
+  (2021) – CoLAB (Waikato Local Authority Shared Services). LINZ ist Host/Verarbeiter. In `attribution` je Befliegung mit
+  Lizenzgeber, „bereitgestellt von LINZ, CC BY 4.0, bearbeitet“. Bewertung: grün.
+- Nicht verwendet: LINZ Data Service (LDS, API-Schlüssel nötig; NZ Building Outlines CC BY 4.0 – die OSM-Gebäude in NZ
+  stammen grösstenteils aus diesem Import). Übrige Quellen: Copernicus DEM GLO-30, Sentinel-2, OSM.
+- Gebiete: queenstown-wakatipu, karapiro.
 
 ### GSI Japan – 国土地理院コンテンツ利用規約 / PDL1.0 (地理院タイル 写真, 標高タイル, 地理院地図Vector)
 

@@ -15,6 +15,7 @@ Jedes neue Gebiet rechnet in einem **UTM-System in Metern** (Feld `"crs"` der Ge
 | Südamerika (Brasilien, Argentinien, Peru) | SIRGAS 2000 / UTM | 31965–31976 (11–22 N), 31977–31985 (17–25 S; Rio 31983, Tigre und Encontro das Águas 31981, Anavilhanas 31980, Iquitos 31978) |
 | Nordamerika (USA, Kanada) | NAD83 / UTM Zone 1–23 N | 26901–26923 (Boston 26919, St. Catharines 26917, Vancouver/Victoria 26910) |
 | Island (ETRS89 / UTM 27N gibt es nicht; ISN2016 kennt die App nicht) | WGS84 / UTM Zone 27/28 N | 32627 (Reykjavík, Þingvellir), 32628 (Osten) |
+| Neuseeland (NZGD2000/NZTM 2193 kennt die App nicht) | WGS84 / UTM Zone 59/60 S | 32759 (Queenstown), 32760 (Karāpiro) |
 | sonst (z. B. Australien) | WGS84 / UTM | 326zz (Nord), 327zz (Süd) |
 
 Die Zone folgt aus der Länge: `zone = floor((lon + 180) / 6) + 1`. Daten in anderen Systemen (British National Grid
@@ -109,11 +110,13 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
 | Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
+| Neuseeland | LINZ New Zealand LiDAR 1m DEM (COG je NZTopo50-Blatt, s3://nz-elevation, 2193, NZVD2016), Umgebung auf 5 m | LINZ New Zealand LiDAR 1m DSM | LINZ-Luftbilder der Regionen/Städte 7,5–20 cm (COG je 1:5000-Kachel, s3://nz-imagery) | OSM-Umrisse (in NZ weitgehend aus LINZ Building Outlines) + DSM-Höhe | „Toitū Te Whenua Land Information New Zealand“ bzw. der Lizenzgeber der Befliegung (STAC-Collection), CC BY 4.0, bearbeitet |
 | überall | Copernicus DEM GLO-30 (Umgebung, Lücken) | | Sentinel-2 L2A (Umgebung) | | „© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018 …“; „Contains modified Copernicus Sentinel data <Jahr>“ |
 
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
-Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25) und Slowenien (Abschnitt 26) sind geprüft.
+Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25), Slowenien (Abschnitt 26) und
+Neuseeland (Abschnitt 27) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -715,3 +718,36 @@ Mittelmeridian 15° O; `geofetch.py` rechnet um. Vorlage `areas/bled.json`.
   lanes.py findet mit den üblichen und engen Abständen keine geschlossenen Ruderer-Bahnen (Wende zu eng) und legt wie in
   Oxford offene Linien (−9 m, +21 m Gegenrichtung). Verkehr nur Motorboote. `preview_views` [60, 450, 950, 2080].
   standard 0,27 Mio. Dreiecke/22 MB, hoch 0,49 Mio./51 MB.
+
+## 27. Neuseeland: Lake Wakatipu, Lake Karāpiro (LINZ auf AWS Open Data; WGS84 / UTM 59S und 60S)
+
+NZGD2000 / NZTM (EPSG:2193) ist kein UTM-System und der App unbekannt → WGS84 / UTM der Zone (Queenstown 168,7° O →
+59S, EPSG:32759; Karāpiro 175,5° O → 60S, EPSG:32760; Unterschied NZGD2000–WGS84 < 1 m). Flagge aus `"country": "NZ"`.
+Vorlage `areas/queenstown-wakatipu.json`. Lizenzprüfung LIZENZEN-GEODATEN.md, Abschnitt „Neuseeland“.
+- Toitū Te Whenua LINZ legt Höhen und Luftbilder als COGs (NZTM 2193) mit STAC-Katalog offen auf AWS ab (Buckets
+  `nz-elevation`, `nz-imagery`, Region ap-southeast-2, ohne Anmeldung; der LINZ Data Service braucht dagegen einen
+  API-Schlüssel). Neues Kachelschema `"scheme": "linz"` (`geofetch.linz_urls`): Dateinamen nach dem NZTopo50-Blattschnitt
+  (24 × 36 km; Spalte = (E − 988 000) // 24 000, Reihen AS, AT, … ohne I/O, Oberkante BD bei N 5 838 000), `"product":
+  "<bucket>/<collection>[@5000]"`.
+- Höhen: landesweite Mosaike `new-zealand/new-zealand/dem_1m` und `dsm_1m` (je Blatt eine COG, 2008–2026 beflogen,
+  NZVD2016) über `cog` + `scheme`; Umgebung `dtm_far` `"res": 5` (Übersichten der COGs; 34 × 32 km in wenigen Minuten).
+  Fehlende Blätter (Meer, z. B. CB10) geben 404 und bleiben Copernicus. Lake Wakatipu im DEM 308,9 m (prepare.py findet
+  ihn aus den Referenzpunkten).
+- Luftbild: Befliegungen der Städte/Regionen (`<region>/<befliegung>_<auflösung>m/rgb/2193/<blatt>_5000_<RRCC>.tiff`,
+  1:5000-Kacheln 2,4 × 3,6 km). Der Quellentyp `"ortho": {"type": "cog", "scheme": "linz", "product": …,
+  "fallback_product": …, "res": 0.25}` bestimmt die Kacheln je km-Kachel (fetch_world.py) und überspringt fehlende; Lücken
+  füllt die zweite Befliegung. Die Stadtbefliegungen enden kurz hinter dem Ufer – über dem See bleibt das Luftbild
+  schwarz, dort zeichnet die App ihr Wasser. Welche Befliegungen es gibt: `https://nz-imagery.s3.ap-southeast-2.amazonaws.com/?list-type=2&delimiter=/&prefix=<region>/`,
+  Ausdehnung, Lizenzgeber und Datum in `<…>/rgb/2193/collection.json`. **Lizenzgeber je Befliegung beachten** (Queenstown:
+  Queenstown Lakes District Council, Otago: Otago Regional Council, Waipā/Waikato: CoLAB); alle CC BY 4.0.
+- Gebäude: OSM-Umrisse (die neuseeländischen OSM-Gebäude sind grösstenteils aus den LINZ NZ Building Outlines, CC BY 4.0,
+  importiert) mit Höhe aus DSM − DEM; die LINZ Building Outlines selbst (LDS, API-Schlüssel) nicht verwendet.
+- Bäume aus DSM − DEM, Umgebungsfarben Sentinel-2 aus dem Südsommer (`"months": [1, 2, 12, 3]`).
+- `queenstown-wakatipu` (dataset:893): out_and_back 2 × 2,92 km von der Queenstown Bay vor der Uferpromenade
+  südwestwärts westlich an der Landzunge der Queenstown Gardens vorbei aus der Bucht und südwärts auf den offenen See
+  (Cecil Peak voraus, links Kelvin-Halbinsel und Remarkables, rechts Walter Peak), Uferabstand ≥ 84 m. Kern 3,9 × 5,5 km,
+  Umgebung 34 × 32 km bis über die Remarkables (2319 m) und Walter Peak; `far_step_m`/`far_tex` wie die Fjorde,
+  `steep_rock`, `tree_max_slope_deg` 58, `terrain_err_scale` hoch 2,2, `trees_budget` hoch 300 000. Verkehr: TSS Earnslaw
+  als `raddampfer` (der echte Dampfer hat Schrauben, keine Radkästen; näher kommt kein vorhandener Typ), Kursschiffe,
+  Motorboote. standard 0,77 Mio. Dreiecke/23 MB, hoch 1,55 Mio./48 MB.
+

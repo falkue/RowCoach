@@ -450,7 +450,105 @@ def usgs_1m_urls(bounds, area_crs, product="MA_CentralEastern_2021_B21"):
             f"USGS_1M_{zone}_x{x}y{y}_{product}.tif" for x in xs for y in ys]
 
 
-TILE_SCHEMES = {"kartverket": kartverket_urls, "bev_als": bev_als_urls, "usgs_1m": usgs_1m_urls}
+_TOPO50_ROWS = [a + b for a in "ABC" for b in "ABCDEFGHJKLMNPQRSTUVWXYZ"]  # ohne I und O
+
+
+def linz_urls(bounds, area_crs, product="nz-elevation/new-zealand/new-zealand/dem_1m"):
+    """LINZ-Daten auf AWS Open Data (Neuseeland, CC BY 4.0; neu 30.11.2026): COGs in NZTM2000 (EPSG:2193), benannt
+    nach dem NZTopo50-Blattschnitt (24 km Ost × 36 km Nord; Spalte = (E − 988 000) // 24 000, Reihe AS, AT, … ohne
+    I/O von Norden, Oberkante der Reihe BD bei N 5 838 000). `product` = "<bucket>/<collection>[@<massstab>]":
+      "nz-elevation/new-zealand/new-zealand/dem_1m" bzw. "…/dsm_1m"  → <blatt>.tiff (landesweites Mosaik je Blatt)
+      "nz-imagery/otago/queenstown_2026_0.1m@5000"                   → rgb/2193/<blatt>_5000_<RRCC>.tiff
+         (1:5000-Kacheln 2,4 × 3,6 km, Reihe/Spalte 01–10 von Nordwest; @1000: 480 × 720 m, 01–50)
+    Fehlende Dateien (Rand einer Befliegung) geben beim Lesen einen Fehler und werden übersprungen."""
+    path, _, scale = product.partition("@")
+    bucket, _, coll = path.partition("/")
+    base = f"https://{bucket}.s3.ap-southeast-2.amazonaws.com/{coll}"
+    b = bounds_in(bounds, area_crs, "EPSG:2193", margin=10)
+    i_bd = _TOPO50_ROWS.index("BD")
+    urls = []
+    for col in range(int((b[0] - 988000) // 24000), int((b[2] - 988000) // 24000) + 1):
+        for ri in range(i_bd + int((5838000 - b[3]) // 36000), i_bd + int((5838000 - b[1]) // 36000) + 1):
+            sheet = f"{_TOPO50_ROWS[ri]}{col:02d}"
+            if not scale:
+                urls.append(f"{base}/2193/{sheet}.tiff")
+                continue
+            n = 10 if scale == "5000" else 50
+            e0, n_top = 988000 + col * 24000, 5838000 - (ri - i_bd) * 36000
+            dx, dy = 24000 / n, 36000 / n
+            for r in range(max(0, int((n_top - b[3]) // dy)), min(n, int((n_top - b[1]) // dy) + 1)):
+                for c in range(max(0, int((b[0] - e0) // dx)), min(n, int((b[2] - e0) // dx) + 1)):
+                    urls.append(f"{base}/rgb/2193/{sheet}_{scale}_{r + 1:02d}{c + 1:02d}.tiff")
+    return urls
+
+
+TILE_SCHEMES = {"kartverket": kartverket_urls, "bev_als": bev_als_urls, "usgs_1m": usgs_1m_urls, "linz": linz_urls}
+
+
+def wcs10_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm"):
+    """Höhenmodell über WCS 1.0.0 GetCoverage (BBOX + RESX/RESY im System des Servers, auch geographisch) als Kacheln
+    im Gebietssystem (1 km bei res ≤ 1 m, sonst 4 km). Gebietsdateityp "wcs10" (neu 30.11.2026: Geoscience
+    Australia, DEM 5 m aus LiDAR, ArcGIS-WCS in GDA94 geographisch EPSG:4283; WCS 2.0.1 lehnt dort subset ab).
+
+    cfg: {"url": ".../WCSServer", "coverage": "1", "crs": "EPSG:4283", "native_res": 5 (m), "format": "GeoTIFF",
+          "max_px": 3000, "nodata_below": −1000, "pause", "read_timeout"}
+    Je Kachel eine Anfrage (bzw. Teilblöcke über max_px) in der Auflösung min(res, native_res), in Grad
+    umgerechnet (1° Breite ≈ 111 320 m); warp_array rechnet ins Gebietsraster. Vorhandene Kacheln bleiben."""
+    from rasterio.io import MemoryFile
+    out_dir = Path(out_dir)
+    ncrs = cfg["crs"]
+    nres = float(cfg.get("native_res", 1.0))
+    qres = max(res, nres) if res >= nres else min(nres, res * 4)
+    max_px = int(cfg.get("max_px", 3000))
+    nb = cfg.get("nodata_below", -1000)
+    tile = 1000 if res <= 1.0 else 4000
+    geo = rasterio.crs.CRS.from_user_input(ncrs).is_geographic
+    files = []
+    for te, tn in km_tiles(bounds, tile):
+        dest = out_dir / f"{prefix}_{te}-{tn}.tif"
+        if dest.exists():
+            files.append(dest)
+            continue
+        g = tile_grid(te, tn, res, area_crs, tile)
+        bb = bounds_in(g.bounds, area_crs, ncrs, margin=(3 * qres + 2) / (111320.0 if geo else 1.0))
+        if geo:
+            ry = qres / 111320.0
+            rx = ry / max(0.2, math.cos(math.radians((bb[1] + bb[3]) / 2)))
+        else:
+            rx = ry = qres
+        nx = max(1, math.ceil((bb[2] - bb[0]) / rx / max_px))
+        ny = max(1, math.ceil((bb[3] - bb[1]) / ry / max_px))
+        out = np.full(g.shape, np.nan, np.float32)
+        sw, sh = (bb[2] - bb[0]) / nx, (bb[3] - bb[1]) / ny
+        for i in range(nx):
+            for j in range(ny):
+                sb = (bb[0] + i * sw, bb[1] + j * sh, bb[0] + (i + 1) * sw, bb[1] + (j + 1) * sh)
+                params = {"service": "WCS", "version": "1.0.0", "request": "GetCoverage",
+                          "coverage": cfg.get("coverage", "1"), "crs": ncrs,
+                          "bbox": ",".join(f"{v:.7f}" for v in sb), "resx": f"{rx:.9f}", "resy": f"{ry:.9f}",
+                          "format": cfg.get("format", "GeoTIFF")}
+                r = http(cfg["url"], params=params, timeout=(30, cfg.get("read_timeout", 180)),
+                         pause=cfg.get("pause", 0.5))
+                if r is None or r.content[:4] not in (b"II*\x00", b"MM\x00*"):
+                    print(f"  {prefix} {te}-{tn}: keine TIFF-Antwort", flush=True)
+                    continue
+                with MemoryFile(r.content) as mf, mf.open() as src:
+                    z = src.read(1).astype(np.float32)
+                    if src.nodata is not None:
+                        z[z == src.nodata] = np.nan
+                    tr = src.transform
+                    scrs = src.crs or ncrs
+                z[(z < nb) | ~np.isfinite(z) | (z > 1e5)] = np.nan
+                part = warp_array(z, tr, scrs, g, Resampling.average if res > 1.5 * qres else Resampling.bilinear,
+                                  src_nodata=np.nan)
+                out = np.where(np.isnan(out), part, out)
+        if np.isnan(out).all():
+            print(f"  {prefix} {te}-{tn}: keine Daten", flush=True)
+            continue
+        write_tif(dest, np.where(np.isnan(out), NODATA, out).astype(np.float32), g, nodata=NODATA)
+        files.append(dest)
+        print(f"  {dest.name}: {np.isnan(out).mean() * 100:.1f} % Lücken", flush=True)
+    return files
 
 
 # ----------------------------------------------------------------------------- ArcGIS ImageServer exportImage

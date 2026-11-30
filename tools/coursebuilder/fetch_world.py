@@ -53,7 +53,13 @@ Höhenquellen ("dtm", "dtm_far", "dsm") gibt es als
           Oberflächenmodell aus der Punktwolke GKOT, "blocks": ["b_36"] als Hinweis; siehe geofetch.arso_lidar_tiles;
           "dtm_far" kann mit "bounds_lv95" einen kleineren Ausschnitt als far_lv95 holen, Rest Copernicus),
   "arcgis_image" (ArcGIS ImageServer exportImage F32, siehe geofetch.arcgis_image_tiles: url, crs, native_res;
-          Regione Lombardia DTM 5x5).
+          Regione Lombardia DTM 5x5),
+  "wcs10" (WCS 1.0.0 mit BBOX/RESX/RESY, auch geographisch, siehe geofetch.wcs10_tiles: url, coverage, crs,
+          native_res; Geoscience Australia DEM 5 m aus LiDAR).
+  "cog" mit "scheme": "linz" und "product": "nz-elevation/new-zealand/new-zealand/dem_1m" (bzw. dsm_1m): LINZ-Mosaik
+          je NZTopo50-Blatt (Neuseeland, CC BY 4.0). Luftbild ("ortho") ebenso: {"type": "cog", "scheme": "linz",
+          "product": "nz-imagery/<region>/<befliegung>@5000", "fallback_product": …, "res": 0.2} – die Kacheln
+          werden je km-Kachel bestimmt, fehlende übersprungen.
 Jede Quelle trägt "source" (Name), "licence" (Text für die Namensnennung) und optional "url_info"; sie landen in
 fetch-log.json. OpenStreetMap kommt immer dazu: osm/overpass.json (Wasser, Brücken, Stege; fetch.py) und
 osm/landcover.json (Flächennutzung, Wege, Gebäude im Kerngebiet; für synth_ortho.py und buildings_footprints.py).
@@ -296,6 +302,8 @@ def fetch_height(name, cfg, area, root, bounds, res, out_dir, prefix):
         files = gf.arso_lidar_tiles(cfg, bounds, crs, root / out_dir, res, prefix, cache_dir=root / "arso_cache")
     elif t == "arcgis_image":
         files = gf.arcgis_image_tiles(cfg, bounds, crs, root / out_dir, res, prefix)
+    elif t == "wcs10":
+        files = gf.wcs10_tiles(cfg, bounds, crs, root / out_dir, res, prefix)
     elif t == "ept":
         files = gf.ept_dsm_tiles(cfg, bounds, crs, root / out_dir, res, prefix, cache_dir=root / "ept_cache",
                                  fill_dir=root / "dgm")
@@ -407,8 +415,16 @@ def main(area_file, skip_osm=False):
                 img = gf.xyz_read(oc["url"], oc["zoom"], g, root / "xyz_cache" / "ortho")
             else:
                 img = np.zeros((3, *g.shape), np.uint8)
-                for u in oc["urls"]:
-                    part = gf.cog_read(u, g, bands=[1, 2, 3], dtype=np.uint8)
+                urls = oc.get("urls") or gf.TILE_SCHEMES[oc["scheme"]](g.bounds, crs, oc["product"])
+                if oc.get("fallback_product"):  # z. B. LINZ: Stadtbefliegung, Lücken aus der Regionsbefliegung
+                    urls = urls + gf.TILE_SCHEMES[oc["scheme"]](g.bounds, crs, oc["fallback_product"])
+                for u in urls:
+                    try:
+                        part = gf.cog_read(u, g, bands=[1, 2, 3], dtype=np.uint8)
+                    except Exception as ex:  # noqa: BLE001  (Kachel fehlt am Rand der Befliegung)
+                        if oc.get("scheme"):
+                            continue
+                        raise ex
                     m = (img.max(axis=0) == 0) & (part.max(axis=0) > 0)
                     img[:, m] = part[:, m]
             gf.write_tif(d, img, g, rgb_jpeg=True)

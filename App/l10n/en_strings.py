@@ -784,6 +784,10 @@ EN = {
     'Comer See – von der Villa Melzi um die Punta Spartivento nach Varenna':
         'Lake Como – from Villa Melzi around Punta Spartivento to Varenna',
     'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
+    'Sydney Harbour – unter der Harbour Bridge hindurch am Opernhaus vorbei in die Farm Cove':
+        'Sydney Harbour – under the Harbour Bridge past the Opera House into Farm Cove',
+    'Lake Wakatipu – aus der Queenstown Bay hinaus unter die Remarkables':
+        'Lake Wakatipu – out of Queenstown Bay below the Remarkables',
     'Encontro das Águas – entlang der Grenze zwischen Rio Negro und Solimões':
         'Meeting of the Waters – along the boundary between the Rio Negro and the Solimões',
     'Anavilhanas – am Inselrand entlang durch den Kanal': 'Anavilhanas – through the channel along the island edge',
@@ -838,6 +842,8 @@ EN = {
     'Canal Grande, Venedig': 'Grand Canal, Venice',
     'Comer See, Bellagio': 'Lake Como, Bellagio',
     'Arno, Florenz': 'Arno, Florence',
+    'Lake Wakatipu, Queenstown': 'Lake Wakatipu, Queenstown',
+    'Sydney Harbour': 'Sydney Harbour',
     'Encontro das Águas, Manaus': 'Meeting of the Waters, Manaus',
     'Arquipélago de Anavilhanas, Novo Airão': 'Anavilhanas Archipelago, Novo Airão',
     'Río Itaya, Iquitos': 'Río Itaya, Iquitos',
@@ -922,6 +928,12 @@ EN = {
         'Elevation: Lidarski podatki 2014/15 (DMR1, GKOT), Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor, free to use, modify and re-use with attribution, modified',
     'Orthofoto: Geodetska uprava Republike Slovenije (GURS), DOF025/DOF050, CC BY 4.0, bearbeitet':
         'Orthophoto: Geodetska uprava Republike Slovenije (GURS), DOF025/DOF050, CC BY 4.0, modified',
+    'Höhen und Oberflächenmodell: Toitū Te Whenua Land Information New Zealand (LINZ) – New Zealand LiDAR 1m DEM und DSM, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet':
+        'Elevation and surface model: Toitū Te Whenua Land Information New Zealand (LINZ) – New Zealand LiDAR 1m DEM and DSM, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modified',
+    'Luftbild: Queenstown 0.1m Urban Aerial Photos (2026), Lizenzgeber Queenstown Lakes District Council, und Otago 0.1m Urban Aerial Photos (2023–2024), Lizenzgeber Otago Regional Council, bereitgestellt von LINZ, CC BY 4.0, bearbeitet':
+        'Aerial imagery: Queenstown 0.1m Urban Aerial Photos (2026), licensed by Queenstown Lakes District Council, and Otago 0.1m Urban Aerial Photos (2023–2024), licensed by Otago Regional Council, provided by LINZ, CC BY 4.0, modified',
+    'Umgebungsfarben: Contains modified Copernicus Sentinel data 2025':
+        'Surrounding colours: Contains modified Copernicus Sentinel data 2025',
     'Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA':
         'Surroundings: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA',
     'Wasserflächen und Brückenumrisse © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright':
