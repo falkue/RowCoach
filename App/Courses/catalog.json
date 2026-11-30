@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T08:30:17Z",
+ "generated_at": "2026-11-30T08:46:00Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -418,6 +418,25 @@
    "manifest": "packages/iquitos-belen/manifest-{quality}.json",
    "preview": "previews/iquitos-belen.jpg",
    "bundled": true,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "karapiro",
+   "version": 2026113008,
+   "title": "Lake Karāpiro – Regattastrecke 2000 m",
+   "region": "Lake Karāpiro",
+   "country": "NZ",
+   "city": "Cambridge (NZ)",
+   "shape": "out_and_back",
+   "length_m": 3999.2,
+   "total_bytes": 13831819,
+   "bytes_by_quality": {
+    "standard": 13831819,
+    "hoch": 39955002
+   },
+   "manifest": "packages/karapiro/manifest-{quality}.json",
+   "preview": "previews/karapiro.jpg",
+   "bundled": false,
    "min_app_version": "0.2.0"
   },
   {

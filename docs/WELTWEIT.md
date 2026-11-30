@@ -752,6 +752,12 @@ Vorlage `areas/queenstown-wakatipu.json`. Lizenzprüfung LIZENZEN-GEODATEN.md, A
   `steep_rock`, `tree_max_slope_deg` 58, `terrain_err_scale` hoch 2,2, `trees_budget` hoch 300 000. Verkehr: TSS Earnslaw
   als `raddampfer` (der echte Dampfer hat Schrauben, keine Radkästen; näher kommt kein vorhandener Typ), Kursschiffe,
   Motorboote. standard 0,77 Mio. Dreiecke/23 MB, hoch 1,55 Mio./48 MB.
+- `karapiro` (dataset:895): Regattastrecke 2000 m (Weltmeisterschaften 1978 und 2010), out_and_back gerade nach
+  Nordwesten (319°) vom Start im Südosten bis ins Ziel ~150 m östlich des Sir Don Rowlands Centre vor der Mighty River
+  Domain, kurz vor der Staumauer. Die Bojenbahnen stehen nicht in OSM; die Linie ist die 2000-m-Gerade mit dem grössten
+  Uferabstand (≥ 141 m) im OSM-Wasser. Bojenbahnen nicht modelliert (wie Rotsee, Grünau). Wasser 52,0 m (LINZ-DEM).
+  Luftbild Waipā 2026 0,1 m (Lücken Waikato 2021), Lizenzgeber CoLAB. Kern 3,1 × 3,3 km, Umgebung 20 × 22 km mit dem
+  Maungatautari. Nur Motorboote als Verkehr. standard 0,37 Mio. Dreiecke/13 MB, hoch 1,04 Mio./39 MB.
 
 ## 28. Australien: Sydney Harbour (Geoscience Australia, synthetisches Luftbild; WGS84 / UTM 56S)
 

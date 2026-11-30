@@ -1,0 +1,228 @@
+{
+  "id": "karapiro",
+  "title": "Lake Karāpiro",
+  "country": "NZ",
+  "city": "Cambridge (NZ)",
+  "crs": "EPSG:32760",
+  "data_dir": "../../data/raw/karapiro",
+  "attribution": "Höhen und Oberflächenmodell: Toitū Te Whenua Land Information New Zealand (LINZ) – New Zealand LiDAR 1m DEM und DSM, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet; Luftbild: Waipā 0.1m Urban Aerial Photos (2026) und Waikato 0.1m Urban Aerial Photos (2021), Lizenzgeber CoLAB (Waikato Local Authority Shared Services), bereitgestellt von LINZ, CC BY 4.0, bearbeitet; Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Umgebungsfarben: Contains modified Copernicus Sentinel data 2025; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    371300,
+    5798700,
+    374400,
+    5802000
+  ],
+  "far_lv95": [
+    363000,
+    5786000,
+    383000,
+    5808000
+  ],
+  "buildings_lv95": [
+    371300,
+    5798700,
+    374400,
+    5802000
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "cog",
+      "scheme": "linz",
+      "product": "nz-elevation/new-zealand/new-zealand/dem_1m",
+      "source": "Toitū Te Whenua LINZ, New Zealand LiDAR 1m DEM (landesweites Mosaik je NZTopo50-Blatt, COG s3://nz-elevation, NZTM2000 EPSG:2193, NZVD2016)",
+      "url_info": "https://registry.opendata.aws/nz-elevation/",
+      "licence": "Toitū Te Whenua Land Information New Zealand, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+    },
+    "dsm": {
+      "type": "cog",
+      "scheme": "linz",
+      "product": "nz-elevation/new-zealand/new-zealand/dsm_1m",
+      "source": "Toitū Te Whenua LINZ, New Zealand LiDAR 1m DSM (COG s3://nz-elevation)",
+      "url_info": "https://registry.opendata.aws/nz-elevation/",
+      "licence": "Toitū Te Whenua Land Information New Zealand, CC BY 4.0"
+    },
+    "dtm_far": {
+      "res": 5,
+      "source": "LINZ New Zealand LiDAR 1m DEM (Umgebung, 5 m)"
+    },
+    "ortho": {
+      "type": "cog",
+      "scheme": "linz",
+      "product": "nz-imagery/waikato/waipa_2026_0.1m@5000",
+      "fallback_product": "nz-imagery/waikato/waikato_2021_0.1m@5000",
+      "res": 0.25,
+      "source": "Toitū Te Whenua LINZ (Host), Waipā 0.1m Urban Aerial Photos (2026) und Waikato 0.1m Urban Aerial Photos (2021), Lizenzgeber CoLAB (COG s3://nz-imagery)",
+      "url_info": "https://registry.opendata.aws/nz-imagery/",
+      "licence": "CC BY 4.0; Lizenzgeber CoLAB"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        1,
+        2,
+        12,
+        3
+      ],
+      "years": [
+        2025,
+        2026,
+        2024
+      ],
+      "max_scenes": 6,
+      "n_rate": 30,
+      "greedy": true,
+      "max_cloud": 40
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "footprint_defaults": {
+    "small": 6.0,
+    "large": 9.0
+  },
+  "water_level_ref_lv95": [
+    [
+      372300,
+      5800900
+    ],
+    [
+      372900,
+      5800000
+    ]
+  ],
+  "routes": [
+    {
+      "id": "karapiro",
+      "title": "Lake Karāpiro – Regattastrecke 2000 m",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          373312,
+          5799571
+        ],
+        [
+          372000,
+          5801080
+        ]
+      ],
+      "smooth_m": 0,
+      "avoid": true,
+      "obstacle_dist_m": 15,
+      "note": "2000 m gerade nach Nordwesten (319°) auf der Regattastrecke: Start im Südosten, Ziel ~150 m östlich des Sir Don Rowlands Centre vor der Mighty River Domain (Linie mit grösstem Uferabstand, ≥ 141 m, aus dem OSM-Wasser gesucht; die Bojenbahnen stehen nicht in OSM). Rückfahrt versetzt. Wasser 52,0 m (LINZ-DEM). Bojenbahnen nicht modelliert (wie bei den übrigen Regattastrecken).",
+      "course_texts": {
+        "description": {
+          "de": "Die Regattastrecke auf dem Lake Karāpiro bei Cambridge ist Neuseelands Ruderzentrum: Hier fanden 1978 und 2010 die Ruder-Weltmeisterschaften statt, und das Nationalteam trainiert auf dem Stausee des Waikato. Die 2000 m führen vom Start im Südosten zwischen grünen Weidehügeln und Baumreihen nach Nordwesten bis ins Ziel vor der Mighty River Domain mit dem Sir Don Rowlands Centre; dahinter liegt die Staumauer. Am Horizont im Südosten erhebt sich der bewaldete Maungatautari.",
+          "en": "The regatta course on Lake Karāpiro near Cambridge is New Zealand's home of rowing: the World Rowing Championships were held here in 1978 and 2010, and the national team trains on this reservoir of the Waikato River. The 2000 m run from the start in the south-east between green pasture hills and rows of trees north-west to the finish in front of the Mighty River Domain and the Sir Don Rowlands Centre, with the dam just beyond. The forested Maungatautari rises on the south-eastern horizon."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Start",
+              "en": "Start"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Startlinie im Südosten",
+              "en": "start line in the south-east"
+            }
+          },
+          {
+            "name": {
+              "de": "Sir Don Rowlands Centre",
+              "en": "Sir Don Rowlands Centre"
+            },
+            "side": "links",
+            "note": {
+              "de": "Zieltribüne und Bootshäuser an der Mighty River Domain",
+              "en": "finish grandstand and boathouses at the Mighty River Domain"
+            }
+          },
+          {
+            "name": {
+              "de": "Staumauer Karāpiro",
+              "en": "Karāpiro Dam"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "hinter dem Ziel",
+              "en": "beyond the finish"
+            }
+          },
+          {
+            "name": {
+              "de": "Maungatautari",
+              "en": "Maungatautari"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "bewaldeter Berg (797 m) im Südosten, auf dem Rückweg voraus",
+              "en": "forested mountain (797 m) to the south-east, ahead on the way back"
+            }
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        40,
+        1000,
+        1900,
+        2600
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "motorboot"
+    ],
+    "density": 0.4
+  },
+  "wall_palette": [
+    [
+      0.9,
+      0.89,
+      0.86
+    ],
+    [
+      0.72,
+      0.66,
+      0.58
+    ],
+    [
+      0.6,
+      0.36,
+      0.3
+    ],
+    [
+      0.82,
+      0.8,
+      0.76
+    ],
+    [
+      0.55,
+      0.58,
+      0.6
+    ],
+    [
+      0.78,
+      0.72,
+      0.62
+    ]
+  ],
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_S38_00_E175_00_DEM"
+  ]
+}

@@ -786,6 +786,7 @@ EN = {
     'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
     'Sydney Harbour – unter der Harbour Bridge hindurch am Opernhaus vorbei in die Farm Cove':
         'Sydney Harbour – under the Harbour Bridge past the Opera House into Farm Cove',
+    'Lake Karāpiro – Regattastrecke 2000 m': 'Lake Karāpiro – 2000 m regatta course',
     'Lake Wakatipu – aus der Queenstown Bay hinaus unter die Remarkables':
         'Lake Wakatipu – out of Queenstown Bay below the Remarkables',
     'Encontro das Águas – entlang der Grenze zwischen Rio Negro und Solimões':
@@ -844,6 +845,7 @@ EN = {
     'Arno, Florenz': 'Arno, Florence',
     'Lake Wakatipu, Queenstown': 'Lake Wakatipu, Queenstown',
     'Sydney Harbour': 'Sydney Harbour',
+    'Lake Karāpiro': 'Lake Karāpiro',
     'Encontro das Águas, Manaus': 'Meeting of the Waters, Manaus',
     'Arquipélago de Anavilhanas, Novo Airão': 'Anavilhanas Archipelago, Novo Airão',
     'Río Itaya, Iquitos': 'Río Itaya, Iquitos',
@@ -934,6 +936,8 @@ EN = {
         'Aerial imagery: Queenstown 0.1m Urban Aerial Photos (2026), licensed by Queenstown Lakes District Council, and Otago 0.1m Urban Aerial Photos (2023–2024), licensed by Otago Regional Council, provided by LINZ, CC BY 4.0, modified',
     'Höhen: Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of Australia (Geoscience Australia) 2025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet':
         'Elevation: Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid, © Commonwealth of Australia (Geoscience Australia) 2025, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modified',
+    'Luftbild: Waipā 0.1m Urban Aerial Photos (2026) und Waikato 0.1m Urban Aerial Photos (2021), Lizenzgeber CoLAB (Waikato Local Authority Shared Services), bereitgestellt von LINZ, CC BY 4.0, bearbeitet':
+        'Aerial imagery: Waipā 0.1m Urban Aerial Photos (2026) and Waikato 0.1m Urban Aerial Photos (2021), licensed by CoLAB (Waikato Local Authority Shared Services), provided by LINZ, CC BY 4.0, modified',
     'Umgebungsfarben: Contains modified Copernicus Sentinel data 2025':
         'Surrounding colours: Contains modified Copernicus Sentinel data 2025',
     'Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA':
