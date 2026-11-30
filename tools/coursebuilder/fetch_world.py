@@ -48,7 +48,9 @@ Höhenquellen ("dtm", "dtm_far", "dsm") gibt es als
           "product": <3DEP-Projekt>),
   "ept"  (nur "dsm": Lidar-Punktwolke im Entwine-Format, höchster Punkt je Zelle; USA ohne fertiges DSM, siehe
           geofetch.ept_dsm_tiles: url …/ept.json, max_depth),
-  "xyz"  ("url", "zoom", "decode": "gsi_dem_png" | "terrarium" | "mapbox").
+  "xyz"  ("url", "zoom", "decode": "gsi_dem_png" | "terrarium" | "mapbox"),
+  "arcgis_image" (ArcGIS ImageServer exportImage F32, siehe geofetch.arcgis_image_tiles: url, crs, native_res;
+          Regione Lombardia DTM 5x5).
 Jede Quelle trägt "source" (Name), "licence" (Text für die Namensnennung) und optional "url_info"; sie landen in
 fetch-log.json. OpenStreetMap kommt immer dazu: osm/overpass.json (Wasser, Brücken, Stege; fetch.py) und
 osm/landcover.json (Flächennutzung, Wege, Gebäude im Kerngebiet; für synth_ortho.py und buildings_footprints.py).
@@ -287,6 +289,8 @@ def fetch_height(name, cfg, area, root, bounds, res, out_dir, prefix):
     elif t == "cog":
         urls = cfg.get("urls") or gf.TILE_SCHEMES[cfg["scheme"]](bounds, crs, cfg.get("product", "DTM1"))
         files = gf.cog_tiles(urls, bounds, crs, root / out_dir, res, prefix, nodata=cfg.get("nodata"))
+    elif t == "arcgis_image":
+        files = gf.arcgis_image_tiles(cfg, bounds, crs, root / out_dir, res, prefix)
     elif t == "ept":
         files = gf.ept_dsm_tiles(cfg, bounds, crs, root / out_dir, res, prefix, cache_dir=root / "ept_cache",
                                  fill_dir=root / "dgm")
@@ -359,7 +363,9 @@ def main(area_file, skip_osm=False):
         if of["type"] == "sentinel2":
             g = Grid(far, 10.0, crs)
             rgb, used = gf.s2_far(g, root / "s2_cache", months=tuple(of.get("months", (6, 7, 5, 8))),
-                                  years=of.get("years"))
+                                  years=of.get("years"), max_scenes=int(of.get("max_scenes", 4)),
+                                  n_rate=int(of.get("n_rate", 12)), greedy=bool(of.get("greedy", False)),
+                                  max_cloud=int(of.get("max_cloud", 20)))
             gf.write_tif(dest, rgb, g)
             log_source(root, {"source": "Sentinel-2 L2A (Copernicus, Earth Search STAC sentinel-2-c1-l2a)",
                               "role": "ortho_far", "scenes": used, "url": gf.STAC_SEARCH,

@@ -446,7 +446,9 @@ def render_block(g, polys, water, roofs, s2_path, gain, chm_files, dtm_files, cr
     return np.clip(rgb + 0.5, 0, 255).astype(np.uint8), klass
 
 
-def roof_list(root):
+def roof_list(root, palette=None):
+    """Dächer mit Farbe: roof:colour aus OSM, sonst Palette (Standard ROOFS; Gebietsfeld "roof_palette": [[r, g, b], …]
+    0–255 ersetzt sie für alle Grössen, z. B. Italien: Ziegeldächer in Terrakotta, neu 30.11.2026)."""
     out = []
     f = root / "footprints" / "footprints.geojson"
     if not f.exists():
@@ -458,6 +460,8 @@ def roof_list(root):
             h = (i * 2654435761) % (2 ** 32)
             g = shape(ft["geometry"])
             pal = ROOFS if g.area < 400 else [ROOFS[5], ROOFS[6], ROOFS[7], ROOFS[0]]  # grosse Dächer: grau
+            if palette:
+                pal = [tuple(c) for c in palette]
             c = pal[h % len(pal)]
             j = ((h >> 8) % 1000) / 1000 - 0.5
             c = tuple(np.clip(np.array(c) * (1 + 0.1 * j), 0, 255))
@@ -489,7 +493,7 @@ def main(area_file, force=False, only=None):
     root = (Path.cwd() / area["data_dir"]).resolve()
     crs = area["crs"]
     polys, water = load_layers(area, root)
-    roofs = roof_list(root)
+    roofs = roof_list(root, area.get("roof_palette"))
     s2_path = root / "image_far" / "s2_far.tif"
     gain = s2_gain(area, root, polys, s2_path)
     alti = area.get("raster_dirs", {}).get("alti_core", "dgm")

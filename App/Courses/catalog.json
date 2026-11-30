@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-28T10:53:01Z",
+ "generated_at": "2026-11-30T07:01:12Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -418,6 +418,25 @@
    "manifest": "packages/lac-annecy/manifest-{quality}.json",
    "preview": "previews/lac-annecy.jpg",
    "bundled": true,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "lago-di-como",
+   "version": 2026113007,
+   "title": "Comer See – von der Villa Melzi um die Punta Spartivento nach Varenna",
+   "region": "Comer See, Bellagio",
+   "country": "IT",
+   "city": "Bellagio",
+   "shape": "out_and_back",
+   "length_m": 7399.1,
+   "total_bytes": 14631116,
+   "bytes_by_quality": {
+    "standard": 14631116,
+    "hoch": 33534934
+   },
+   "manifest": "packages/lago-di-como/manifest-{quality}.json",
+   "preview": "previews/lago-di-como.jpg",
+   "bundled": false,
    "min_app_version": "0.2.0"
   },
   {

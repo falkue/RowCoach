@@ -452,6 +452,66 @@ def usgs_1m_urls(bounds, area_crs, product="MA_CentralEastern_2021_B21"):
 
 TILE_SCHEMES = {"kartverket": kartverket_urls, "bev_als": bev_als_urls, "usgs_1m": usgs_1m_urls}
 
+# ----------------------------------------------------------------------------- ArcGIS ImageServer exportImage
+
+def arcgis_image_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm"):
+    """Höhenmodell über ArcGIS ImageServer exportImage (float32-TIFF) als Kacheln im Gebietssystem (1 km bei
+    res ≤ 1 m, sonst 4 km). Gebietsdateityp "arcgis_image" (neu 30.11.2026, Regione Lombardia DTM 5x5).
+
+    cfg: {"url": ".../ImageServer" (ohne /exportImage), "crs": "EPSG:32632" (System des Servers),
+          "native_res": 5 (m), "max_px": 4000 (Höchstmass je Anfrage; maxImageHeight der Lombardei 4100),
+          "nodata_below": −1000, "interpolation": "RSP_BilinearInterpolation", "pause", "read_timeout"}
+    Je Kachel eine Anfrage (bzw. Teilblöcke über max_px) in der Auflösung min(res, native_res); der Server
+    interpoliert, warp_array rechnet ins Gebietsraster. Vorhandene Kacheln bleiben."""
+    from rasterio.io import MemoryFile
+    out_dir = Path(out_dir)
+    ncrs = cfg["crs"]
+    nres = float(cfg.get("native_res", 1.0))
+    qres = max(res, min(nres, res * 4)) if res < nres else res  # 1-m-Kern aus 5-m-DTM: Anfrage in 4 m, dann bilinear
+    max_px = int(cfg.get("max_px", 4000))
+    nb = cfg.get("nodata_below", -1000)
+    tile = 1000 if res <= 1.0 else 4000
+    files = []
+    for te, tn in km_tiles(bounds, tile):
+        dest = out_dir / f"{prefix}_{te}-{tn}.tif"
+        if dest.exists():
+            files.append(dest)
+            continue
+        g = tile_grid(te, tn, res, area_crs, tile)
+        bb = bounds_in(g.bounds, area_crs, ncrs, margin=3 * qres + 2)
+        nsub = max(1, math.ceil(max(bb[2] - bb[0], bb[3] - bb[1]) / qres / max_px))
+        out = np.full(g.shape, np.nan, np.float32)
+        sw, sh = (bb[2] - bb[0]) / nsub, (bb[3] - bb[1]) / nsub
+        for i in range(nsub):
+            for j in range(nsub):
+                sb = (bb[0] + i * sw, bb[1] + j * sh, bb[0] + (i + 1) * sw, bb[1] + (j + 1) * sh)
+                w, h = int(round(sw / qres)), int(round(sh / qres))
+                params = {"bbox": f"{sb[0]:.2f},{sb[1]:.2f},{sb[2]:.2f},{sb[3]:.2f}",
+                          "bboxSR": ncrs.split(":")[1], "imageSR": ncrs.split(":")[1], "size": f"{w},{h}",
+                          "format": "tiff", "pixelType": "F32", "f": "image",
+                          "interpolation": cfg.get("interpolation", "RSP_BilinearInterpolation")}
+                r = http(cfg["url"].rstrip("/") + "/exportImage", params=params,
+                         timeout=(30, cfg.get("read_timeout", 180)), pause=cfg.get("pause", 0.5))
+                if r is None or "json" in r.headers.get("content-type", "") or "html" in r.headers.get("content-type", ""):
+                    continue
+                with MemoryFile(r.content) as mf, mf.open() as src:
+                    z = src.read(1).astype(np.float32)
+                    if src.nodata is not None:
+                        z[z == src.nodata] = np.nan
+                    tr = src.transform if src.crs else from_origin(sb[0], sb[3], sw / w, sh / h)
+                z[(z < nb) | ~np.isfinite(z) | (z > 1e5)] = np.nan
+                part = warp_array(z, tr, ncrs, g, Resampling.average if res > 1.5 * qres else Resampling.bilinear,
+                                  src_nodata=np.nan)
+                out = np.where(np.isnan(out), part, out)
+        if np.isnan(out).all():
+            print(f"  {prefix} {te}-{tn}: keine Daten", flush=True)
+            continue
+        write_tif(dest, np.where(np.isnan(out), NODATA, out).astype(np.float32), g, nodata=NODATA)
+        files.append(dest)
+        print(f"  {dest.name}: {np.isnan(out).mean() * 100:.1f} % Lücken", flush=True)
+    return files
+
+
 
 # ----------------------------------------------------------------------------- Lidar-Punktwolke (EPT) → DSM
 
@@ -589,7 +649,9 @@ def wms_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm", rgb=False
     cfg: {"url", "layer", "crs" (System der Anfrage, z. B. "EPSG:2154"), "format" ("image/geotiff" bzw.
           "image/jpeg"), "fallback_layers": [...] (füllen Lücken, z. B. RGE ALTI unter LiDAR HD),
           "max_px": 5000 (Höchstbreite des Servers; die Kachel wird dann in Teilblöcke zerlegt),
-          "nodata_below": −1000, "params": {...} (weitere Parameter), "pause", "read_timeout"}
+          "nodata_below": −1000, "params": {...} (weitere Parameter), "pause", "read_timeout",
+          "margin_m": Rand je Anfrage, der verworfen wird (Regione Toscana druckt am linken Bildrand senkrecht
+          „Fonte dei dati: Regione Toscana …“ ins Bild, ~25 px: "margin_m": 10 bei 0,2 m)}
     Georeferenz: aus der angefragten BBOX berechnet, nie aus der Datei (die Géoplateforme liefert ein kaputtes WKT
     mit Datum "unknown"; das System ist immer cfg["crs"]). Ergebnis: Liste der Dateien (vorhandene werden behalten).
     """
@@ -610,7 +672,7 @@ def wms_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm", rgb=False
             files.append(dest)
             continue
         g = tile_grid(te, tn, res, area_crs, tile)
-        margin = 3 * res + 2
+        margin = max(3 * res + 2, float(cfg.get("margin_m", 0)))
         nsub = max(1, math.ceil((tile + 2 * margin) * 1.002 / res / max_px))
         sub = tile / nsub
         out = np.zeros((3, *g.shape), np.uint8) if rgb else np.full(g.shape, np.nan, np.float32)
@@ -852,23 +914,42 @@ def _grade_s2(rgb, valid):
     return np.where(v[None], y * 255 + 0.5, 0).astype(np.uint8)
 
 
-def s2_far(grid: Grid, cache_dir: Path, months=(6, 7, 5, 8), years=None, max_scenes=4, max_cloud=20):
+def s2_far(grid: Grid, cache_dir: Path, months=(6, 7, 5, 8), years=None, max_scenes=4, max_cloud=20, n_rate=12, greedy=False):
     """Wolkenfreies Sentinel-2-Mosaik (RGB uint8, 10 m Quelle) auf grid. Wählt die Szenen nach dem örtlichen
     Wolkenanteil (SCL 3 Schatten, 8–10 Wolken/Zirren) und füllt Pixel aus der nächsten Szene. Liefert (rgb, Liste der
-    verwendeten Szenen-IDs mit Datum)."""
+    verwendeten Szenen-IDs mit Datum).
+    Liegt das Gebiet auf zwei MGRS-Kacheln (Comer See: T32TNR/T32TNS), zählen die Randlücken jeder Szene als „Wolken“;
+    dann über die Gebietsdatei "ortho_far": {"max_scenes": 6, "n_rate": 40, "greedy": true, "max_cloud": 60}: mehr
+    Szenen bewerten (auch bewölktere Kacheln) und je Schritt die nehmen, die die meisten offenen Pixel füllt."""
     bb = bounds_in(grid.bounds, grid.crs, "EPSG:4326")
     scenes = s2_scenes(bb, months, years, max_cloud)
+    if greedy:  # beide MGRS-Kacheln gleichmässig bewerten
+        by_tile = {}
+        for f in scenes:
+            by_tile.setdefault(f["id"].split("_")[1], []).append(f)
+        scenes = [f for grp in zip(*[v + [None] * (n_rate - len(v)) for v in by_tile.values()]) for f in grp if f]
     if not scenes:
         raise SystemExit("Sentinel-2: keine Szene gefunden")
     g20 = Grid(grid.bounds, max(grid.res, 20.0), grid.crs)
     rated = []
-    for f in scenes[:12]:
+    for f in scenes[:n_rate]:
         scl = cog_read(f["assets"]["scl"]["href"], g20, bands=[1], resampling=Resampling.nearest, dtype=np.uint8)
         bad = np.isin(scl, [0, 1, 3, 8, 9, 10])
         rated.append((bad.mean(), f, scl))
         if bad.mean() < 0.002:
             break
     rated.sort(key=lambda t: (round(t[0], 3), int(t[1]["_month"] not in months[:2])))
+    if greedy:  # je Schritt die Szene, die die meisten noch offenen Pixel füllt (Gebiet über zwei MGRS-Kacheln)
+        hole20 = np.ones(g20.shape, bool)
+        order, pool = [], list(rated)
+        while pool and len(order) < max_scenes and hole20.mean() > 0.002:
+            gain = [(hole20 & ~np.isin(s, [0, 1, 3, 8, 9, 10])).sum() for _, _, s in pool]
+            k = int(np.argmax(gain))
+            if gain[k] == 0:
+                break
+            order.append(pool.pop(k))
+            hole20 &= np.isin(order[-1][2], [0, 1, 3, 8, 9, 10])
+        rated = order
     rgb = np.zeros((3, *grid.shape), np.uint8)
     hole = np.ones(grid.shape, bool)
     used = []

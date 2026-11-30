@@ -1,0 +1,310 @@
+{
+  "id": "lago-di-como",
+  "title": "Comer See, Bellagio",
+  "country": "IT",
+  "city": "Bellagio",
+  "crs": "EPSG:25832",
+  "data_dir": "../../data/raw/lago-di-como",
+  "attribution": "Höhen: Regione Lombardia – DTM 5x5 Modello digitale del terreno (ed. 2015), Geoportale della Lombardia, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet; Umgebung ausserhalb der Lombardei: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2025 und OpenStreetMap; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    518900,
+    5091000,
+    522900,
+    5096300
+  ],
+  "far_lv95": [
+    505000,
+    5078000,
+    536000,
+    5109000
+  ],
+  "buildings_lv95": [
+    518900,
+    5091000,
+    522900,
+    5096300
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "arcgis_image",
+      "url": "https://www.cartografia.servizirl.it/arcgis2/rest/services/BaseMap/DTM5_RL_img/ImageServer",
+      "crs": "EPSG:32632",
+      "native_res": 5,
+      "source": "Regione Lombardia DTM 5x5 (ed. 2015), ArcGIS ImageServer DTM5_RL_img (exportImage F32, EPSG:32632)",
+      "url_info": "https://www.geoportale.regione.lombardia.it/ (Metadaten r_lombar:FC06681A-2403-481F-B6FE-5F952DD48BAF)",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Regione Lombardia"
+    },
+    "dtm_far": {
+      "res": 5,
+      "source": "Regione Lombardia DTM 5x5 (Umgebung, 5 m)"
+    },
+    "ortho": {
+      "type": "synthetic"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        7,
+        6,
+        8
+      ],
+      "years": [
+        2025,
+        2024
+      ],
+      "max_scenes": 6,
+      "n_rate": 40,
+      "greedy": true,
+      "max_cloud": 60
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "chm_from": "ortho",
+  "chm_osm_wood": true,
+  "footprint_defaults": {
+    "small": 9.0,
+    "large": 13.0
+  },
+  "wall_palette": [
+    [
+      0.93,
+      0.86,
+      0.7
+    ],
+    [
+      0.9,
+      0.76,
+      0.58
+    ],
+    [
+      0.88,
+      0.68,
+      0.56
+    ],
+    [
+      0.95,
+      0.92,
+      0.84
+    ],
+    [
+      0.84,
+      0.6,
+      0.46
+    ],
+    [
+      0.92,
+      0.82,
+      0.72
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      520700,
+      5093800
+    ],
+    [
+      519500,
+      5092600
+    ]
+  ],
+  "routes": [
+    {
+      "id": "lago-di-como",
+      "title": "Comer See – von der Villa Melzi um die Punta Spartivento nach Varenna",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          519550,
+          5092200
+        ],
+        [
+          519740,
+          5092550
+        ],
+        [
+          519925,
+          5092900
+        ],
+        [
+          520300,
+          5093350
+        ],
+        [
+          520850,
+          5093860
+        ],
+        [
+          521420,
+          5094400
+        ],
+        [
+          522000,
+          5094950
+        ]
+      ],
+      "smooth_m": 150,
+      "avoid": true,
+      "obstacle_dist_m": 30,
+      "note": "Hin und zurück: Start ~200 m vor dem Westufer der Halbinsel von Bellagio auf Höhe der Gärten der Villa Melzi, nordwärts vor der Uferfront von Bellagio, um die Punta Spartivento (Spitze unter der Villa Serbelloni) und nordostwärts über den See bis ~150 m vor Varenna, Rückfahrt versetzt. Wasser 198,0 m (DTM 5x5 über dem See). Uferabstand ≥ 134 m.",
+      "course_texts": {
+        "description": {
+          "de": "Auf dem Comer See, wo sich seine drei Arme treffen: von den Gärten der Villa Melzi nordwärts vor der Uferfront von Bellagio mit ihren Hotels und Arkaden, unter dem Park der Villa Serbelloni um die Punta Spartivento und dann quer über den See nach Varenna mit seinen farbigen Häusern am Steilufer. Rundherum steigen die bewaldeten Berge steil aus dem Wasser, im Osten die Kalkgipfel der Grigna; drüben am Westufer liegen Tremezzo und Menaggio. Fähren und Ausflugsschiffe kreuzen zwischen den Orten.",
+          "en": "On Lake Como, where its three arms meet: from the gardens of Villa Melzi north along the waterfront of Bellagio with its hotels and arcades, below the park of Villa Serbelloni around the Punta Spartivento and then across the lake to Varenna and its colourful houses on the steep shore. Wooded mountains rise straight out of the water all around, with the limestone peaks of the Grigna to the east and Tremezzo and Menaggio across on the western shore. Ferries and excursion boats cross between the villages."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Villa Melzi",
+              "en": "Villa Melzi"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Gärten am Ufer, beim Start",
+              "en": "lakeside gardens, at the start"
+            }
+          },
+          {
+            "name": {
+              "de": "Bellagio",
+              "en": "Bellagio"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Uferfront in den ersten Minuten",
+              "en": "waterfront in the first minutes"
+            }
+          },
+          {
+            "name": {
+              "de": "Villa Serbelloni",
+              "en": "Villa Serbelloni"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Park auf dem Hügel über der Spitze",
+              "en": "park on the hill above the point"
+            }
+          },
+          {
+            "name": {
+              "de": "Punta Spartivento",
+              "en": "Punta Spartivento"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "wo sich die drei Arme des Sees treffen",
+              "en": "where the lake's three arms meet"
+            }
+          },
+          {
+            "name": {
+              "de": "Tremezzo und Menaggio",
+              "en": "Tremezzo and Menaggio"
+            },
+            "side": "links",
+            "note": {
+              "de": "am Westufer",
+              "en": "on the western shore"
+            }
+          },
+          {
+            "name": {
+              "de": "Grigna",
+              "en": "Grigna"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Kalkgipfel bis 2410 m im Osten",
+              "en": "limestone peaks up to 2410 m to the east"
+            }
+          },
+          {
+            "name": {
+              "de": "Varenna",
+              "en": "Varenna"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "an der Wende",
+              "en": "at the turn"
+            }
+          }
+        ],
+        "bridges": []
+      }
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "faehre",
+      "kursschiff",
+      "motorboot",
+      "segelboot"
+    ],
+    "density": 0.8
+  },
+  "far_step_m": {
+    "standard": 70,
+    "hoch": 45
+  },
+  "far_tex": {
+    "standard": 3072,
+    "hoch": 4096
+  },
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N45_00_E009_00_DEM",
+    "Copernicus_DSM_COG_10_N46_00_E009_00_DEM"
+  ],
+  "roof_palette": [
+    [
+      150,
+      86,
+      62
+    ],
+    [
+      160,
+      96,
+      70
+    ],
+    [
+      138,
+      80,
+      60
+    ],
+    [
+      170,
+      108,
+      80
+    ],
+    [
+      128,
+      76,
+      58
+    ],
+    [
+      146,
+      92,
+      72
+    ],
+    [
+      112,
+      106,
+      100
+    ]
+  ]
+}

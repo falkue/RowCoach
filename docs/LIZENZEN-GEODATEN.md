@@ -1,4 +1,4 @@
-# Lizenzprüfung der Geodaten (Stand 26.11.2026, Österreich, USA, Norwegen, Island, Kanada, Amazonas, Niederlande und Italien 27.11.2026)
+# Lizenzprüfung der Geodaten (Stand 26.11.2026, Österreich, USA, Norwegen, Island, Kanada, Amazonas, Niederlande und Italien 27.11.2026, Lombardei/Toskana/TINITALY 30.11.2026)
 
 Auftrag Falk (26.11.2026): „Prüfe auf jeden Fall, ob wir die Geodaten so nutzen dürfen.“ Sorgfältige, belegte Prüfung je
 Quelle anhand der Lizenztexte im Original, **keine Rechtsberatung**. Wo etwas offen ist, steht es als offen da.
@@ -327,6 +327,40 @@ Bundle-Strecken: `rhein-basel` (swisstopo, OSM, Copernicus DEM), `berlin-spree-m
   und für die Lagune keinen gefundenen Dienst. Deshalb für `venezia-canal-grande` nur Copernicus DEM GLO-30
   (eingeebnet), synthetisches Luftbild aus Sentinel-2 und OSM, Gebäude aus OSM-Umrissen mit Voreinstellungshöhen.
 - Bewertung: grün (keine neuen Quellen).
+
+### Italien (Comer See, Florenz) – Regione Lombardia, Regione Toscana, INGV TINITALY, Stand 30.11.2026
+
+Geprüft an den amtlichen Metadaten (RNDT/INSPIRE) und an den Dienstbeschreibungen (GetCapabilities). Italien hat keine
+landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene Daten und Lizenzen.
+- **Regione Lombardia – DTM 5x5 (ed. 2015)**: Metadatensatz r_lombar:FC06681A-2403-481F-B6FE-5F952DD48BAF (CSW
+  `www.geoportale.regione.lombardia.it/geoportal/csw`), Nutzungsbedingung „CC-BY 4.0“ mit Link
+  https://creativecommons.org/licenses/by/4.0/deed.it. Abruf als float32 über den ArcGIS-ImageServer
+  `cartografia.servizirl.it/arcgis2/rest/services/BaseMap/DTM5_RL_img/ImageServer` (exportImage). In `attribution`:
+  „Regione Lombardia – DTM 5x5 Modello digitale del terreno (ed. 2015), Geoportale della Lombardia, CC BY 4.0, bearbeitet“.
+  Bewertung: grün.
+- **Regione Lombardia – Orthofotos (2015, 2018/2019, 2021)**: Eigentum AGEA bzw. Consorzio TeA/CGR („TUTTI I DIRITTI
+  RISERVATI“), nur Ansicht/WMS, Kopien nur für Behörden → **nicht verwendet**, Luftbild synthetisch. Ebenso nicht
+  verwendet: LiDAR „Bacino Lariano 2002–2003“ (Metadaten „Copyright“).
+- **Regione Toscana – Ortofoto 2021, 2023, 2024/2025, 2025 RT (20 cm)**: Eigentum der Region; Metadaten
+  r_toscan:de032cbd-a3d9-45dd-bdfe-338ee729e424 (2024/2025), 66ca3807-… (2023): „La risorsa è liberamente accessibile e
+  usabile con licenza CC BY 4.0“. WMS `www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms?map=owsofc_rt`
+  (Layer rt_ofc.5k24.32bit). Der Dienst druckt am linken Bildrand senkrecht „Fonte dei dati: Regione Toscana – Base
+  Informativa Territoriale regionale – art.56 della L.R. 65/2014“; der Rand wird verworfen (`margin_m`). Die Orthofotos
+  2016/2019/2022 im Dienst `owsofc` sind AGEA- bzw. TeA-Eigentum → nicht verwendet. Bewertung: grün.
+- **Regione Toscana – DSM 2021 1 m (Bildkorrelation)**: Metadaten r_toscan:c5c907bf-50cc-4a76-8787-abc547509c8d:
+  „liberamente accessibile e usabile con licenza CC BY“ (ohne Versionsangabe; die Region nennt bei ihren übrigen
+  Geodaten CC BY 4.0), WMS-Layer-Text „La titolarità del dato è di Regione Toscana“. Abruf als float32-TIFF über WMS
+  `wmsraster/…?map=wmsmorfologia`. Bewertung: grün (Version offen, sinngemäss CC BY 4.0 nennen).
+- **Regione Toscana – DTM LiDAR 1 m (2019–2021)**: „di proprietà di Italian Remote Sensing S.r.l. … concesso in uso a
+  Regione Toscana ai fini della distribuzione ad altri enti pubblici“ – die CC-BY-Angabe gilt nur für den Quadro di
+  unione (Blattschnitt) → **nicht verwendet**.
+- **INGV – TINITALY 1.1 (10 m, ganz Italien)**: tinitaly.pi.ingv.it: „TINITALY 1.1 is published with a CC BY 4.0
+  license and can be used freely, even partly, but it must be cited as follows: Tarquini S., I. Isola, M. Favalli,
+  A. Battistini, G. Dotta (2023). TINITALY, a digital elevation model of Italy with a 10 meters cell size (Version 1.1).
+  INGV. https://doi.org/10.13127/tinitaly/1.1“. WCS 2.0.1 `tinitaly.pi.ingv.it/TINItaly_1_1/wcs`
+  (Coverage TINItaly_1_1__tinitaly_dem, EPSG:32632). Bewertung: grün.
+- Gebiete: lago-di-como (DTM 5x5, synthetisches Luftbild, OSM), firenze-arno (TINITALY, DSM 2021, Ortofoto 2024/2025,
+  OSM). Übrige Quellen: Copernicus DEM GLO-30, Sentinel-2, OSM.
 
 ### GSI Japan – 国土地理院コンテンツ利用規約 / PDL1.0 (地理院タイル 写真, 標高タイル, 地理院地図Vector)
 

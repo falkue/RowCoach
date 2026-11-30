@@ -1,6 +1,6 @@
 # Strecken weltweit: Gebiete ausserhalb der Schweiz und Deutschlands
 
-Stand: 27.11.2026. Werkzeuge unter `tools/coursebuilder` (venv `.venv`). Die Einzelheiten stehen in den Docstrings von
+Stand: 30.11.2026. Werkzeuge unter `tools/coursebuilder` (venv `.venv`). Die Einzelheiten stehen in den Docstrings von
 `geofetch.py`, `fetch_world.py`, `buildings_footprints.py` und `synth_ortho.py`.
 
 ## 1. Koordinatensystem
@@ -106,11 +106,13 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Argentinien (Tigre) | Copernicus GLO-30, eingeebnet (`dem_flatten`) | – | synthetisch | OSM-Umrisse + Microsoft Global ML Building Footprints (CDLA Permissive 2.0), Voreinstellung | Copernicus; © OSM; Microsoft |
 | Island | ÍslandsDEM v1.0 10 m (GeoTIFF landesweit, ISN2016/Lambert 8088, auf 1 m interpoliert), Umgebung auf 5 m | – (kein offenes DSM) | synthetisch (LMÍ-Luftbild nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „ÍslandsDEM v1.0, Náttúrufræðistofnun (vormals Landmælingar Íslands)“, CC BY 4.0, bearbeitet |
 | Kanada | NRCan HRDEM Mosaic 1 m DTM (COG 500 × 500 km, EPSG:3979, CGVD2013), Umgebung auf 4 m | HRDEM Mosaic 1 m DSM | synthetisch (kein offenes Luftbild gefunden) | OSM-Umrisse + DSM-Höhe | „Natural Resources Canada, HRDEM (CanElevation) … Contains information licensed under the Open Government Licence – Canada“, bearbeitet |
+| Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
+| Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
 | überall | Copernicus DEM GLO-30 (Umgebung, Lücken) | | Sentinel-2 L2A (Umgebung) | | „© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018 …“; „Contains modified Copernicus Sentinel data <Jahr>“ |
 
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
-Norwegen (Abschnitt 16), Island (Abschnitt 17) und Kanada (Abschnitt 18) sind geprüft.
+Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18) und Italien (Abschnitt 25) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -598,3 +600,58 @@ Geschossen), Meer aus OSM-Küstenlinien, Wasser 0 m (Tidenhub nicht modelliert).
   Nebenkuppel, Glockentürmen), Campanile di San Marco, Turm der Dogana, Palazzo Ducale (`gothic_block`). Keine
   Einträge in `bridges` (die drei Brücken haben keine Strompfeiler und sind ganz Wahrzeichen).
 - standard 0,70 Mio. Dreiecke/29 MB, hoch 1,03 Mio./49 MB; `preview_views` [60, 1520, 2700, 2900].
+
+## 25. Italien: Quellen je Region, Comer See, Florenz (ETRS89 / UTM 32N bzw. 33N)
+
+Italien hat kein landesweites offenes LiDAR mit Dienst; Höhen, Luftbilder und Gebäude liegen bei den Regionen, jede mit
+eigenen Lizenzen (geprüft 30.11.2026, Belege in LIZENZEN-GEODATEN.md, Abschnitt „Italien (Comer See, Florenz)“).
+CRS: ETRS89 / UTM 32N (EPSG:25832) westlich von 12° O (Lombardei, Piemont, Toskana; Lago Maggiore, Comer See, Florenz),
+33N (EPSG:25833) östlich davon (Venedig, Latium: Sabaudia liegt bei 13,0° O → 25833). Die regionalen Dienste liefern in
+RDN2008/UTM 32N (EPSG:6707) bzw. WGS84/UTM 32N (32632) und verstehen meist auch 25832; Unterschiede < 1 m.
+Flagge aus `"country": "IT"`. Venedig siehe Abschnitt 24.
+
+**Quellen, die für ganz Italien taugen**
+- **TINITALY 1.1** (INGV, 10 m, CC BY 4.0, Zitierpflicht): WCS 2.0.1 `https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs`,
+  Coverage `TINItaly_1_1__tinitaly_dem`, Achsen `E`/`N`, EPSG:32632 (auch für Zone 33 – geofetch rechnet um). Ein
+  Geländemodell aus Höhenlinien, Punkten und Lidar (in Städten weitgehend Geländehöhe, Uferkanten weich). Quelle `wcs` mit
+  `"native_res": 10`; für die Umgebung `"block_m": 4000` (sonst 1-km-Blöcke). Gute Grundlage, wo die Region kein offenes
+  DTM hat (z. B. Latium/Sabaudia, Piemont).
+- Copernicus GLO-30 und Sentinel-2 wie überall. Orthofotos der **AGEA** (Agenzia per le erogazioni in agricoltura) und
+  des Consorzio TeA/CGR sind in keiner Region offen – auch wenn sie im WMS einer Region erscheinen: nicht verwenden.
+
+**Lombardei** (Geoportale della Lombardia; CSW `https://www.geoportale.regione.lombardia.it/geoportal/csw`, Esri-Geoportal:
+GetRecords nur per POST mit OGC-Filter, GetRecordById mit `id=r_lombar:<UUID>`)
+- DTM 5x5 (ed. 2015, CC BY 4.0, Metadaten r_lombar:FC06681A-…): ArcGIS ImageServer
+  `https://www.cartografia.servizirl.it/arcgis2/rest/services/BaseMap/DTM5_RL_img/ImageServer` (F32, EPSG:32632,
+  maxImageHeight 4100). Neuer Quellentyp `"type": "arcgis_image"` (`geofetch.arcgis_image_tiles`, exportImage je Kachel;
+  Kern: Anfrage in 4 m, bilinear auf 1 m; Umgebung `"res": 5`). Über Seen ist der Wasserspiegel eingetragen
+  (Comer See 198,0 m); prepare.py findet ihn ohne `water_level_m`. Ausserhalb der Lombardei (Schweiz, Piemont) leer →
+  prepare.py füllt aus Copernicus.
+- Orthofotos 2015/2018–19/2021: AGEA- bzw. TeA-Eigentum → synthetisches Luftbild. DSM: keins offen; LiDAR Bacino Lariano
+  2002–03 „Copyright“. Gebäude: OSM-Umrisse mit `footprint_defaults` (DBTR nicht geprüft).
+- Lago Maggiore: das Ostufer ist Lombardei (DTM 5x5), das Westufer **Piemont** (nicht geprüft; Ersatz TINITALY) und der
+  Norden Schweiz (swissALTI3D wäre offen). Im ImageServer ist ausserhalb der Lombardei nichts → Lücken, die prepare.py
+  mit Copernicus füllt; besser `dtm` aus TINITALY nehmen und das DTM 5x5 nur prüfen.
+
+**Toskana** (Geoscopio; Katalog CSW `https://www502.regione.toscana.it/geonetwork/srv/eng/csw`, CQL `AnyText like '%…%'`)
+- Ortofoto 2021, 2023, 2024/2025, 2025 RT (20 cm, Eigentum der Region, CC BY 4.0): WMS
+  `https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms` mit `"params": {"map": "owsofc_rt"}`, Layer
+  `rt_ofc.5k24.32bit` (2024/2025) bzw. `rt_ofc.5k23.32bit`. `"max_px": 2000`. Der Dienst druckt links senkrecht
+  „Fonte dei dati: Regione Toscana …“ ins Bild → neues Quellenfeld `"margin_m"` (wms_tiles verwirft den Rand: 10 m bei
+  0,2 m, 60 m bei 2 m). Der Dienst `map=owsofc` (2016/2019/2022) ist AGEA/TeA → nicht verwenden.
+- DSM 2021 1 m (Bildkorrelation, Eigentum der Region, CC BY): WMS `…/wmsraster/com.rt.wms.RTmap/wms`, `"params":
+  {"map": "wmsmorfologia"}`, Layer `rt_morfologia.iddsm2021.1m.rt`, `"format": "image/tiff"` liefert float32-Höhen
+  (Quelle `wms`). Über Wasser verrauscht → `water_level_m` fest setzen.
+- DTM LiDAR 1 m (`rt_morfologia.iddtm.1m.irs`) gehört Italian Remote Sensing S.r.l. (nur für Behörden) → **nicht
+  verwenden**; Geländemodell aus TINITALY. DTM 10 m (`iddtm.10m.rt`, aus der CTR) nicht geprüft.
+
+**Gebiete**
+- `lago-di-como` (dataset:888): out_and_back 2 × 3,70 km vom Westufer der Halbinsel von Bellagio (Gärten der Villa
+  Melzi) nordwärts vor der Uferfront, um die Punta Spartivento unter der Villa Serbelloni und über den See bis ~150 m vor
+  Varenna. Kern 4 × 5,3 km, Umgebung 31 × 31 km (Grigna 2410 m, Legnone) aus dem DTM 5x5 (5 m), `far_step_m`/`far_tex`
+  wie die Fjorde. Synthetisches Luftbild mit neuem Gebietsfeld `"roof_palette"` (synth_ortho.py: Ziegeldächer in
+  Terrakotta statt der Schiefer-/Blechtöne), Bäume aus dem Luftbild + OSM-Wald (`chm_from: ortho`, `chm_osm_wood`).
+  Sentinel-2: das Gebiet liegt auf T32TNR und T32TNS; s2_far nahm nur Szenen einer Kachel (29 % Lücke) → neue Felder in
+  `ortho_far`: `"greedy": true` (je Schritt die Szene, die die meisten offenen Pixel füllt, beide Kacheln abwechselnd
+  bewertet), `"max_scenes"`, `"n_rate"`, `"max_cloud"`; ohne die Felder unverändert. Szenen 09.06.2025.
+  Fähren, Kursschiffe, Motor- und Segelboote. standard 0,53 Mio. Dreiecke/14 MB, hoch 1,28 Mio./33 MB.
