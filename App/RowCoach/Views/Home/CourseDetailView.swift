@@ -55,8 +55,12 @@ struct CourseDetailView: View {
                 }
                 .safeAreaInset(edge: .bottom) {
                     DSFooterBar {
-                        HStack(spacing: DS.Space.m) { freeButton; trainingButton }
-                            .frame(maxWidth: 900)
+                        // kleinstes iPhone: „Mit Training“ wurde abgeschnitten (Mac-Test 30.11.) → kurzer Text
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: DS.Space.m) { freeButton; trainingButton }
+                            HStack(spacing: DS.Space.m) { freeButton; trainingButtonLabel(short: true) }
+                        }
+                        .frame(maxWidth: 900)
                     }
                 }
             }
@@ -135,9 +139,14 @@ struct CourseDetailView: View {
         .keyboardShortcut(.defaultAction)
     }
 
-    private var trainingButton: some View {
+    private var trainingButton: some View { trainingButtonLabel(short: false) }
+
+    private func trainingButtonLabel(short: Bool) -> some View {
         NavigationLink(value: RowingRoute.coursePlans(courseId: course.id)) {
-            Label("Mit Training", systemImage: "list.bullet.rectangle").lineLimit(1).minimumScaleFactor(0.7)
+            Label(short ? String(localized: "Training") : String(localized: "Mit Training"), systemImage: "list.bullet.rectangle")
+                .lineLimit(1)
+                .fixedSize(horizontal: !short, vertical: false)
+                .minimumScaleFactor(0.7)
         }
         .buttonStyle(SecondaryButtonStyle(compact: true))
     }
