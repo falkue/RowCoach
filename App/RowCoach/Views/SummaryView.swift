@@ -691,8 +691,8 @@ struct EffortPicker: View {
             VStack(spacing: 2) {
                 Text("\(n)").font(Theme.number(30))
                 Text(suggested ? String(localized: "Vorschlag") : " ").font(.caption2.bold())
-                    .lineLimit(1).minimumScaleFactor(0.6)   // schmale Tasten auf dem iPhone 17e
-                    .padding(.horizontal, 2)
+                    .lineLimit(1).minimumScaleFactor(0.5)   // schmale Tasten auf dem iPhone 17e
+                    .padding(.horizontal, 5)
             }
             .frame(maxWidth: .infinity, minHeight: 72)
             .foregroundStyle(selected ? Color.black : Theme.text)
