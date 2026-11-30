@@ -345,6 +345,23 @@ Bäume aus DSM − DTM, `wall_palette` wie Oxford. EPSG:25830 (auch London bei 0
   Punts (`weidling`). Entscheidung gegen die Backs (King's College Chapel, Bridge of Sighs): dort fahren nur Punts,
   der Fluss ist 12–20 m schmal und die Bögen sind niedrig; die Ruderer fahren unterhalb von Jesus Lock. `preview_views`
   [100, 900, 1650, 2280]. standard 0,50 Mio. Dreiecke/24 MB, hoch 1,09 Mio./53 MB.
+- `cambridge-backs` (dataset:900): die Backs, one_way 1,17 km flussab vom Mill Pit oberhalb der Silver Street Bridge
+  unter Mathematical Bridge, King's College Bridge, Clare Bridge, Garret Hostel Bridge, Trinity Bridge, Kitchen Bridge
+  und Bridge of Sighs hindurch bis ~130 m hinter die Magdalene Bridge. Eigenes Kerngebiet (die Backs liegen westlich
+  des Bumps-Kerngebiets), Umgebung (Copernicus-Kachel, Sentinel-2-Mosaik) per Hardlink aus cambridge-bumps. Cam 10–24 m
+  breit, Mitte aus dem OSM-Wasser alle 20 m quer zentriert, unter der Silver Street Bridge (OSM-Umriss fast
+  quadratisch, Achse aus OSM way 13488289) und in der Kurve hinter Trinity Bridge von Hand gesetzt; `water_close_via_m`
+  [8, 6]. Wasser 5,28 m ODN (Mill Pond und Bishop's Mill liegen höher, abseits der Strecke). Neun Bogenbrücken, Decks
+  aus dem DSM bzw. fest nach DSM-Werten, wo Bäume das DSM verfälschen; Clare und Trinity Bridge mit drei Bögen (Pfeiler
+  geschätzt, die Strecke führt durch den mittleren). Lichte Höhe 1,9–3,4 m wie in Amsterdam – die Kamera (2,2 m)
+  streift Kitchen, Trinity und Magdalene Bridge kurz. Wahrzeichen: neuer Typ `chapel` (King's College Chapel: 92 m
+  Saal mit Strebepfeilern, Seitenkapellen, zwölf Fenstern je Seite, vier Ecktürme 45 m; OSM way 164848633) und neuer
+  Typ `bridge_cover` (Überdachung der Bridge of Sighs auf dem Deck aus bridges.py). Die Kapelle steht ~120 m östlich
+  der Strecke hinter dem Rasen der Backs und ist beim Rudern seitlich (rechts) zu sehen, nicht voraus.
+  `tree_lane_clear_m` 4 (Weiden am Ufer), `wall_palette` heller (Kalkstein, gelber Backstein). Verkehr: eine offene
+  Ruderer-Linie 6 m rechts mit Ausweichstellen bis 3,5 m (`lane_rules` Ufer 0,5 m, Hindernisse 0,5 m, eigene Bahn
+  3,4 m); Punts (`weidling`) bekommen keine Fahrlinie, weil die App kleine Schiffe erst ab 10 m Abstand (lanes.py ab
+  20 m) zulässt. `preview_views` [68, 380, 775, 1000]. standard 0,30 Mio. Dreiecke/16 MB, hoch 0,63 Mio./32 MB.
 
 ## 15. Südamerika: Rio de Janeiro und Tigre (Copernicus, synthetisches Luftbild; SIRGAS 2000 / UTM 23S und 21S)
 

@@ -25,7 +25,8 @@ drawbridge_gallows (Galgen der Magere Brug), shop_bridge (Ponte Vecchio: mehrbog
 Vasari-Korridor), steel_arch_bridge (Sydney Harbour Bridge: Stahlbogen mit Fahrbahn, Granitpylonen und Vorlandfeldern),
 opera_shells (Sydney Opera House: Sockel und Segelschalen), parliament (Országház Budapest: Flügel mit Satteldächern,
 Risalite, Rippenkuppel), gate_pylon (Pylon der Kettenbrücke als Triumphbogen; Deck und Ketten aus bridges.py), through_truss
-(Fachwerkträger über der Fahrbahn, Vyšehrader Eisenbahnbrücke; Deck aus bridges.py).
+(Fachwerkträger über der Fahrbahn, Vyšehrader Eisenbahnbrücke; Deck aus bridges.py), chapel (King's College Chapel:
+langer gotischer Saal mit Strebepfeilern, Seitenkapellen und vier Ecktürmen).
 
 Ergebnis (für alle Stufen gleich): build/<area>/landmarks/landmarks.npz (je Wahrzeichen lm_<slug>__v/__f/__n/__uv),
 lm_<slug>.jpg (Texturatlas), meta.json. export.py hängt sie unter /Scene/Landmarks an.
@@ -1381,6 +1382,108 @@ TYPES = {"eiffel_tower": (eiffel_tower, (70, 70)), "cathedral": (cathedral, (26,
          "steel_arch_bridge": (steel_arch_bridge, (32, 300)), "opera_shells": (opera_shells, (64, 100)),
          "parliament": (parliament, (140, 66)), "gate_pylon": (gate_pylon, (14, 7)),
          "through_truss": (through_truss, (0, 0))}
+
+
+def chapel(lb, c):
+    """Spätgotische Kapelle wie King's College Chapel, Cambridge (neu 30.11.2026): langer Saal ohne Querhaus (Mitte bei
+    at_lv95, Längsachse lokal y = axis_deg, Westende bei −y), flaches Bleidach hinter einer Brüstung, "bays" hohe
+    Masswerkfenster je Seite zwischen Strebepfeilern mit Fialen, niedrige Seitenkapellen zwischen den Pfeilern, grosse
+    Ost- und Westfenster, Portal im Westen, vier achteckige Ecktürme mit Kuppelhaube und Fialen. Masse in m."""
+    mats, M = mat_table({
+        "stone": {"color": (0.85, 0.80, 0.67), "pattern": "ribs", "rib_dx": 1.3, "rib_dz": 6.0},
+        "plain": {"color": (0.83, 0.78, 0.65), "pattern": "stone"},
+        "roof": {"color": (0.47, 0.49, 0.51), "pattern": "roof"},
+        "glass": {"color": (0.17, 0.18, 0.23)}, "dark": {"color": DARK}}, c)
+    L = c.get("length_m", 92.0)
+    hy = L / 2
+    hx = c.get("width_m", 14.0) / 2
+    wall = c.get("wall_m", 24.5)
+    ridge = c.get("ridge_m", 29.0)
+    bays = int(c.get("bays", 12))
+    bx = c.get("outer_w_m", 23.5) / 2                   # halbe Breite über Strebepfeiler und Seitenkapellen
+    chap = c.get("side_chapel_m", 9.0)
+    tr, th = c.get("turret_r_m", 2.5), c.get("turret_m", 45.0)
+    S, P, R, G = M["stone"], M["plain"], M["roof"], M["glass"]
+    # Saal, Dach, Brüstung mit kleinen Fialen
+    lb.box(-hx, -hy, hx, hy, 0, wall, S, top=False)
+    lb.gable(-hx, -hy, hx, hy, wall, ridge - wall, R, P, ridge="y", over=0.0)
+    for (ax, ay), (bx_, by_) in (((-hx, -hy), (hx, -hy)), ((hx, -hy), (hx, hy)), ((hx, hy), (-hx, hy)),
+                                 ((-hx, hy), (-hx, -hy))):
+        lb.beam([ax, ay, wall + 0.8], [bx_, by_, wall + 0.8], 0.5, 1.6, P)
+    dy = L / bays
+    # Fenster der Hochwand, Strebepfeiler, Seitenkapellen
+    for k in range(bays):
+        yk = -hy + dy * (k + 0.5)
+        for s in (-1, 1):
+            lb.opening([s * hx, yk, chap + 0.6], (s, 0, 0), (0, 0, 1), dy - 2.4, wall - chap - 2.6, G, "pointed")
+            x0, x1 = sorted((s * hx, s * (bx - 0.6)))
+            lb.box(x0, yk - dy / 2 + 0.8, x1, yk + dy / 2 - 0.8, 0, chap, P)
+            lb.opening([s * (bx - 0.6), yk, 1.8], (s, 0, 0), (0, 0, 1), dy - 3.6, chap - 3.6, G, "pointed")
+    for k in range(1, bays):
+        yk = -hy + dy * k
+        for s in (-1, 1):
+            x0, x1 = sorted((s * hx, s * bx))
+            lb.box(x0, yk - 0.8, x1, yk + 0.8, 0, chap + 1.5, P)                   # unten volle Tiefe
+            x0, x1 = sorted((s * hx, s * (hx + 2.2)))
+            lb.box(x0, yk - 0.7, x1, yk + 0.7, chap + 1.5, wall + 0.6, P)          # oben zurückgesetzt
+            px = s * (hx + 1.1)
+            lb.boxc(px, yk, 0.55, 0.55, wall + 0.6, wall + 3.0, P)
+            lb.pyramid_rect(px, yk, 0.6, 0.6, wall + 3.0, wall + 6.5, P)          # Fiale
+            lb.pyramid_rect(s * (bx - 0.8), yk, 0.7, 0.7, chap + 1.5, chap + 4.0, P)
+    # Ost- und Westfenster, Westportal
+    for s in (-1, 1):
+        lb.opening([0, s * hy, 5.5 if s < 0 else 4.0], (0, s, 0), (0, 0, 1), 2 * hx - 3.6, wall - (8.0 if s < 0
+                   else 6.5), G, "pointed")
+    lb.opening([0, -hy, 0.0], (0, -1, 0), (0, 0, 1), 3.4, 4.8, M["dark"], "pointed")
+    # Ecktürme: achteckiger Schaft, Kranz, Kuppelhaube mit Knauf, vier kleine Fialen
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            cx, cy = sx * (hx + tr * 0.35), sy * (hy + tr * 0.35)
+            z1 = th - 7.0
+            lb.cyl(cx, cy, tr, 0, z1, 8, P, rot=np.pi / 8)
+            lb.cyl(cx, cy, tr * 1.15, z1 - 0.8, z1, 8, P, rot=np.pi / 8)
+            for a in range(4):
+                ang = np.pi / 4 + a * np.pi / 2
+                lb.opening([cx + math.cos(ang) * tr * 0.93, cy + math.sin(ang) * tr * 0.93, z1 - 6.5],
+                           (math.cos(ang), math.sin(ang), 0), (0, 0, 1), 0.9, 4.5, M["dark"], "pointed")
+                fx, fy = cx + math.cos(ang) * tr * 1.0, cy + math.sin(ang) * tr * 1.0
+                lb.pyramid_rect(fx, fy, 0.35, 0.35, z1, z1 + 3.2, P)
+            lb.cyl(cx, cy, tr * 0.8, z1, z1 + 1.6, 8, P, rot=np.pi / 8)
+            lb.loft([(LB.ngon(cx, cy, tr * 0.85, 8, np.pi / 8), z1 + 1.6),
+                     (LB.ngon(cx, cy, tr * 0.75, 8, np.pi / 8), z1 + 3.4),
+                     (LB.ngon(cx, cy, tr * 0.35, 8, np.pi / 8), z1 + 5.2),
+                     (LB.ngon(cx, cy, 0.0, 8, np.pi / 8), th - 0.6)], P, cap_top=False)
+            lb.beam([cx, cy, th - 0.8], [cx, cy, th], 0.3, 0.3, P)
+    return mats
+
+
+def bridge_cover(lb, c):
+    """Überdachung einer Brücke wie die Bridge of Sighs in Cambridge (neu 30.11.2026): lokale y = Brückenachse, Fuss
+    (base_m) auf dem Deck aus bridges.py; Wände mit "windows" Spitzbogenfenstern je Seite (dunkel, unverglast mit
+    Gitter), Wandpfeiler mit Fialen über der Brüstung, flaches Satteldach. Masse in m."""
+    mats, M = mat_table({"stone": {"color": (0.84, 0.79, 0.66), "pattern": "stone"},
+                         "roof": {"color": (0.42, 0.44, 0.47), "pattern": "roof"},
+                         "dark": {"color": DARK}}, c)
+    hl, hw = c.get("length_m", 17.0) / 2, c.get("width_m", 4.4) / 2
+    h, n = c.get("wall_m", 4.2), int(c.get("windows", 5))
+    S = M["stone"]
+    lb.box(-hw, -hl, hw, hl, 0, h, S, top=False)
+    lb.gable(-hw, -hl, hw, hl, h, c.get("roof_m", 1.0), M["roof"], S, ridge="y", over=0.0)
+    step = 2 * hl / n
+    for s in (-1, 1):
+        lb.beam([s * hw, -hl, h + 0.4], [s * hw, hl, h + 0.4], 0.35, 0.8, S)                 # Brüstung
+        for k in range(n):
+            yk = -hl + step * (k + 0.5)
+            lb.opening([s * hw, yk, 0.8], (s, 0, 0), (0, 0, 1), step - 1.0, h - 1.4, M["dark"], "pointed")
+        for k in range(n + 1):
+            yk = -hl + step * k
+            lb.box(min(s * hw, s * (hw + 0.3)), yk - 0.3, max(s * hw, s * (hw + 0.3)), yk + 0.3, -0.6, h + 0.8, S)
+            lb.pyramid_rect(s * (hw + 0.15), yk, 0.3, 0.3, h + 0.8, h + 2.2, S)            # Fiale
+    return mats
+
+
+TYPES["chapel"] = (chapel, (12, 49))   # King's College Chapel (Cambridge)
+TYPES["bridge_cover"] = (bridge_cover, (0, 0))   # Bridge of Sighs (Cambridge); keine Freistellung
 
 
 # ----------------------------------------------------------------------------- Lage und Freistellung

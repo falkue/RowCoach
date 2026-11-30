@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T09:40:22Z",
+ "generated_at": "2026-11-30T09:55:06Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -246,6 +246,25 @@
    },
    "manifest": "packages/budapest-duna/manifest-{quality}.json",
    "preview": "previews/budapest-duna.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "cambridge-backs",
+   "version": 2026113009,
+   "title": "Cam Cambridge – The Backs von Queens' bis Magdalene Bridge",
+   "region": "The Backs, Cambridge",
+   "country": "GB",
+   "city": "Cambridge",
+   "shape": "one_way",
+   "length_m": 1165.5,
+   "total_bytes": 16759514,
+   "bytes_by_quality": {
+    "standard": 16759514,
+    "hoch": 32433349
+   },
+   "manifest": "packages/cambridge-backs/manifest-{quality}.json",
+   "preview": "previews/cambridge-backs.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },

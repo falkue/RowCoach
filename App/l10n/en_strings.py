@@ -787,6 +787,8 @@ EN = {
     'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
     'Moldau Prag – unter dem Vyšehrad auf die Prager Burg zu': 'Vltava, Prague – beneath Vyšehrad towards Prague Castle',
     'Cam Cambridge – die Bumps-Strecke von Baits Bite Lock': 'Cam, Cambridge – the Bumps course from Baits Bite Lock',
+    "Cam Cambridge – The Backs von Queens' bis Magdalene Bridge":
+        "Cam, Cambridge – The Backs from Queens' to Magdalene Bridge",
     'Donau Budapest – am Parlament vorbei unter der Kettenbrücke hindurch': 'Danube, Budapest – past the Parliament and under the Chain Bridge',
     'Sydney Harbour – unter der Harbour Bridge hindurch am Opernhaus vorbei in die Farm Cove':
         'Sydney Harbour – under the Harbour Bridge past the Opera House into Farm Cove',
@@ -850,6 +852,7 @@ EN = {
     'Arno, Florenz': 'Arno, Florence',
     'Moldau, Prag': 'Vltava, Prague',
     'Cam, Cambridge': 'Cam, Cambridge',
+    'The Backs, Cambridge': 'The Backs, Cambridge',
     'Donau, Budapest': 'Danube, Budapest',
     'Lake Wakatipu, Queenstown': 'Lake Wakatipu, Queenstown',
     'Sydney Harbour': 'Sydney Harbour',

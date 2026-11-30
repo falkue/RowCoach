@@ -1,0 +1,761 @@
+{
+  "id": "cambridge-backs",
+  "title": "The Backs, Cambridge",
+  "country": "GB",
+  "city": "Cambridge",
+  "crs": "EPSG:25831",
+  "data_dir": "../../data/raw/cambridge-backs",
+  "attribution": "Höhen: © Environment Agency copyright and/or database right 2025, Open Government Licence v3.0 (LIDAR Composite DTM und First Return DSM 1 m); Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2025 und OpenStreetMap; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Brücken © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    302100,
+    5786700,
+    303700,
+    5789000
+  ],
+  "far_lv95": [
+    298000,
+    5783000,
+    314000,
+    5797000
+  ],
+  "buildings_lv95": [
+    302100,
+    5786700,
+    303700,
+    5789000
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "wcs",
+      "url": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wcs",
+      "coverage": "13787b9a-26a4-4775-8523-806d13af58fc__Lidar_Composite_Elevation_DTM_1m",
+      "crs": "EPSG:27700",
+      "native_res": 1.0,
+      "nodata_below": -1e+30,
+      "source": "Environment Agency LIDAR Composite DTM 1 m (WCS)",
+      "url_info": "https://environment.data.gov.uk/dataset/13787b9a-26a4-4775-8523-806d13af58fc",
+      "licence": "Open Government Licence v3.0, © Environment Agency copyright and/or database right 2025"
+    },
+    "dsm": {
+      "type": "wcs",
+      "url": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-surface-model-first-return-dsm-1m/wcs",
+      "coverage": "df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb__Lidar_Composite_Elevation_FZ_DSM_1m",
+      "crs": "EPSG:27700",
+      "native_res": 1.0,
+      "nodata_below": -1e+30,
+      "source": "Environment Agency LIDAR Composite First Return DSM 1 m (WCS)",
+      "url_info": "https://environment.data.gov.uk/dataset/df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb",
+      "licence": "Open Government Licence v3.0, © Environment Agency copyright and/or database right 2025"
+    },
+    "ortho": {
+      "type": "synthetic"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        6,
+        5,
+        7,
+        8
+      ],
+      "years": [
+        2025,
+        2024
+      ]
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "wall_palette": [
+    [
+      0.84,
+      0.79,
+      0.66
+    ],
+    [
+      0.8,
+      0.72,
+      0.56
+    ],
+    [
+      0.88,
+      0.85,
+      0.77
+    ],
+    [
+      0.62,
+      0.4,
+      0.31
+    ],
+    [
+      0.76,
+      0.7,
+      0.58
+    ],
+    [
+      0.88,
+      0.87,
+      0.84
+    ],
+    [
+      0.82,
+      0.76,
+      0.62
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      302900,
+      5787700
+    ],
+    [
+      302960,
+      5788150
+    ]
+  ],
+  "routes": [
+    {
+      "id": "cambridge-backs",
+      "title": "Cam Cambridge – The Backs von Queens' bis Magdalene Bridge",
+      "shape": "one_way",
+      "via_lv95": [
+        [
+          302888.0,
+          5787364.0
+        ],
+        [
+          302892.0,
+          5787381.0
+        ],
+        [
+          302892.5,
+          5787397.0
+        ],
+        [
+          302885.0,
+          5787414.0
+        ],
+        [
+          302868.7,
+          5787439.6
+        ],
+        [
+          302858.3,
+          5787456.9
+        ],
+        [
+          302850.8,
+          5787475.4
+        ],
+        [
+          302842.7,
+          5787493.8
+        ],
+        [
+          302834.7,
+          5787512.1
+        ],
+        [
+          302827.5,
+          5787530.6
+        ],
+        [
+          302821.3,
+          5787549.6
+        ],
+        [
+          302815.6,
+          5787568.8
+        ],
+        [
+          302810.6,
+          5787588.2
+        ],
+        [
+          302807.1,
+          5787607.1
+        ],
+        [
+          302804.6,
+          5787627.0
+        ],
+        [
+          302804.0,
+          5787647.0
+        ],
+        [
+          302804.0,
+          5787667.1
+        ],
+        [
+          302804.0,
+          5787687.1
+        ],
+        [
+          302803.9,
+          5787706.9
+        ],
+        [
+          302803.8,
+          5787726.9
+        ],
+        [
+          302803.6,
+          5787746.9
+        ],
+        [
+          302803.9,
+          5787766.9
+        ],
+        [
+          302803.9,
+          5787786.9
+        ],
+        [
+          302803.8,
+          5787806.9
+        ],
+        [
+          302803.5,
+          5787826.9
+        ],
+        [
+          302801.9,
+          5787846.9
+        ],
+        [
+          302803.8,
+          5787866.8
+        ],
+        [
+          302802.5,
+          5787886.9
+        ],
+        [
+          302801.4,
+          5787906.9
+        ],
+        [
+          302800.3,
+          5787926.9
+        ],
+        [
+          302798.8,
+          5787946.9
+        ],
+        [
+          302804.1,
+          5787967.2
+        ],
+        [
+          302812.0,
+          5787985.6
+        ],
+        [
+          302820.1,
+          5788003.9
+        ],
+        [
+          302831.5,
+          5788024.6
+        ],
+        [
+          302850.2,
+          5788030.0
+        ],
+        [
+          302869.4,
+          5788036.6
+        ],
+        [
+          302888.2,
+          5788044.0
+        ],
+        [
+          302904.4,
+          5788055.2
+        ],
+        [
+          302918.1,
+          5788070.8
+        ],
+        [
+          302924.7,
+          5788090.5
+        ],
+        [
+          302931.0,
+          5788109.7
+        ],
+        [
+          302934.4,
+          5788129.4
+        ],
+        [
+          302940.5,
+          5788148.4
+        ],
+        [
+          302946.9,
+          5788167.5
+        ],
+        [
+          302944.9,
+          5788188.4
+        ],
+        [
+          302947.4,
+          5788208.3
+        ],
+        [
+          302950.9,
+          5788228.1
+        ],
+        [
+          302953.6,
+          5788248.2
+        ],
+        [
+          302966.0,
+          5788265.9
+        ],
+        [
+          302979.8,
+          5788280.6
+        ],
+        [
+          302994.8,
+          5788294.4
+        ],
+        [
+          303007.6,
+          5788309.4
+        ],
+        [
+          303021.5,
+          5788323.8
+        ],
+        [
+          303036.4,
+          5788337.2
+        ],
+        [
+          303047.7,
+          5788354.2
+        ],
+        [
+          303057.6,
+          5788371.8
+        ],
+        [
+          303066.4,
+          5788389.3
+        ],
+        [
+          303075.3,
+          5788407.2
+        ]
+      ],
+      "smooth_m": 30,
+      "avoid": true,
+      "obstacle_dist_m": 3,
+      "pier_check_back": false,
+      "pier_edge_min_m": 2.0,
+      "pier_center_min_m": 3.0,
+      "pier_shift_window_m": 40,
+      "note": "Die Backs: one_way flussab vom Mill Pit oberhalb der Silver Street Bridge unter der Mathematical Bridge (Queens') hindurch, an King's College (Chapel), Clare, Trinity Hall, Trinity und St John's vorbei durch Kitchen Bridge und Bridge of Sighs bis ~130 m hinter die Magdalene Bridge (Quayside). Mitte aus dem OSM-Wasser alle 20 m quer zentriert; Fluss 10–24 m breit, Brücken niedrig (Clare und Trinity Bridge je drei Bögen, die Strecke führt durch den mittleren). Hier fahren vor allem Punts; die Ruderer trainieren unterhalb von Jesus Lock (cambridge-bumps).",
+      "preview_views": [
+        68,
+        380,
+        775,
+        1000
+      ],
+      "course_texts": {
+        "description": {
+          "de": "Die Backs, die berühmteste Ansicht von Cambridge: flussab vom Mill Pit unter der Silver Street Bridge und der hölzernen Mathematical Bridge von Queens' hindurch, dann rechts über den Rasen hinweg die King's College Chapel mit ihren vier Ecktürmen. Weiter unter Clare Bridge, Garret Hostel Bridge und Trinity Bridge, vorbei an Trinity Hall und Trinity, durch die Kitchen Bridge von St John's und die überdachte Bridge of Sighs bis hinter die Magdalene Bridge. Der Cam ist hier nur 10 bis 24 Meter breit und die Bögen sind niedrig – ehrlich gesagt ist das Revier der Punts, der Stocherkähne; gerudert wird in Cambridge flussab unterhalb von Jesus Lock (Strecke Bumps).",
+          "en": "The Backs, Cambridge's most famous view: downstream from the Mill Pit under Silver Street Bridge and the wooden Mathematical Bridge of Queens', then across the lawn on your right King's College Chapel with its four corner turrets. On under Clare Bridge, Garret Hostel Bridge and Trinity Bridge, past Trinity Hall and Trinity, through St John's Kitchen Bridge and the covered Bridge of Sighs to just past Magdalene Bridge. The Cam is only 10 to 24 metres wide here and the arches are low – to be honest this is punting water; Cambridge rows further downstream below Jesus Lock (Bumps course)."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Mathematical Bridge",
+              "en": "Mathematical Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Holzbrücke von Queens' College",
+              "en": "wooden bridge of Queens' College"
+            }
+          },
+          {
+            "name": {
+              "de": "King's College Chapel",
+              "en": "King's College Chapel"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "über den Rasen der Backs",
+              "en": "across the lawn of the Backs"
+            }
+          },
+          {
+            "name": {
+              "de": "Clare Bridge",
+              "en": "Clare Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "älteste Brücke der Backs (1640)",
+              "en": "oldest bridge on the Backs (1640)"
+            }
+          },
+          {
+            "name": {
+              "de": "Trinity College",
+              "en": "Trinity College"
+            },
+            "side": "rechts"
+          },
+          {
+            "name": {
+              "de": "Bridge of Sighs",
+              "en": "Bridge of Sighs"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "überdachte Brücke von St John's",
+              "en": "covered bridge of St John's"
+            }
+          },
+          {
+            "name": {
+              "de": "Magdalene Bridge",
+              "en": "Magdalene Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Ziel",
+              "en": "finish"
+            }
+          }
+        ],
+        "bridges": [
+          "Silver Street Bridge",
+          "Mathematical Bridge",
+          "King's College Bridge",
+          "Clare Bridge",
+          "Garret Hostel Bridge",
+          "Trinity Bridge",
+          "Kitchen Bridge",
+          "Bridge of Sighs",
+          "Magdalene Bridge"
+        ]
+      }
+    }
+  ],
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N52_00_E000_00_DEM"
+  ],
+  "bridges": [
+    {
+      "name": "Silver Street Bridge",
+      "slug": "silver_street",
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.7,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.8,
+        0.75,
+        0.64
+      ],
+      "pier_source": "Strassenbrücke (1959, Entwurf nach Edwin Lutyens), ein Bogen; Achse OSM way 13488289 (Umriss fast quadratisch); Deck aus EA First Return DSM",
+      "axis_osm_way": 13488289,
+      "width_m": 14.0,
+      "deck_from": "dsm"
+    },
+    {
+      "name": "Mathematical Bridge",
+      "slug": "mathematical",
+      "osm_outline": 570076432,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.6,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "railing",
+      "pattern": "wood",
+      "color": [
+        0.46,
+        0.34,
+        0.23
+      ],
+      "pier_source": "Holzbrücke von Queens' College (1749, 1905 nachgebaut), ein Bogen aus geraden Balken; Umriss OSM way 570076432; Deck fest nach EA DSM 2,6–4,0 m (östliches Ende im DSM von Bäumen überdeckt)",
+      "deck_m": [
+        [
+          0,
+          2.6
+        ],
+        [
+          7.0,
+          4.4
+        ],
+        [
+          14.0,
+          2.6
+        ]
+      ]
+    },
+    {
+      "name": "King's College Bridge",
+      "slug": "kings",
+      "osm_outline": 570077175,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.7,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.82,
+        0.76,
+        0.62
+      ],
+      "pier_source": "Steinbrücke (1819, William Wilkins), ein Bogen; Umriss OSM way 570077175; Deck fest nach EA DSM 3,8–4,8 m (Bäume am Ostende)",
+      "deck_m": [
+        [
+          0,
+          3.8
+        ],
+        [
+          9.9,
+          4.8
+        ],
+        [
+          19.8,
+          3.8
+        ]
+      ]
+    },
+    {
+      "name": "Clare Bridge",
+      "slug": "clare",
+      "osm_outline": 570077176,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.7,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.8,
+        0.74,
+        0.6
+      ],
+      "pier_source": "älteste Brücke der Backs (1639–40), drei Steinbögen; Pfeiler geschätzt (Felder 7,0/8,5/7,0 m, mittig auf dem Wasser); Umriss OSM way 570077176; Deck fest nach EA DSM 3,0–3,8 m",
+      "deck_m": [
+        [
+          0,
+          3.0
+        ],
+        [
+          11.2,
+          3.8
+        ],
+        [
+          22.5,
+          3.0
+        ]
+      ],
+      "spans_m": [
+        7.0,
+        8.5,
+        7.0
+      ]
+    },
+    {
+      "name": "Garret Hostel Bridge",
+      "slug": "garret_hostel",
+      "osm_outline": 570077177,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.5,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "railing",
+      "pattern": "concrete",
+      "color": [
+        0.78,
+        0.77,
+        0.74
+      ],
+      "pier_source": "Fussgänger- und Radbrücke (1960, Timothy Morgan), steiler Betonbogen; Umriss OSM way 570077177; Deck aus EA First Return DSM",
+      "deck_from": "dsm"
+    },
+    {
+      "name": "Trinity Bridge",
+      "slug": "trinity",
+      "osm_outline": 570077178,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.7,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.78,
+        0.72,
+        0.6
+      ],
+      "pier_source": "Steinbrücke (1765, James Essex), drei Bögen; Pfeiler geschätzt (Felder 6,5/7,6/6,5 m, mittig auf dem Wasser); Umriss OSM way 570077178; Deck fest nach EA DSM 2,6–3,0 m (Baum am Westende)",
+      "deck_m": [
+        [
+          0,
+          2.6
+        ],
+        [
+          10.3,
+          3.1
+        ],
+        [
+          20.6,
+          2.6
+        ]
+      ],
+      "spans_m": [
+        6.5,
+        7.6,
+        6.5
+      ]
+    },
+    {
+      "name": "Kitchen Bridge",
+      "slug": "kitchen",
+      "osm_outline": 570077179,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.7,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.82,
+        0.76,
+        0.62
+      ],
+      "pier_source": "Steinbrücke von St John's (1709–12, nach Christopher Wren), ein Bogen; Umriss OSM way 570077179; Deck aus EA First Return DSM",
+      "deck_from": "dsm"
+    },
+    {
+      "name": "Bridge of Sighs",
+      "slug": "sighs",
+      "osm_outline": 576816647,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.7,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "none",
+      "pattern": "stone",
+      "color": [
+        0.82,
+        0.76,
+        0.62
+      ],
+      "pier_source": "überdachte Brücke von St John's (1831, Henry Hutchinson), ein Bogen; Umriss OSM way 576816647; Deck 3,2 m geschätzt (das DSM zeigt das Dach 6,5–8,4 m); Überdachung als Wahrzeichen bridge_cover",
+      "deck_m": 3.2
+    },
+    {
+      "name": "Magdalene Bridge",
+      "slug": "magdalene",
+      "osm_outline": 570077444,
+      "style": "arch",
+      "spring_m": 0.5,
+      "crown_m": 0.5,
+      "pier_t_m": 2.0,
+      "pier_nose_m": 1.2,
+      "parapet": "railing",
+      "pattern": "concrete",
+      "color": [
+        0.3,
+        0.32,
+        0.34
+      ],
+      "pier_source": "gusseiserne Bogenbrücke (1823) an der Stelle der ersten Brücke über den Cam; Umriss OSM way 570077444; Deck aus EA First Return DSM",
+      "deck_from": "dsm"
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "weidling"
+    ],
+    "density": 0.7
+  },
+  "landmarks": [
+    {
+      "type": "chapel",
+      "name": "King's College Chapel",
+      "slug": "kings_chapel",
+      "at_lv95": [
+        302974.9,
+        5787734.2
+      ],
+      "axis_deg": 86.1,
+      "length_m": 92.0,
+      "width_m": 14.0,
+      "outer_w_m": 23.5,
+      "wall_m": 24.5,
+      "ridge_m": 29.0,
+      "turret_m": 45.0,
+      "bays": 12,
+      "source": "King's College Chapel (1446–1515): Innenraum 88 m lang, 12 m breit, Gewölbe 24 m; Firsthöhe ~29 m, Ecktürme ~45 m (Wikipedia en: King's College Chapel, Cambridge); Lage und Achse aus OSM way 164848633 (98,7 × 23,5 m mit Ecktürmen)"
+    },
+    {
+      "type": "bridge_cover",
+      "name": "Bridge of Sighs",
+      "slug": "sighs_cover",
+      "at_lv95": [
+        302938.1,
+        5788139.6
+      ],
+      "axis_deg": 109.5,
+      "base_m": 3.2,
+      "length_m": 17.0,
+      "width_m": 4.4,
+      "wall_m": 4.2,
+      "windows": 5,
+      "source": "Bridge of Sighs, St John's College (1831): überdachter Gang mit je fünf vergitterten Masswerkfenstern; Lage und Achse aus OSM way 576816647, Höhe nach EA DSM (Dach 6,5–8,4 m über Wasser)"
+    }
+  ],
+  "tree_lane_clear_m": 4.0,
+  "lane_rules": {
+    "ROWER_SHORE": 0.5,
+    "ROWER_OBSTACLE": 0.5,
+    "ROWER_OWN": 3.4
+  },
+  "water_close_via_m": [
+    8,
+    6
+  ]
+}

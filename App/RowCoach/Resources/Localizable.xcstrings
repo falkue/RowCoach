@@ -3726,6 +3726,17 @@
         }
       }
     },
+    "Cam Cambridge – The Backs von Queens' bis Magdalene Bridge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cam, Cambridge – The Backs from Queens' to Magdalene Bridge"
+          }
+        }
+      }
+    },
     "Cam, Cambridge": {
       "extractionState": "manual",
       "localizations": {
@@ -17488,6 +17499,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test course 2 × 1000 m"
+          }
+        }
+      }
+    },
+    "The Backs, Cambridge": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Backs, Cambridge"
           }
         }
       }
