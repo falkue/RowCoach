@@ -49,6 +49,9 @@ Höhenquellen ("dtm", "dtm_far", "dsm") gibt es als
   "ept"  (nur "dsm": Lidar-Punktwolke im Entwine-Format, höchster Punkt je Zelle; USA ohne fertiges DSM, siehe
           geofetch.ept_dsm_tiles: url …/ept.json, max_depth),
   "xyz"  ("url", "zoom", "decode": "gsi_dem_png" | "terrarium" | "mapbox"),
+  "arso_lidar" (Slowenien: ARSO-Lidar 2014/15 in 1-km-Blättern, "product": "dmr1" Geländemodell bzw. "dsm"
+          Oberflächenmodell aus der Punktwolke GKOT, "blocks": ["b_36"] als Hinweis; siehe geofetch.arso_lidar_tiles;
+          "dtm_far" kann mit "bounds_lv95" einen kleineren Ausschnitt als far_lv95 holen, Rest Copernicus),
   "arcgis_image" (ArcGIS ImageServer exportImage F32, siehe geofetch.arcgis_image_tiles: url, crs, native_res;
           Regione Lombardia DTM 5x5).
 Jede Quelle trägt "source" (Name), "licence" (Text für die Namensnennung) und optional "url_info"; sie landen in
@@ -289,6 +292,8 @@ def fetch_height(name, cfg, area, root, bounds, res, out_dir, prefix):
     elif t == "cog":
         urls = cfg.get("urls") or gf.TILE_SCHEMES[cfg["scheme"]](bounds, crs, cfg.get("product", "DTM1"))
         files = gf.cog_tiles(urls, bounds, crs, root / out_dir, res, prefix, nodata=cfg.get("nodata"))
+    elif t == "arso_lidar":
+        files = gf.arso_lidar_tiles(cfg, bounds, crs, root / out_dir, res, prefix, cache_dir=root / "arso_cache")
     elif t == "arcgis_image":
         files = gf.arcgis_image_tiles(cfg, bounds, crs, root / out_dir, res, prefix)
     elif t == "ept":
@@ -380,7 +385,8 @@ def main(area_file, skip_osm=False):
     if "dtm_far" in cfg:
         c = {**cfg["dtm"], **cfg["dtm_far"]} if cfg["dtm_far"].get("same_as_dtm", True) and "dtm" in cfg \
             else cfg["dtm_far"]
-        fetch_height("dtm_far", c, area, root, far, float(cfg["dtm_far"].get("res", 4.0)), "dgm_far", "dtm")
+        fetch_height("dtm_far", c, area, root, tuple(cfg["dtm_far"].get("bounds_lv95", far)),
+                     float(cfg["dtm_far"].get("res", 4.0)), "dgm_far", "dtm")
 
     oc = cfg.get("ortho", {"type": "synthetic"})
     if oc["type"] == "wms":

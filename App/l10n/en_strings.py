@@ -765,6 +765,7 @@ EN = {
     'Lysefjord – unter dem Preikestolen und zurück': 'Lysefjord – beneath Preikestolen and back',
     'Aurlandsfjord – von Flåm fjordauswärts und zurück': 'Aurlandsfjord – from Flåm out along the fjord and back',
     'Hjørundfjord – von Øye durch den Norangsfjord und zurück': 'Hjørundfjord – from Øye through the Norangsfjord and back',
+    'Bleder See – Runde unter der Burg und an der Insel vorbei': 'Lake Bled – loop beneath the castle and past the island',
     'Þingvallavatn – von Þingvellir nach Süden auf den See und zurück':
         'Þingvallavatn – from Þingvellir south onto the lake and back',
     'Skerjafjörður – von der Nauthólsvík an der Ægisíða entlang und zurück':
@@ -810,6 +811,7 @@ EN = {
     'Lysefjord, Preikestolen': 'Lysefjord, Preikestolen',
     'Aurlandsfjord, Flåm': 'Aurlandsfjord, Flåm',
     'Hjørundfjord, Øye': 'Hjørundfjord, Øye',
+    'Bleder See, Bled': 'Lake Bled, Bled',
     'Oslofjord, Oslo': 'Oslofjord, Oslo',
     'Regattastrecke Linz-Ottensheim': 'Linz-Ottensheim regatta course',
     'Río Luján, Tigre': 'Río Luján, Tigre',
@@ -903,6 +905,10 @@ EN = {
     'Orthofoto: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts, Luftbild Frühjahr 2023, bearbeitet':
         'Orthophoto: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts, aerial imagery spring 2023, modified',
     'Orthofoto: basemap.at, CC BY 4.0, bearbeitet': 'Orthophoto: basemap.at, CC BY 4.0, modified',
+    'Höhen: Lidarski podatki 2014/15 (DMR1, GKOT), Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor, frei nutzbar, veränderbar und weiterverwendbar mit Quellenangabe, bearbeitet':
+        'Elevation: Lidarski podatki 2014/15 (DMR1, GKOT), Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor, free to use, modify and re-use with attribution, modified',
+    'Orthofoto: Geodetska uprava Republike Slovenije (GURS), DOF025/DOF050, CC BY 4.0, bearbeitet':
+        'Orthophoto: Geodetska uprava Republike Slovenije (GURS), DOF025/DOF050, CC BY 4.0, modified',
     'Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA':
         'Surroundings: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA',
     'Wasserflächen und Brückenumrisse © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright':

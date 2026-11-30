@@ -362,6 +362,24 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
 - Gebiete: lago-di-como (DTM 5x5, synthetisches Luftbild, OSM), firenze-arno (TINITALY, DSM 2021, Ortofoto 2024/2025,
   OSM). Übrige Quellen: Copernicus DEM GLO-30, Sentinel-2, OSM.
 
+### Slowenien (Bleder See) – ARSO-Lidar 2014/15, GURS-Orthofoto, Stand 30.11.2026
+
+- **ARSO – Lidarski podatki 2014/15 (DMR1, GKOT)**: Agencija RS za okolje / Ministrstvo za okolje in prostor, 1-km-Blätter
+  unter `gis.arso.gov.si/lidar/…` (D96/TM). Die ARSO-Seite (eVode-Profil) nennt keine Lizenzformel; ARSO hat OpenDEM
+  schriftlich bestätigt: „It is free of charge to use modify and re-use. Please refer to source: Ministry of the
+  environment and spatial planning, Slovenian environment agency“ (opendem.info/opendemeu_meta_slovenia.html, Stand
+  2018). Das deckt Weitergabe bearbeiteter Werke mit Quellenangabe (sinngemäss CC BY). In `attribution`: „Lidarski
+  podatki 2014/15 (DMR1, GKOT), Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor, frei nutzbar, veränderbar
+  und weiterverwendbar mit Quellenangabe, bearbeitet“. Bewertung: gelb-grün (nur über Dritte belegt; bei Zweifel ARSO
+  fragen, Ersatz Copernicus GLO-30).
+- **GURS – Digitalni ortofoto DOF025/DOF050**: Geodetska uprava Republike Slovenije; „Data from GURS have the status of
+  public information and are available under the terms of the international Creative Commons license 4.0 (recognition
+  of authorship)“ (e-prostor.gov.si/en/access-to-geodetic-data, General terms), INSPIRE-Metadaten Ortofoto: „CC BY 4.0“.
+  WMS `ipi.eprostor.gov.si/wms-si-gurs-dts/wms` (AccessConstraints none). Namensnennung „Geodetska uprava Republike
+  Slovenije, DOF025/DOF050, CC BY 4.0, bearbeitet“. Bewertung: grün.
+- Nicht verwendet: CLSS 2023–2025 (GURS, clss.si; nur Betrachter mit Download-Grenze, Lizenz dort nicht genannt).
+- Gebiet: bled. Übrige Quellen: Copernicus DEM GLO-30, OSM.
+
 ### GSI Japan – 国土地理院コンテンツ利用規約 / PDL1.0 (地理院タイル 写真, 標高タイル, 地理院地図Vector)
 
 - Bedingungen: 国土地理院コンテンツ利用規約 (令和7年11月20日改正), https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html

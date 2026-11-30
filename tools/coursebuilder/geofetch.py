@@ -452,6 +452,7 @@ def usgs_1m_urls(bounds, area_crs, product="MA_CentralEastern_2021_B21"):
 
 TILE_SCHEMES = {"kartverket": kartverket_urls, "bev_als": bev_als_urls, "usgs_1m": usgs_1m_urls}
 
+
 # ----------------------------------------------------------------------------- ArcGIS ImageServer exportImage
 
 def arcgis_image_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm"):
@@ -510,7 +511,6 @@ def arcgis_image_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm"):
         files.append(dest)
         print(f"  {dest.name}: {np.isnan(out).mean() * 100:.1f} % Lücken", flush=True)
     return files
-
 
 
 # ----------------------------------------------------------------------------- Lidar-Punktwolke (EPT) → DSM
@@ -625,6 +625,126 @@ def ept_dsm_tiles(cfg, bounds, area_crs, out_dir: Path, res=1.0, prefix="dsm", c
                 continue
             write_tif(dest, np.where(np.isnan(part), NODATA, part).astype(np.float32), tg, nodata=NODATA)
         files.append(dest)
+    return files
+
+
+# ----------------------------------------------------------------------------- Slowenien: ARSO-Lidar (1-km-Blätter)
+
+ARSO_LIDAR = "http://gis.arso.gov.si/lidar"
+
+
+def _arso_block(te, tn, cache: Path, hint=()):
+    """Block b_NN des ARSO-Lidar-Blatts TM_<te>_<tn> (D96/TM-km) durch HEAD-Anfragen finden (Cache blocks.json).
+    Die Blätter liegen in 33 Lieferblöcken (b_11 … b_37); der Block steht nur im Pfad, deshalb erst die Blöcke der
+    Nachbarblätter bzw. `hint`, dann alle."""
+    f = cache / "blocks.json"
+    known = json.loads(f.read_text()) if f.exists() else {}
+    key = f"{te}_{tn}"
+    if key in known:
+        return known[key]
+    near = [known[k] for k in known if known[k] and abs(int(k.split("_")[0]) - te) <= 2
+            and abs(int(k.split("_")[1]) - tn) <= 2]
+    order = list(dict.fromkeys([*near, *hint, *[f"b_{i}" for i in range(11, 38)]]))
+    found = None
+    for b in order:
+        r = http(f"{ARSO_LIDAR}/dmr1/{b}/D96TM/TM1_{te}_{tn}.asc", method="HEAD", pause=0.2)
+        if r is not None:
+            found = b
+            break
+    known[key] = found
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(known, indent=0, sort_keys=True))
+    return found
+
+
+def _arso_sheet(te, tn, product, cache: Path, hint=(), skip_classes=(7, 18)):
+    """Ein ARSO-Blatt als GeoTIFF in EPSG:3794 (1 m, Zellmitten auf ganzen Metern wie die Quelle) im Cache.
+    product "dmr1": Geländemodell DMR1 (ASCII x;y;z, 1 000 000 Punkte, 27 MB; nach dem Umwandeln gelöscht).
+    product "dsm": höchster Punkt je Zelle aus der klassierten Punktwolke GKOT (LAZ, ~5–6 Punkte/m²; Klassen
+    skip_classes = Rauschen fallen weg), Lücken bis 2 m mit dem Nachbar-Höchstwert, Rest (Wasser) aus DMR1."""
+    out = cache / f"{product}_{te}_{tn}.tif"
+    if out.exists():
+        return out
+    b = _arso_block(te, tn, cache, hint)
+    if b is None:
+        return None
+    g = Grid((te * 1000 - 0.5, tn * 1000 - 0.5, te * 1000 + 999.5, tn * 1000 + 999.5), 1.0, "EPSG:3794")
+    if product == "dmr1":
+        src = cache / "raw" / f"TM1_{te}_{tn}.asc"
+        if download(f"{ARSO_LIDAR}/dmr1/{b}/D96TM/TM1_{te}_{tn}.asc", src, pause=0.3) is None:
+            return None
+        xyz = np.loadtxt(src, delimiter=";", dtype=np.float64)
+        z = np.full(g.shape, np.nan, np.float32)
+        col = np.rint(xyz[:, 0] - te * 1000).astype(np.int64)
+        row = np.rint(tn * 1000 + 999 - xyz[:, 1]).astype(np.int64)
+        ok = (col >= 0) & (col < 1000) & (row >= 0) & (row < 1000)
+        z[row[ok], col[ok]] = xyz[ok, 2]
+        src.unlink()
+    else:
+        import laspy
+        from scipy import ndimage
+        dtm_f = _arso_sheet(te, tn, "dmr1", cache, hint)
+        src = cache / "raw" / f"TM_{te}_{tn}.laz"
+        if download(f"{ARSO_LIDAR}/gkot/laz/{b}/D96TM/TM_{te}_{tn}.laz", src, pause=0.3) is None:
+            return None
+        las = laspy.read(src)
+        keep = ~np.isin(np.asarray(las.classification), np.asarray(skip_classes))
+        x, y = np.asarray(las.x)[keep], np.asarray(las.y)[keep]
+        zz = np.asarray(las.z, np.float32)[keep]
+        col = np.rint(x - te * 1000).astype(np.int64)
+        row = np.rint(tn * 1000 + 999 - y).astype(np.int64)
+        ok = (col >= 0) & (col < 1000) & (row >= 0) & (row < 1000)
+        z = np.full(g.shape, -np.inf, np.float32)
+        np.maximum.at(z, (row[ok], col[ok]), zz[ok])
+        z[~np.isfinite(z)] = np.nan
+        hole = np.isnan(z)
+        near = ndimage.maximum_filter(np.where(hole, -np.inf, z), size=5)
+        small = hole & np.isfinite(near) & ~ndimage.binary_opening(hole, np.ones((5, 5), bool))
+        z[small] = near[small]
+        if dtm_f is not None:
+            with rasterio.open(dtm_f) as s:
+                dtm = s.read(1).astype(np.float32)
+                if s.nodata is not None:
+                    dtm[dtm == s.nodata] = np.nan
+            z = np.where(np.isnan(z), dtm, np.maximum(z, np.nan_to_num(dtm, nan=-1e9)))
+    if np.isnan(z).all():
+        return None
+    write_tif(out, np.where(np.isnan(z), NODATA, z).astype(np.float32), g, nodata=NODATA)
+    return out
+
+
+def arso_lidar_tiles(cfg, bounds, area_crs, out_dir: Path, res, prefix="dtm", cache_dir: Path = None):
+    """Slowenien: Lidar-Befliegung 2014/15 (ARSO, Ministrstvo za okolje in prostor) als 1-km-Blätter in D96/TM
+    (EPSG:3794) unter gis.arso.gov.si/lidar/<produkt>/b_NN/D96TM/…: cfg {"product": "dmr1"} Geländemodell 1 m bzw.
+    {"product": "dsm"} Oberflächenmodell aus der Punktwolke GKOT. Höhen in Gebrauchshöhen (SVS2000/Triest).
+    Die Blätter kommen in den Cache (cache_dir, je Blatt ein GeoTIFF), dann je km-Kachel (bzw. 4-km-Block bei
+    res > 1 m) ins Gebietssystem. Ergebnis: <prefix>_E-N.tif."""
+    out_dir = Path(out_dir)
+    cache = Path(cache_dir or out_dir.parent / "arso_cache")
+    product = cfg.get("product", "dmr1")
+    hint = tuple(cfg.get("blocks", ()))
+    skip = tuple(cfg.get("skip_classes", (7, 18)))
+    tile = 1000 if res <= 1.0 else 4000
+    files = []
+    for te, tn in km_tiles(bounds, tile):
+        dest = out_dir / f"{prefix}_{te}-{tn}.tif"
+        if dest.exists():
+            files.append(dest)
+            continue
+        g = tile_grid(te, tn, res, area_crs, tile)
+        sb = bounds_in(g.bounds, area_crs, "EPSG:3794", margin=3)
+        out = np.full(g.shape, np.nan, np.float32)
+        for se, sn in km_tiles(sb):
+            f = _arso_sheet(se, sn, product, cache, hint, skip)
+            if f is None:
+                continue
+            part = cog_read(f, g, bands=[1], resampling=Resampling.average if res > 1.5 else Resampling.bilinear)
+            out = np.where(np.isnan(out), part, out)
+        if np.isnan(out).all():
+            continue
+        write_tif(dest, np.where(np.isnan(out), NODATA, out).astype(np.float32), g, nodata=NODATA)
+        files.append(dest)
+        print(f"  {dest.name}: {np.isnan(out).mean() * 100:.1f} % Lücken", flush=True)
     return files
 
 

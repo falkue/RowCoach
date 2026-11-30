@@ -108,11 +108,12 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Kanada | NRCan HRDEM Mosaic 1 m DTM (COG 500 × 500 km, EPSG:3979, CGVD2013), Umgebung auf 4 m | HRDEM Mosaic 1 m DSM | synthetisch (kein offenes Luftbild gefunden) | OSM-Umrisse + DSM-Höhe | „Natural Resources Canada, HRDEM (CanElevation) … Contains information licensed under the Open Government Licence – Canada“, bearbeitet |
 | Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
+| Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
 | überall | Copernicus DEM GLO-30 (Umgebung, Lücken) | | Sentinel-2 L2A (Umgebung) | | „© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018 …“; „Contains modified Copernicus Sentinel data <Jahr>“ |
 
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
-Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18) und Italien (Abschnitt 25) sind geprüft.
+Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25) und Slowenien (Abschnitt 26) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -655,3 +656,35 @@ GetRecords nur per POST mit OGC-Filter, GetRecordById mit `id=r_lombar:<UUID>`)
   `ortho_far`: `"greedy": true` (je Schritt die Szene, die die meisten offenen Pixel füllt, beide Kacheln abwechselnd
   bewertet), `"max_scenes"`, `"n_rate"`, `"max_cloud"`; ohne die Felder unverändert. Szenen 09.06.2025.
   Fähren, Kursschiffe, Motor- und Segelboote. standard 0,53 Mio. Dreiecke/14 MB, hoch 1,28 Mio./33 MB.
+
+## 26. Slowenien: Bleder See (ARSO-Lidar, GURS-Orthofoto; ETRS89 / UTM 33N)
+
+ETRS89 / UTM 33N (EPSG:25833), Flagge aus `"country": "SI"`. Das Landessystem D96/TM (EPSG:3794) hat denselben
+Mittelmeridian 15° O; `geofetch.py` rechnet um. Vorlage `areas/bled.json`.
+- Höhen: neue Quelle `"type": "arso_lidar"` (`geofetch.arso_lidar_tiles`): Lidar-Befliegung 2014/15 der Agencija RS za
+  okolje (ARSO, Ministrstvo za okolje in prostor) als 1-km-Blätter in D96/TM unter
+  `gis.arso.gov.si/lidar/<dmr1|gkot/laz>/b_NN/D96TM/…` (`TM1_<E>_<N>.asc` Geländemodell DMR1 1 m als Text x;y;z,
+  27 MB; `TM_<E>_<N>.laz` klassierte Punktwolke GKOT, 5–6 Punkte/m², 20–30 MB). Der Lieferblock `b_NN` steht nur im Pfad;
+  die Funktion sucht ihn mit HEAD-Anfragen (`"blocks": ["b_36"]` als Hinweis, Cache `arso_cache/blocks.json`).
+  `"product": "dmr1"` → `dgm/`, `"product": "dsm"` → `bdom/` (höchster Punkt je 1-m-Zelle ohne Klassen 7/18,
+  Lücken aus DMR1). Höhen in Gebrauchshöhen (Bleder See 475,9 m). Server schnell (30 MB/s), Kern 24 km² + Umgebung
+  13 × 14,5 km auf 4 m (`dtm_far` mit dem neuen Feld `"bounds_lv95"`, Rest Copernicus GLO-30) in ~25 min.
+  Die neue zyklische Befliegung CLSS 2023–2025 (GURS, clss.si) gibt es nur über einen Betrachter mit 20 Downloads/Tag
+  – nicht verwendet.
+- Lizenz Lidar: ARSO nennt auf der Seite keine Lizenzformel; ARSO hat OpenDEM schriftlich bestätigt: „free of charge
+  to use, modify and re-use. Please refer to source: Ministry of the environment and spatial planning, Slovenian
+  environment agency“ (opendem.info/opendemeu_meta_slovenia.html). Das erlaubt Weitergabe bearbeiteter Werke mit
+  Quellenangabe (wie CC BY); Namensnennung „Lidarski podatki 2014/15, ARSO, MOP“. Falls ARSO das anders sieht:
+  Ersatz Copernicus GLO-30 (dann ohne Burgfelsen in 1 m).
+- Luftbild: GURS DOF025 (25 cm) über WMS `https://ipi.eprostor.gov.si/wms-si-gurs-dts/wms`,
+  Layer `SI.GURS.ZPDZ:DOF025`, `"crs": "EPSG:3794"`, `"max_px": 4000` (0,25 m je km-Kachel = 4 Anfragen, ~1 min);
+  Umgebung `SI.GURS.ZPDZ:DOF050` auf 2 m. GURS-Daten stehen unter CC BY 4.0 (e-prostor.gov.si „Access to geodetic
+  data“, INSPIRE-Metadaten Ortofoto); Namensnennung „Geodetska uprava Republike Slovenije, DOF025/DOF050“.
+  ipi.eprostor.gov.si/jgp und eprostor.gov.si/imps antworten von der Spark nicht (403/Verbindungsabbruch).
+- Gebäude: OSM-Umrisse mit Höhe aus DSM − DMR (2768 im Kern). Kataster-Gebäude (GURS KN/KS) nicht verwendet.
+- `water_cut_lv95` schneidet ein Schwimmbecken am Südufer aus (lag zufällig auf Seehöhe; prepare.py hob sonst das Land
+  darum bis 16 m an).
+- `bled` (dataset:889): Rundkurs 3,85 km im Uhrzeigersinn: Start im Westteil vor Mala Zaka, Nordufer ostwärts unter
+  der Burg, vor dem Ort herum, Südufer westwärts, westlich an der Insel vorbei. Wahrzeichen: Glockenturm der Marienkirche
+  (`tower`, 54 m, Spitzhelm); Kirche und Burg aus Grundriss + DSM. `steep_rock` (Burgfelsen, Wände der Julischen Alpen),
+  `tree_max_slope_deg` 58. Verkehr: Pletna-Boote als `weidling`, Tretboote (Motorboote sind auf dem See verboten).

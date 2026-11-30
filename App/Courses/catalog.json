@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T07:01:12Z",
+ "generated_at": "2026-11-30T07:09:35Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -132,6 +132,25 @@
    },
    "manifest": "packages/berlin-wannsee/manifest-{quality}.json",
    "preview": "previews/berlin-wannsee.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "bled",
+   "version": 2026113007,
+   "title": "Bleder See – Runde unter der Burg und an der Insel vorbei",
+   "region": "Bleder See, Bled",
+   "country": "SI",
+   "city": "Bled",
+   "shape": "loop",
+   "length_m": 3846.1,
+   "total_bytes": 28343214,
+   "bytes_by_quality": {
+    "standard": 28343214,
+    "hoch": 70641443
+   },
+   "manifest": "packages/bled/manifest-{quality}.json",
+   "preview": "previews/bled.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },

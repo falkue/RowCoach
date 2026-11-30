@@ -1,0 +1,404 @@
+{
+  "id": "bled",
+  "title": "Bleder See, Bled",
+  "country": "SI",
+  "city": "Bled",
+  "crs": "EPSG:25833",
+  "data_dir": "../../data/raw/bled",
+  "attribution": "Höhen: Lidarski podatki 2014/15 (DMR1, GKOT), Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor, frei nutzbar, veränderbar und weiterverwendbar mit Quellenangabe, bearbeitet; Orthofoto: Geodetska uprava Republike Slovenije (GURS), DOF025/DOF050, CC BY 4.0, bearbeitet; Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Gebäudeumrisse, Wasserflächen, Stege und Brücken © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    427900,
+    5133300,
+    432300,
+    5136500
+  ],
+  "far_lv95": [
+    408000,
+    5124000,
+    442000,
+    5148000
+  ],
+  "buildings_lv95": [
+    427900,
+    5133300,
+    432300,
+    5136500
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "arso_lidar",
+      "product": "dmr1",
+      "blocks": [
+        "b_36"
+      ],
+      "source": "ARSO Lidar 2014/15, DMR1 1 m (gis.arso.gov.si/lidar, D96/TM EPSG:3794)",
+      "url_info": "https://gis.arso.gov.si/evode/profile.aspx?id=atlas_voda_Lidar@Arso",
+      "licence": "Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor: kostenlos, Nutzung, Veränderung und Weiterverwendung mit Quellenangabe"
+    },
+    "dsm": {
+      "type": "arso_lidar",
+      "product": "dsm",
+      "blocks": [
+        "b_36"
+      ],
+      "source": "ARSO Lidar 2014/15, GKOT (klassierte Punktwolke, LAZ) → höchster Punkt je 1-m-Zelle",
+      "url_info": "https://gis.arso.gov.si/evode/profile.aspx?id=atlas_voda_Lidar@Arso",
+      "licence": "Agencija RS za okolje (ARSO), Ministrstvo za okolje in prostor: kostenlos, Nutzung, Veränderung und Weiterverwendung mit Quellenangabe"
+    },
+    "dtm_far": {
+      "res": 4,
+      "bounds_lv95": [
+        423000,
+        5128500,
+        437500,
+        5141500
+      ],
+      "source": "ARSO Lidar 2014/15, DMR1 (Umgebung, auf 4 m)"
+    },
+    "ortho": {
+      "type": "wms",
+      "url": "https://ipi.eprostor.gov.si/wms-si-gurs-dts/wms",
+      "layer": "SI.GURS.ZPDZ:DOF025",
+      "crs": "EPSG:3794",
+      "format": "image/jpeg",
+      "res": 0.25,
+      "max_px": 4000,
+      "source": "GURS Digitalni ortofoto DOF025 (WMS wms-si-gurs-dts, 25 cm)",
+      "url_info": "https://www.e-prostor.gov.si/en/access-to-geodetic-data/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Geodetska uprava Republike Slovenije, DOF025"
+    },
+    "ortho_far": {
+      "type": "wms",
+      "url": "https://ipi.eprostor.gov.si/wms-si-gurs-dts/wms",
+      "layer": "SI.GURS.ZPDZ:DOF050",
+      "crs": "EPSG:3794",
+      "format": "image/jpeg",
+      "res": 2,
+      "max_px": 4000,
+      "source": "GURS Digitalni ortofoto DOF050 (WMS, auf 2 m)",
+      "url_info": "https://www.e-prostor.gov.si/en/access-to-geodetic-data/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Geodetska uprava Republike Slovenije, DOF050"
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "alpine",
+  "summer_grade": true,
+  "water_level_ref_lv95": [
+    [
+      429500,
+      5134900
+    ],
+    [
+      430600,
+      5134800
+    ]
+  ],
+  "routes": [
+    {
+      "id": "bled",
+      "title": "Bleder See – Runde unter der Burg und an der Insel vorbei",
+      "shape": "loop",
+      "via_lv95": [
+        [
+          429790,
+          5134880
+        ],
+        [
+          429820,
+          5135070
+        ],
+        [
+          429990,
+          5135200
+        ],
+        [
+          430300,
+          5135165
+        ],
+        [
+          430600,
+          5135215
+        ],
+        [
+          430900,
+          5135300
+        ],
+        [
+          431150,
+          5135340
+        ],
+        [
+          431280,
+          5135270
+        ],
+        [
+          431210,
+          5135100
+        ],
+        [
+          431000,
+          5134980
+        ],
+        [
+          430750,
+          5134850
+        ],
+        [
+          430610,
+          5134700
+        ],
+        [
+          430560,
+          5134560
+        ],
+        [
+          430350,
+          5134520
+        ],
+        [
+          430100,
+          5134460
+        ],
+        [
+          429900,
+          5134440
+        ],
+        [
+          429830,
+          5134540
+        ],
+        [
+          429855,
+          5134700
+        ]
+      ],
+      "smooth_m": 150,
+      "avoid": true,
+      "obstacle_dist_m": 30,
+      "note": "Rundkurs im Uhrzeigersinn, 3,8 km: Start im Westteil des Sees vor dem Olympischen Ruderzentrum Mala Zaka, am Nordufer ostwärts unter der Burg Bled auf ihrem Felsen, vor dem Ort Bled (Ostende) herum, am Südufer westwärts unter der Osojnica und knapp westlich an der Insel Blejski otok vorbei zurück; Stützpunkte aus OSM-Wasser und GURS-DOF025, Uferabstand ≥ 50 m.",
+      "course_texts": {
+        "description": {
+          "de": "Eine Runde auf dem Bleder See, dem bekanntesten See Sloweniens: vom Westteil vor dem Olympischen Ruderzentrum Mala Zaka am Nordufer entlang nach Osten, hoch über dem Wasser die Burg Bled auf ihrem senkrechten Felsen, vor dem Ort Bled herum und am bewaldeten Südufer unter der Osojnica zurück nach Westen, zum Schluss dicht an der Insel Blejski otok mit der Marienkirche und ihrem hohen Glockenturm vorbei. Im Norden stehen die Karawanken, im Westen die Julischen Alpen.",
+          "en": "A lap of Lake Bled, Slovenia's most famous lake: from the western part off the Mala Zaka Olympic rowing centre east along the north shore, with Bled Castle high above the water on its sheer rock, round in front of the town of Bled and back west beneath the wooded slopes of Osojnica on the south shore, finishing close past Bled Island with the Church of the Assumption and its tall bell tower. The Karawanks rise to the north, the Julian Alps to the west."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Burg Bled",
+              "en": "Bled Castle"
+            },
+            "side": "links",
+            "note": {
+              "de": "auf dem Felsen über dem Nordufer",
+              "en": "on the cliff above the north shore"
+            }
+          },
+          {
+            "name": {
+              "de": "Ort Bled",
+              "en": "Bled town"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "am Ostende",
+              "en": "at the east end"
+            }
+          },
+          {
+            "name": {
+              "de": "Osojnica",
+              "en": "Osojnica"
+            },
+            "side": "links",
+            "note": {
+              "de": "bewaldeter Berg über dem Südufer",
+              "en": "wooded hill above the south shore"
+            }
+          },
+          {
+            "name": {
+              "de": "Insel Blejski otok mit Marienkirche",
+              "en": "Bled Island with the Church of the Assumption"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Glockenturm 54 m",
+              "en": "54 m bell tower"
+            }
+          },
+          {
+            "name": {
+              "de": "Olympisches Ruderzentrum Mala Zaka",
+              "en": "Mala Zaka Olympic rowing centre"
+            },
+            "side": "links"
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        2850,
+        800,
+        2100,
+        3450
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "weidling",
+      "tretboot"
+    ],
+    "density": 0.6
+  },
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N46_00_E013_00_DEM",
+    "Copernicus_DSM_COG_10_N46_00_E014_00_DEM"
+  ],
+  "far_step_m": {
+    "standard": 90,
+    "hoch": 60
+  },
+  "far_tex": {
+    "standard": 3072,
+    "hoch": 4096
+  },
+  "landmarks": [
+    {
+      "type": "tower",
+      "name": "Glockenturm der Marienkirche (Blejski otok)",
+      "slug": "bled_zvonik",
+      "at_lv95": [
+        430014.5,
+        5134709.0
+      ],
+      "axis_deg": 174.6,
+      "w": 7.0,
+      "wall_color": [
+        0.93,
+        0.91,
+        0.86
+      ],
+      "wall_pattern": "stone",
+      "upper_color": [
+        0.93,
+        0.91,
+        0.86
+      ],
+      "roof_color": [
+        0.34,
+        0.31,
+        0.29
+      ],
+      "stages": [
+        {
+          "h": 29,
+          "cornice": 0.3
+        },
+        {
+          "h": 3.5,
+          "clock": 1.1
+        },
+        {
+          "h": 6,
+          "openings": [
+            2,
+            1.2,
+            3.8
+          ],
+          "arch": "round",
+          "mat": "upper",
+          "cornice": 0.35
+        }
+      ],
+      "roof": {
+        "type": "spire",
+        "h": 15.5,
+        "finial": 2.0
+      },
+      "clear_box_m": [
+        5,
+        5
+      ],
+      "source": "Freistehender gotischer Glockenturm (Razgledni zvonik) der Wallfahrtskirche Mariä Himmelfahrt, 52–54 m (OSM height=52; bled.si 54 m), Grundriss ≈ 7 × 7 m und Lage aus OSM way 261628609; Gliederung (Schaft, Uhr, Glockenstube, Spitzhelm) vereinfacht nach Fotos"
+    }
+  ],
+  "water_cut_lv95": [
+    [
+      [
+        430545,
+        5134130
+      ],
+      [
+        430615,
+        5134130
+      ],
+      [
+        430615,
+        5134195
+      ],
+      [
+        430545,
+        5134195
+      ]
+    ]
+  ],
+  "wall_palette": [
+    [
+      0.94,
+      0.92,
+      0.87
+    ],
+    [
+      0.9,
+      0.85,
+      0.72
+    ],
+    [
+      0.86,
+      0.84,
+      0.8
+    ],
+    [
+      0.96,
+      0.94,
+      0.9
+    ],
+    [
+      0.82,
+      0.72,
+      0.6
+    ],
+    [
+      0.74,
+      0.73,
+      0.72
+    ]
+  ],
+  "steep_rock": {
+    "slope_deg": [
+      52,
+      68
+    ],
+    "color": [
+      146,
+      142,
+      132
+    ],
+    "strength": 0.85
+  },
+  "tree_max_slope_deg": 58
+}
