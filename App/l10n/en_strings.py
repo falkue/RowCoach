@@ -784,6 +784,8 @@ EN = {
     'Comer See – von der Villa Melzi um die Punta Spartivento nach Varenna':
         'Lake Como – from Villa Melzi around Punta Spartivento to Varenna',
     'Lago Maggiore – von Stresa zu den Borromäischen Inseln': 'Lake Maggiore – from Stresa to the Borromean Islands',
+    'Lago di Paola – auf der Lagune von Sabaudia Richtung Monte Circeo':
+        'Lago di Paola – across the Sabaudia lagoon towards Monte Circeo',
     'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
     'Moldau Prag – unter dem Vyšehrad auf die Prager Burg zu': 'Vltava, Prague – beneath Vyšehrad towards Prague Castle',
     'Cam Cambridge – die Bumps-Strecke von Baits Bite Lock': 'Cam, Cambridge – the Bumps course from Baits Bite Lock',
@@ -849,6 +851,7 @@ EN = {
     'Canal Grande, Venedig': 'Grand Canal, Venice',
     'Comer See, Bellagio': 'Lake Como, Bellagio',
     'Lago Maggiore, Stresa': 'Lake Maggiore, Stresa',
+    'Lago di Paola, Sabaudia': 'Lago di Paola, Sabaudia',
     'Arno, Florenz': 'Arno, Florence',
     'Moldau, Prag': 'Vltava, Prague',
     'Cam, Cambridge': 'Cam, Cambridge',

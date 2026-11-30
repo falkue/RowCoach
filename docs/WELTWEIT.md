@@ -110,6 +110,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Kanada | NRCan HRDEM Mosaic 1 m DTM (COG 500 × 500 km, EPSG:3979, CGVD2013), Umgebung auf 4 m | HRDEM Mosaic 1 m DSM | synthetisch (kein offenes Luftbild gefunden) | OSM-Umrisse + DSM-Höhe | „Natural Resources Canada, HRDEM (CanElevation) … Contains information licensed under the Open Government Licence – Canada“, bearbeitet |
 | Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
+| Italien (Latium) | TINITALY 1.1 10 m (WCS) | – | synthetisch (AGEA/CGR nicht offen) | OSM-Umrisse, Voreinstellungshöhen | TINITALY-Zitat; Copernicus; Sentinel-2; © OSM |
 | Italien (Piemont) | Regione Piemonte DTM 5 m ICE 2009–2011 (WCS, EPSG:32632, Achsen mit CRS-URI); Umgebung TINITALY | – (DSM ICE nur als Download) | Regione Piemonte Ortofoto ICE 2010 (~0,4 m, mapproxy-WMS) mit Tonwertkorrektur `levels` | OSM-Umrisse, Voreinstellungshöhen | „Regione Piemonte – Ripresa aerea ICE 2009-2011 …, CC BY 4.0, bearbeitet“; TINITALY-Zitat |
 | Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
 | Tschechien | ČÚZK DMR 5G (Lidar 2009–2013, TIN; ArcGIS ImageServer exportImage F32, Server rechnet nach 25833 um), Umgebung 5 m | ČÚZK DMP 1G (Lidar, ImageServer) | ČÚZK Ortofoto ČR 25 cm (WMS, EPSG:32633), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „ČÚZK, 2026 – …“, CC BY 4.0, bearbeitet (mit Beschreibung der Bearbeitung) |
@@ -693,6 +694,14 @@ liefert Titel, Lizenz `legalConstraints` und Dienste `link`; geprüft 30.11.2026
   verwendet; AGEA 2024 ist dort zwar mit CC BY 4.0 eingetragen, nach der Regel oben (AGEA nirgends offen) trotzdem nicht.
 - Umgebung über beide Ufer (Lombardei, Piemont) einheitlich aus TINITALY (`dtm_far` mit `"same_as_dtm": false`).
 
+**Latium** (Geoportale Regione Lazio, GeoNode `https://geoportale.regione.lazio.it/api/v2/resources?search=<Wort>`;
+geprüft 30.11.2026)
+- Orthofotos: AGEA 2008–2023, IT2000/CGR 1994–2005 (TeA/CGR) → nicht verwendet; Luftbild synthetisch.
+- DTM 5 m (aus der CTR 2002/03, photogrammetrisch) nur als DXF je Provinz (dati.lazio.it, CC BY 4.0 bzw. ohne Angabe im
+  Geoportal) – kein Dienst, nicht feiner als nötig für die flache Lagune → Gelände TINITALY 1.1.
+- Lagune und Meer liegen auf Meereshöhe: prepare.py findet 0,0 m; das Kerngebiet schneidet das Meer an, der Schnitt
+  am Kernrand lieferte eine GeometryCollection mit Linienresten → prepare.py behält davon nur die Flächen.
+
 **Toskana** (Geoscopio; Katalog CSW `https://www502.regione.toscana.it/geonetwork/srv/eng/csw`, CQL `AnyText like '%…%'`)
 - Ortofoto 2021, 2023, 2024/2025, 2025 RT (20 cm, Eigentum der Region, CC BY 4.0): WMS
   `https://www502.regione.toscana.it/ows_ofc/com.rt.wms.RTmap/wms` mit `"params": {"map": "owsofc_rt"}`, Layer
@@ -724,6 +733,15 @@ liefert Titel, Lizenz `legalConstraints` und Dienste `link`; geprüft 30.11.2026
   Teatro Massimo mit dem Einhorn der Borromeo. Palazzo Borromeo als OSM-Grundriss mit 20 m über das neue Gebietsfeld
   `footprint_heights` (buildings_footprints.py: {"way/…": Höhe}). Fähren, Kursschiffe, Motor- und Segelboote.
   standard 0,62 Mio. Dreiecke/22 MB, hoch 1,64 Mio./58 MB.
+- `sabaudia` (dataset:901): Lago di Paola, die Küstenlagune der italienischen Rudernationalmannschaft; out_and_back
+  2 × 2,66 km vom Südende der Stadtbucht von Sabaudia (~450 m südöstlich der Brücke) südsüdostwärts in der Mitte der
+  langen Geraden (Lagune ~230 m breit, Uferabstand ≥ 62 m) bis vor das Südbecken, Monte Circeo (541 m) voraus.
+  ETRS89/UTM 33N, Gelände TINITALY (Lagune und Meer 0,0 m), Luftbild synthetisch (Sentinel-2 + OSM, `roof_palette`,
+  `summer_grade` aus: Mittelmeer). Die Macchia auf dem Dünenstreifen zwischen Lagune und Meer fehlt in OSM → neues
+  Gebietsfeld `extra_wood_lv95` ([{"kind": "scrub"|"wood", "ring": […]}], geofetch._osm_wood: wie OSM-Wald für
+  `chm_osm_wood`). Kerngebiet 2,9 × 4,2 km (synth_ortho braucht je km² einige Minuten), Umgebung 28 × 30 km.
+  Bojenbahnen und die Brücke Ponte Giovanni XXIII (hinter dem Start) nicht modelliert. Verkehr nur Trainerboote
+  (`motorboot`, Dichte 0,3). standard 0,58 Mio. Dreiecke/17 MB, hoch 0,99 Mio./34 MB (`terrain_err_scale` hoch 1,8).
 
 ## 26. Slowenien: Bleder See (ARSO-Lidar, GURS-Orthofoto; ETRS89 / UTM 33N)
 

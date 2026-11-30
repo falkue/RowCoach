@@ -1,0 +1,548 @@
+{
+  "id": "sabaudia",
+  "title": "Lago di Paola, Sabaudia",
+  "country": "IT",
+  "city": "Sabaudia",
+  "crs": "EPSG:25833",
+  "data_dir": "../../data/raw/sabaudia",
+  "attribution": "Höhen: Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), TINITALY 1.1, INGV, https://doi.org/10.13127/tinitaly/1.1, CC BY 4.0, bearbeitet; Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2025 und OpenStreetMap; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    333200,
+    4569800,
+    336100,
+    4574000
+  ],
+  "far_lv95": [
+    322000,
+    4556000,
+    350000,
+    4586000
+  ],
+  "buildings_lv95": [
+    333200,
+    4569800,
+    336100,
+    4574000
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "wcs",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs",
+      "coverage": "TINItaly_1_1__tinitaly_dem",
+      "crs": "EPSG:32632",
+      "axes": [
+        "E",
+        "N"
+      ],
+      "native_res": 10,
+      "nodata_below": -1000,
+      "source": "TINITALY 1.1 (INGV), 10 m, WCS 2.0.1 (EPSG:32632)",
+      "url_info": "https://tinitaly.pi.ingv.it/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Tarquini et al. (2023), TINITALY 1.1, INGV, doi:10.13127/tinitaly/1.1"
+    },
+    "dtm_far": {
+      "res": 10,
+      "block_m": 4000,
+      "source": "TINITALY 1.1 (Umgebung, 10 m)"
+    },
+    "ortho": {
+      "type": "synthetic"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        7,
+        6,
+        8
+      ],
+      "years": [
+        2025,
+        2024
+      ],
+      "max_scenes": 6,
+      "n_rate": 40,
+      "greedy": true,
+      "max_cloud": 60
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": false,
+  "chm_from": "ortho",
+  "chm_osm_wood": true,
+  "footprint_defaults": {
+    "small": 9.0,
+    "large": 13.0
+  },
+  "wall_palette": [
+    [
+      0.93,
+      0.86,
+      0.7
+    ],
+    [
+      0.9,
+      0.76,
+      0.58
+    ],
+    [
+      0.88,
+      0.68,
+      0.56
+    ],
+    [
+      0.95,
+      0.92,
+      0.84
+    ],
+    [
+      0.84,
+      0.6,
+      0.46
+    ],
+    [
+      0.92,
+      0.82,
+      0.72
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      334300,
+      4572000
+    ],
+    [
+      335000,
+      4570500
+    ]
+  ],
+  "routes": [
+    {
+      "id": "sabaudia",
+      "title": "Lago di Paola – auf der Lagune von Sabaudia Richtung Monte Circeo",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          334100,
+          4573050
+        ],
+        [
+          334420,
+          4572500
+        ],
+        [
+          334660,
+          4572000
+        ],
+        [
+          334880,
+          4571500
+        ],
+        [
+          335060,
+          4571000
+        ],
+        [
+          335250,
+          4570650
+        ]
+      ],
+      "smooth_m": 150,
+      "avoid": true,
+      "obstacle_dist_m": 30,
+      "note": "Hin und zurück: Start südlich der Stadtbucht von Sabaudia (~450 m südöstlich der Brücke Ponte Giovanni XXIII), südsüdostwärts in der Mitte der langen Geraden der Lagune (Breite ~230 m, Uferabstand ≥ 62 m) bis vor das breitere Südbecken, Monte Circeo voraus. Wasser 0,0 m (Meereshöhe, TINITALY).",
+      "course_texts": {
+        "description": {
+          "de": "Auf dem Lago di Paola bei Sabaudia, der schmalen Küstenlagune, auf der die italienische Rudernationalmannschaft trainiert: von der Stadt südwärts über die lange, ruhige Gerade. Rechts liegen hinter einem Streifen Macchia die Dünen des Nationalparks Circeo und das Meer, links Felder und Pinien. Voraus steigt der Monte Circeo mit 541 m aus der Ebene – der Berg der Zauberin Kirke. Auf dem Wasser sind nur Ruderboote und Trainerboote unterwegs.",
+          "en": "On Lago di Paola near Sabaudia, the narrow coastal lagoon where the Italian national rowing team trains: from the town south along the long, calm straight. To the right, beyond a strip of maquis, lie the dunes of Circeo National Park and the sea; to the left, fields and pines. Ahead, Monte Circeo rises 541 m out of the plain – the mountain of the sorceress Circe. Only rowing boats and coaching launches are out on the water."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Sabaudia",
+              "en": "Sabaudia"
+            },
+            "side": "links",
+            "note": {
+              "de": "Stadt am Ostufer, beim Start",
+              "en": "town on the eastern shore, at the start"
+            }
+          },
+          {
+            "name": {
+              "de": "Dünen des Nationalparks Circeo",
+              "en": "Dunes of Circeo National Park"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "zwischen Lagune und Meer",
+              "en": "between the lagoon and the sea"
+            }
+          },
+          {
+            "name": {
+              "de": "Monte Circeo",
+              "en": "Monte Circeo"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "541 m, Berg der Kirke",
+              "en": "541 m, Circe's mountain"
+            }
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        80,
+        1300,
+        2500,
+        4500
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "motorboot"
+    ],
+    "density": 0.3
+  },
+  "far_step_m": {
+    "standard": 70,
+    "hoch": 60
+  },
+  "far_tex": {
+    "standard": 3072,
+    "hoch": 4096
+  },
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N41_00_E012_00_DEM",
+    "Copernicus_DSM_COG_10_N41_00_E013_00_DEM"
+  ],
+  "roof_palette": [
+    [
+      150,
+      86,
+      62
+    ],
+    [
+      160,
+      96,
+      70
+    ],
+    [
+      138,
+      80,
+      60
+    ],
+    [
+      170,
+      108,
+      80
+    ],
+    [
+      128,
+      76,
+      58
+    ],
+    [
+      146,
+      92,
+      72
+    ],
+    [
+      112,
+      106,
+      100
+    ]
+  ],
+  "extra_wood_lv95": [
+    {
+      "kind": "scrub",
+      "ring": [
+        [
+          335033.0,
+          4569803.6
+        ],
+        [
+          334853.2,
+          4570386.8
+        ],
+        [
+          334736.8,
+          4570652.9
+        ],
+        [
+          334716.9,
+          4570733.5
+        ],
+        [
+          334347.4,
+          4571690.4
+        ],
+        [
+          334327.4,
+          4571723.5
+        ],
+        [
+          334316.2,
+          4571766.4
+        ],
+        [
+          334211.5,
+          4572022.6
+        ],
+        [
+          333834.7,
+          4572898.7
+        ],
+        [
+          333799.5,
+          4572953.4
+        ],
+        [
+          333723.2,
+          4573129.3
+        ],
+        [
+          333696.6,
+          4573216.9
+        ],
+        [
+          333645.1,
+          4573334.8
+        ],
+        [
+          333569.7,
+          4573465.2
+        ],
+        [
+          333503.6,
+          4573623.1
+        ],
+        [
+          333318.3,
+          4574000.0
+        ],
+        [
+          333564.2,
+          4574000.0
+        ],
+        [
+          333584.7,
+          4573970.5
+        ],
+        [
+          333682.3,
+          4573715.6
+        ],
+        [
+          333786.8,
+          4573518.7
+        ],
+        [
+          333842.2,
+          4573444.9
+        ],
+        [
+          333885.3,
+          4573314.6
+        ],
+        [
+          333930.1,
+          4573247.0
+        ],
+        [
+          333963.3,
+          4573221.7
+        ],
+        [
+          333981.8,
+          4573133.7
+        ],
+        [
+          334010.0,
+          4573080.0
+        ],
+        [
+          334087.0,
+          4572864.1
+        ],
+        [
+          334189.5,
+          4572696.2
+        ],
+        [
+          334250.1,
+          4572517.0
+        ],
+        [
+          334329.1,
+          4572375.7
+        ],
+        [
+          334418.3,
+          4572168.6
+        ],
+        [
+          334468.3,
+          4572100.8
+        ],
+        [
+          334521.5,
+          4571999.9
+        ],
+        [
+          334546.1,
+          4571929.8
+        ],
+        [
+          334544.6,
+          4571856.2
+        ],
+        [
+          334569.5,
+          4571817.5
+        ],
+        [
+          334602.3,
+          4571794.0
+        ],
+        [
+          334605.3,
+          4571733.2
+        ],
+        [
+          334632.6,
+          4571700.1
+        ],
+        [
+          334648.3,
+          4571613.6
+        ],
+        [
+          334692.6,
+          4571558.4
+        ],
+        [
+          334701.9,
+          4571521.2
+        ],
+        [
+          334746.9,
+          4571489.1
+        ],
+        [
+          334769.6,
+          4571343.4
+        ],
+        [
+          334792.3,
+          4571309.4
+        ],
+        [
+          334810.6,
+          4571223.3
+        ],
+        [
+          334836.2,
+          4571148.9
+        ],
+        [
+          334867.0,
+          4571091.0
+        ],
+        [
+          334872.9,
+          4571049.4
+        ],
+        [
+          334898.3,
+          4571029.0
+        ],
+        [
+          334927.8,
+          4571024.4
+        ],
+        [
+          334955.6,
+          4570910.2
+        ],
+        [
+          334988.1,
+          4570817.9
+        ],
+        [
+          335030.1,
+          4570778.9
+        ],
+        [
+          335080.9,
+          4570593.3
+        ],
+        [
+          335080.4,
+          4570556.8
+        ],
+        [
+          335121.0,
+          4570501.1
+        ],
+        [
+          335113.8,
+          4570424.8
+        ],
+        [
+          335166.6,
+          4570328.0
+        ],
+        [
+          335194.1,
+          4570298.9
+        ],
+        [
+          335199.9,
+          4570253.3
+        ],
+        [
+          335258.1,
+          4570146.9
+        ],
+        [
+          335319.7,
+          4569929.9
+        ],
+        [
+          335365.0,
+          4569821.2
+        ],
+        [
+          335365.2,
+          4569800.0
+        ],
+        [
+          335033.0,
+          4569803.6
+        ]
+      ],
+      "note": "Macchia auf dem Dünenstreifen zwischen Lagune und Meer (in OSM nicht erfasst; Sentinel-2 dunkelgrün), 70 m Strand und 12 m Ufer frei"
+    }
+  ],
+  "terrain_err_scale": {
+    "standard": 1.0,
+    "hoch": 1.8
+  }
+}

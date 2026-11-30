@@ -373,6 +373,10 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
   riservati“, 2018/2021 „Condizioni sconosciute“, 2024 mit CC BY 4.0 eingetragen; AGEA-Eigentum → **nicht verwendet**
   (wie in der Lombardei). Ebenso nicht verwendet: Arpa-Piemonte-Gebäude 3D 2017 (Dienstlizenz eigens, nicht geprüft).
 - Gebiet lago-maggiore (DTM 5 m und Ortofoto 2010 Piemont, TINITALY, Copernicus, Sentinel-2, OSM).
+- **Regione Lazio** (Geoportale, GeoNode-API `geoportale.regione.lazio.it/api/v2/resources`): Orthofotos AGEA
+  2008–2023 und IT2000/CGR 1994–2005 (TeA/CGR) → **nicht verwendet**; DTM 5 m (CTR 2002/03) nur als DXF je Provinz
+  (dati.lazio.it CC BY 4.0, im Geoportal ohne Lizenzangabe) → nicht verwendet, Gelände TINITALY 1.1. Gebiet sabaudia
+  (TINITALY, Copernicus, Sentinel-2, OSM).
 
 ### Slowenien (Bleder See) – ARSO-Lidar 2014/15, GURS-Orthofoto, Stand 30.11.2026
 

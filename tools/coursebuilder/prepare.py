@@ -500,6 +500,9 @@ def main(area_file):
         water = osm_water_mask(area, out, core)
     else:
         water = water_polygon(out / "dem_core.tif", area["lake_level_m"])
+    if water.geom_type == "GeometryCollection":  # Schnitt am Kernrand kann Linienreste liefern (Sabaudia: Meer + Lagune)
+        from shapely.geometry import MultiPolygon
+        water = MultiPolygon([p for g in water.geoms for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"])
     (out / "water.geojson").write_text(json.dumps({"type": "Feature", "properties": {"crs": area_crs(area)},
                                                    "geometry": mapping(water)}))
     print(f"Seefläche im Kerngebiet: {water.area / 1e6:.2f} km²")

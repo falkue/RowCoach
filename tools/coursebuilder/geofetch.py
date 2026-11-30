@@ -1368,6 +1368,10 @@ def _osm_wood(area, raw: Path):
             continue
         if not g.is_empty:
             out.append((g, kind))
+    for ex in area.get("extra_wood_lv95", []):  # in OSM fehlende Bestände, z. B. Macchia auf der Düne (Sabaudia)
+        g = Polygon(ex["ring"]).buffer(0)
+        if not g.is_empty:
+            out.append((g, ex.get("kind", "scrub")))
     print(f"  OSM-Wald/Gebüsch: {sum(k == 'wood' for _, k in out)} / {sum(k == 'scrub' for _, k in out)} Flächen",
           flush=True)
     return out
