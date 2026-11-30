@@ -156,14 +156,18 @@ final class CourseLibrary {
         return out
     }
 
-    /// Neuerer der beiden Kataloge: mitgelieferter oder zuletzt vom Server geladener (Application Support)
+    /// Katalog: der zuletzt vom Server geladene (Application Support) gilt immer, sobald es ihn gibt – der Server ist
+    /// die Wahrheit. Der mitgelieferte nur, solange noch nie geladen wurde. (Vorher: der neuere von beiden; nach einem
+    /// App-Update konnte so eine auf dem Server entfernte Strecke kurz wieder als ladbar erscheinen, Falk 30.11.2026.)
+    /// Geladene Strecken hängen nicht am Katalog (installed.json), sie bleiben, bis der Nutzer sie entfernt.
     private static func loadCatalog(bundle: URL?, downloads: URL?) -> CourseCatalog? {
-        let candidates = [bundle, downloads].compactMap { $0?.appendingPathComponent("catalog.json") }
-            .compactMap { try? CourseCatalog.decode(Data(contentsOf: $0)) }
-        return candidates.max { $0.generatedAt < $1.generatedAt }
+        func read(_ dir: URL?) -> CourseCatalog? {
+            dir.flatMap { try? CourseCatalog.decode(Data(contentsOf: $0.appendingPathComponent("catalog.json"))) }
+        }
+        return read(downloads) ?? read(bundle)
     }
 
-    /// Vom Server geladenen Katalog merken (überschreibt den mitgelieferten, wenn neuer)
+    /// Vom Server geladenen Katalog merken (gilt ab dann statt des mitgelieferten)
     func storeCatalog(_ c: CourseCatalog) {
         guard let dl = downloadsURL else { return }
         try? FileManager.default.createDirectory(at: dl, withIntermediateDirectories: true)

@@ -72,3 +72,13 @@ Hosting speichert jede Fassung; im kostenlosen Tarif sind 10 GB Gesamtspeicher f
 ist eine Fassung ~3–4 GB gross. Deshalb `maxVersions = 2` gesetzt (Site-Config über die Hosting-REST-API,
 `PATCH sites/rowcoach-dev/config?updateMask=maxVersions`); ältere Fassungen werden automatisch gelöscht. Bei HTTP 429
 „Hosting storage quota“ alte Fassungen löschen (`DELETE …/versions/<id>`, nie die aktuelle) oder auf Blaze wechseln.
+
+## Neue und entfernte Strecken (30.11.2026, Falk)
+- Die App holt `catalog.json` beim Öffnen der Streckenauswahl (offline still der letzte Stand).
+- Der zuletzt geladene Server-Katalog gilt immer; der mitgelieferte nur, solange noch nie geladen wurde (vorher: der
+  neuere von beiden – nach einem App-Update konnte eine entfernte Strecke kurz wieder als ladbar erscheinen).
+- Neue Strecke im Katalog → ausgegraute Kachel, ladbar. Entfernt und nicht geladen → verschwindet. Entfernt, aber
+  geladen → bleibt (installed.json, unabhängig vom Katalog) und ist fahrbar, bis der Nutzer sie entfernt; danach nicht
+  wieder ladbar.
+- Entfernen auf dem Server: Strecke in `courses/unpublished.json` (oder Ordner weg), `publish_catalog.py`, dann
+  `upload_r2.sh --prune`.
