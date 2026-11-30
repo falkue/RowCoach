@@ -40,9 +40,12 @@ Beispiel: 179 W über 30 min (Tests).
 - Die PM5-Zahl bleibt als `WorkoutSummary.calories` gespeichert. Angezeigt wird sie nur in der Diagnose als
   „Kalorien (Gerät)“. Begründung: Zusammenfassung und Health sollen übereinstimmen. Die PM5-Zahl ist für eine fremde
   Referenzperson gerechnet und enthält den Ruheumsatz.
-- Ruheumsatz (`basalEnergyBurned`) schreibt RowCoach **nicht**. iPhone und Apple Watch schätzen den Ruheumsatz
-  selbst. Ein zweiter Eintrag von RowCoach würde ihn doppelt zählen. Apple Health addiert aktive Energie und
-  Ruheumsatz selbst.
+- Ruheumsatz (`basalEnergyBurned`) schreibt RowCoach seit 30.11.2026 **zusätzlich** ans Training (`1,0 × kg` je Stunde
+  über die Zeitspanne jedes Abschnitts, `RowingEnergy.restingKcal`), sofern freigegeben. Vorher zeigte Fitness bei
+  RowCoach-Fahrten „Gesamtkalorien“ = „Aktive Kalorien“, weil Fitness Gesamt = aktiv + Ruhe der Trainingsdaten rechnet
+  (Falk, Fahrt vom 30.11.: 337 = 337). Trägt man dabei die Apple Watch, schreibt auch sie Ruheumsatz für dieselbe Zeit;
+  Health zählt bei Überlappung nach der Quellen-Reihenfolge nur einen, die Tagessumme bleibt richtig. Wer Health schon
+  verbunden hat, bekommt nach dem Update beim Start einmal den Dialog mit nur dem neuen Typ.
 - Health Connect (später): `ActiveCaloriesBurnedRecord` mit derselben Zahl (`HealthWorkoutExport.totalKilocalories`).
 
 ## Grenzen

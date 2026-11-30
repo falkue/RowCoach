@@ -137,6 +137,9 @@ final class HealthService {
     private(set) var routeStatus: RouteStatus = .notDetermined
     /// eigene Belastung (`workoutEffortScore`)
     private(set) var effortStatus: EffortStatus = .notDetermined
+    /// Ruheumsatz (`basalEnergyBurned`)
+    private(set) var basalStatus: EffortStatus = .notDetermined
+    private var canWriteBasal: Bool { store.authorizationStatus(for: basalType) == .sharingAuthorized }
     /// Einschätzung der App als geschätzte Belastung (`estimatedWorkoutEffortScore`)
     private(set) var estimatedEffortStatus: EffortStatus = .notDetermined
     /// Hinweis zur Belastung des zuletzt gespeicherten Trainings (nur bei Fehlern, sonst nil)
@@ -163,6 +166,9 @@ final class HealthService {
 
     private let hrType = HKQuantityType(.heartRate)
     private let energyType = HKQuantityType(.activeEnergyBurned)
+    /// Ruheumsatz während der Fahrt (seit 30.11.2026), damit Fitness „Gesamtkalorien“ = aktiv + Ruhe zeigt;
+    /// nur geschrieben, wenn freigegeben (ein nicht freigegebener Typ liesse das ganze Hinzufügen scheitern)
+    private let basalType = HKQuantityType(.basalEnergyBurned)
     private let distanceType = HKQuantityType(.distanceRowing)
     private let routeType = HKSeriesType.workoutRoute()
     /// Belastung 1–10 (iOS 18+): eigene und geschätzte; beide werden mit `relateWorkoutEffortSample` ans Training gehängt
@@ -173,7 +179,7 @@ final class HealthService {
     /// Die geschätzte Anstrengung steht nicht hier, sondern kommt in `connect()` dazu (im selben Dialog), solange
     /// Health sie nicht abgelehnt hat.
     private var shareTypes: Set<HKSampleType> {
-        [HKWorkoutType.workoutType(), hrType, energyType, distanceType, routeType, effortType]
+        [HKWorkoutType.workoutType(), hrType, energyType, basalType, distanceType, routeType, effortType]
     }
     private var readTypes: Set<HKObjectType> {
         // Körpergewicht nur lesend (BodyWeightService); kein Schreibrecht
@@ -204,7 +210,7 @@ final class HealthService {
     func refreshStatus() {
         guard HKHealthStore.isHealthDataAvailable() else {
             status = .unavailable; routeStatus = .unavailable
-            effortStatus = .unavailable; estimatedEffortStatus = .unavailable
+            effortStatus = .unavailable; estimatedEffortStatus = .unavailable; basalStatus = .unavailable
             return
         }
         switch store.authorizationStatus(for: HKWorkoutType.workoutType()) {
@@ -218,6 +224,7 @@ final class HealthService {
         default: routeStatus = .notDetermined
         }
         effortStatus = Self.mapEffortStatus(store.authorizationStatus(for: effortType))
+        basalStatus = Self.mapEffortStatus(store.authorizationStatus(for: basalType))
         estimatedEffortStatus = UserDefaults.standard.bool(forKey: Self.estimatedBlockedKey)
             ? .notSupported : Self.mapEffortStatus(store.authorizationStatus(for: estimatedEffortType))
     }
@@ -326,6 +333,12 @@ final class HealthService {
                                             quantity: HKQuantity(unit: .kilocalorie(), doubleValue: dCal),
                                             start: from, end: date))
             lastActiveKcal = active
+        }
+        let dt = date.timeIntervalSince(from)
+        if dt > 0, canWriteBasal {
+            let rest = RowingEnergy.restingKcal(seconds: dt, bodyMassKg: ProfileState.bodyMassKg)
+            samples.append(HKQuantitySample(type: basalType, quantity: HKQuantity(unit: .kilocalorie(), doubleValue: rest),
+                                            start: from, end: date))
         }
         guard !samples.isEmpty else { return }
         b.add(samples) { [weak self] ok, error in
@@ -602,7 +615,7 @@ final class HealthService {
         return workouts.filter { $0.startDate <= to && $0.endDate >= from }
     }
 
-    /// Löscht Puls, aktive Energie und Ruderdistanz dieser App, die ganz im Zeitfenster liegen. Gibt die Anzahl zurück.
+    /// Löscht Puls, aktive Energie, Ruheumsatz (falls freigegeben) und Ruderdistanz dieser App, die ganz im Zeitfenster liegen. Gibt die Anzahl zurück.
     /// Nur Objekte, die die Abfrage mit Quelle = diese App geliefert hat, werden gelöscht.
     private func deleteOrphanSamples(from: Date, to: Date) async throws -> Int {
         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
@@ -610,7 +623,7 @@ final class HealthService {
             HKQuery.predicateForSamples(withStart: from, end: to, options: [.strictStartDate, .strictEndDate]),
         ])
         var total = 0
-        for type in [hrType, energyType, distanceType] {
+        for type in [hrType, energyType, distanceType] + (canWriteBasal ? [basalType] : []) {
             let descriptor = HKSampleQueryDescriptor(predicates: [.quantitySample(type: type, predicate: predicate)],
                                                      sortDescriptors: [])
             let found = try await descriptor.result(for: store)
@@ -633,6 +646,7 @@ final class HealthService {
             result.append(HKQuantitySample(type: hrType, quantity: HKQuantity(unit: bpm, doubleValue: Double(hr)),
                                            start: t, end: t))
         }
+        let writeBasal = canWriteBasal
         let blocks = WorkoutIncrements.blocks(samples: record.samples, totalDistance: record.summary.distance,
                                               totalEnergy: RowingEnergy.activeKcal(record.summary,
                                                                                    bodyMassKg: ProfileState.bodyMassKg))
@@ -647,6 +661,12 @@ final class HealthService {
             if blk.energy > 0 {
                 result.append(HKQuantitySample(type: energyType,
                                                quantity: HKQuantity(unit: .kilocalorie(), doubleValue: blk.energy),
+                                               start: from, end: to))
+            }
+            if writeBasal, to > from {
+                let rest = RowingEnergy.restingKcal(seconds: to.timeIntervalSince(from), bodyMassKg: ProfileState.bodyMassKg)
+                result.append(HKQuantitySample(type: basalType,
+                                               quantity: HKQuantity(unit: .kilocalorie(), doubleValue: rest),
                                                start: from, end: to))
             }
         }

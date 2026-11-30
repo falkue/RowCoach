@@ -15,6 +15,16 @@ final class RowingEnergyTests: XCTestCase {
         XCTAssertEqual(b.total, 508, accuracy: 0.05)
     }
 
+    func testRestingKcalForHealthBasal() {
+        // 42 min bei 80 kg: 1,0 kcal/(kg·h) → 56 kcal; ohne Gewicht der Standard 75 kg
+        XCTAssertEqual(RowingEnergy.restingKcal(seconds: 42 * 60, bodyMassKg: 80), 56, accuracy: 0.001)
+        XCTAssertEqual(RowingEnergy.restingKcal(seconds: 3600, bodyMassKg: nil), 75, accuracy: 0.001)
+        XCTAssertEqual(RowingEnergy.restingKcal(seconds: -5, bodyMassKg: 80), 0)
+        // gleich dem Ruheanteil der Aufteilung über dieselbe Zeit
+        let b = RowingEnergy.breakdown(averageWatts: 150, seconds: 1800, bodyMassKg: 80)
+        XCTAssertEqual(RowingEnergy.restingKcal(seconds: 1800, bodyMassKg: 80), b.resting, accuracy: 0.001)
+    }
+
     func testWeightAdjustedActiveAndResting() {
         let light = RowingEnergy.breakdown(averageWatts: 179, seconds: 1800, bodyMassKg: 75)
         // gesamt (716 + 3,7787 × 75) / 2 = 499,7; Ruhe 75 × 0,5 = 37,5; aktiv 462,2

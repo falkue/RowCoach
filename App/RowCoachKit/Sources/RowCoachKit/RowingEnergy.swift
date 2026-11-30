@@ -60,6 +60,12 @@ public enum RowingEnergy {
 
     /// Aktive Energie einer Fahrt (kcal): der beim Speichern festgehaltene Wert, sonst aus mittlerer Leistung und
     /// Ruderzeit mit dem angegebenen Gewicht (ältere Fahrten). Fahrten ohne Leistung (z. B. FTMS ohne Watt): 0.
+    /// Ruheumsatz (kcal) über eine Zeitspanne, für Apple Health `basalEnergyBurned` am Training (Fitness zeigt dann
+    /// „Gesamtkalorien“ = aktiv + Ruhe wie bei Apples eigenen Trainings; Falk 30.11.2026)
+    public static func restingKcal(seconds: TimeInterval, bodyMassKg: Double?) -> Double {
+        restingKcalPerKgHour * effectiveBodyMass(bodyMassKg) * max(seconds, 0) / 3600
+    }
+
     public static func activeKcal(_ summary: WorkoutSummary, bodyMassKg: Double?) -> Double {
         if let stored = summary.activeCalories { return Double(stored) }
         guard summary.averagePower > 0 else { return 0 }

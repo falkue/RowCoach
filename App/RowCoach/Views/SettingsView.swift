@@ -170,9 +170,12 @@ struct SettingsView: View {
                 LabeledContent("Strecke als Route", value: health.routeStatus.title)
                 LabeledContent("Anstrengung", value: health.effortStatus.title)
                 LabeledContent("Vorschlag der App", value: health.estimatedEffortStatus.title)
+                LabeledContent("Ruheenergie", value: health.basalStatus == .denied
+                               ? String(localized: "abgelehnt – in Health → Teilen → Apps → RowCoach „Ruheenergie“ erlauben")
+                               : health.basalStatus.title)
                 if health.routeStatus == .notDetermined || health.effortStatus == .notDetermined
-                    || health.estimatedEffortStatus == .notDetermined {
-                    // Fragt alle offenen Typen in einem Dialog an (Route, eigene und geschätzte Anstrengung)
+                    || health.estimatedEffortStatus == .notDetermined || health.basalStatus == .notDetermined {
+                    // Fragt alle offenen Typen in einem Dialog an (Route, Anstrengung, Ruheenergie)
                     Button("Weitere Freigaben erteilen") { Task { await health.connect() } }
                         .foregroundStyle(Theme.link)
                 }

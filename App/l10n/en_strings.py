@@ -2053,4 +2053,6 @@ EN = {
     'Foto löschen?': 'Delete photo?',
     'Die Fahrt bleibt erhalten.': 'The row itself is kept.',
     'Löschen': 'Delete',
+    'Ruheenergie': 'Resting energy',
+    'abgelehnt – in Health → Teilen → Apps → RowCoach „Ruheenergie“ erlauben': 'denied – allow “Resting Energy” in Health → Sharing → Apps → RowCoach',
 }

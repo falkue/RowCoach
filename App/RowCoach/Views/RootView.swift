@@ -318,6 +318,11 @@ struct RootView: View {
                 onboardingDone = true
             }
         }
+        // Update mit Ruheenergie (30.11.2026): Wer Health schon verbunden hat, bekommt einmal den Dialog mit nur den
+        // neuen Typen, damit Fitness bei den nächsten Fahrten Gesamtkalorien = aktiv + Ruhe zeigt
+        if onboardingDone, !testRun, health.status == .authorized, health.basalStatus == .notDetermined {
+            await health.connect()
+        }
         // `-demoCourse <id>` startet den Simulator-Ruderer und öffnet die Strecke direkt; mit `-demoPlan <id>` als
         // Training, mit `-demoPaceLine <s/500 m>` als freie Fahrt mit Tempo-Linie.
         guard !demoStarted, let id = demoCourse else { return }
