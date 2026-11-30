@@ -66,11 +66,23 @@ def place(src: Path, dst: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-files", action="store_true", help="files/ nicht anlegen")
+    ap.add_argument("--include-uncommitted", action="store_true",
+                    help="auch Strecken veröffentlichen, deren course.json noch nicht in Git ist (sonst übersprungen)")
     args = ap.parse_args()
     # Strecken, die (noch) nicht öffentlich auf den Server dürfen (courses/unpublished.json, z. B. Japan bis zur
     # GSI-Genehmigung, docs/LIZENZEN-GEODATEN.md); ihre alten Dateien werden aus dist/ entfernt
     unpub_file = REPO / "courses" / "unpublished.json"
     unpublished = set(json.loads(unpub_file.read_text()).get("unpublished", [])) if unpub_file.exists() else set()
+    # Strecken im Bau (course.json noch nicht committet) nicht veröffentlichen: parallel laufende Streckenbauten
+    # sollen nicht halbfertig auf den Server kommen (30.11.2026)
+    if not args.include_uncommitted:
+        import subprocess
+        tracked = set(subprocess.run(["git", "-C", str(REPO), "ls-files", "courses/*/course.json"],
+                                     capture_output=True, text=True).stdout.split())
+        for cj in sorted((REPO / "courses").glob("*/course.json")):
+            if str(cj.relative_to(REPO)) not in tracked:
+                print(f"{cj.parent.name}: im Bau (course.json nicht in Git), nicht veröffentlicht")
+                unpublished.add(cj.parent.name)
     for rid in sorted(unpublished):
         for d in (DIST / "packages" / rid,):
             if d.exists():
