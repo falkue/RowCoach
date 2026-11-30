@@ -111,6 +111,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
 | Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
+| Tschechien | ČÚZK DMR 5G (Lidar 2009–2013, TIN; ArcGIS ImageServer exportImage F32, Server rechnet nach 25833 um), Umgebung 5 m | ČÚZK DMP 1G (Lidar, ImageServer) | ČÚZK Ortofoto ČR 25 cm (WMS, EPSG:32633), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „ČÚZK, 2026 – …“, CC BY 4.0, bearbeitet (mit Beschreibung der Bearbeitung) |
 | Australien (NSW) | Geoscience Australia DEM 5 m aus LiDAR (WCS 1.0.0, GDA94 geographisch 4283, AHD) | – (kein offenes DSM abrufbar) | synthetisch (NSW Imagery Lizenz unklar, teils CC BY-ND) | OSM-Umrisse, Höhe aus Geschossen/Attributen, sonst Voreinstellung | „© Commonwealth of Australia (Geoscience Australia) 2025“, CC BY 4.0, bearbeitet |
 | Neuseeland | LINZ New Zealand LiDAR 1m DEM (COG je NZTopo50-Blatt, s3://nz-elevation, 2193, NZVD2016), Umgebung auf 5 m | LINZ New Zealand LiDAR 1m DSM | LINZ-Luftbilder der Regionen/Städte 7,5–20 cm (COG je 1:5000-Kachel, s3://nz-imagery) | OSM-Umrisse (in NZ weitgehend aus LINZ Building Outlines) + DSM-Höhe | „Toitū Te Whenua Land Information New Zealand“ bzw. der Lizenzgeber der Befliegung (STAC-Collection), CC BY 4.0, bearbeitet |
 | überall | Copernicus DEM GLO-30 (Umgebung, Lücken) | | Sentinel-2 L2A (Umgebung) | | „© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018 …“; „Contains modified Copernicus Sentinel data <Jahr>“ |
@@ -118,7 +119,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
 Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25), Slowenien (Abschnitt 26),
-Neuseeland (Abschnitt 27) und Australien (Abschnitt 28) sind geprüft.
+Neuseeland (Abschnitt 27), Australien (Abschnitt 28) und Tschechien (Abschnitt 29) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -792,3 +793,34 @@ Lizenzprüfung LIZENZEN-GEODATEN.md, Abschnitt „Australien“.
   Point vorbei in die Farm Cove (Wende vor dem Botanischen Garten), Uferabstand ≥ 72 m. Verkehr Kursschiffe (Fähren),
   Segel- und Motorboote. `preview_views` [30, 700, 1250, 3000]. standard 0,43 Mio. Dreiecke/21 MB, hoch 0,94 Mio./44 MB.
 
+## 29. Tschechien: Moldau in Prag (ČÚZK DMR 5G/DMP 1G, Ortofoto ČR; ETRS89 / UTM 33N)
+
+ETRS89 / UTM 33N (EPSG:25833), Flagge aus `"country": "CZ"`, Stadt „Prag“ (en „Prague“). Vorlage `areas/praha-vltava.json`.
+Seit 1. 7. 2023 sind ZABAGED® (mit dem výškopis DMR 5G/DMP 1G) und das Orthofoto offene Daten unter CC BY 4.0
+(Quellenangabe „ČÚZK, [Jahr]“, bei Bearbeitung Beschreibung der Bearbeitung; LIZENZEN-GEODATEN.md, Abschnitt „Tschechien“).
+- Höhen: ArcGIS ImageServer `https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer` (DMR 5G) und `…/dmp1g`
+  (DMP 1G), beide aus der Lidar-Befliegung 2009–2013 als TIN; vorhandener Quellentyp `arcgis_image` mit `"crs":
+  "EPSG:25833"` – der Server (S-JTSK/Křovák East North, 5514) projiziert selbst um, `"native_res": 1`; Kern in 1 m,
+  Umgebung (`dtm_far`) in 5 m. Höhen in Bpv (Balt), Moldau oberhalb des Šítkovský-Wehrs 187,9 m. Weitere Dienste:
+  `dmr4g` (5-m-Raster), `dmp` (DMP OK aus Bildkorrelation 0,5 m, nicht verwendet).
+- Luftbild: WMS `https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer`, Layer `0`, `"crs": "EPSG:32633"`
+  (25833 bietet der Dienst nicht an; Unterschied < 1 m), `"max_px": 4000`; Kern 0,25 m, Umgebung 2 m. Kein Wasserzeichen.
+- Gebäude: OSM-Umrisse mit Höhe aus Geschossen bzw. DMP 1G − DMR 5G (9775 im Kern). ZABAGED-Gebäude und das 3D-Modell
+  von IPR Praha nicht verwendet.
+- Overpass war überlastet (overpass-api.de 502/504, kumi.systems Zeitüberschreitung); `ROWCOACH_OVERPASS` mit
+  maps.mail.ru und `ROWCOACH_IPV4=1` lieferte.
+- `praha-vltava` (dataset:896): out_and_back 2 × 2,25 km in der Haltung oberhalb des Šítkovský-Wehrs, wo die Prager
+  Rudervereine trainieren (ČVK, Blesk, Slavia): Start vor dem Veslařský ostrov in Podolí, flussab am Vyšehrad vorbei,
+  unter der Eisenbahnbrücke und dem Palackého most hindurch bis ~125 m vor den Jiráskův most; die Prager Burg mit dem
+  Veitsdom liegt die ganze Zeit voraus. Die Haltung zwischen Šítkovský- und Staroměstský-Wehr (Karlsbrücke) ist nur
+  ~0,9 km lang – deshalb nicht befahren, aber Jiráskův most, Most Legií und Karlsbrücke stehen in der Szene (alle
+  Wasserflächen auf 187,9 m; die Wehre sind nicht modelliert, das Unterwasser liegt real ~2 m tiefer). Hinweg ~25 m
+  östlich der Flussmitte, am Palackého most schiebt routes.py die Bahn um 16 m in die Bogenmitte.
+  Brücken (bridges.py): Eisenbahnbrücke (Fahrbahn 10 m, Pfeiler aus OSM `bridge:support`), Palackého most (Pfeiler aus
+  dem Orthofoto), Jiráskův most, Most Legií, Karlův most (Felder gleichmässig geschätzt, Decks aus dem DMP 1G).
+  Wahrzeichen (landmarks.py): Veitsdom als `cathedral` mit dem neuen Feld `tower_spire_m` (Spitzhelme der Westtürme,
+  82 m; Achse aus OSM, Türme aus dem DMP-Maximum) und Hauptturm (`tower`, grüne Haube, ~96 m), Doppeltürme der Basilika
+  St. Peter und Paul auf dem Vyšehrad (`tower`, 58 m), neuer Typ `through_truss` für die Fachwerkträger der
+  Eisenbahnbrücke (gekrümmter Obergurt 16–20,7 m über dem Wasser aus dem DMP 1G). Verkehr Ausflugsschiffe und
+  Motorboote; lanes.py: Ruderer-Bahnen −28/+40 m. `preview_views` [100, 800, 1600, 2150].
+  standard 0,73 Mio. Dreiecke/45 MB, hoch 1,45 Mio./87 MB.

@@ -784,6 +784,8 @@ EN = {
     'Comer See – von der Villa Melzi um die Punta Spartivento nach Varenna':
         'Lake Como – from Villa Melzi around Punta Spartivento to Varenna',
     'Arno Florenz – unter dem Ponte Vecchio hindurch': 'Arno, Florence – under the Ponte Vecchio',
+    'Moldau Prag – unter dem Vyšehrad auf die Prager Burg zu': 'Vltava, Prague – beneath Vyšehrad towards Prague Castle',
+    'Cam Cambridge – die Bumps-Strecke von Baits Bite Lock': 'Cam, Cambridge – the Bumps course from Baits Bite Lock',
     'Sydney Harbour – unter der Harbour Bridge hindurch am Opernhaus vorbei in die Farm Cove':
         'Sydney Harbour – under the Harbour Bridge past the Opera House into Farm Cove',
     'Lake Karāpiro – Regattastrecke 2000 m': 'Lake Karāpiro – 2000 m regatta course',
@@ -843,6 +845,8 @@ EN = {
     'Canal Grande, Venedig': 'Grand Canal, Venice',
     'Comer See, Bellagio': 'Lake Como, Bellagio',
     'Arno, Florenz': 'Arno, Florence',
+    'Moldau, Prag': 'Vltava, Prague',
+    'Cam, Cambridge': 'Cam, Cambridge',
     'Lake Wakatipu, Queenstown': 'Lake Wakatipu, Queenstown',
     'Sydney Harbour': 'Sydney Harbour',
     'Lake Karāpiro': 'Lake Karāpiro',
@@ -857,6 +861,7 @@ EN = {
     'Warszawa': 'Warsaw',
     'Venedig': 'Venice',
     'Florenz': 'Florence',
+    'Prag': 'Prague',
     # Quellenangaben (course.json „attribution“, Teile zwischen „;“; CourseText.attribution). Eigennamen,
     # Lizenznamen und fremdsprachige Teile (FR/PL/JA/EN) bleiben wie sie sind.
     'Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2024 und OpenStreetMap':
@@ -917,6 +922,10 @@ EN = {
         'Surface model: Regione Toscana – DSM 2021 1 m, CC BY, modified',
     'Orthofoto: Regione Toscana – Ortofoto 2024/2025 20 cm (Geoscopio), CC BY 4.0, bearbeitet':
         'Orthophoto: Regione Toscana – Ortofoto 2024/2025 20 cm (Geoscopio), CC BY 4.0, modified',
+    'Höhen und Oberfläche: ČÚZK, 2026 – ZABAGED® výškopis DMR 5G und DMP 1G (Lidar 2009–2013), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet (auf 1 m gerastert, Gelände und Gebäude vereinfacht)':
+        'Elevation and surface: ČÚZK, 2026 – ZABAGED® výškopis DMR 5G and DMP 1G (lidar 2009–2013), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), modified (rasterised to 1 m, terrain and buildings simplified)',
+    'Orthofoto: ČÚZK, 2026 – Ortofoto České republiky, CC BY 4.0, bearbeitet (umprojiziert, farblich angepasst)':
+        'Orthophoto: ČÚZK, 2026 – Ortofoto České republiky, CC BY 4.0, modified (reprojected, colour-adjusted)',
     'Höhen: Natural Resources Canada, High Resolution Digital Elevation Model (HRDEM, CanElevation) DTM/DSM 1 m, Contains information licensed under the Open Government Licence – Canada, bearbeitet':
         'Elevation: Natural Resources Canada, High Resolution Digital Elevation Model (HRDEM, CanElevation) DTM/DSM 1 m, Contains information licensed under the Open Government Licence – Canada, modified',
     'Höhen: © Kartverket, Høydedata DTM1 und DOM1 1 m (hoydedata.no), CC BY 4.0, bearbeitet':

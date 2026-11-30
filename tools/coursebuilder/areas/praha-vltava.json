@@ -1,0 +1,760 @@
+{
+  "id": "praha-vltava",
+  "title": "Moldau, Prag",
+  "country": "CZ",
+  "city": "Prag",
+  "crs": "EPSG:25833",
+  "data_dir": "../../data/raw/praha-vltava",
+  "attribution": "Höhen und Oberfläche: ČÚZK, 2026 – ZABAGED® výškopis DMR 5G und DMP 1G (Lidar 2009–2013), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet (auf 1 m gerastert, Gelände und Gebäude vereinfacht); Orthofoto: ČÚZK, 2026 – Ortofoto České republiky, CC BY 4.0, bearbeitet (umprojiziert, farblich angepasst); Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Gebäudeumrisse, Wasserflächen, Stege und Brücken © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    456500,
+    5544200,
+    459400,
+    5549800
+  ],
+  "far_lv95": [
+    451000,
+    5538000,
+    465000,
+    5556000
+  ],
+  "buildings_lv95": [
+    456500,
+    5544200,
+    459400,
+    5549800
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "arcgis_image",
+      "url": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+      "crs": "EPSG:25833",
+      "native_res": 1,
+      "max_px": 4000,
+      "source": "ČÚZK DMR 5G (ZABAGED výškopis, Lidar 2009–2013, TIN), ArcGIS ImageServer dmr5g (exportImage F32, vom Server nach EPSG:25833 umprojiziert)",
+      "url_info": "https://geoportal.cuzk.gov.cz/ (Produkt DMR 5G); Lizenz: https://cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Quellenangabe „ČÚZK, [Jahr]“, bei bearbeiteten Werken Beschreibung der Bearbeitung"
+    },
+    "dtm_far": {
+      "res": 5,
+      "source": "ČÚZK DMR 5G (Umgebung, 5 m)"
+    },
+    "dsm": {
+      "type": "arcgis_image",
+      "url": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmp1g/ImageServer",
+      "crs": "EPSG:25833",
+      "native_res": 1,
+      "max_px": 4000,
+      "source": "ČÚZK DMP 1G (ZABAGED výškopis, Lidar 2009–2013, TIN), ArcGIS ImageServer dmp1g (exportImage F32, EPSG:25833)",
+      "url_info": "https://geoportal.cuzk.gov.cz/ (Produkt DMP 1G)",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); „ČÚZK, [Jahr]“"
+    },
+    "ortho": {
+      "type": "wms",
+      "url": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer",
+      "layer": "0",
+      "crs": "EPSG:32633",
+      "format": "image/jpeg",
+      "res": 0.25,
+      "max_px": 4000,
+      "source": "ČÚZK Ortofoto České republiky (WMS ORTOFOTO, EPSG:32633 ≈ 25833)",
+      "url_info": "https://geoportal.cuzk.gov.cz/ (Produkt Ortofoto ČR)",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); „ČÚZK, [Jahr]“"
+    },
+    "ortho_far": {
+      "type": "wms",
+      "url": "https://ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer",
+      "layer": "0",
+      "crs": "EPSG:32633",
+      "format": "image/jpeg",
+      "res": 2,
+      "max_px": 4000,
+      "source": "ČÚZK Ortofoto České republiky (WMS, 2 m)",
+      "url_info": "https://geoportal.cuzk.gov.cz/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); „ČÚZK, [Jahr]“"
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "wall_palette": [
+    [
+      0.93,
+      0.88,
+      0.76
+    ],
+    [
+      0.9,
+      0.8,
+      0.6
+    ],
+    [
+      0.86,
+      0.84,
+      0.8
+    ],
+    [
+      0.95,
+      0.93,
+      0.88
+    ],
+    [
+      0.84,
+      0.72,
+      0.56
+    ],
+    [
+      0.8,
+      0.82,
+      0.78
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      458000,
+      5545800
+    ],
+    [
+      457950,
+      5546600
+    ]
+  ],
+  "routes": [
+    {
+      "id": "praha-vltava",
+      "title": "Moldau Prag – unter dem Vyšehrad auf die Prager Burg zu",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          458128.2,
+          5544872.1
+        ],
+        [
+          458156.1,
+          5544947.1
+        ],
+        [
+          458183.5,
+          5545022.3
+        ],
+        [
+          458205.3,
+          5545103.3
+        ],
+        [
+          458224.0,
+          5545181.2
+        ],
+        [
+          458242.4,
+          5545259.2
+        ],
+        [
+          458250.0,
+          5545340.0
+        ],
+        [
+          458242.0,
+          5545426.0
+        ],
+        [
+          458233.3,
+          5545505.7
+        ],
+        [
+          458223.9,
+          5545585.3
+        ],
+        [
+          458210.0,
+          5545660.0
+        ],
+        [
+          458185.0,
+          5545725.0
+        ],
+        [
+          458158.6,
+          5545780.6
+        ],
+        [
+          458135.9,
+          5545856.3
+        ],
+        [
+          458110.3,
+          5545932.2
+        ],
+        [
+          458089.9,
+          5546007.8
+        ],
+        [
+          458070.0,
+          5546085.6
+        ],
+        [
+          458060.6,
+          5546164.8
+        ],
+        [
+          458045.0,
+          5546241.9
+        ],
+        [
+          458033.0,
+          5546321.1
+        ],
+        [
+          458020.0,
+          5546400.1
+        ],
+        [
+          458011.0,
+          5546479.3
+        ],
+        [
+          458001.5,
+          5546558.8
+        ],
+        [
+          457989.1,
+          5546637.8
+        ],
+        [
+          457979.0,
+          5546717.4
+        ],
+        [
+          457972.9,
+          5546797.3
+        ],
+        [
+          457961.5,
+          5546876.5
+        ],
+        [
+          457953.0,
+          5546956.1
+        ],
+        [
+          457944.0,
+          5547034.9
+        ],
+        [
+          457933.7,
+          5547074.4
+        ]
+      ],
+      "smooth_m": 100,
+      "avoid": true,
+      "obstacle_dist_m": 15,
+      "note": "Hin und zurück in der Haltung oberhalb des Šítkovský-Wehrs, wo die Prager Rudervereine trainieren (ČVK, Blesk, Slavia): Start vor dem Veslařský ostrov in Podolí, flussab unter dem Vyšehrad-Felsen vorbei, unter der Eisenbahnbrücke und dem Palackého most hindurch bis ~125 m vor den Jiráskův most (Wende vor dem Ruderclub Slavia), Prager Burg mit dem Veitsdom voraus; Hinweg ~25 m östlich der Flussmitte (Mitte aus dem OSM-Wasser), am Palackého most von routes.py in die Bogenmitte geschoben. Die Haltung zwischen Šítkovský- und Staroměstský-Wehr mit Blick auf die Karlsbrücke ist nur ~0,9 km lang und wird nicht befahren. Wasser 187,9 m (DMR 5G); das Unterwasser unterhalb des Wehrs liegt in der Szene auf derselben Höhe, die Wehre sind nicht modelliert.",
+      "course_texts": {
+        "description": {
+          "de": "Auf der Moldau mitten in Prag, dort wo die Prager Rudervereine trainieren: von der Ruderinsel in Podolí flussab am Felsen des Vyšehrad mit den beiden Türmen der Basilika St. Peter und Paul vorbei, unter der genieteten Eisenbahnbrücke und dem Palackého most hindurch bis vor den Jiráskův most beim Tanzenden Haus. Die ganze Zeit liegt voraus über den Dächern der Kleinseite die Prager Burg mit dem Veitsdom, und hinter dem Jiráskův most sind die Bögen der Legionenbrücke und der Karlsbrücke zu sehen. Wenden und zurück unter den Vyšehrad.",
+          "en": "On the Vltava right in the heart of Prague, where the city's rowing clubs train: from the rowing island at Podolí downstream beneath the Vyšehrad rock with the twin spires of the Basilica of St Peter and St Paul, under the riveted railway bridge and the Palacký Bridge to just before the Jirásek Bridge by the Dancing House. All the way, Prague Castle and St Vitus Cathedral rise ahead above the roofs of the Lesser Town, and beyond the Jirásek Bridge the arches of the Legion Bridge and Charles Bridge come into view. Turn and row back beneath Vyšehrad."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Vyšehrad",
+              "en": "Vyšehrad"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Burgfelsen mit der Basilika St. Peter und Paul",
+              "en": "castle rock with the Basilica of St Peter and St Paul"
+            }
+          },
+          {
+            "name": {
+              "de": "Eisenbahnbrücke Vyšehrad",
+              "en": "Vyšehrad railway bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "genietetes Fachwerk von 1901",
+              "en": "riveted trusses from 1901"
+            }
+          },
+          {
+            "name": {
+              "de": "Prager Burg und Veitsdom",
+              "en": "Prague Castle and St Vitus Cathedral"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "über der Kleinseite",
+              "en": "above the Lesser Town"
+            }
+          },
+          {
+            "name": {
+              "de": "Palackého most",
+              "en": "Palacký Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "sieben Granitbögen",
+              "en": "seven granite arches"
+            }
+          },
+          {
+            "name": {
+              "de": "Tanzendes Haus",
+              "en": "Dancing House"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "am Jiráskův most, bei der Wende",
+              "en": "at the Jirásek Bridge, by the turn"
+            }
+          },
+          {
+            "name": {
+              "de": "Karlsbrücke",
+              "en": "Charles Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "in der Ferne hinter der Legionenbrücke",
+              "en": "in the distance beyond the Legion Bridge"
+            }
+          }
+        ],
+        "bridges": [
+          "Železniční most",
+          "Palackého most"
+        ]
+      },
+      "preview_views": [
+        100,
+        800,
+        1600,
+        2150
+      ]
+    }
+  ],
+  "osm_split": 3,
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N49_00_E014_00_DEM",
+    "Copernicus_DSM_COG_10_N50_00_E014_00_DEM"
+  ],
+  "landmarks": [
+    {
+      "type": "cathedral",
+      "name": "Veitsdom (Katedrála sv. Víta)",
+      "slug": "svaty_vit",
+      "at_lv95": [
+        457065.5,
+        5548884.8
+      ],
+      "axis_deg": 250.0,
+      "length_m": 124.0,
+      "facade_w_m": 34.0,
+      "tower_m": 56.0,
+      "tower_spire_m": 82.0,
+      "ridge_m": 50.0,
+      "wall_m": 34.0,
+      "aisle_m": 20.0,
+      "spire_m": 64.0,
+      "crossing_y_m": -62.0,
+      "colors": {
+        "stone": [
+          0.66,
+          0.63,
+          0.57
+        ],
+        "facade": [
+          0.68,
+          0.65,
+          0.59
+        ],
+        "roof": [
+          0.3,
+          0.34,
+          0.33
+        ]
+      },
+      "clear_box_m": [
+        22,
+        1
+      ],
+      "source": "Gotische Kathedrale (1344–1929), 124 m lang, Westtürme 82 m, Hauptturm 96,5 m (Wikipedia); Umriss OSM way 1568419039 (Achse 69,9°/249,9°), Lage der Westtürme aus dem DMP 1G (327,9 m ü. M.)"
+    },
+    {
+      "type": "tower",
+      "name": "Grosser Turm des Veitsdoms",
+      "slug": "svaty_vit_turm",
+      "at_lv95": [
+        457116.0,
+        5548881.0
+      ],
+      "axis_deg": 250.0,
+      "w": 15.0,
+      "wall_color": [
+        0.64,
+        0.61,
+        0.55
+      ],
+      "wall_pattern": "ribs",
+      "upper_color": [
+        0.66,
+        0.63,
+        0.57
+      ],
+      "roof_color": [
+        0.38,
+        0.58,
+        0.5
+      ],
+      "stages": [
+        {
+          "h": 44,
+          "openings": [
+            1,
+            3.0,
+            14.0
+          ]
+        },
+        {
+          "h": 12,
+          "w": 14.0,
+          "openings": [
+            2,
+            2.0,
+            8.0
+          ],
+          "clock": 1.8
+        },
+        {
+          "h": 3,
+          "w": 16.0,
+          "cornice": 0.6
+        }
+      ],
+      "roof": {
+        "type": "pyramid",
+        "h": 30,
+        "finial": 4
+      },
+      "clear_box_m": [
+        9,
+        9
+      ],
+      "source": "Hauptturm an der Südseite (gotisch, Renaissance-Galerie, barocke grüne Kupferhaube), 96,5 m (Wikipedia); Lage aus dem höchsten Punkt im DMP 1G (342,7 m ü. M.)"
+    },
+    {
+      "type": "tower",
+      "name": "Vyšehrad, Basilika St. Peter und Paul (Nordturm)",
+      "slug": "vysehrad_n",
+      "at_lv95": [
+        458310.5,
+        5545966.3
+      ],
+      "axis_deg": 273.0,
+      "w": 7.0,
+      "wall_color": [
+        0.7,
+        0.67,
+        0.6
+      ],
+      "wall_pattern": "ribs",
+      "roof_color": [
+        0.3,
+        0.31,
+        0.32
+      ],
+      "stages": [
+        {
+          "h": 26
+        },
+        {
+          "h": 10,
+          "w": 6.6,
+          "openings": [
+            1,
+            1.6,
+            6.0
+          ]
+        }
+      ],
+      "roof": {
+        "type": "spire",
+        "h": 22,
+        "finial": 2
+      },
+      "clear_box_m": [
+        4,
+        4
+      ],
+      "source": "Neugotische Doppelturmfassade (1902–1903), Türme 58 m (Wikipedia); Grundriss OSM way 24376643 (Achse 93°), Türme an der Westfassade geschätzt"
+    },
+    {
+      "type": "tower",
+      "name": "Vyšehrad, Basilika St. Peter und Paul (Südturm)",
+      "slug": "vysehrad_s",
+      "at_lv95": [
+        458309.5,
+        5545948.3
+      ],
+      "axis_deg": 273.0,
+      "w": 7.0,
+      "wall_color": [
+        0.7,
+        0.67,
+        0.6
+      ],
+      "wall_pattern": "ribs",
+      "roof_color": [
+        0.3,
+        0.31,
+        0.32
+      ],
+      "stages": [
+        {
+          "h": 26
+        },
+        {
+          "h": 10,
+          "w": 6.6,
+          "openings": [
+            1,
+            1.6,
+            6.0
+          ]
+        }
+      ],
+      "roof": {
+        "type": "spire",
+        "h": 22,
+        "finial": 2
+      },
+      "clear_box_m": [
+        4,
+        4
+      ],
+      "source": "wie Nordturm"
+    },
+    {
+      "type": "through_truss",
+      "name": "Fachwerk der Eisenbahnbrücke Vyšehrad",
+      "slug": "zeleznicni_truss",
+      "at_lv95": [
+        458025.0,
+        5546239.5
+      ],
+      "axis_deg": 76.7,
+      "base_m": 0.0,
+      "deck_m": 10.0,
+      "half_w_m": 4.6,
+      "h_end_m": 6.0,
+      "h_mid_m": 10.7,
+      "panel_m": 6.2,
+      "spans_m": [
+        [
+          -111,
+          -37
+        ],
+        [
+          -37,
+          37
+        ],
+        [
+          37,
+          111
+        ]
+      ],
+      "source": "Drei genietete Fachwerkträger mit gekrümmtem Obergurt (1901, Neubau ab 2024 in gleicher Form); Obergurt 16–20,7 m über dem Wasser aus dem DMP 1G, Pfeiler aus OSM"
+    }
+  ],
+  "bridges": [
+    {
+      "name": "Železniční most (Vyšehrad)",
+      "slug": "zeleznicni",
+      "axis_lv95": [
+        [
+          457918,
+          5546213
+        ],
+        [
+          458131,
+          5546265
+        ]
+      ],
+      "width_m": 10,
+      "style": "beam",
+      "deck_m": 10.0,
+      "depth_m": [
+        1.4,
+        1.6
+      ],
+      "haunch_m": 0,
+      "parapet": "railing",
+      "pattern": "concrete",
+      "color": [
+        0.42,
+        0.3,
+        0.24
+      ],
+      "pier_color": [
+        0.6,
+        0.56,
+        0.5
+      ],
+      "piers_lv95": [
+        [
+          457989,
+          5546231
+        ],
+        [
+          458061,
+          5546248
+        ]
+      ],
+      "pier_t_m": 5.0,
+      "pier_nose_m": 3.0,
+      "pier_source": "Eisenbahnbrücke unter dem Vyšehrad (1901): drei Fachwerkfelder je ~74 m über zwei Strompfeiler (OSM bridge:support ways 514839906/514839907, Widerlager 514839905); Fahrbahn 10 m über dem Wasser geschätzt; Fachwerk als Wahrzeichen through_truss"
+    },
+    {
+      "name": "Palackého most",
+      "slug": "palackeho",
+      "osm_outline": 476017590,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spring_m": 2.5,
+      "crown_m": 1.2,
+      "piers_lv95": [
+        [
+          457852.5,
+          5546877.5
+        ],
+        [
+          457885.0,
+          5546882.0
+        ],
+        [
+          457918.8,
+          5546886.8
+        ],
+        [
+          457955.0,
+          5546892.0
+        ],
+        [
+          457988.8,
+          5546896.3
+        ],
+        [
+          458021.3,
+          5546901.3
+        ]
+      ],
+      "pier_t_m": 4.0,
+      "pier_nose_m": 3.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.66,
+        0.62,
+        0.55
+      ],
+      "pier_source": "sieben Granitbögen (1878); Pfeiler aus dem ČÚZK-Orthofoto (Vorköpfe im Schatten), Umriss OSM way 476017590; Deck aus dem DMP 1G"
+    },
+    {
+      "name": "Jiráskův most",
+      "slug": "jiraskuv",
+      "axis_lv95": [
+        [
+          457725,
+          5547181
+        ],
+        [
+          458050,
+          5547213
+        ]
+      ],
+      "width_m": 21,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spans_equal": 6,
+      "spring_m": 2.0,
+      "crown_m": 1.2,
+      "pier_t_m": 4.0,
+      "pier_nose_m": 3.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.68,
+        0.64,
+        0.57
+      ],
+      "route_shift": false,
+      "pier_source": "Stahlbetonbrücke mit Granitverkleidung (1933), sechs Bögen gleichmässig geschätzt; Achse aus den OSM-Wegen 547934702/171671978/476039105; Deck aus dem DMP 1G; liegt hinter der Wende"
+    },
+    {
+      "name": "Most Legií",
+      "slug": "legii",
+      "axis_osm_way": 106518154,
+      "width_m": 16,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spans_equal": 9,
+      "spring_m": 2.0,
+      "crown_m": 1.2,
+      "pier_t_m": 4.0,
+      "pier_nose_m": 3.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.66,
+        0.62,
+        0.55
+      ],
+      "route_shift": false,
+      "pier_source": "Granitbögen (1901) über Moldau und Střelecký ostrov, Felder gleichmässig geschätzt; Achse OSM way 106518154; Deck aus dem DMP 1G; unterhalb des Šítkovský-Wehrs (Szene: gleiche Wasserhöhe)"
+    },
+    {
+      "name": "Karlův most",
+      "slug": "karluv",
+      "osm_outline": 119016167,
+      "style": "arch",
+      "deck_from": "dsm",
+      "spans_equal": 16,
+      "spring_m": 2.0,
+      "crown_m": 1.5,
+      "pier_t_m": 8.0,
+      "pier_nose_m": 5.0,
+      "parapet": "stone",
+      "pattern": "stone",
+      "color": [
+        0.62,
+        0.58,
+        0.52
+      ],
+      "route_shift": false,
+      "pier_source": "gotische Steinbrücke (1357–1402), 16 Bögen gleichmässig geschätzt; Umriss OSM way 119016167; Deck aus dem DMP 1G; unterhalb des Staroměstský-Wehrs, von der Wende aus in 1,3 km zu sehen"
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "kursschiff",
+      "motorboot"
+    ],
+    "density": 0.7
+  }
+}

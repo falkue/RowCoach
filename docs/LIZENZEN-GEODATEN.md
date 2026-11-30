@@ -380,6 +380,22 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
 - Nicht verwendet: CLSS 2023–2025 (GURS, clss.si; nur Betrachter mit Download-Grenze, Lizenz dort nicht genannt).
 - Gebiet: bled. Übrige Quellen: Copernicus DEM GLO-30, OSM.
 
+### Tschechien (Moldau Prag) – ČÚZK DMR 5G, DMP 1G, Ortofoto ČR (CC BY 4.0), Stand 30.11.2026
+
+- **ČÚZK – ZABAGED® výškopis DMR 5G und DMP 1G, Ortofoto České republiky**: Seit 1. 7. 2023 (Novelle des
+  Vermessungsgesetzes Nr. 200/1994 Sb., Regierungsverordnung 159/2023 Sb.) stellt der Zeměměřický úřad ZABAGED® (dazu
+  gehört der výškopis mit DMR 5G/DMP 1G), das Orthofoto und das staatliche Kartenwerk als offene Daten bereit
+  (Zásady užívání dat a služeb ZÚ vom 23. 3. 2026, geoportal.cuzk.gov.cz/Dokumenty/Podminky.pdf, Abschnitt 1.2).
+  „Podmínky poskytování prostorových dat ČÚZK“ (cuzk.gov.cz/Predpisy/…/Podminky-poskytovani-prostorovych-dat-CUZK.aspx):
+  bezplatně na základě licence Creative Commons CC-BY 4.0; Quellenangabe „ČÚZK, [rok]“; bei Weitergabe eines bearbeiteten
+  Werks Beschreibung der Bearbeitung. Abruf: ArcGIS ImageServer `ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g` bzw.
+  `…/dmp1g` (exportImage F32, Server rechnet aus S-JTSK/Křovák 5514 nach EPSG:25833 um), WMS
+  `ags.cuzk.gov.cz/arcgis1/services/ORTOFOTO/MapServer/WMSServer` (EPSG:32633). In `attribution`: „ČÚZK, 2026 – … CC BY
+  4.0, bearbeitet (…)“ mit Beschreibung der Bearbeitung. Bewertung: grün.
+- Nicht verwendet: Letecké měřické snímky (Luftbilder) und Archivalien (ÚAZK) – kostenpflichtig, nicht offen;
+  DMP OK (Bildkorrelation 0,5 m) – offen, aber verrauscht, DMP 1G (Lidar) genügt.
+- Gebiet: praha-vltava. Übrige Quellen: Copernicus DEM GLO-30 (nur Lücken), OSM.
+
 ### Australien (Sydney Harbour) – Geoscience Australia DEM 5 m aus LiDAR (CC BY 4.0), Stand 30.11.2026
 
 - **Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid**: WCS

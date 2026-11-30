@@ -24,7 +24,8 @@ mit Ladenzeilen wie Rialto), truss_arch_bridge (Holzbogen Accademia), domed_chur
 drawbridge_gallows (Galgen der Magere Brug), shop_bridge (Ponte Vecchio: mehrbogige Steinbrücke mit Häusern und
 Vasari-Korridor), steel_arch_bridge (Sydney Harbour Bridge: Stahlbogen mit Fahrbahn, Granitpylonen und Vorlandfeldern),
 opera_shells (Sydney Opera House: Sockel und Segelschalen), parliament (Országház Budapest: Flügel mit Satteldächern,
-Risalite, Rippenkuppel), gate_pylon (Pylon der Kettenbrücke als Triumphbogen; Deck und Ketten aus bridges.py).
+Risalite, Rippenkuppel), gate_pylon (Pylon der Kettenbrücke als Triumphbogen; Deck und Ketten aus bridges.py), through_truss
+(Fachwerkträger über der Fahrbahn, Vyšehrader Eisenbahnbrücke; Deck aus bridges.py).
 
 Ergebnis (für alle Stufen gleich): build/<area>/landmarks/landmarks.npz (je Wahrzeichen lm_<slug>__v/__f/__n/__uv),
 lm_<slug>.jpg (Texturatlas), meta.json. export.py hängt sie unter /Scene/Landmarks an.
@@ -1336,13 +1337,50 @@ def gate_pylon(lb, c):
     return mats
 
 
+def through_truss(lb, c):
+    """Stählerne Fachwerkträger über der Fahrbahn (Vyšehrader Eisenbahnbrücke, Prag, 1901; neu 30.11.2026): lokale
+    y = Brückenachse, je Feld in "spans_m" ([y0, y1], lokal) zwei Fachwerkwände im Abstand 2 × half_w_m mit
+    Untergurt auf deck_m, gekrümmtem Obergurt (h_end_m an den Pfeilern, h_mid_m in Feldmitte über dem Untergurt),
+    Pfosten und Diagonalen alle panel_m, Querriegel und Windverband oben. Fahrbahnplatte und Pfeiler kommen aus
+    bridges.py (Brückenart "beam" mit deck_m)."""
+    mats, M = mat_table({"steel": {"color": c.get("steel_color", (0.42, 0.28, 0.22))}}, c)
+    S = M["steel"]
+    hw = c.get("half_w_m", 4.6)
+    z0 = c.get("deck_m", 10.0)
+    he, hm = c.get("h_end_m", 6.0), c.get("h_mid_m", 10.5)
+    pm = c.get("panel_m", 6.0)
+    g = c.get("chord_m", 0.6)
+    for y0, y1 in c["spans_m"]:
+        n = max(2, int(round((y1 - y0) / pm)))
+        ys = np.linspace(y0, y1, n + 1)
+        top = lambda y: z0 + he + (hm - he) * (1 - (2 * (y - y0) / (y1 - y0) - 1) ** 2)  # noqa: E731
+        for x in (-hw, hw):
+            lb.beam([x, y0, z0], [x, y1, z0], g, g * 1.4, S)                       # Untergurt
+            for k in range(n):
+                a, b = ys[k], ys[k + 1]
+                lb.beam([x, a, top(a)], [x, b, top(b)], g, g * 1.2, S)              # Obergurt
+                lb.beam([x, a, z0], [x, a, top(a)], g * 0.6, g * 0.6, S)            # Pfosten
+                if k < n / 2:
+                    lb.beam([x, a, top(a)], [x, b, z0], g * 0.45, g * 0.45, S)      # Diagonalen
+                else:
+                    lb.beam([x, a, z0], [x, b, top(b)], g * 0.45, g * 0.45, S)
+            lb.beam([x, y1, z0], [x, y1, top(y1)], g * 0.8, g * 0.8, S)
+        for k, y in enumerate(ys):
+            if top(y) - z0 > 4.6:
+                lb.beam([-hw, y, top(y)], [hw, y, top(y)], g * 0.5, g * 0.5, S)     # Querriegel
+            if k < n:
+                lb.beam([-hw, y, top(y)], [hw, ys[k + 1], top(ys[k + 1])], g * 0.3, g * 0.3, S)
+    return mats
+
+
 TYPES = {"eiffel_tower": (eiffel_tower, (70, 70)), "cathedral": (cathedral, (26, 70)), "tower": (tower, (9, 9)),
          "gothic_block": (gothic_block, None), "ferris_wheel": (ferris_wheel, (12, 64)),
          "tower_bridge": (tower_bridge, (15, 30)), "arch_bridge": (arch_bridge, (0, 0)),
          "truss_arch_bridge": (truss_arch_bridge, (0, 0)), "domed_church": (domed_church, (30, 30)),
          "drawbridge_gallows": (drawbridge_gallows, (0, 0)), "shop_bridge": (shop_bridge, (0, 0)),
          "steel_arch_bridge": (steel_arch_bridge, (32, 300)), "opera_shells": (opera_shells, (64, 100)),
-         "parliament": (parliament, (140, 66)), "gate_pylon": (gate_pylon, (14, 7))}
+         "parliament": (parliament, (140, 66)), "gate_pylon": (gate_pylon, (14, 7)),
+         "through_truss": (through_truss, (0, 0))}
 
 
 # ----------------------------------------------------------------------------- Lage und Freistellung
