@@ -240,6 +240,8 @@ def flatten_dem(arr, transform, area, label=""):
     das Oberflächenmodell misst Baumkronen und Dächer als 5–15 m hohe Buckel mit. Graue Öffnung (Minimum, dann
     Maximum) mit Radius open_m auf einem 4-m-Raster entfernt alles, was schmaler als 2 × open_m ist; dazu eine
     Obergrenze max_m (grosse bewaldete Inseln). Nur absenken, nie anheben.
+    "caps": [{"ring_lv95": [[E, N], …], "max_m": 106}] setzt die Obergrenze nur innerhalb eines Polygons (neu 30.11.2026,
+    Budapest: Pest ist flach, Copernicus misst dort ganze Häuserblöcke mit; die Budaer Hügel bleiben).
       "dem_flatten": {"open_m": 100, "max_m": 4.5}"""
     cfg = area.get("dem_flatten")
     if not cfg:
@@ -261,6 +263,12 @@ def flatten_dem(arr, transform, area, label=""):
     new = np.minimum(z, full + 0.3)
     if "max_m" in cfg:
         new = np.minimum(new, float(cfg["max_m"]))
+    for cap in cfg.get("caps", []):  # Obergrenze nur in einem Polygon (Budapest: flaches Pest, nicht die Budaer Hügel)
+        from rasterio.features import rasterize
+        from shapely.geometry import Polygon as _Poly
+        inside = rasterize([(_Poly(cap["ring_lv95"]), 1)], out_shape=z.shape, transform=transform, fill=0,
+                           dtype=np.uint8).astype(bool)
+        new = np.where(inside, np.minimum(new, float(cap["max_m"])), new)
     drop = np.where(land, z - new, 0)
     z[land] = new[land]
     arr[0] = z

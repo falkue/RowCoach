@@ -1,0 +1,840 @@
+{
+  "id": "budapest-duna",
+  "title": "Donau, Budapest",
+  "country": "HU",
+  "city": "Budapest",
+  "crs": "EPSG:25834",
+  "data_dir": "../../data/raw/budapest-duna",
+  "attribution": "Höhen: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Bodenbild synthetisch aus Contains modified Copernicus Sentinel data 2025 und OpenStreetMap; Gebäudeumrisse, Wege, Flächennutzung, Wasser und Brücken © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    351300,
+    5261200,
+    354300,
+    5266300
+  ],
+  "far_lv95": [
+    344500,
+    5254500,
+    361000,
+    5273000
+  ],
+  "buildings_lv95": [
+    351300,
+    5261200,
+    354300,
+    5266300
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "cog",
+      "urls": [
+        "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N47_00_E019_00_DEM/Copernicus_DSM_COG_10_N47_00_E019_00_DEM.tif"
+      ],
+      "source": "Copernicus DEM GLO-30 (auf 1 m interpoliert)",
+      "url_info": "https://registry.opendata.aws/copernicus-dem/",
+      "licence": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+    },
+    "ortho": {
+      "type": "synthetic"
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        7,
+        6,
+        8
+      ],
+      "years": [
+        2025,
+        2024
+      ]
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "chm_from": "ortho",
+  "chm_osm_wood": true,
+  "wall_palette": [
+    [
+      0.9,
+      0.85,
+      0.74
+    ],
+    [
+      0.84,
+      0.76,
+      0.62
+    ],
+    [
+      0.8,
+      0.78,
+      0.74
+    ],
+    [
+      0.93,
+      0.9,
+      0.84
+    ],
+    [
+      0.78,
+      0.66,
+      0.52
+    ],
+    [
+      0.7,
+      0.68,
+      0.64
+    ]
+  ],
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N47_00_E019_00_DEM"
+  ],
+  "osm_split": 3,
+  "water_level_ref_lv95": [
+    [
+      352800,
+      5263800
+    ],
+    [
+      352700,
+      5262900
+    ]
+  ],
+  "routes": [
+    {
+      "id": "budapest-duna",
+      "title": "Donau Budapest – am Parlament vorbei unter der Kettenbrücke hindurch",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          353371.5,
+          5265354.8
+        ],
+        [
+          353325.6,
+          5265243.9
+        ],
+        [
+          353272.6,
+          5265136.1
+        ],
+        [
+          353222.0,
+          5265027.4
+        ],
+        [
+          353174.5,
+          5264917.1
+        ],
+        [
+          353119.4,
+          5264810.4
+        ],
+        [
+          353062.9,
+          5264704.5
+        ],
+        [
+          353005.5,
+          5264599.1
+        ],
+        [
+          352951.5,
+          5264491.9
+        ],
+        [
+          352903.2,
+          5264382.0
+        ],
+        [
+          352860.0,
+          5264280.0
+        ],
+        [
+          352825.0,
+          5264190.0
+        ],
+        [
+          352790.0,
+          5264110.0
+        ],
+        [
+          352745.0,
+          5264050.0
+        ],
+        [
+          352693.1,
+          5263996.4
+        ],
+        [
+          352671.2,
+          5263878.1
+        ],
+        [
+          352660.4,
+          5263763.7
+        ],
+        [
+          352648.3,
+          5263644.3
+        ],
+        [
+          352634.6,
+          5263525.1
+        ],
+        [
+          352626.7,
+          5263407.3
+        ],
+        [
+          352618.9,
+          5263287.5
+        ],
+        [
+          352615.6,
+          5263171.2
+        ],
+        [
+          352619.0,
+          5263051.3
+        ],
+        [
+          352630.0,
+          5262935.6
+        ],
+        [
+          352646.6,
+          5262816.7
+        ],
+        [
+          352666.1,
+          5262698.3
+        ],
+        [
+          352684.7,
+          5262582.8
+        ],
+        [
+          352700.0,
+          5262470.0
+        ],
+        [
+          352725.0,
+          5262390.0
+        ],
+        [
+          352750.0,
+          5262310.0
+        ],
+        [
+          352775.0,
+          5262235.0
+        ],
+        [
+          352800.0,
+          5262170.0
+        ]
+      ],
+      "smooth_m": 120,
+      "avoid": true,
+      "obstacle_dist_m": 25,
+      "note": "Hin und zurück flussab: Start im Pester Arm neben der Margareteninsel (~1 km oberhalb der Margit híd), durch das mittlere Pester Feld der Margit híd, an der Südspitze der Insel in den Hauptstrom, ~40 m östlich der Flussmitte am Parlament vorbei (Pester Ufer links), unter dem Mittelfeld der Kettenbrücke hindurch bis ~600 m vor die Erzsébet híd; Mitte aus dem OSM-Wasser. Donau 230 m (Arm) bis 490 m breit; Strömung nicht modelliert. Wasser 98,0 m ü. M. aus Copernicus GLO-30.",
+      "preview_views": [
+        150,
+        1700,
+        2600,
+        3250
+      ],
+      "course_texts": {
+        "description": {
+          "de": "Auf der Donau mitten durch Budapest: vom Pester Arm neben der grünen Margareteninsel flussab unter der Margaretenbrücke hindurch, dann öffnet sich der breite Strom und links zieht das neugotische Parlament mit seiner roten Kuppel vorbei, gegenüber auf dem Budaer Ufer die Matthiaskirche über dem Burgviertel. Voraus spannt sich die Kettenbrücke mit ihren steinernen Torpylonen, dahinter der Burgpalast mit der grünen Kuppel auf dem Burgberg und die weisse Elisabethbrücke vor dem Gellértberg. Unter der Kettenbrücke hindurch, wenden und mit dem Parlament voraus zurück zur Insel.",
+          "en": "On the Danube right through the heart of Budapest: from the Pest arm beside leafy Margaret Island downstream under the Margaret Bridge, then the river opens up and the neo-Gothic Parliament with its red dome slides past on the left, with Matthias Church above the Castle District on the Buda bank opposite. Ahead stretches the Chain Bridge with its stone gateway pylons, beyond it the Royal Palace with its green dome on Castle Hill and the white Elisabeth Bridge in front of Gellért Hill. Under the Chain Bridge, turn and row back towards the island with the Parliament ahead."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Margareteninsel",
+              "en": "Margaret Island"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Start im Pester Arm",
+              "en": "start in the Pest arm"
+            }
+          },
+          {
+            "name": {
+              "de": "Margaretenbrücke",
+              "en": "Margaret Bridge"
+            },
+            "side": "voraus"
+          },
+          {
+            "name": {
+              "de": "Parlament",
+              "en": "Hungarian Parliament"
+            },
+            "side": "links",
+            "note": {
+              "de": "neugotisch, Kuppel 96 m",
+              "en": "neo-Gothic, 96 m dome"
+            }
+          },
+          {
+            "name": {
+              "de": "Matthiaskirche",
+              "en": "Matthias Church"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "über dem Burgviertel",
+              "en": "above the Castle District"
+            }
+          },
+          {
+            "name": {
+              "de": "Kettenbrücke",
+              "en": "Chain Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "durch das Mittelfeld",
+              "en": "through the main span"
+            }
+          },
+          {
+            "name": {
+              "de": "Burgpalast",
+              "en": "Buda Castle"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "grüne Kuppel auf dem Burgberg",
+              "en": "green dome on Castle Hill"
+            }
+          },
+          {
+            "name": {
+              "de": "St.-Stephans-Basilika",
+              "en": "St Stephen's Basilica"
+            },
+            "side": "links",
+            "note": {
+              "de": "Kuppel über Pest",
+              "en": "dome above Pest"
+            }
+          },
+          {
+            "name": {
+              "de": "Elisabethbrücke",
+              "en": "Elisabeth Bridge"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "hinter der Wende",
+              "en": "beyond the turn"
+            }
+          }
+        ],
+        "bridges": [
+          "Margit híd",
+          "Széchenyi lánchíd"
+        ]
+      }
+    }
+  ],
+  "dem_flatten": {
+    "open_m": 70,
+    "caps": [
+      {
+        "ring_lv95": [
+          [
+            353062,
+            5266400
+          ],
+          [
+            352870,
+            5266010
+          ],
+          [
+            352724,
+            5265733
+          ],
+          [
+            352603,
+            5265452
+          ],
+          [
+            352503,
+            5265162
+          ],
+          [
+            352477,
+            5264862
+          ],
+          [
+            352517,
+            5264550
+          ],
+          [
+            352550,
+            5264220
+          ],
+          [
+            352600,
+            5263947
+          ],
+          [
+            352590,
+            5263641
+          ],
+          [
+            352582,
+            5263342
+          ],
+          [
+            352580,
+            5263042
+          ],
+          [
+            352618,
+            5262743
+          ],
+          [
+            352676,
+            5262442
+          ],
+          [
+            352771,
+            5262158
+          ],
+          [
+            352884,
+            5261878
+          ],
+          [
+            353029,
+            5261609
+          ],
+          [
+            353196,
+            5261340
+          ],
+          [
+            353300,
+            5261100
+          ],
+          [
+            361000,
+            5261100
+          ],
+          [
+            361000,
+            5266400
+          ]
+        ],
+        "max_m": 107.0,
+        "note": "Pest und Margareteninsel östlich der Linie durch den Budaer Arm bzw. die Flussmitte: flach 104–107 m ü. M., Copernicus misst Häuserblöcke mit"
+      }
+    ]
+  },
+  "footprint_defaults": {
+    "small": 12.0,
+    "large": 20.0
+  },
+  "bridges": [
+    {
+      "name": "Margit híd",
+      "slug": "margit",
+      "axis_lv95": [
+        [
+          352329,
+          5264239
+        ],
+        [
+          352693,
+          5264222
+        ],
+        [
+          352966,
+          5264072
+        ]
+      ],
+      "width_m": 25,
+      "style": "arch",
+      "deck_m": 11.0,
+      "spring_m": 3.0,
+      "crown_m": 1.2,
+      "piers_lv95": [
+        [
+          352505,
+          5264220
+        ],
+        [
+          352593,
+          5264222
+        ],
+        [
+          352693,
+          5264222
+        ],
+        [
+          352780,
+          5264174
+        ],
+        [
+          352857,
+          5264132
+        ]
+      ],
+      "pier_t_m": 5.0,
+      "pier_nose_m": 4.0,
+      "parapet": "railing",
+      "pattern": "stone",
+      "color": [
+        0.74,
+        0.7,
+        0.6
+      ],
+      "pier_source": "Bogenbrücke (1876, Wiederaufbau 1948) mit Knick an der Südspitze der Margareteninsel; Pfeiler aus OSM bridge:support (ways 197175600–197175603, 197175887); Fahrbahn 11 m über dem Wasser geschätzt (kein offenes Oberflächenmodell)"
+    },
+    {
+      "name": "Széchenyi lánchíd",
+      "slug": "lanchid",
+      "osm_outline": 197110386,
+      "style": "suspension",
+      "deck_m": 11.0,
+      "depth_m": [
+        1.6,
+        1.6
+      ],
+      "haunch_m": 0,
+      "piers_lv95": [
+        [
+          352562,
+          5262446
+        ],
+        [
+          352758,
+          5262497
+        ]
+      ],
+      "pier_t_m": 11.0,
+      "pier_len_m": 28.0,
+      "pier_nose_m": 3.0,
+      "tower_m": 34.0,
+      "tower_w_m": 1.0,
+      "tower_t_m": 2.0,
+      "chain_sag_m": 1.5,
+      "chain_m": 0.9,
+      "hanger_m": 5.0,
+      "parapet": "railing",
+      "pattern": "truss",
+      "color": [
+        0.36,
+        0.38,
+        0.36
+      ],
+      "pier_color": [
+        0.78,
+        0.74,
+        0.66
+      ],
+      "steel_color": [
+        0.34,
+        0.37,
+        0.35
+      ],
+      "pier_source": "Kettenbrücke (1849, Wiederaufbau 1949), Mittelfeld 202 m zwischen den Pylonen (OSM bridge:support pylon, ways 197110387/197110388), Umriss OSM way 197110386; Fahrbahn 11 m über dem Wasser geschätzt; Pylone als Wahrzeichen gate_pylon"
+    },
+    {
+      "name": "Erzsébet híd",
+      "slug": "erzsebet",
+      "osm_outline": 197376889,
+      "style": "suspension",
+      "deck_m": 11.0,
+      "depth_m": [
+        1.4,
+        1.4
+      ],
+      "haunch_m": 0,
+      "towers_s": [
+        45.0,
+        340.0
+      ],
+      "tower_m": 26.0,
+      "tower_w_m": 2.0,
+      "tower_t_m": 3.0,
+      "chain_sag_m": 2.0,
+      "chain_m": 0.8,
+      "hanger_m": 6.0,
+      "route_shift": false,
+      "parapet": "railing",
+      "pattern": "concrete",
+      "color": [
+        0.9,
+        0.9,
+        0.88
+      ],
+      "pier_color": [
+        0.92,
+        0.92,
+        0.9
+      ],
+      "steel_color": [
+        0.92,
+        0.92,
+        0.9
+      ],
+      "pier_source": "weisse Kabelhängebrücke (1964), Mittelfeld 290 m ohne Strompfeiler, Pylone an den Ufern (Lage aus dem OSM-Umriss way 197376889 und dem OSM-Wasser); Fahrbahn 11 m geschätzt; hinter der Wende"
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "parliament",
+      "name": "Parlament (Országház)",
+      "slug": "orszaghaz",
+      "at_lv95": [
+        352842.1,
+        5263367.9
+      ],
+      "axis_deg": 277.8,
+      "base_m": 9.0,
+      "length_m": 265.0,
+      "width_m": 118.0,
+      "source": "Neugotisches Parlamentsgebäude (Imre Steindl, 1904): 268 m lang, 123 m breit, Kuppel 96 m (Wikipedia); Lage und Achse aus OSM relation 3199085 (265 × 119 m, Achse 7,8°), Fassade zur Donau; Grundhöhe 107 m ü. M. (Copernicus, eingeebnet)"
+    },
+    {
+      "type": "gate_pylon",
+      "name": "Kettenbrücke, Budaer Pylon",
+      "slug": "lanchid_buda",
+      "at_lv95": [
+        352562.0,
+        5262446.0
+      ],
+      "axis_deg": 75.4,
+      "base_m": 0.0,
+      "w_m": 26.0,
+      "t_m": 11.0,
+      "h_m": 48.0,
+      "deck_m": 11.0,
+      "arch_w_m": 12.0,
+      "arch_top_m": 31.0,
+      "arch_spring_m": 25.0,
+      "clear_box_m": [
+        14,
+        7
+      ],
+      "source": "Steinpylon als Triumphbogen (William Tierney Clark, Adam Clark, 1849), ~48 m über dem Wasser; Lage OSM way 197110387 (bridge:support pylon, ~26 × 11 m)"
+    },
+    {
+      "type": "gate_pylon",
+      "name": "Kettenbrücke, Pester Pylon",
+      "slug": "lanchid_pest",
+      "at_lv95": [
+        352758.0,
+        5262497.0
+      ],
+      "axis_deg": 75.4,
+      "base_m": 0.0,
+      "w_m": 26.0,
+      "t_m": 11.0,
+      "h_m": 48.0,
+      "deck_m": 11.0,
+      "arch_w_m": 12.0,
+      "arch_top_m": 31.0,
+      "arch_spring_m": 25.0,
+      "clear_box_m": [
+        14,
+        7
+      ],
+      "source": "wie Budaer Pylon; Lage OSM way 197110388"
+    },
+    {
+      "type": "domed_church",
+      "name": "Burgpalast (Budavári Palota)",
+      "slug": "budavari_palota",
+      "at_lv95": [
+        352389.0,
+        5262157.0
+      ],
+      "axis_deg": 50.3,
+      "base_m": 52.0,
+      "body": {
+        "type": "cross",
+        "nave": [
+          40.0,
+          34.0,
+          26.0
+        ],
+        "transept": [
+          200.0,
+          30.0
+        ]
+      },
+      "drums": [
+        {
+          "r": 12.0,
+          "h": 12.0,
+          "columns": 16
+        }
+      ],
+      "dome": {
+        "r": 13.0,
+        "h": 14.0
+      },
+      "lantern": {
+        "r": 3.0,
+        "h": 8.0
+      },
+      "finial_m": 4.0,
+      "stone_color": [
+        0.86,
+        0.82,
+        0.72
+      ],
+      "dome_color": [
+        0.4,
+        0.58,
+        0.5
+      ],
+      "clear_box_m": [
+        0,
+        0
+      ],
+      "source": "Königspalast auf dem Burgberg (Ybl/Hauszmann, 1912, Wiederaufbau mit grüner Kupferkuppel 1960er), Donaufront ~200 m, Kuppel ~60 m über dem Burghof (Wikipedia); Lage aus OSM relation 6486918 (340 × 149 m, Achse 140°), Kuppel in der Mitte der Donaufront geschätzt; Grundhöhe 150 m ü. M. (Copernicus)"
+    },
+    {
+      "type": "tower",
+      "name": "Matthiaskirche (Glockenturm)",
+      "slug": "matyas_templom",
+      "at_lv95": [
+        351936.2,
+        5262807.3
+      ],
+      "axis_deg": 250.0,
+      "base_m": 71.0,
+      "w": 10.0,
+      "wall_color": [
+        0.86,
+        0.83,
+        0.75
+      ],
+      "wall_pattern": "ribs",
+      "roof_color": [
+        0.42,
+        0.4,
+        0.36
+      ],
+      "stages": [
+        {
+          "h": 46,
+          "openings": [
+            2,
+            1.6,
+            8.0
+          ]
+        },
+        {
+          "h": 12,
+          "w": 9.0,
+          "openings": [
+            2,
+            1.8,
+            6.0
+          ]
+        },
+        {
+          "h": 5,
+          "w": 8.0,
+          "cornice": 0.4
+        }
+      ],
+      "roof": {
+        "type": "spire",
+        "h": 17,
+        "finial": 2
+      },
+      "clear_box_m": [
+        6,
+        6
+      ],
+      "source": "Glockenturm der Liebfrauenkirche (Matthiaskirche), 78 m (Wikipedia); Kirche OSM way 37135081 (Achse 70°), Turm an der Südwestecke geschätzt; Grundhöhe 169 m ü. M. (Copernicus)"
+    },
+    {
+      "type": "domed_church",
+      "name": "St.-Stephans-Basilika (Szent István-bazilika)",
+      "slug": "szent_istvan",
+      "at_lv95": [
+        353448.0,
+        5262654.0
+      ],
+      "axis_deg": 263.0,
+      "base_m": 9.0,
+      "body": {
+        "type": "cross",
+        "nave": [
+          87.0,
+          30.0,
+          30.0
+        ],
+        "transept": [
+          59.0,
+          26.0
+        ]
+      },
+      "drums": [
+        {
+          "r": 11.0,
+          "h": 20.0,
+          "columns": 16
+        }
+      ],
+      "dome": {
+        "r": 12.0,
+        "h": 22.0
+      },
+      "lantern": {
+        "r": 3.0,
+        "h": 12.0
+      },
+      "finial_m": 6.0,
+      "stone_color": [
+        0.86,
+        0.82,
+        0.72
+      ],
+      "dome_color": [
+        0.3,
+        0.4,
+        0.38
+      ],
+      "clear_box_m": [
+        30,
+        45
+      ],
+      "source": "Neorenaissance-Basilika (1905), Kuppel 96 m (Wikipedia); Grundriss OSM way 313947864 (89 × 59 m); Grundhöhe 107 m ü. M."
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "kursschiff",
+      "motorboot"
+    ],
+    "density": 0.8
+  }
+}

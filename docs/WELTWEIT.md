@@ -112,6 +112,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
 | Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
 | Tschechien | ČÚZK DMR 5G (Lidar 2009–2013, TIN; ArcGIS ImageServer exportImage F32, Server rechnet nach 25833 um), Umgebung 5 m | ČÚZK DMP 1G (Lidar, ImageServer) | ČÚZK Ortofoto ČR 25 cm (WMS, EPSG:32633), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „ČÚZK, 2026 – …“, CC BY 4.0, bearbeitet (mit Beschreibung der Bearbeitung) |
+| Ungarn | Copernicus GLO-30, eingeebnet (Öffnung 70 m, Pest mit Obergrenze 107 m über `dem_flatten.caps`) | – (kein offenes DSM) | synthetisch (Lechner-Orthofotos nicht offen) | OSM-Umrisse (Geschosse bzw. Voreinstellung 12/20 m) | Copernicus; © OSM |
 | Australien (NSW) | Geoscience Australia DEM 5 m aus LiDAR (WCS 1.0.0, GDA94 geographisch 4283, AHD) | – (kein offenes DSM abrufbar) | synthetisch (NSW Imagery Lizenz unklar, teils CC BY-ND) | OSM-Umrisse, Höhe aus Geschossen/Attributen, sonst Voreinstellung | „© Commonwealth of Australia (Geoscience Australia) 2025“, CC BY 4.0, bearbeitet |
 | Neuseeland | LINZ New Zealand LiDAR 1m DEM (COG je NZTopo50-Blatt, s3://nz-elevation, 2193, NZVD2016), Umgebung auf 5 m | LINZ New Zealand LiDAR 1m DSM | LINZ-Luftbilder der Regionen/Städte 7,5–20 cm (COG je 1:5000-Kachel, s3://nz-imagery) | OSM-Umrisse (in NZ weitgehend aus LINZ Building Outlines) + DSM-Höhe | „Toitū Te Whenua Land Information New Zealand“ bzw. der Lizenzgeber der Befliegung (STAC-Collection), CC BY 4.0, bearbeitet |
 | überall | Copernicus DEM GLO-30 (Umgebung, Lücken) | | Sentinel-2 L2A (Umgebung) | | „© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018 …“; „Contains modified Copernicus Sentinel data <Jahr>“ |
@@ -119,7 +120,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 Hessen ist hier nur aus der Recherche übernommen und noch nicht mit `fetch_world.py` geprüft. Frankreich (Abschnitt 9),
 Japan (Abschnitt 10), Polen (Abschnitt 11), Österreich (Abschnitt 12), USA (Abschnitt 13), Südamerika (Abschnitt 15),
 Norwegen (Abschnitt 16), Island (Abschnitt 17), Kanada (Abschnitt 18), Italien (Abschnitt 25), Slowenien (Abschnitt 26),
-Neuseeland (Abschnitt 27), Australien (Abschnitt 28) und Tschechien (Abschnitt 29) sind geprüft.
+Neuseeland (Abschnitt 27), Australien (Abschnitt 28), Tschechien (Abschnitt 29) und Ungarn (Abschnitt 30) sind geprüft.
 
 ## 7. Testgebiet Oxford (Isis)
 
@@ -835,3 +836,25 @@ Seit 1. 7. 2023 sind ZABAGED® (mit dem výškopis DMR 5G/DMP 1G) und das Orthof
   Eisenbahnbrücke (gekrümmter Obergurt 16–20,7 m über dem Wasser aus dem DMP 1G). Verkehr Ausflugsschiffe und
   Motorboote; lanes.py: Ruderer-Bahnen −28/+40 m. `preview_views` [100, 800, 1600, 2150].
   standard 0,73 Mio. Dreiecke/45 MB, hoch 1,45 Mio./87 MB.
+
+## 30. Ungarn: Donau in Budapest (Copernicus, synthetisches Luftbild; ETRS89 / UTM 34N)
+
+ETRS89 / UTM 34N (EPSG:25834; 19° O), Flagge aus `"country": "HU"`. Vorlage Venedig (Abschnitt 24): kein offenes
+Lidar und kein offenes aktuelles Luftbild (Lechner Tudásközpont: Orthofotos erst nach zehn Jahren frei, ohne Dienst;
+LIZENZEN-GEODATEN.md, Abschnitt „Ungarn“) → Copernicus GLO-30, Sentinel-2 + OSM (synthetisches Luftbild), OSM-Umrisse.
+- Copernicus misst in der Stadt ganze Häuserblöcke mit. `dem_flatten` mit Öffnung 70 m (ohne `max_m`: das ist eine
+  absolute Obergrenze und drückte beim ersten Versuch das ganze Gebiet auf 12 m) und dem neuen Feld `caps`
+  (prepare.py): Obergrenze 107 m nur östlich einer Linie durch den Budaer Arm und die Flussmitte (Pest, Margareteninsel);
+  der Burgberg (150–169 m) und der Gellértberg bleiben. Achtung: prepare.py baut dem_core.tif/dem_far.tif nur neu, wenn
+  man sie vorher löscht. Wasser 98,0 m.
+- `budapest-duna` (dataset:898): out_and_back 2 × 3,37 km flussab vom Pester Arm neben der Margareteninsel durch das
+  mittlere Pester Feld der Margit híd, ~40 m östlich der Flussmitte am Parlament vorbei, unter dem Mittelfeld der
+  Kettenbrücke hindurch bis ~600 m vor die Erzsébet híd. Brücken (bridges.py, Decks 11 m fest, kein DSM): Margit híd
+  (Achse mit Knick an der Insel, Pfeiler aus OSM `bridge:support`), Széchenyi lánchíd (`suspension`, Pylone aus OSM,
+  Mittelfeld 202 m), Erzsébet híd (`suspension` mit `towers_s` an den Ufern, weiss).
+  Wahrzeichen (landmarks.py): neuer Typ `parliament` (Országház: Flügel mit roten Satteldächern, Risalite und Fialen zur
+  Donau, 16-eckiger Tambour mit Fialenkranz, Rippenkuppel bis 96 m), neuer Typ `gate_pylon` (Steinpylone der
+  Kettenbrücke als Triumphbogen, 48 m; Deck, Ketten und Hänger aus bridges.py), Burgpalast und St.-Stephans-Basilika
+  (`domed_church`), Glockenturm der Matthiaskirche (`tower`, 78 m). Ohne Oberflächenmodell stehen alle mit festem
+  `base_m` (Grundhöhe aus dem eingeebneten Copernicus). Verkehr Ausflugsschiffe und Motorboote; Ruderer-Bahnen −9/+22 m.
+  `preview_views` [150, 1700, 2600, 3250]. standard 0,45 Mio. Dreiecke/33 MB, hoch 0,82 Mio./61 MB.

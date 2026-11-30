@@ -396,6 +396,17 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
   DMP OK (Bildkorrelation 0,5 m) – offen, aber verrauscht, DMP 1G (Lidar) genügt.
 - Gebiet: praha-vltava. Übrige Quellen: Copernicus DEM GLO-30 (nur Lücken), OSM.
 
+### Ungarn (Donau Budapest) – nur Copernicus, Sentinel-2 und OSM, Stand 30.11.2026
+
+- **Lechner Tudásközpont** (staatliche Geodaten): Orthofotos sind nach den INSPIRE-Metadaten erst nach zehn Jahren frei
+  (neuere: Ansicht bis 1:2000 frei, Download auf Antrag, INSPIRE-Download nur 12,5 m); einzelne Datensätze (Orthofoto 2000,
+  Musterfläche Mesterszállás) tragen CC BY 4.0, haben aber keinen Dienst und sind für Budapest veraltet. Nationaler
+  WMTS (NGMHu) nur nach Registrierung/Berechtigungserklärung. Kein offenes Lidar-DTM/DSM gefunden. Budapest Főváros:
+  keine offenen Höhen- oder Luftbilddaten gefunden (Bezirks-Orthofotos früher nur mit Einzelgenehmigung). → nicht verwendet.
+- Nicht verwendet: SONNY's DTM Hungary (CC BY 4.0, 1″), weil die Quelldaten für Ungarn nicht genannt sind.
+- Ersatz: Copernicus DEM GLO-30 (eingeebnet: Öffnung 70 m, Pest mit Obergrenze 107 m), synthetisches Luftbild aus
+  Sentinel-2 + OSM, OSM-Gebäudeumrisse mit Geschossen bzw. Voreinstellung. Gebiet: budapest-duna. Bewertung: grün.
+
 ### Australien (Sydney Harbour) – Geoscience Australia DEM 5 m aus LiDAR (CC BY 4.0), Stand 30.11.2026
 
 - **Geoscience Australia – Digital Elevation Model (DEM) of Australia derived from LiDAR 5 Metre Grid**: WCS
