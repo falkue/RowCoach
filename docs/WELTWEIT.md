@@ -333,6 +333,17 @@ Bäume aus DSM − DTM, `wall_palette` wie Oxford. EPSG:25830 (auch London bei 0
   als Parabel, Hänger alle 4 m; Mittelfeld 129,7 m), Barnes Railway Bridge (Balken mit Fachwerkmuster, Bögen über dem
   Deck nicht modelliert), Chiswick Bridge (drei Bögen, Mittelfeld 45,7 m). `"osm_split": 3` für die Flächennutzung.
 
+- `cambridge-bumps` (dataset:897): Bumps-Strecke der Cambridge University Bumps, one_way 2,53 km flussauf vom Start
+  ~90 m oberhalb von Baits Bite Lock unter der A14 hindurch, durch Grassy Corner und Ditton Corner (Fen Ditton), die
+  Long Reach entlang bis ~70 m hinter die Eisenbahnbrücke von Chesterton. Cambridge liegt bei 0,12° O und damit in
+  Zone 31 → **EPSG:25831** (nicht 25830 wie London/Oxford). Cam 18–35 m breit (Mitte aus dem OSM-Wasser alle 30 m
+  quer zentriert), deshalb Einweg; lanes.py legt eine offene Ruderer-Linie 5,5 m rechts (eine Ausweichstelle).
+  Wasser 3,5 m ODN aus dem DTM. Brücken: A14 (Deck 6,5 m fest, das DSM über der Achse ist lückenhaft), Eisenbahnbrücke
+  (Deck aus dem DSM), Abbey-Chesterton Bridge (2021, noch nicht im EA-DSM → Deck 4,3 m fest). Verkehr Motorboote und
+  Punts (`weidling`). Entscheidung gegen die Backs (King's College Chapel, Bridge of Sighs): dort fahren nur Punts,
+  der Fluss ist 12–20 m schmal und die Bögen sind niedrig; die Ruderer fahren unterhalb von Jesus Lock. `preview_views`
+  [100, 900, 1650, 2280]. standard 0,50 Mio. Dreiecke/24 MB, hoch 1,09 Mio./53 MB.
+
 ## 15. Südamerika: Rio de Janeiro und Tigre (Copernicus, synthetisches Luftbild; SIRGAS 2000 / UTM 23S und 21S)
 
 Beide Gebiete haben kein offenes Höhenmodell feiner als Copernicus GLO-30 und kein offenes Luftbild: Höhen aus
