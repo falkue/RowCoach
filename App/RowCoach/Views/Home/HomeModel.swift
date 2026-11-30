@@ -257,6 +257,15 @@ final class HomeModel {
         ThresholdStore.shared.deferRideCandidate(offer.candidate)
     }
 
+    /// Geplante Tage der Woche ab `weekStart` für die Wochenansicht: Einheiten des aktiven Programms, sonst die
+    /// Wunschtage; nil ohne beides
+    func weekPlan(weekStart: Date, now: Date = Date()) -> WeekPlan? {
+        let active = programs?.active.flatMap { $0.isFinished ? nil : $0 }
+        let agenda = active == nil ? nil : programs?.agenda(now: now)
+        let wish = MotivationSettings.wishDays(planDays: active.map(\.weekdays), now: now)
+        return WeekPlan.make(agenda: agenda, wishDays: agenda == nil ? wish : [], weekStart: weekStart)
+    }
+
     /// Eingaben der Motivationsfunktionen aus Einstellungen und Trainingsplan
     private func motivationInputs(agenda: ProgramAgenda?, now: Date)
         -> (home: HomeMotivation.Inputs, planDays: [Weekday]?, trainingDates: [Date]?) {

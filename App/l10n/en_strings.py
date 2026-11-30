@@ -1963,4 +1963,11 @@ EN = {
     'Neu erstellen': 'Create again',
     'Export fehlgeschlagen: %@': 'Export failed: %@',
     'Alle Daten exportieren': 'Export all data',
+    '%@: geplant %@': '%1$@: planned %2$@',
+    '%@: Wunschtag': '%@: preferred day',
+    'ruht': 'paused',
+    'Der Plan ruht – diese Woche ist nichts eingeplant.': 'The plan is paused – nothing scheduled this week.',
+    'Diese Woche ist nichts eingeplant.': 'Nothing scheduled this week.',
+    'Punkt = dein Wunschtag (Einstellungen → Motivation)': 'Dot = your preferred rowing day (Settings → Motivation)',
+    '%@ · freiwillig': '%@ · optional',
 }

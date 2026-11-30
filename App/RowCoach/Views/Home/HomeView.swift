@@ -82,7 +82,7 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showWeek) {
             if let stats = model.stats {
-                WeekDetailSheet(stats: stats) {
+                WeekDetailSheet(stats: stats, plan: model.weekPlan(weekStart: stats.week.start)) {
                     showWeek = false
                     router.openHistory()
                 }
@@ -109,7 +109,7 @@ struct HomeView: View {
                         card(s, stats: stats, layout: .landscape)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                         VStack(spacing: 20) {
-                            WeekSummaryCard(stats: stats) { showWeek = true }
+                            WeekSummaryCard(stats: stats, plan: model.weekPlan(weekStart: stats.week.start)) { showWeek = true }
                                 .frame(maxHeight: .infinity)
                             secondCard(stats, compact: false)
                                 .frame(maxHeight: .infinity)
@@ -122,7 +122,7 @@ struct HomeView: View {
                     card(s, stats: stats, layout: .portrait)
                         .frame(height: max(560, size.height * 0.55))
                     HStack(alignment: .top, spacing: 20) {
-                        WeekSummaryCard(stats: stats) { showWeek = true }
+                        WeekSummaryCard(stats: stats, plan: model.weekPlan(weekStart: stats.week.start)) { showWeek = true }
                             .frame(maxHeight: .infinity)
                         secondCard(stats, compact: false)
                             .frame(maxHeight: .infinity)
@@ -131,7 +131,7 @@ struct HomeView: View {
                 case .phone:
                     card(s, stats: stats, layout: .phone)
                         .frame(height: max(440, min(540, size.height - 280)))
-                    WeekSummaryCard(stats: stats, compact: true) { showWeek = true }
+                    WeekSummaryCard(stats: stats, compact: true, plan: model.weekPlan(weekStart: stats.week.start)) { showWeek = true }
                     secondCard(stats, compact: true)
                 }
             } else {
