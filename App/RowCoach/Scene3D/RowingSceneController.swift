@@ -34,6 +34,8 @@ final class RowingSceneController {
     private let paceLine = PaceLineEntity()
     /// Verkehr auf dem Wasser: andere Ruderer und Schiffe (Team L, TrafficSystem.swift)
     private let traffic = TrafficSystem()
+    /// Wesen im Wasser (course.json "creatures", z. B. Nessie auf Loch Ness)
+    private let nessie = NessieSystem()
     /// Boote der anderen im Rennen (RaceRowers.swift); leer ohne Rennen
     private let raceRowers = RaceRowersSystem()
     private var raceRowersLogged = -1
@@ -111,6 +113,7 @@ final class RowingSceneController {
         root.addChild(gatesRoot)
         root.addChild(paceLine.root)
         root.addChild(traffic.root)     // Verkehr (Team L)
+        root.addChild(nessie.root)
         root.addChild(raceRowers.root)
         root.addChild(camera)
         camera.camera = PerspectiveCameraComponent(near: 0.2, far: 20_000, fieldOfViewInDegrees: 55)
@@ -441,6 +444,11 @@ final class RowingSceneController {
         traffic.model = model
     }
 
+    /// Wesen der Strecke (course.json "creatures"); vor dem Laden der Landschaft setzen (Modell entsteht hier)
+    func setCreatures(_ names: [String]) {
+        nessie.enabled = names.contains("nessie")
+    }
+
     func setStroke(rate: Int, phase: Double?) {
         strokeRate = max(rate, 0)
         if let phase {
@@ -552,6 +560,7 @@ final class RowingSceneController {
         for gate in gates.values { gate.step(dt: dt) }
         updatePaceLine(dt: dt, now: now)
         traffic.step(now: now, boatX: boatX, boatZ: boatZ, heading: boatHeading)   // Verkehr (Team L)
+        nessie.step(dt: dt, boatX: boatX, boatZ: boatZ, heading: boatHeading)
         raceRowers.step(dt: dt, now: now, eye: eye)
 
         updateStroke(dt: dt, now: now)

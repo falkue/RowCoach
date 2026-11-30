@@ -152,6 +152,7 @@ struct RowingSceneView: View {
         controller.setStroke(rate: strokeRate, phase: strokePhase)
         controller.setGates(gates)
         controller.setPaceLine(distance: paceLineDistance, course: course, laps: paceLineLaps)
+        controller.setCreatures(course.creatures ?? [])
         if let trafficModel { controller.setTraffic(trafficModel) }
         if let raceFrame { controller.setRaceScene(raceFrame, course: course, laps: paceLineLaps) }
         sceneReady = true
@@ -179,6 +180,7 @@ struct RowingSceneView: View {
             controller.setStroke(rate: strokeRate, phase: strokePhase)
             controller.setGates(gates)
             controller.setPaceLine(distance: paceLineDistance, course: course, laps: paceLineLaps)
+            controller.setCreatures(course.creatures ?? [])
             // Verkehr: hier nur setzen, wenn vorhanden. Der Wert stammt vom ersten Aufbau der Ansicht und ist nach dem
             // Warten auf `build` oft veraltet (nil), während `.task(id:)` unten schon das Modell der Fahrt gesetzt hat.
             if let trafficModel { controller.setTraffic(trafficModel) }
