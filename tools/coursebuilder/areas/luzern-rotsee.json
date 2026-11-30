@@ -1,0 +1,200 @@
+{
+  "id": "luzern-rotsee",
+  "title": "Rotsee, Luzern",
+  "country": "CH",
+  "city": "Luzern",
+  "data_dir": "../../data/raw/luzern-rotsee",
+  "attribution": "© swisstopo (swissALTI3D, SWISSIMAGE, swissBUILDINGS3D 3.0, swissSURFACE3D Raster, swissTLM3D), Open Government Data; Wasserflächen © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    2664000,
+    1212000,
+    2669000,
+    1215000
+  ],
+  "far_lv95": [
+    2656000,
+    1200000,
+    2681000,
+    1218000
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "fetch": [
+    {
+      "name": "alti_core",
+      "collection": "ch.swisstopo.swissalti3d",
+      "asset": "_0\\.5_2056_5728\\.tif$",
+      "lv95": [
+        2664000,
+        1212000,
+        2669000,
+        1215000
+      ]
+    },
+    {
+      "name": "alti_far",
+      "collection": "ch.swisstopo.swissalti3d",
+      "asset": "_2_2056_5728\\.tif$",
+      "lv95": [
+        2656000,
+        1200000,
+        2681000,
+        1218000
+      ]
+    },
+    {
+      "name": "image_core",
+      "collection": "ch.swisstopo.swissimage-dop10",
+      "asset": "_0\\.1_2056\\.tif$",
+      "lv95": [
+        2664000,
+        1212000,
+        2669000,
+        1215000
+      ]
+    },
+    {
+      "name": "image_far",
+      "collection": "ch.swisstopo.swissimage-dop10",
+      "asset": "_2_2056\\.tif$",
+      "lv95": [
+        2656000,
+        1200000,
+        2681000,
+        1218000
+      ]
+    },
+    {
+      "name": "buildings",
+      "collection": "ch.swisstopo.swissbuildings3d_3_0",
+      "asset": "citygml\\.zip$",
+      "lv95": [
+        2664000,
+        1212000,
+        2669000,
+        1215000
+      ]
+    },
+    {
+      "name": "surface_core",
+      "collection": "ch.swisstopo.swisssurface3d-raster",
+      "asset": "_0\\.5_2056_5728\\.tif$",
+      "lv95": [
+        2664000,
+        1212000,
+        2669000,
+        1215000
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "luzern-rotsee",
+      "title": "Rotsee Luzern – Regattastrecke 2000 m",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          2667353,
+          1214164
+        ],
+        [
+          2665701.3,
+          1213036.2
+        ]
+      ],
+      "smooth_m": 0,
+      "avoid": true,
+      "obstacle_dist_m": 15,
+      "note": "2000 m gerade nach Südwesten (234°) auf der Regattastrecke: Start am Nordostende (Ebikon, Falken), Ziel vor dem Zielraum am Südwestende (Jugendherberge/Rosenberg), Linie zwischen den Querschnittsmitten bei 2300 m und 300 m der Seeachse (See 135–245 m breit, Abstand zum Ufer ≥ 60 m); Rückfahrt 12 m links.",
+      "course_texts": {
+        "description": {
+          "de": "Die Regattastrecke auf dem Rotsee am Stadtrand von Luzern, wegen des windstillen, schmalen Sees zwischen bewaldeten Hängen „Göttersee“ genannt: Hier fahren die Lucerne Regatta und der World Rowing Cup. Vom Start am Nordostende bei Ebikon 2000 m geradeaus nach Südwesten, links der Wald am Nordufer, rechts die Quartiere am Hang, vorbei am Ruderzentrum bis ins Ziel vor dem Zielraum; Wende und zurück. Im Süden steht der Pilatus über der Stadt.",
+          "en": "The regatta course on the Rotsee on the edge of Lucerne, nicknamed the “Lake of the Gods” for its calm, narrow water between wooded slopes: home of the Lucerne Regatta and the World Rowing Cup. From the start at the north-east end near Ebikon, 2000 m straight to the south-west, the forest on the north shore to your left and the houses on the slope to your right, past the rowing centre to the finish in front of the finish area; turn and row back. To the south, Mount Pilatus rises above the city."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Pilatus",
+              "en": "Mount Pilatus"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "über Luzern",
+              "en": "above Lucerne"
+            }
+          },
+          {
+            "name": {
+              "de": "Ruderzentrum Rotsee",
+              "en": "Rotsee rowing centre"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Bootshalle und Regattastege",
+              "en": "boathouse and regatta pontoons"
+            }
+          },
+          {
+            "name": {
+              "de": "Ziel der Regattastrecke",
+              "en": "Regatta finish"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "nach 2000 m",
+              "en": "after 2000 m"
+            }
+          },
+          {
+            "name": {
+              "de": "Wald am Nordufer",
+              "en": "Woods on the north shore"
+            },
+            "side": "links"
+          }
+        ],
+        "bridges": []
+      }
+    }
+  ],
+  "buildings_lv95": [
+    2664000,
+    1212000,
+    2669000,
+    1215000
+  ],
+  "bake_bands": {
+    "standard": [
+      [
+        400,
+        0.0,
+        0.7
+      ],
+      [
+        1000,
+        0.0,
+        1.5
+      ],
+      [
+        1800,
+        0.5,
+        3.0
+      ],
+      [
+        1000000000.0,
+        0.75,
+        5.0
+      ]
+    ]
+  },
+  "trees": true,
+  "summer_grade": true,
+  "traffic": {
+    "vessels": [
+      "motorboot"
+    ],
+    "density": 0.5
+  }
+}

@@ -535,6 +535,25 @@
    "min_app_version": "0.2.0"
   },
   {
+   "id": "luzern-rotsee",
+   "version": 2026113007,
+   "title": "Rotsee Luzern – Regattastrecke 2000 m",
+   "region": "Rotsee, Luzern",
+   "country": "CH",
+   "city": "Luzern",
+   "shape": "out_and_back",
+   "length_m": 4000.0,
+   "total_bytes": 36423450,
+   "bytes_by_quality": {
+    "standard": 36423450,
+    "hoch": 89238205
+   },
+   "manifest": "packages/luzern-rotsee/manifest-{quality}.json",
+   "preview": "previews/luzern-rotsee.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
    "id": "lyon-saone",
    "version": 2026112810,
    "title": "Saône Lyon – Île Barbe bis Pont de la Feuillée",
