@@ -8,9 +8,9 @@ import UIKit
 /// Nessie auf Loch Ness (Falk, 30.11.2026: „bei Loch Ness hin und wieder noch Nessie, das Seemonster, erscheinen
 /// lassen“). Aktiv nur auf Strecken mit `"creatures": ["nessie"]` in course.json.
 ///
-/// Ablauf: Nach einigen Minuten Rudern taucht Nessie rund 120 m voraus und 30–45 m seitlich auf (4 s), schwimmt dem
-/// Boot langsam entgegen und am Ruderer vorbei (16 s, Hals und Kopf wiegen sich, Buckel schaukeln, Ringe im Wasser)
-/// und taucht wieder ab (5 s). Danach Pause von 3–6 Minuten. Erstes Auftauchen nach 75–120 s Rudern.
+/// Ablauf: Nach einigen Minuten Rudern taucht Nessie (≈ 16 m lang) 70–85 m voraus und 14–20 m seitlich auf (4 s),
+/// schwimmt langsam in Fahrtrichtung mit (11 s, Hals und Kopf wiegen sich, Buckel schaukeln, Ringe im Wasser), sodass
+/// das Boot aufholt, und taucht noch im Bild wieder ab (5 s). Danach Pause von 3–6 Minuten. Erstes Auftauchen nach 75–120 s Rudern.
 /// Testbetrieb: `-demoNessie 1` – erstes Auftauchen nach 8 s, danach alle 40 s.
 ///
 /// Robust wie `TrafficSystem` (A12X): Das Modell entsteht beim Einschalten vor dem Laden der Landschaft, bleibt immer
@@ -39,9 +39,11 @@ final class NessieSystem {
     private let demo = UserDefaults.standard.bool(forKey: "demoNessie")
 
     private static let riseDuration = 4.0
-    private static let swimDuration = 16.0
+    private static let swimDuration = 11.0
     private static let diveDuration = 5.0
     private static let swimSpeed = 1.1
+    /// Massstab des Modells (Grundmodell ≈ 9 m lang, Hals 3,4 m hoch)
+    private static let scale: Float = 1.8
 
     init() {
         root.name = "creatures"
@@ -101,10 +103,11 @@ final class NessieSystem {
         let forward = SIMD2(-sin(boatHeading), -cos(boatHeading))
         let right = SIMD2(-forward.y, forward.x)
         let side: Double = Bool.random() ? 1 : -1
-        let ahead = Double.random(in: 105...135), lateral = Double.random(in: 30...45)
+        let ahead = Double.random(in: 70...85), lateral = Double.random(in: 14...20)
         position = boat + forward * ahead + right * side * lateral
-        // dem Boot entgegen, leicht vom Kurs des Ruderers weg (schwimmt seitlich vorbei)
-        heading = boatHeading + .pi + side * 0.12
+        // in Fahrtrichtung des Ruderers, leicht nach aussen: bleibt länger im Bild (Kamera schaut nach vorn) und
+        // taucht noch sichtbar vor dem Boot ab (Mac-Test 30.11.: entgegenkommend war sie nach 10 s aus dem Bild)
+        heading = boatHeading + side * 0.10
         phase = .rising
         phaseTime = 0
         Self.log.notice("Nessie taucht auf: \(Int(ahead)) m voraus, \(Int(lateral)) m \(side > 0 ? "rechts" : "links", privacy: .public)")
@@ -120,11 +123,11 @@ final class NessieSystem {
         switch phase {
         case .rising:
             let k = smooth(p / Float(Self.riseDuration))
-            y = -6 * (1 - k)
+            y = -9 * (1 - k)
             pitch = 0.18 * (1 - k)          // Kopf voraus aus dem Wasser
         case .diving:
             let k = smooth(p / Float(Self.diveDuration))
-            y = -7 * k
+            y = -11 * k
             pitch = -0.22 * k               // Kopf voraus ins Wasser
         default:
             break
@@ -140,9 +143,9 @@ final class NessieSystem {
         // Ringe: wachsen über 3 s von 1 auf 4 m, dann von vorne
         for (i, ring) in rings.enumerated() {
             let k = ((t / 3) + Float(i) * 0.5).truncatingRemainder(dividingBy: 1)
-            let s = 1 + 3 * k
+            let s = 1.5 + 3.5 * k
             ring.scale = [s, 1, s]
-            ring.position.y = 0.03 - y      // bleibt auf der Wasserfläche, auch beim Auf-/Abtauchen
+            ring.position.y = (0.03 - y) / Self.scale   // bleibt auf der Wasserfläche, auch beim Auf-/Abtauchen
         }
     }
 
@@ -158,8 +161,8 @@ final class NessieSystem {
     // MARK: - Modell
 
     private func build() {
-        let body = SimpleMaterial(color: UIColor(red: 0.20, green: 0.40, blue: 0.29, alpha: 1), roughness: 0.35, isMetallic: false)
-        let belly = SimpleMaterial(color: UIColor(red: 0.55, green: 0.62, blue: 0.40, alpha: 1), roughness: 0.5, isMetallic: false)
+        let body = SimpleMaterial(color: UIColor(red: 0.20, green: 0.40, blue: 0.29, alpha: 1), roughness: 0.8, isMetallic: false)
+        let belly = SimpleMaterial(color: UIColor(red: 0.55, green: 0.62, blue: 0.40, alpha: 1), roughness: 0.9, isMetallic: false)
         let black = SimpleMaterial(color: UIColor(white: 0.04, alpha: 1), roughness: 0.15, isMetallic: false)
         let white = SimpleMaterial(color: UIColor(white: 0.97, alpha: 1), roughness: 0.3, isMetallic: false)
         let sphere = MeshResource.generateSphere(radius: 1)
@@ -202,7 +205,7 @@ final class NessieSystem {
         }
         // Kopf: länglich, mit Augen, Glanzpunkten, Nüstern und zwei kleinen Hörnchen
         let headCenter = SIMD3<Float>(0, 3.35, -3.05)
-        _ = blob(body, headCenter, [0.40, 0.34, 0.66], parent: n)
+        _ = blob(body, headCenter, [0.52, 0.44, 0.84], parent: n)
         _ = blob(belly, headCenter + [0, -0.12, -0.32], [0.30, 0.18, 0.40], parent: n)
         for x: Float in [-0.24, 0.24] {
             _ = blob(white, headCenter + [x, 0.14, -0.18], [0.11, 0.11, 0.11], parent: n)
@@ -215,7 +218,7 @@ final class NessieSystem {
         rings = []
         var ringMaterial = UnlitMaterial()
         ringMaterial.color = .init(tint: UIColor(red: 0.92, green: 0.96, blue: 1.0, alpha: 1))
-        ringMaterial.blending = .transparent(opacity: .init(floatLiteral: 0.18))
+        ringMaterial.blending = .transparent(opacity: .init(floatLiteral: 0.28))
         ringMaterial.faceCulling = .none
         ringMaterial.writesDepth = false
         if let ringMesh = Self.ringMesh() {
@@ -229,6 +232,8 @@ final class NessieSystem {
                 }
             }
         }
+        // gross genug, dass sie auf dem iPhone aus 70 m auffällt (Mac-Test 30.11.: bei 1:1 nur 20–30 px hoch)
+        m.scale = [Self.scale, Self.scale, Self.scale]
         root.addChild(m)
         model = m
     }
