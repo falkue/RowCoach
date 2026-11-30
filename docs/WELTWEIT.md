@@ -259,6 +259,13 @@ Gebiete: `wien-alte-donau` (dataset:859, one_way 4,3 km nordwärts von der Unter
 Wagramer Straße auf die Obere Alte Donau, zwei Brücken), `linz-ottensheim` (dataset:860, 2000 m hin und zurück im
 Regattabecken, Start an den Startpontons), `gmunden-traunsee` (dataset:861, Rundkurs 4,6 km gegen den Uhrzeigersinn
 vor Gmunden, am Seeschloss Ort vorbei; Traunstein in der Umgebung aus dem BEV-DTM 4 m).
+`hallstatt` (dataset:892, 30.11.2026): 2 × 2,68 km am Westufer des Hallstätter Sees ≈ 150 m vom Ufer, von Norden auf
+Hallstatt zu (Postkartenansicht) bis vor Lahn und zurück; Wasser 507,9 m. Umgebung 28 × 30 km (Dachsteinmassiv,
+Sarstein, Krippenstein) aus dem BEV-DTM 4 m, `far_step_m` 80/55 m, `far_tex` 3072/4096 px, `steep_rock` (Kalkwände) und
+`tree_max_slope_deg` 58. Wahrzeichen: Türme der evangelischen Christuskirche (≈ 41 m, Höhe aus dem DSM) und der
+Pfarrkirche Maria am Berg (`tower` mit Spitzhelm). basemap.at z19 lief hier mit nur ≈ 1,5–4 min je km-Kachel
+(Kern 30 km² ≈ 75 min), die Umgebung z16 (≈ 5000 Kacheln) ≈ 30 min. Verkehr: Fähre (Hallstatt–Bahnhof Obertraun),
+Elektroboote als `motorboot`, Plätten als `weidling`.
 
 ## 13. USA (USGS 3DEP, MassGIS; NAD83 / UTM 19N)
 

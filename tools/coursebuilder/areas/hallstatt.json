@@ -1,0 +1,374 @@
+{
+  "id": "hallstatt",
+  "title": "Hallstätter See, Hallstatt",
+  "country": "AT",
+  "city": "Hallstatt",
+  "crs": "EPSG:25833",
+  "data_dir": "../../data/raw/hallstatt",
+  "attribution": "Datenquelle: BEV – Bundesamt für Eich- und Vermessungswesen, ALS-Höhenraster DTM/DSM 1 m (Stichtag 15.09.2025), CC BY 4.0, bearbeitet; Orthofoto: basemap.at, CC BY 4.0, bearbeitet; Umgebung: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Gebäudeumrisse, Wasserflächen, Stege und Brücken © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    396900,
+    5266700,
+    400200,
+    5271700
+  ],
+  "far_lv95": [
+    384000,
+    5252000,
+    412000,
+    5282000
+  ],
+  "buildings_lv95": [
+    396900,
+    5266700,
+    400200,
+    5271700
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "cog",
+      "scheme": "bev_als",
+      "product": "DTM",
+      "source": "BEV ALS-Höhenraster DTM 1 m (Stichtag 15.09.2025, COG data.bev.gv.at, EPSG:3035)",
+      "url_info": "https://data.bev.gv.at/geonetwork/srv/api/records/ec12896e-1ecd-47ad-8d48-44d236e383cc",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Datenquelle: BEV – Bundesamt für Eich- und Vermessungswesen"
+    },
+    "dsm": {
+      "type": "cog",
+      "scheme": "bev_als",
+      "product": "DSM",
+      "source": "BEV ALS-Höhenraster DSM 1 m (Stichtag 15.09.2025, COG data.bev.gv.at, EPSG:3035)",
+      "url_info": "https://www.bev.gv.at/Services/Produkte/Digitales-Gelaendehoehenmodell/ALS-Hoehenraster.html",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Datenquelle: BEV – Bundesamt für Eich- und Vermessungswesen"
+    },
+    "dtm_far": {
+      "res": 4,
+      "source": "BEV ALS-Höhenraster DTM (Umgebung, auf 4 m)"
+    },
+    "ortho": {
+      "type": "xyz",
+      "url": "https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg",
+      "zoom": 19,
+      "res": 0.25,
+      "source": "basemap.at Orthofoto 30 cm (WMTS bmaporthofoto30cm, google3857 z19)",
+      "url_info": "https://basemap.at/",
+      "licence": "CC BY 4.0 (Open Government Data Österreich); Datenquelle: basemap.at"
+    },
+    "ortho_far": {
+      "type": "xyz",
+      "url": "https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg",
+      "zoom": 16,
+      "res": 2,
+      "source": "basemap.at Orthofoto (WMTS, z16, 2 m)",
+      "url_info": "https://basemap.at/",
+      "licence": "CC BY 4.0 (Open Government Data Österreich); Datenquelle: basemap.at"
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "alpine",
+  "summer_grade": true,
+  "water_level_ref_lv95": [
+    [
+      398900,
+      5269000
+    ],
+    [
+      398700,
+      5270500
+    ]
+  ],
+  "routes": [
+    {
+      "id": "hallstatt",
+      "title": "Hallstätter See – vor Hallstatt am Westufer und zurück",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          399173,
+          5270800
+        ],
+        [
+          399123,
+          5270400
+        ],
+        [
+          398980,
+          5270100
+        ],
+        [
+          398785,
+          5269800
+        ],
+        [
+          398660,
+          5269500
+        ],
+        [
+          398640,
+          5269100
+        ],
+        [
+          398630,
+          5268800
+        ],
+        [
+          398590,
+          5268500
+        ],
+        [
+          398480,
+          5268250
+        ]
+      ],
+      "smooth_m": 150,
+      "avoid": true,
+      "obstacle_dist_m": 40,
+      "note": "Hin und zurück am Westufer ≈ 150 m vom Ufer: Start nördlich von Hallstatt auf Höhe der Hirschbrunn-Bucht, südwärts mit der Postkartenansicht auf den Ort (Häuser am Steilhang, evangelische Kirche am Ufer, Pfarrkirche darüber) und das Dachsteinmassiv, vor dem Markt vorbei bis vor Lahn (Südende des Orts), Wende und zurück nach Norden; Stützpunkte aus dem OSM-Wasser (Ufer − 150 m).",
+      "course_texts": {
+        "description": {
+          "de": "Hin und zurück am Westufer des Hallstätter Sees mit der berühmtesten Ansicht des Salzkammerguts: von Norden her rudert man auf Hallstatt zu, dessen Häuser sich an den Steilhang unter dem Salzberg drängen, vorn am Ufer der schlanke Turm der evangelischen Kirche, darüber die Pfarrkirche Maria am Berg, im Süden die Wände des Dachsteinmassivs. Am Markt vorbei bis vor Lahn, wenden und zurück nach Norden, rechts die steilen Waldhänge, gegenüber der Sarstein. Auf dem See fahren die Fähre zum Bahnhof, Elektroboote und Plätten.",
+          "en": "Out and back along the west shore of Lake Hallstatt with the most famous view in the Salzkammergut: rowing in from the north towards Hallstatt, its houses crowded onto the steep slope below the Salzberg, the slender spire of the Protestant church right on the shore, the parish church of Maria am Berg above it and the cliffs of the Dachstein massif to the south. Past the market square to Lahn, turn and row back north, with steep wooded slopes on one side and the Sarstein across the lake. The ferry to the station, electric boats and traditional flat-bottomed boats share the water."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Hallstatt mit der evangelischen Kirche am Ufer",
+              "en": "Hallstatt with the Protestant church on the shore"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "die Postkartenansicht von Norden",
+              "en": "the postcard view from the north"
+            }
+          },
+          {
+            "name": {
+              "de": "Pfarrkirche Maria am Berg",
+              "en": "Maria am Berg parish church"
+            },
+            "side": "rechts"
+          },
+          {
+            "name": {
+              "de": "Dachsteinmassiv",
+              "en": "Dachstein massif"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "im Süden",
+              "en": "to the south"
+            }
+          },
+          {
+            "name": {
+              "de": "Sarstein",
+              "en": "Sarstein"
+            },
+            "side": "links",
+            "note": {
+              "de": "am Ostufer",
+              "en": "on the east shore"
+            }
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        1950,
+        1200,
+        2450,
+        3400
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "faehre",
+      "motorboot",
+      "weidling"
+    ],
+    "density": 0.6
+  },
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N47_00_E013_00_DEM"
+  ],
+  "wall_palette": [
+    [
+      0.94,
+      0.92,
+      0.87
+    ],
+    [
+      0.9,
+      0.85,
+      0.72
+    ],
+    [
+      0.86,
+      0.84,
+      0.8
+    ],
+    [
+      0.96,
+      0.94,
+      0.9
+    ],
+    [
+      0.82,
+      0.72,
+      0.6
+    ],
+    [
+      0.74,
+      0.73,
+      0.72
+    ]
+  ],
+  "far_step_m": {
+    "standard": 80,
+    "hoch": 55
+  },
+  "far_tex": {
+    "standard": 3072,
+    "hoch": 4096
+  },
+  "landmarks": [
+    {
+      "type": "tower",
+      "name": "Turm der Evangelischen Christuskirche",
+      "slug": "hallstatt_ev_turm",
+      "at_lv95": [
+        398406.5,
+        5268590.5
+      ],
+      "axis_deg": 164.4,
+      "w": 5.6,
+      "wall_color": [
+        0.93,
+        0.91,
+        0.86
+      ],
+      "wall_pattern": "stone",
+      "upper_color": [
+        0.93,
+        0.91,
+        0.86
+      ],
+      "roof_color": [
+        0.3,
+        0.31,
+        0.33
+      ],
+      "stages": [
+        {
+          "h": 17,
+          "cornice": 0.25
+        },
+        {
+          "h": 2.6,
+          "clock": 0.9
+        },
+        {
+          "h": 5,
+          "openings": [
+            2,
+            0.9,
+            3.4
+          ],
+          "mat": "upper",
+          "cornice": 0.3
+        }
+      ],
+      "roof": {
+        "type": "spire",
+        "h": 15.5,
+        "finial": 1.5
+      },
+      "pinnacles": 3.5,
+      "clear_box_m": [
+        4,
+        4
+      ],
+      "source": "Neugotischer Turm der Evangelischen Christuskirche (1863) am Seeufer; Höhe ≈ 41 m aus dem BEV-ALS-DSM (Spitze 552,3 m, Gelände 511,1 m), Lage der Spitze aus dem DSM, Gliederung und Grundriss (≈ 5,6 m) nach Fotos geschätzt"
+    },
+    {
+      "type": "tower",
+      "name": "Turm der Pfarrkirche Maria am Berg",
+      "slug": "hallstatt_kath_turm",
+      "at_lv95": [
+        398358.6,
+        5268652.2
+      ],
+      "axis_deg": 101.7,
+      "w": 6.4,
+      "wall_color": [
+        0.88,
+        0.86,
+        0.81
+      ],
+      "wall_pattern": "stone",
+      "upper_color": [
+        0.88,
+        0.86,
+        0.81
+      ],
+      "roof_color": [
+        0.28,
+        0.29,
+        0.31
+      ],
+      "stages": [
+        {
+          "h": 18,
+          "cornice": 0.3
+        },
+        {
+          "h": 5,
+          "openings": [
+            2,
+            1.0,
+            3.2
+          ],
+          "mat": "upper",
+          "cornice": 0.3
+        }
+      ],
+      "roof": {
+        "type": "spire",
+        "h": 10.5,
+        "finial": 1.2
+      },
+      "clear_box_m": [
+        4.5,
+        4
+      ],
+      "source": "Glockenturm der katholischen Pfarrkirche Maria am Berg; 34–35 m (OSM height=35, BEV-ALS-DSM 34 m über dem Gelände), Grundriss ≈ 7,6 × 5,7 m und Lage aus OSM way 1360415041, Spitzhelm nach Fotos"
+    }
+  ],
+  "steep_rock": {
+    "slope_deg": [
+      50,
+      66
+    ],
+    "color": [
+      150,
+      146,
+      138
+    ],
+    "strength": 0.88
+  },
+  "tree_max_slope_deg": 58
+}

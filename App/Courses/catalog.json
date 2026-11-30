@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T07:28:34Z",
+ "generated_at": "2026-11-30T08:08:44Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -322,6 +322,25 @@
    },
    "manifest": "packages/gmunden-traunsee/manifest-{quality}.json",
    "preview": "previews/gmunden-traunsee.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "hallstatt",
+   "version": 2026113008,
+   "title": "Hallstätter See – vor Hallstatt am Westufer und zurück",
+   "region": "Hallstätter See, Hallstatt",
+   "country": "AT",
+   "city": "Hallstatt",
+   "shape": "out_and_back",
+   "length_m": 5356.6,
+   "total_bytes": 29930333,
+   "bytes_by_quality": {
+    "standard": 29930333,
+    "hoch": 69309074
+   },
+   "manifest": "packages/hallstatt/manifest-{quality}.json",
+   "preview": "previews/hallstatt.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },
