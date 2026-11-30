@@ -167,6 +167,10 @@ final class CourseLibrary {
         return read(downloads) ?? read(bundle)
     }
 
+    /// Zähler, damit Kacheln nachgeladene Vorschaubilder zeigen (CourseDownloads.fetchMissingPreviews)
+    private(set) var previewRevision = 0
+    func previewsChanged() { previewRevision += 1 }
+
     /// Vom Server geladenen Katalog merken (gilt ab dann statt des mitgelieferten)
     func storeCatalog(_ c: CourseCatalog) {
         guard let dl = downloadsURL else { return }
@@ -197,7 +201,9 @@ final class CourseLibrary {
     }
 
     /// Vorschaubild einer noch nicht geladenen Strecke (mitgeliefert unter `Courses/_previews/`)
+    /// oder vom Server nachgeladen unter `previews/` (Strecken, die nach dem App-Build dazukamen)
     func catalogPreviewURL(for entry: CourseCatalogEntry) -> URL? {
+        _ = previewRevision   // Kachel neu zeichnen, sobald nachgeladen
         guard let rel = entry.preview else { return nil }
         for url in [baseURL?.appendingPathComponent("_previews/\(entry.id).jpg"),
                     downloadsURL?.appendingPathComponent(rel)].compactMap({ $0 })

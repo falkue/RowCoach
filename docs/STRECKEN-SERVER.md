@@ -82,3 +82,9 @@ ist eine Fassung ~3–4 GB gross. Deshalb `maxVersions = 2` gesetzt (Site-Config
   wieder ladbar.
 - Entfernen auf dem Server: Strecke in `courses/unpublished.json` (oder Ordner weg), `publish_catalog.py`, dann
   `upload_r2.sh --prune`.
+
+## Vorschaubilder neuer Strecken (30.11.2026)
+Die App bringt Vorschaubilder nur für Strecken mit, die beim Build im Katalog standen (`App/Courses/_previews`).
+Für später auf den Server gekommene Strecken lädt `CourseDownloads.fetchMissingPreviews` nach jedem Katalogabruf die
+fehlenden `previews/<id>.jpg` nach Application Support (`previews/`); Bilder von Strecken, die nicht mehr im Katalog
+stehen, werden dort gelöscht. Vorher blieb die Kachel solcher Strecken leer (Build 8).

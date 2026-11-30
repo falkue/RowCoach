@@ -55,6 +55,7 @@ final class CourseDownloads {
             let c = try await source.fetchCatalog()
             library.storeCatalog(c)
             catalogError = nil
+            Task { await fetchMissingPreviews(c) }
             log.info("Katalog geladen: \(c.courses.count, privacy: .public) Strecken")
         } catch where Self.isOffline(error) {
             // Offline/kein Empfang: still bleiben, der zuletzt geladene Katalog gilt weiter (Falk 29.11.2026:
@@ -64,6 +65,35 @@ final class CourseDownloads {
         } catch {
             catalogError = Self.message(for: error)   // nur im Log/Entwicklerbereich, nie als Meldung
             log.error("Katalog laden fehlgeschlagen: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// Vorschaubilder für Strecken, die erst nach dem App-Build auf den Server kamen: Im App-Paket (`_previews`)
+    /// fehlen sie, die Kachel bliebe sonst leer (Falk 30.11.2026). Klein (~0,2 MB je Bild), nur fehlende, still bei
+    /// Fehlern; Bilder von Strecken, die nicht mehr im Katalog stehen, werden entfernt.
+    private func fetchMissingPreviews(_ c: CourseCatalog) async {
+        guard let base = serverURL, let dl = library.downloadsURL else { return }
+        let dir = dl.appendingPathComponent("previews")
+        let wanted = Set(c.courses.compactMap { $0.preview == nil ? nil : "\($0.id).jpg" })
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: dir.path)) ?? [] where !wanted.contains(name) {
+            try? FileManager.default.removeItem(at: dir.appendingPathComponent(name))
+        }
+        var added = 0
+        for e in c.courses {
+            guard let rel = e.preview, rel.hasPrefix("previews/"), !rel.contains(".."),
+                  library.catalogPreviewURL(for: e) == nil else { continue }
+            var req = URLRequest(url: base.appendingPathComponent(rel))
+            req.timeoutInterval = 20
+            guard let got = try? await URLSession.shared.data(for: req),
+                  (got.1 as? HTTPURLResponse)?.statusCode == 200, !got.0.isEmpty else { continue }
+            let data = got.0
+            let dest = dl.appendingPathComponent(rel)
+            try? FileManager.default.createDirectory(at: dest.deletingLastPathComponent(), withIntermediateDirectories: true)
+            if (try? data.write(to: dest, options: .atomic)) != nil { added += 1 }
+        }
+        if added > 0 {
+            library.previewsChanged()
+            log.notice("Vorschaubilder nachgeladen: \(added, privacy: .public)")
         }
     }
 
