@@ -218,6 +218,7 @@ def main(area_file):
     raw = (Path.cwd() / area["data_dir"]).resolve()
     crs = area["crs"]
     bounds = area.get("buildings_lv95", area["core_lv95"])
+    fh = area.get("footprint_heights", {})
     fd = area.get("footprint_defaults", {})  # z. B. Japan: {"small": 6.5, "large": 9.0, "pitched_max_m2": 200}
     DH = {**DEFAULT_H, **fd.get("kinds", {})}
     dh_small, dh_large = float(fd.get("small", 4.0)), float(fd.get("large", 9.0))
@@ -273,6 +274,8 @@ def main(area_file):
         kind = (p.get("kind") or "yes").lower()
         shape_tag = (p.get("roof_shape") or "").lower()
         h_attr = parse_height(p.get("height"))
+        if p.get("osm") in fh:  # Gebietsfeld "footprint_heights": {"way/…": Höhe m} für einzelne Bauten (Isola Bella)
+            h_attr = float(fh[p["osm"]])
         lv = parse_height(p.get("levels"))
         vals = E = N = None
         if dsm is not None:

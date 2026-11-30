@@ -288,6 +288,33 @@ def ext_footprints(area, cfg, root=None):
     return out
 
 
+def apply_levels(folder, files, levels):
+    """Tonwertkorrektur je Kanal für Luftbildkacheln mit Farbstich (Piemont ICE 2010: Blau-/Türkisstich; neu
+    30.11.2026). levels: {"in": [[r0, r1], [g0, g1], [b0, b1]], "out": [[…], …]} – lineare Abbildung je Kanal (aus den
+    10/90-%-Perzentilen über Land gegen Sentinel-2). Jede Kachel wird nur einmal umgerechnet (levels.json im Ordner)."""
+    import rasterio
+    mark = Path(folder) / "levels.json"
+    done = json.loads(mark.read_text()) if mark.exists() else {}
+    key = json.dumps(levels, sort_keys=True)
+    for f in files:
+        f = Path(f)
+        if done.get(f.name) == key:
+            continue
+        if f.name in done:
+            raise SystemExit(f"{f}: andere Tonwertkorrektur schon angewendet – Kachel löschen und neu holen")
+        with rasterio.open(f) as src:
+            img = src.read().astype(np.float32)
+            prof = src.profile
+        for c in range(3):
+            (i0, i1), (o0, o1) = levels["in"][c], levels["out"][c]
+            img[c] = (img[c] - i0) * (o1 - o0) / (i1 - i0) + o0
+        with rasterio.open(f, "w", **prof) as dst:
+            dst.write(np.clip(img, 0, 255).astype(np.uint8))
+        done[f.name] = key
+        mark.write_text(json.dumps(done))
+    print(f"  Tonwertkorrektur: {len(files)} Kacheln", flush=True)
+
+
 def fetch_height(name, cfg, area, root, bounds, res, out_dir, prefix):
     crs = area["crs"]
     t = cfg["type"]
@@ -400,6 +427,8 @@ def main(area_file, skip_osm=False):
     if oc["type"] == "wms":
         res = float(oc.get("res", 0.2))
         files = gf.wms_tiles(oc, core, crs, root / "image_core", res, "dop", rgb=True, tile=1000)
+        if oc.get("levels"):
+            apply_levels(root / "image_core", files, oc["levels"])
         log_source(root, {"source": oc.get("source", "wms"), "role": "ortho", "url": oc.get("url_info", oc["url"]),
                           "licence": oc.get("licence", "?"), "res_m": res, "tiles": len(files)})
         print(f"image_core: {len(files)} km-Kacheln", flush=True)

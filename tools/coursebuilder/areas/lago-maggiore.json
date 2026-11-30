@@ -1,0 +1,409 @@
+{
+  "id": "lago-maggiore",
+  "title": "Lago Maggiore, Stresa",
+  "country": "IT",
+  "city": "Stresa",
+  "crs": "EPSG:25832",
+  "data_dir": "../../data/raw/lago-maggiore",
+  "attribution": "Höhen: Regione Piemonte – Ripresa aerea ICE 2009-2011, DTM 5 m (LiDAR), Geoportale Piemonte, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), bearbeitet; Umgebung: Tarquini S., Isola I., Favalli M., Battistini A., Dotta G. (2023), TINITALY 1.1, INGV, doi:10.13127/tinitaly/1.1, CC BY 4.0, bearbeitet; Lücken: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved; Luftbild: Regione Piemonte – Ripresa aerea ICE 2009-2011, Ortofoto RGB 2010, CC BY 4.0, bearbeitet; Umgebungsfarben: Contains modified Copernicus Sentinel data 2025; Gebäudeumrisse, Flächennutzung, Wasser und Stege © OpenStreetMap contributors (ODbL) – openstreetmap.org/copyright",
+  "core_lv95": [
+    461200,
+    5080400,
+    465700,
+    5085400
+  ],
+  "far_lv95": [
+    449000,
+    5068000,
+    479000,
+    5098000
+  ],
+  "buildings_lv95": [
+    461200,
+    5080400,
+    465700,
+    5085400
+  ],
+  "water_source": "osm",
+  "app_qualities": [
+    "standard"
+  ],
+  "raster_dirs": {
+    "alti_core": "dgm",
+    "alti_far": "dgm_far"
+  },
+  "buildings_source": "footprints",
+  "fetch_world": {
+    "dtm": {
+      "type": "wcs",
+      "url": "https://geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsdtmwcs/wcs_ice_2009_2011_dtm",
+      "coverage": "DTM",
+      "crs": "EPSG:32632",
+      "axes": [
+        "x,http://www.opengis.net/def/crs/EPSG/0/32632",
+        "y,http://www.opengis.net/def/crs/EPSG/0/32632"
+      ],
+      "native_res": 5,
+      "nodata_below": -90,
+      "source": "Regione Piemonte – Ripresa aerea ICE 2009-2011, DTM 5 m (LiDAR), WCS 2.0.1 wcs_ice_2009_2011_dtm (EPSG:32632)",
+      "url_info": "https://www.geoportale.piemonte.it/ (Metadaten r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e)",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Regione Piemonte"
+    },
+    "dtm_far": {
+      "same_as_dtm": false,
+      "type": "wcs",
+      "url": "https://tinitaly.pi.ingv.it/TINItaly_1_1/wcs",
+      "coverage": "TINItaly_1_1__tinitaly_dem",
+      "crs": "EPSG:32632",
+      "axes": [
+        "E",
+        "N"
+      ],
+      "native_res": 10,
+      "nodata_below": -1000,
+      "res": 10,
+      "block_m": 4000,
+      "source": "TINITALY 1.1 (INGV), 10 m, WCS 2.0.1 (Umgebung, beide Ufer)",
+      "url_info": "https://tinitaly.pi.ingv.it/",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Tarquini et al. (2023), TINITALY 1.1, INGV, doi:10.13127/tinitaly/1.1"
+    },
+    "ortho": {
+      "type": "wms",
+      "url": "https://geomap.reteunitaria.piemonte.it/mapproxy/service",
+      "layer": "rp_ortofoto_2010",
+      "crs": "EPSG:32632",
+      "format": "image/jpeg",
+      "res": 0.25,
+      "max_px": 2000,
+      "source": "Regione Piemonte – Ripresa aerea ICE 2009-2011, Ortofoto RGB 2010 (mapproxy WMS rp_ortofoto_2010)",
+      "url_info": "https://www.geoportale.piemonte.it/ (Metadaten r_piemon:ec27a3da-2bd8-4f7d-8905-3ac28f488943)",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); Regione Piemonte",
+      "levels": {
+        "in": [
+          [
+            38,
+            159
+          ],
+          [
+            77,
+            166
+          ],
+          [
+            72,
+            146
+          ]
+        ],
+        "out": [
+          [
+            25,
+            189
+          ],
+          [
+            58,
+            166
+          ],
+          [
+            27,
+            126
+          ]
+        ]
+      }
+    },
+    "ortho_far": {
+      "type": "sentinel2",
+      "months": [
+        7,
+        6,
+        8
+      ],
+      "years": [
+        2025,
+        2024
+      ],
+      "max_scenes": 6,
+      "n_rate": 40,
+      "greedy": true,
+      "max_cloud": 60
+    },
+    "buildings": {
+      "type": "osm"
+    }
+  },
+  "drop_buildings_over_water": true,
+  "trees": true,
+  "tree_mix": "broadleaf",
+  "summer_grade": true,
+  "chm_from": "ortho",
+  "chm_osm_wood": true,
+  "footprint_defaults": {
+    "small": 9.0,
+    "large": 13.0
+  },
+  "wall_palette": [
+    [
+      0.93,
+      0.86,
+      0.7
+    ],
+    [
+      0.9,
+      0.76,
+      0.58
+    ],
+    [
+      0.88,
+      0.68,
+      0.56
+    ],
+    [
+      0.95,
+      0.92,
+      0.84
+    ],
+    [
+      0.84,
+      0.6,
+      0.46
+    ],
+    [
+      0.92,
+      0.82,
+      0.72
+    ]
+  ],
+  "water_level_ref_lv95": [
+    [
+      463700,
+      5082300
+    ],
+    [
+      462900,
+      5083600
+    ]
+  ],
+  "routes": [
+    {
+      "id": "lago-maggiore",
+      "title": "Lago Maggiore – von Stresa zu den Borromäischen Inseln",
+      "shape": "out_and_back",
+      "via_lv95": [
+        [
+          464150,
+          5081620
+        ],
+        [
+          463830,
+          5082030
+        ],
+        [
+          463570,
+          5082470
+        ],
+        [
+          463400,
+          5082830
+        ],
+        [
+          463050,
+          5082980
+        ],
+        [
+          462650,
+          5082880
+        ]
+      ],
+      "smooth_m": 120,
+      "avoid": true,
+      "obstacle_dist_m": 30,
+      "note": "Hin und zurück: Start ~200 m vor der Uferpromenade von Stresa, nordwestwärts ~130 m östlich an der Isola Bella (Palazzo Borromeo, Terrassengarten) vorbei, zwischen Isola Bella und Isola dei Pescatori hindurch westwärts, Wende ~200 m südöstlich der Isola dei Pescatori, Rückfahrt versetzt. Wasser 193,2 m (DTM). Uferabstand ≥ 70 m (Inseln).",
+      "course_texts": {
+        "description": {
+          "de": "Auf dem Lago Maggiore vor Stresa: von der Uferpromenade mit ihren Grandhotels hinaus zu den Borromäischen Inseln. Dicht an der Isola Bella vorbei, wo der Palazzo Borromeo und der barocke Garten mit seinen zehn Terrassen aus dem Wasser steigen, dann zwischen der Isola Bella und der Isola dei Pescatori hindurch bis vor das Fischerdorf. Im Norden liegt die Garteninsel Isola Madre, hinter Stresa erhebt sich der bewaldete Mottarone, drüben am Ostufer die Hügel der Lombardei. Fähren und Ausflugsboote pendeln zwischen Ufer und Inseln.",
+          "en": "On Lake Maggiore off Stresa: from the lakefront promenade with its grand hotels out to the Borromean Islands. Close past Isola Bella, where Palazzo Borromeo and the baroque garden with its ten terraces rise from the water, then between Isola Bella and Isola dei Pescatori to just off the fishing village. The garden island of Isola Madre lies to the north, the wooded Mottarone rises behind Stresa and the hills of Lombardy line the far shore. Ferries and excursion boats shuttle between the shore and the islands."
+        },
+        "highlights": [
+          {
+            "name": {
+              "de": "Stresa",
+              "en": "Stresa"
+            },
+            "side": "links",
+            "note": {
+              "de": "Uferpromenade mit Grandhotels, beim Start",
+              "en": "lakefront with grand hotels, at the start"
+            }
+          },
+          {
+            "name": {
+              "de": "Isola Bella",
+              "en": "Isola Bella"
+            },
+            "side": "links",
+            "note": {
+              "de": "Palazzo Borromeo und Terrassengarten, in den ersten Minuten",
+              "en": "Palazzo Borromeo and terraced garden, in the first minutes"
+            }
+          },
+          {
+            "name": {
+              "de": "Isola Madre",
+              "en": "Isola Madre"
+            },
+            "side": "rechts",
+            "note": {
+              "de": "Garteninsel im Norden",
+              "en": "garden island to the north"
+            }
+          },
+          {
+            "name": {
+              "de": "Isola dei Pescatori",
+              "en": "Isola dei Pescatori"
+            },
+            "side": "voraus",
+            "note": {
+              "de": "Fischerdorf, an der Wende",
+              "en": "fishing village, at the turn"
+            }
+          },
+          {
+            "name": {
+              "de": "Mottarone",
+              "en": "Mottarone"
+            },
+            "side": "links",
+            "note": {
+              "de": "Hausberg von Stresa, 1491 m",
+              "en": "Stresa's mountain, 1491 m"
+            }
+          }
+        ],
+        "bridges": []
+      },
+      "preview_views": [
+        80,
+        900,
+        1500,
+        3500
+      ]
+    }
+  ],
+  "traffic": {
+    "vessels": [
+      "faehre",
+      "kursschiff",
+      "motorboot",
+      "segelboot"
+    ],
+    "density": 0.8
+  },
+  "far_step_m": {
+    "standard": 70,
+    "hoch": 45
+  },
+  "far_tex": {
+    "standard": 3072,
+    "hoch": 4096
+  },
+  "copernicus_tiles": [
+    "Copernicus_DSM_COG_10_N45_00_E008_00_DEM",
+    "Copernicus_DSM_COG_10_N46_00_E008_00_DEM"
+  ],
+  "footprint_heights": {
+    "way/24600050": 20.0
+  },
+  "landmarks": [
+    {
+      "type": "terrace_garden",
+      "name": "Giardino all'italiana, Isola Bella",
+      "slug": "isola_bella_giardino",
+      "at_lv95": [
+        463380.0,
+        5082430.0
+      ],
+      "axis_deg": 155.0,
+      "base_m": 0.0,
+      "theatre_side": -1,
+      "theatre_w_m": 24.0,
+      "theatre_h_m": 7.0,
+      "unicorn": true,
+      "clear_box_m": [
+        34,
+        62
+      ],
+      "source": "Barockgarten der Borromeo (1631–1671) als Pyramide aus zehn Terrassen mit dem Teatro Massimo und dem Einhorn der Borromeo auf der Spitze; Lage, Ausrichtung (155°) und Grundfläche (~110 × 60 m) aus dem Orthofoto ICE 2010, Terrassenkanten und -höhen (bis 22 m über dem See) aus den Höhenlinien des DTM 5 m der Regione Piemonte (Stufen 2,2 m); Palazzo Borromeo als OSM-Grundriss (way 24600050) mit 20 m Höhe",
+      "level_rects": [
+        [
+          -33,
+          -60.0,
+          33,
+          59.0,
+          2.2
+        ],
+        [
+          -33,
+          -60.0,
+          33,
+          58.0,
+          4.4
+        ],
+        [
+          -32.5,
+          -60.0,
+          33,
+          56.0,
+          6.6
+        ],
+        [
+          -29.0,
+          -60.0,
+          31.0,
+          53.5,
+          8.8
+        ],
+        [
+          -25.5,
+          -60.0,
+          28.0,
+          50.5,
+          11.0
+        ],
+        [
+          -22.5,
+          -60.0,
+          24.5,
+          46.0,
+          13.2
+        ],
+        [
+          -19.0,
+          -60.0,
+          20.5,
+          41.5,
+          15.4
+        ],
+        [
+          -13.5,
+          -60.0,
+          15.5,
+          36.0,
+          17.6
+        ],
+        [
+          -12.5,
+          -40.0,
+          15.5,
+          18.0,
+          19.8
+        ],
+        [
+          -12.5,
+          -34.0,
+          15.5,
+          8.5,
+          22.0
+        ]
+      ]
+    }
+  ]
+}

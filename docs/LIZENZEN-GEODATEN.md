@@ -1,4 +1,4 @@
-# Lizenzprüfung der Geodaten (Stand 26.11.2026, Österreich, USA, Norwegen, Island, Kanada, Amazonas, Niederlande und Italien 27.11.2026, Lombardei/Toskana/TINITALY, Neuseeland und Australien 30.11.2026)
+# Lizenzprüfung der Geodaten (Stand 26.11.2026, Österreich, USA, Norwegen, Island, Kanada, Amazonas, Niederlande und Italien 27.11.2026, Lombardei/Toskana/TINITALY, Piemont, Neuseeland und Australien 30.11.2026)
 
 Auftrag Falk (26.11.2026): „Prüfe auf jeden Fall, ob wir die Geodaten so nutzen dürfen.“ Sorgfältige, belegte Prüfung je
 Quelle anhand der Lizenztexte im Original, **keine Rechtsberatung**. Wo etwas offen ist, steht es als offen da.
@@ -361,6 +361,18 @@ landesweit offenen Höhen- und Luftbilddaten mit Dienst; jede Region hat eigene 
   (Coverage TINItaly_1_1__tinitaly_dem, EPSG:32632). Bewertung: grün.
 - Gebiete: lago-di-como (DTM 5x5, synthetisches Luftbild, OSM), firenze-arno (TINITALY, DSM 2021, Ortofoto 2024/2025,
   OSM). Übrige Quellen: Copernicus DEM GLO-30, Sentinel-2, OSM.
+- **Regione Piemonte – Ripresa aerea ICE 2009-2011, DTM 5 m** (Stand 30.11.2026): Metadaten
+  r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e (GeoNetwork www.geoportale.piemonte.it), Zugang „no limitations to
+  public access“, Nutzung https://creativecommons.org/licenses/by/4.0/deed.it; WCS
+  `geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsdtmwcs/wcs_ice_2009_2011_dtm`. Bewertung: grün.
+- **Regione Piemonte – Ripresa aerea ICE 2009-2011, Ortofoto RGB (2010)**: Metadaten r_piemon:ec27a3da-2bd8-4f7d-8905-3ac28f488943
+  und r_piemon:8839df82-fced-41b0-a4b1-498c7e7154ac, Nutzung CC BY 4.0 (deed.it); mapproxy-WMS Layer `rp_ortofoto_2010`.
+  In `attribution`: „Luftbild: Regione Piemonte – Ripresa aerea ICE 2009-2011, Ortofoto RGB 2010, CC BY 4.0, bearbeitet“
+  (Farbstich korrigiert). Bewertung: grün.
+- **Regione Piemonte – AGEA 2015/2018/2021/2024** im selben Portal: 2015 „©2015 Consorzio TeA – Tutti i diritti
+  riservati“, 2018/2021 „Condizioni sconosciute“, 2024 mit CC BY 4.0 eingetragen; AGEA-Eigentum → **nicht verwendet**
+  (wie in der Lombardei). Ebenso nicht verwendet: Arpa-Piemonte-Gebäude 3D 2017 (Dienstlizenz eigens, nicht geprüft).
+- Gebiet lago-maggiore (DTM 5 m und Ortofoto 2010 Piemont, TINITALY, Copernicus, Sentinel-2, OSM).
 
 ### Slowenien (Bleder See) – ARSO-Lidar 2014/15, GURS-Orthofoto, Stand 30.11.2026
 

@@ -110,6 +110,7 @@ Dach statt als Baumkrone gezeichnet; bebaute Sentinel-Pixel in Wohngebieten werd
 | Kanada | NRCan HRDEM Mosaic 1 m DTM (COG 500 × 500 km, EPSG:3979, CGVD2013), Umgebung auf 4 m | HRDEM Mosaic 1 m DSM | synthetisch (kein offenes Luftbild gefunden) | OSM-Umrisse + DSM-Höhe | „Natural Resources Canada, HRDEM (CanElevation) … Contains information licensed under the Open Government Licence – Canada“, bearbeitet |
 | Italien (Lombardei) | Regione Lombardia DTM 5x5 (ed. 2015; ArcGIS ImageServer exportImage F32, EPSG:32632), Umgebung 5 m | – (kein offenes DSM) | synthetisch (AGEA-/TeA-Orthofotos nicht offen) | OSM-Umrisse, Voreinstellungshöhen | „Regione Lombardia – DTM 5x5 …, CC BY 4.0, bearbeitet“ |
 | Italien (Toskana) | TINITALY 1.1 10 m (INGV, WCS, EPSG:32632; ganz Italien) | Regione Toscana DSM 2021 1 m (WMS float32-TIFF) | Regione Toscana Ortofoto 2024/2025 20 cm (WMS), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „Regione Toscana …, CC BY 4.0, bearbeitet“; TINITALY-Zitat (CC BY 4.0) |
+| Italien (Piemont) | Regione Piemonte DTM 5 m ICE 2009–2011 (WCS, EPSG:32632, Achsen mit CRS-URI); Umgebung TINITALY | – (DSM ICE nur als Download) | Regione Piemonte Ortofoto ICE 2010 (~0,4 m, mapproxy-WMS) mit Tonwertkorrektur `levels` | OSM-Umrisse, Voreinstellungshöhen | „Regione Piemonte – Ripresa aerea ICE 2009-2011 …, CC BY 4.0, bearbeitet“; TINITALY-Zitat |
 | Slowenien | ARSO-Lidar 2014/15 DMR1 1 m (1-km-Blätter, D96/TM 3794, ASCII), Umgebung auf 4 m, Rest Copernicus | aus der ARSO-Punktwolke GKOT (LAZ, höchster Punkt je 1-m-Zelle) | GURS DOF025 25 cm (WMS, 3794), Umgebung DOF050 2 m | OSM-Umrisse + DSM-Höhe | „Lidarski podatki 2014/15, ARSO, MOP“ (frei nutzbar, veränderbar, mit Quellenangabe); „Geodetska uprava Republike Slovenije, DOF025/DOF050“, CC BY 4.0, bearbeitet |
 | Tschechien | ČÚZK DMR 5G (Lidar 2009–2013, TIN; ArcGIS ImageServer exportImage F32, Server rechnet nach 25833 um), Umgebung 5 m | ČÚZK DMP 1G (Lidar, ImageServer) | ČÚZK Ortofoto ČR 25 cm (WMS, EPSG:32633), Umgebung 2 m | OSM-Umrisse + DSM-Höhe | „ČÚZK, 2026 – …“, CC BY 4.0, bearbeitet (mit Beschreibung der Bearbeitung) |
 | Ungarn | Copernicus GLO-30, eingeebnet (Öffnung 70 m, Pest mit Obergrenze 107 m über `dem_flatten.caps`) | – (kein offenes DSM) | synthetisch (Lechner-Orthofotos nicht offen) | OSM-Umrisse (Geschosse bzw. Voreinstellung 12/20 m) | Copernicus; © OSM |
@@ -655,9 +656,25 @@ GetRecords nur per POST mit OGC-Filter, GetRecordById mit `id=r_lombar:<UUID>`)
   prepare.py füllt aus Copernicus.
 - Orthofotos 2015/2018–19/2021: AGEA- bzw. TeA-Eigentum → synthetisches Luftbild. DSM: keins offen; LiDAR Bacino Lariano
   2002–03 „Copyright“. Gebäude: OSM-Umrisse mit `footprint_defaults` (DBTR nicht geprüft).
-- Lago Maggiore: das Ostufer ist Lombardei (DTM 5x5), das Westufer **Piemont** (nicht geprüft; Ersatz TINITALY) und der
-  Norden Schweiz (swissALTI3D wäre offen). Im ImageServer ist ausserhalb der Lombardei nichts → Lücken, die prepare.py
-  mit Copernicus füllt; besser `dtm` aus TINITALY nehmen und das DTM 5x5 nur prüfen.
+- Lago Maggiore: das Ostufer ist Lombardei (DTM 5x5), das Westufer **Piemont** (siehe unten) und der Norden Schweiz
+  (swissALTI3D wäre offen). Im ImageServer ist ausserhalb der Lombardei nichts.
+
+**Piemont** (Geoportale Piemonte; GeoNetwork-Suche `https://www.geoportale.piemonte.it/geonetwork/srv/ita/q?any=<Wort>&_content_type=json&fast=index`,
+liefert Titel, Lizenz `legalConstraints` und Dienste `link`; geprüft 30.11.2026)
+- DTM 5 m der Befliegung **ICE 2009–2011** (LiDAR, ganz Piemont, Eigentum der Region, CC BY 4.0, Metadaten
+  r_piemon:224de2ac-023e-441c-9ae0-ea493b217a8e): WCS 2.0.1
+  `https://geomap.reteunitaria.piemonte.it/ws/taims/rp-01/taimsdtmwcs/wcs_ice_2009_2011_dtm`, Coverage `DTM`,
+  EPSG:32632, float32 (nodata −99). Der MapServer 6.2 versteht `subset=x(…)` nicht („extent does not intersect“), nur
+  mit CRS in der Achse: `"axes": ["x,http://www.opengis.net/def/crs/EPSG/0/32632", "y,http://…/32632"]` (Quelle `wcs`,
+  `"native_res": 5`, `"nodata_below": -90`; keine Codeänderung). Über dem See steht der Wasserspiegel (Lago Maggiore
+  193,2 m). Das DSM 5 m (ICE, CC BY 4.0) gibt es nur als Download, ohne Dienst – nicht verwendet.
+- Orthofoto RGB 2010 der Befliegung ICE (CC BY 4.0, r_piemon:ec27a3da-…): mapproxy-WMS
+  `https://geomap.reteunitaria.piemonte.it/mapproxy/service`, Layer `rp_ortofoto_2010`, EPSG:32632, ~0,4 m.
+  Die Aufnahme hat einen starken Blau-/Türkisstich → neues Quellenfeld `"levels"` (fetch_world.apply_levels: lineare
+  Tonwertkorrektur je Kanal, 10/90-%-Perzentile über Land gegen Sentinel-2, jede Kachel einmal, Merker
+  `image_core/levels.json`). AGEA 2015/2018/2021 im selben Portal: TeA/AGEA bzw. „Condizioni sconosciute“ → nicht
+  verwendet; AGEA 2024 ist dort zwar mit CC BY 4.0 eingetragen, nach der Regel oben (AGEA nirgends offen) trotzdem nicht.
+- Umgebung über beide Ufer (Lombardei, Piemont) einheitlich aus TINITALY (`dtm_far` mit `"same_as_dtm": false`).
 
 **Toskana** (Geoscopio; Katalog CSW `https://www502.regione.toscana.it/geonetwork/srv/eng/csw`, CQL `AnyText like '%…%'`)
 - Ortofoto 2021, 2023, 2024/2025, 2025 RT (20 cm, Eigentum der Region, CC BY 4.0): WMS
@@ -681,6 +698,15 @@ GetRecords nur per POST mit OGC-Filter, GetRecordById mit `id=r_lombar:<UUID>`)
   `ortho_far`: `"greedy": true` (je Schritt die Szene, die die meisten offenen Pixel füllt, beide Kacheln abwechselnd
   bewertet), `"max_scenes"`, `"n_rate"`, `"max_cloud"`; ohne die Felder unverändert. Szenen 09.06.2025.
   Fähren, Kursschiffe, Motor- und Segelboote. standard 0,53 Mio. Dreiecke/14 MB, hoch 1,28 Mio./33 MB.
+- `lago-maggiore` (dataset:899): out_and_back 2 × 2,20 km von ~200 m vor der Uferpromenade von Stresa nordwestwärts
+  ~130 m östlich an der Isola Bella vorbei, zwischen Isola Bella und Isola dei Pescatori hindurch, Wende ~200 m vor
+  der Isola dei Pescatori (Uferabstand ≥ 70 m). Kern 4,5 × 5 km (DTM 5 m Piemont, Orthofoto 2010 mit `levels`),
+  Umgebung 30 × 30 km mit Mottarone (TINITALY). Wahrzeichen (landmarks.py, neuer Typ `terrace_garden`): der barocke
+  Terrassengarten der Isola Bella (zehn Stufen bis 22 m über dem See; Kanten auf den Höhenlinien des DTM, Feld
+  `level_rects`, weil das glatte DTM die Terrassen als Hügel enthält und einfache Stufen sonst darin versinken),
+  Teatro Massimo mit dem Einhorn der Borromeo. Palazzo Borromeo als OSM-Grundriss mit 20 m über das neue Gebietsfeld
+  `footprint_heights` (buildings_footprints.py: {"way/…": Höhe}). Fähren, Kursschiffe, Motor- und Segelboote.
+  standard 0,62 Mio. Dreiecke/22 MB, hoch 1,64 Mio./58 MB.
 
 ## 26. Slowenien: Bleder See (ARSO-Lidar, GURS-Orthofoto; ETRS89 / UTM 33N)
 

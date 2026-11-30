@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "generated_at": "2026-11-30T09:19:14Z",
+ "generated_at": "2026-11-30T09:40:22Z",
  "courses": [
   {
    "id": "amsterdam-amstel-grachten",
@@ -550,6 +550,25 @@
    },
    "manifest": "packages/lago-di-como/manifest-{quality}.json",
    "preview": "previews/lago-di-como.jpg",
+   "bundled": false,
+   "min_app_version": "0.2.0"
+  },
+  {
+   "id": "lago-maggiore",
+   "version": 2026113009,
+   "title": "Lago Maggiore – von Stresa zu den Borromäischen Inseln",
+   "region": "Lago Maggiore, Stresa",
+   "country": "IT",
+   "city": "Stresa",
+   "shape": "out_and_back",
+   "length_m": 4402.4,
+   "total_bytes": 22744385,
+   "bytes_by_quality": {
+    "standard": 22744385,
+    "hoch": 59000941
+   },
+   "manifest": "packages/lago-maggiore/manifest-{quality}.json",
+   "preview": "previews/lago-maggiore.jpg",
    "bundled": false,
    "min_app_version": "0.2.0"
   },

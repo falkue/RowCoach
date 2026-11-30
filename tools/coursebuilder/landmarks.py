@@ -1449,6 +1449,93 @@ def build_landmark(area, c, origin):
     return W, F, Mt, mats, base
 
 
+def terrace_garden(lb, c):
+    """Barocker Terrassengarten als Stufenpyramide (Isola Bella, Lago Maggiore, 1631–1671; neu 30.11.2026): "levels"
+    Terrassen von "base_rect" [x0, y0, x1, y1] (lokal, unterste) bis "top_rect" (oberste) linear verjüngt, Gesamthöhe
+    "height_m"; je Terrasse Stützmauer aus hellem Stein, Rasen-/Beetfläche mit Steinrand, Balustrade, Obelisken auf den
+    Ecken und Formschnitt-Kegel entlang der Kante. Auf der obersten Terrasse an der Seite "theatre_side" (−1: y0,
+    +1: y1) das Teatro Massimo: Schauwand mit Nischen, Mittelaufsatz und dem Einhorn der Borromeo ("unicorn": true).
+    Statt der linearen Verjüngung "level_rects" [[x0, y0, x1, y1, z_oben], …]: Kante jeder Terrasse auf der Höhenlinie
+    des Geländemodells zur Höhe der Terrasse darunter, Oberkante eine Stufe höher – so verschwindet das (glatte)
+    Geländemodell ganz in den Stufen (Isola Bella: DTM 5 m). Die Mauern beginnen bei z = −1 (unter dem Gelände)."""
+    mats, M = mat_table({"stone": {"color": c.get("stone_color", (0.86, 0.83, 0.75)), "pattern": "stone"},
+                         "lawn": {"color": c.get("lawn_color", (0.36, 0.48, 0.26))},
+                         "hedge": {"color": c.get("hedge_color", (0.20, 0.32, 0.17))},
+                         "path": {"color": (0.80, 0.76, 0.66)},
+                         "statue": {"color": (0.93, 0.91, 0.86)},
+                         "dark": {"color": DARK}}, c)
+    n = int(c.get("levels", 10))
+    H = float(c.get("height_m", 22.0))
+    b0 = np.asarray(c.get("base_rect", [-30, -55, 30, 55]), float)
+    b1 = np.asarray(c.get("top_rect", [-14, -38, 14, -5]), float)
+    rail, rail_h = 0.35, 1.0
+    levels = []
+    for k in range(n):
+        t = k / max(n - 1, 1)
+        levels.append([*(b0 + (b1 - b0) * t), H * (k + 1) / n])
+    if c.get("level_rects"):   # [[x0, y0, x1, y1, z_oben], …] von unten nach oben, z. B. aus den Höhenlinien des DTM
+        levels = [list(map(float, lv)) for lv in c["level_rects"]]
+        n, H = len(levels), float(levels[-1][4])
+        b1 = np.asarray(levels[-1][:4], float)
+    zp = -1.0
+    for k, (x0, y0, x1, y1, z) in enumerate(levels):
+        lb.box(x0, y0, x1, y1, zp if k == 0 else zp - 0.2, z, M["stone"])
+        zp = z
+        inset = min(2.0, (x1 - x0) / 6, (y1 - y0) / 6)
+        lb.box(x0 + inset, y0 + inset, x1 - inset, y1 - inset, z, z + 0.08, M["lawn"])      # Rasen und Beete
+        for (ax, ay), (bx, by) in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)),
+                                   ((x0, y1), (x0, y0))):
+            lb.beam([ax, ay, z + rail_h / 2], [bx, by, z + rail_h / 2], rail, rail_h, M["stone"])   # Balustrade
+            L = math.hypot(bx - ax, by - ay)
+            m_ = max(1, int(L // 7.0))
+            for j in range(1, m_):                                                                 # Formschnitt
+                px, py = ax + (bx - ax) * j / m_, ay + (by - ay) * j / m_
+                cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+                dx, dy = cx - px, cy - py
+                dd = max(math.hypot(dx, dy), 1e-6)
+                px, py = px + dx / dd * 1.2, py + dy / dd * 1.2
+                lb.cone(px, py, 0.65, z + 0.08, z + 2.4, 6, M["hedge"])
+        for px, py in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):                                # Obelisken
+            lb.boxc(px, py, 0.45, 0.45, z, z + 1.4, M["stone"])
+            lb.pyramid_rect(px, py, 0.28, 0.28, z + 1.4, z + 3.6, M["statue"])
+    # Teatro Massimo auf der obersten Terrasse
+    x0, y0, x1, y1 = b1
+    side = c.get("theatre_side", -1)
+    yw = y0 + 1.2 if side < 0 else y1 - 1.2
+    face = -1.0 if side < 0 else 1.0                       # Schauseite nach aussen
+    tw = min(c.get("theatre_w_m", 26.0), x1 - x0 - 2) / 2
+    th = c.get("theatre_h_m", 7.0)
+    lb.box(-tw, yw - 1.0, tw, yw + 1.0, H, H + th, M["stone"])
+    for wing in (-1, 1):                                    # zurückgesetzte Flügel (konkave Schauwand)
+        xa = wing * tw
+        lb.box(min(xa, xa + wing * 6), yw + face * 4 - 1.0, max(xa, xa + wing * 6), yw + face * 4 + 1.0, H,
+               H + th * 0.75, M["stone"])
+    for j in range(-3, 4):                                  # Nischen mit Figuren
+        if j == 0:
+            continue
+        xn = j * tw / 3.6
+        lb.opening(np.array([xn, yw + face * 1.0, H + th * 0.45]), (0, face, 0), (0, 0, 1), 1.6, 3.2, M["dark"],
+                   "round", off=0.05)
+        lb.boxc(xn, yw + face * 1.6, 0.35, 0.35, H + th, H + th + 2.0, M["statue"])          # Figuren oben
+    lb.boxc(0, yw, 4.0, 1.2, H + th, H + th + 4.0, M["stone"])                              # Mittelaufsatz
+    if c.get("unicorn", True):                               # Einhorn der Borromeo (stark vereinfacht)
+        z0 = H + th + 4.0
+        S = M["statue"]
+        lb.boxc(0, yw, 0.9, 2.2, z0, z0 + 1.0, S)                                           # Sockel
+        z1 = z0 + 1.0
+        for lx in (-0.3, 0.3):
+            for ly in (-0.7, 0.7):
+                lb.beam([lx, yw + ly, z1], [lx, yw + ly, z1 + 1.1], 0.22, 0.22, S)          # Beine
+        lb.beam([0, yw - 0.9, z1 + 1.5], [0, yw + 0.9, z1 + 1.5], 0.8, 0.8, S)              # Rumpf
+        lb.beam([0, yw + face * 0.8, z1 + 1.7], [0, yw + face * 1.2, z1 + 2.7], 0.4, 0.45, S)    # Hals
+        lb.beam([0, yw + face * 1.1, z1 + 2.7], [0, yw + face * 1.7, z1 + 2.6], 0.32, 0.38, S)   # Kopf
+        lb.beam([0, yw + face * 1.6, z1 + 2.85], [0, yw + face * 2.3, z1 + 3.35], 0.07, 0.07, S)  # Horn
+    return mats
+
+
+TYPES["terrace_garden"] = (terrace_garden, (0, 0))   # Freistellung über clear_box_m
+
+
 class _Ref:
     def __init__(self, slug):
         self.slug = slug
