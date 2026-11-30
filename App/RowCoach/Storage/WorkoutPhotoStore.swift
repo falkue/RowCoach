@@ -53,6 +53,12 @@ enum WorkoutPhotoStore {
         try? FileManager.default.removeItem(at: u)
     }
 
-    /// Kamera vorhanden (im Simulator nicht)
-    static var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
+    /// Kamera vorhanden. Der Simulator meldet eine Attrappe, deren Auslöser nichts tut und die hängen bleibt → aus.
+    static var cameraAvailable: Bool {
+        #if targetEnvironment(simulator)
+        return false
+        #else
+        return UIImagePickerController.isSourceTypeAvailable(.camera)
+        #endif
+    }
 }

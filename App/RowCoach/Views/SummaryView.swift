@@ -133,16 +133,6 @@ struct SummaryView: View {
     }
 
     private var header: some View {
-        HStack(alignment: .top, spacing: DS.Space.m) {
-            headerText
-            if canTakePhoto && photo == nil {
-                Spacer(minLength: 0)
-                WorkoutPhotoButton { showCamera = true }
-            }
-        }
-    }
-
-    private var headerText: some View {
         VStack(alignment: .leading, spacing: DS.Space.s) {
             if let planName {
                 HStack(spacing: DS.Space.s) {
@@ -150,7 +140,14 @@ struct SummaryView: View {
                     Text(planName.uppercased()).font(.subheadline.weight(.bold)).tracking(1.5).foregroundStyle(Theme.accent)
                 }
             }
-            Text(headline).font(DSFont.pageTitle)
+            // Kameraknopf nur neben der Überschrift, damit Kennzahl- und Datumszeile die volle Breite behalten
+            HStack(alignment: .center, spacing: DS.Space.m) {
+                Text(headline).font(DSFont.pageTitle)
+                if canTakePhoto && photo == nil {
+                    Spacer(minLength: 0)
+                    WorkoutPhotoButton { showCamera = true }
+                }
+            }
             Text(keyLine).font(.title3.monospacedDigit()).foregroundStyle(Theme.text)
             HStack(spacing: DS.Space.s) {
                 Text(record.header.startDate.formatted(.dateTime.weekday(.wide).day().month(.wide).hour().minute()))
@@ -694,6 +691,8 @@ struct EffortPicker: View {
             VStack(spacing: 2) {
                 Text("\(n)").font(Theme.number(30))
                 Text(suggested ? String(localized: "Vorschlag") : " ").font(.caption2.bold())
+                    .lineLimit(1).minimumScaleFactor(0.6)   // schmale Tasten auf dem iPhone 17e
+                    .padding(.horizontal, 2)
             }
             .frame(maxWidth: .infinity, minHeight: 72)
             .foregroundStyle(selected ? Color.black : Theme.text)
