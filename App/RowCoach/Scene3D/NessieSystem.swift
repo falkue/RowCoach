@@ -8,8 +8,8 @@ import UIKit
 /// Nessie auf Loch Ness (Falk, 30.11.2026: „bei Loch Ness hin und wieder noch Nessie, das Seemonster, erscheinen
 /// lassen“). Aktiv nur auf Strecken mit `"creatures": ["nessie"]` in course.json.
 ///
-/// Ablauf: Nach einigen Minuten Rudern taucht Nessie (≈ 16 m lang) 70–85 m voraus und 14–20 m seitlich auf (4 s),
-/// schwimmt langsam in Fahrtrichtung mit (11 s, Hals und Kopf wiegen sich, Buckel schaukeln, Ringe im Wasser), sodass
+/// Ablauf: Nach einigen Minuten Rudern taucht Nessie (≈ 16 m lang) 70–85 m voraus und 10–13 m seitlich auf (4 s),
+/// schwimmt langsam in Fahrtrichtung mit (8 s, Hals und Kopf wiegen sich, Buckel schaukeln, Ringe im Wasser), sodass
 /// das Boot aufholt, und taucht noch im Bild wieder ab (5 s). Danach Pause von 3–6 Minuten. Erstes Auftauchen nach 75–120 s Rudern.
 /// Testbetrieb: `-demoNessie 1` – erstes Auftauchen nach 8 s, danach alle 40 s.
 ///
@@ -39,7 +39,7 @@ final class NessieSystem {
     private let demo = UserDefaults.standard.bool(forKey: "demoNessie")
 
     private static let riseDuration = 4.0
-    private static let swimDuration = 11.0
+    private static let swimDuration = 8.0
     private static let diveDuration = 5.0
     private static let swimSpeed = 1.1
     /// Massstab des Modells (Grundmodell ≈ 9 m lang, Hals 3,4 m hoch)
@@ -103,7 +103,7 @@ final class NessieSystem {
         let forward = SIMD2(-sin(boatHeading), -cos(boatHeading))
         let right = SIMD2(-forward.y, forward.x)
         let side: Double = Bool.random() ? 1 : -1
-        let ahead = Double.random(in: 70...85), lateral = Double.random(in: 14...20)
+        let ahead = Double.random(in: 70...85), lateral = Double.random(in: 10...13)
         position = boat + forward * ahead + right * side * lateral
         // in Fahrtrichtung des Ruderers, leicht nach aussen: bleibt länger im Bild (Kamera schaut nach vorn) und
         // taucht noch sichtbar vor dem Boot ab (Mac-Test 30.11.: entgegenkommend war sie nach 10 s aus dem Bild)

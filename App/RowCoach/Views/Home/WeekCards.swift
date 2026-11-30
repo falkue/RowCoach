@@ -106,6 +106,8 @@ struct WeekPlan: Equatable {
         let done: Bool
         let event: Bool
         let optional: Bool
+        /// Test oder Wettkampf (Fahne): Ereignis des Programms oder ein Testprogramm
+        var isTest: Bool { event || TrainingProgramEngine.isTestPlan(planId) }
     }
 
     var programName: String?
@@ -174,7 +176,7 @@ struct WeekCard: View {
                 Text("Diese Woche").font(.system(size: 30, weight: .semibold))
                 Spacer()
             }
-            dayDots(size: 40)
+            dayDots(size: 34)
             if let plan, !plan.isEmpty { planSection(plan) }
             if stats.isEmpty {
                 Text("Hier siehst du deine Woche, sobald du gerudert hast.")
@@ -249,7 +251,7 @@ struct WeekCard: View {
                 VStack(spacing: 8) {
                     DayCircle(day: day, planned: plan?.entry(day: i), wish: plan?.wishDays.contains(i) == true, size: size)
                     Text(Self.dayNames[i])
-                        .font(.system(size: size > 36 ? 17 : 14, weight: day.isToday ? .bold : .regular))
+                        .font(.system(size: size >= 34 ? 16 : 14, weight: day.isToday ? .bold : .regular))
                         .foregroundStyle(day.isToday ? Color.white : Theme.secondaryText)
                 }
                 .frame(maxWidth: .infinity)
@@ -284,19 +286,21 @@ struct WeekCard: View {
     private func planSection(_ plan: WeekPlan) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             if let name = plan.programName {
+                // Name über die volle Breite, Woche darunter (sonst „Wintergrundla-ge“ mitten im Wort, Mac-Test 30.11.)
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Image(systemName: "calendar").foregroundStyle(Theme.secondaryText)
-                    Text(name).font(.system(size: 17, weight: .semibold)).lineLimit(2)
-                    Spacer(minLength: 8)
-                    if plan.paused {
-                        Text("ruht").font(.system(size: 15)).foregroundStyle(Theme.secondaryText)
-                    } else if plan.weeks > 0 {
-                        Text("Woche \(Int(plan.week)) von \(plan.weeks)")
-                            .font(.system(size: 15).monospacedDigit())
-                            .foregroundStyle(Theme.secondaryText)
-                            .lineLimit(1)
-                            .fixedSize(horizontal: true, vertical: false)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(name).font(.system(size: 17, weight: .semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        if plan.paused {
+                            Text("ruht").font(.system(size: 15)).foregroundStyle(Theme.secondaryText)
+                        } else if plan.weeks > 0 {
+                            Text("Woche \(Int(plan.week)) von \(plan.weeks)")
+                                .font(.system(size: 15).monospacedDigit())
+                                .foregroundStyle(Theme.secondaryText)
+                        }
                     }
+                    Spacer(minLength: 0)
                 }
                 if plan.entries.isEmpty {
                     Text(plan.paused ? String(localized: "Der Plan ruht – diese Woche ist nichts eingeplant.")
@@ -336,11 +340,11 @@ struct WeekCard: View {
             RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 4, height: 30)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    if e.event { Image(systemName: "flag.fill").font(.system(size: 13)).foregroundStyle(color) }
+                    if e.isTest { Image(systemName: "flag.fill").font(.system(size: 13)).foregroundStyle(color) }
                     Text(ProgramFormat.sessionName(e.planId))
                         .font(.system(size: 16, weight: .semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(planDetail(e))
                     .font(.system(size: 14).monospacedDigit())
@@ -498,7 +502,7 @@ struct DayCircle: View {
                 Circle().fill(color.opacity(past ? 0.06 : 0.18))
                 Circle().stroke(color.opacity(past ? 0.35 : 1),
                                 style: StrokeStyle(lineWidth: 3, dash: planned.optional ? [4, 4] : []))
-                if planned.event {
+                if planned.isTest {
                     Image(systemName: "flag.fill")
                         .font(.system(size: size * 0.36, weight: .semibold))
                         .foregroundStyle(color.opacity(past ? 0.35 : 1))
@@ -514,7 +518,7 @@ struct DayCircle: View {
                 let inner = day.level == nil && planned == nil
                 Circle()
                     .stroke(Color.white.opacity(0.9), style: StrokeStyle(lineWidth: 2.5, dash: day.level == nil ? [5, 4] : []))
-                    .padding(inner ? 0 : -5)
+                    .padding(inner ? 0 : -4)
             }
         }
         .frame(width: size, height: size)
