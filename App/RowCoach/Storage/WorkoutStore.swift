@@ -73,6 +73,7 @@ final class WorkoutStore {
     }
 
     func delete(_ item: StoredWorkout) {
+        WorkoutPhotoStore.delete(for: item.id)
         context.delete(item)
         persist()
     }

@@ -22,6 +22,9 @@ struct SummaryView: View {
     @AppStorage(TrainingSettings.best2kKey) private var best2k = PaceTargets.defaultBest2k
     @Environment(SessionController.self) private var controller
     @Environment(HealthService.self) private var healthService
+    /// Selfie zur Fahrt (WorkoutPhotoStore), geladen beim Erscheinen
+    @State private var photo: UIImage?
+    @State private var showCamera = false
 
     private var zones: HeartRateZones { HeartRateZones(maxHR: maxHR, restHR: restHR) }
     private var summary: WorkoutSummary { record.summary }
@@ -37,6 +40,12 @@ struct SummaryView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Space.l) {
                 header
+                if let photo {
+                    WorkoutPhotoCard(image: photo, onRetake: canTakePhoto ? { showCamera = true } : nil) {
+                        WorkoutPhotoStore.delete(for: record.id)
+                        self.photo = nil
+                    }
+                }
                 RideHighlightsCard(record: record, live: isLiveResult)
                 // Schwellentest: Ergebnis und „übernehmen?“ (docs/schwelle/SPEC.md 6)
                 if let p = plan, ThresholdEvaluator.evaluator(for: p) != nil {
@@ -72,6 +81,21 @@ struct SummaryView: View {
             }
         }
         .toolbarBackground(Theme.bg, for: .navigationBar)
+        .onAppear { photo = WorkoutPhotoStore.image(for: record.id) }
+        .fullScreenCover(isPresented: $showCamera) {
+            SelfieCamera { image in
+                showCamera = false
+                if let image, WorkoutPhotoStore.save(image, for: record.id) {
+                    photo = WorkoutPhotoStore.image(for: record.id)
+                }
+            }
+            .ignoresSafeArea()
+        }
+    }
+
+    /// Kamera direkt nach einer gespeicherten Fahrt (nicht im Verlauf, nicht bei zu kurzen oder Beispielfahrten)
+    private var canTakePhoto: Bool {
+        isLiveResult && health != .notStored && !record.isDemo && WorkoutPhotoStore.cameraAvailable
     }
 
     // MARK: Kopf
@@ -109,6 +133,16 @@ struct SummaryView: View {
     }
 
     private var header: some View {
+        HStack(alignment: .top, spacing: DS.Space.m) {
+            headerText
+            if canTakePhoto && photo == nil {
+                Spacer(minLength: 0)
+                WorkoutPhotoButton { showCamera = true }
+            }
+        }
+    }
+
+    private var headerText: some View {
         VStack(alignment: .leading, spacing: DS.Space.s) {
             if let planName {
                 HStack(spacing: DS.Space.s) {

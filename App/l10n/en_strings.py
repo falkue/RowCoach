@@ -2045,4 +2045,12 @@ EN = {
     'Diese Woche ist nichts eingeplant.': 'Nothing scheduled this week.',
     'Punkt = dein Wunschtag (Einstellungen → Motivation)': 'Dot = your preferred rowing day (Settings → Motivation)',
     '%@ · freiwillig': '%@ · optional',
+    'Selfie zum Training aufnehmen': 'Take a workout selfie',
+    'Neu aufnehmen': 'Retake',
+    'Foto löschen': 'Delete photo',
+    'Foto bearbeiten': 'Edit photo',
+    'Foto zum Training': 'Workout photo',
+    'Foto löschen?': 'Delete photo?',
+    'Die Fahrt bleibt erhalten.': 'The row itself is kept.',
+    'Löschen': 'Delete',
 }

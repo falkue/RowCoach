@@ -28,6 +28,9 @@ RES = HERE.parent / 'RowCoach' / 'Resources'
 # CFBundleDisplayName steht bewusst nicht hier: er kommt je Target aus project.yml (ROWCOACH_DISPLAY_NAME:
 # „RowCoach“ bzw. „RowCoach Dev“); eine Übersetzung würde den Namen der Dev-Fassung überschreiben.
 INFO_PLIST = {
+    'NSCameraUsageDescription': (
+        'RowCoach nimmt auf Wunsch nach dem Training ein Selfie auf; es bleibt bei der Fahrt auf deinem Gerät.',
+        'If you like, RowCoach takes a selfie after your workout; it stays with the row on your device.'),
     'NSBluetoothAlwaysUsageDescription': (
         'RowCoach verbindet sich mit dem Rudergerät (Concept2-PM5 oder Bluetooth FTMS) und dem Pulsgurt.',
         'RowCoach connects to your rowing machine (Concept2 PM5 or Bluetooth FTMS) and your heart rate strap.'),

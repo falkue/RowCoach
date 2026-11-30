@@ -132,7 +132,10 @@ struct HistoryView: View {
     }
 
     private func delete(_ offsets: IndexSet, in items: [StoredWorkout]) {
-        for i in offsets { context.delete(items[i]) }
+        for i in offsets {
+            WorkoutPhotoStore.delete(for: items[i].id)
+            context.delete(items[i])
+        }
         try? context.save()
     }
 }
