@@ -34,9 +34,15 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 COURSES = REPO / "courses"
 
-RING_DS = 2.0        # m zwischen den Ringen
-VERT_DS = 1.3        # m zwischen den Punkten eines Rings (höchstens)
-TEXEL = 0.18         # m je Texel der Felstextur
+RING_DS = 2.0        # m zwischen den Ringen – je Stufe aus QUALITY
+VERT_DS = 1.3        # m zwischen den Punkten eines Rings (höchstens) – je Stufe aus QUALITY
+TEXEL = 0.18         # m je Texel der Felstextur – je Stufe aus QUALITY
+TEX_MAX = 2048       # grösste Texturkante
+QUALITY = {
+    # Stufe: (Texel m, Punktabstand im Ring m, grösste Texturkante, Ringabstand m) – standard A12X, hoch M-Chips
+    "standard": (0.18, 1.6, 2048, 2.5),
+    "hoch": (0.10, 1.0, 4096, 1.6),
+}
 CHUNK_RINGS = 20     # Ringe je Mesh/Textur (40 m)
 DEPTH = 4.0          # m Wassertiefe unter der Fahrrinne
 
@@ -90,18 +96,30 @@ class Cave:
     def __init__(self, cfg):
         self.cfg = cfg
         self.L = float(cfg["one_way_m"])
-        self.back = float(cfg.get("back_m", 80))
-        self.end = float(cfg.get("end_m", 70))
+        # Rundkurs (Falk 03.12.2026: geschlossene Höhle mit nur einem Eingang → im Kreis rudern)
+        self.loop = bool(cfg.get("path", {}).get("loop", False))
+        self.back = 0.0 if self.loop else float(cfg.get("back_m", 80))
+        self.end = 0.0 if self.loop else float(cfg.get("end_m", 70))
         self.zones = cfg["zones"]
         self.blend = float(cfg.get("blend_m", 60))
         self.offset = float(cfg.get("axis_offset_m", 5.0))   # Höhlenachse links der Hinfahrt (Rückfahrt liegt links)
         self.seed = int(cfg.get("seed", 3))
         self.exposure = float(cfg.get("exposure", 1.0))
+        w = cfg.get("water", {})
+        # Klares Wasser (Falk 03.12.2026): Grund sichtbar – Sand, Steine, versunkene Tropfsteine; Farbe nimmt mit der
+        # Tiefe ab (Absorption je Meter, rot zuerst), Lichtnetz (Kaustik) auf dem Grund. clarity 0 = trüb wie bisher.
+        self.clarity = float(w.get("clarity", 0.0))
+        self.depth = float(w.get("depth_m", DEPTH))
+        self.absorb = np.array(w.get("absorb", [0.16, 0.055, 0.04]))
+        self.inscatter = np.array(w.get("inscatter", [0.004, 0.022, 0.026]))
+        self.caustics = float(w.get("caustics", 0.7))
         self._centerline()
 
     # Werte je Zone, weich überblendet (s = Meter ab Start, negativ hinter dem Start)
     def zone_value(self, s, key, default=0.0):
         s = np.asarray(s, dtype=np.float64)
+        if self.loop:
+            s = np.mod(s, self.L)
         num = np.zeros_like(s)
         den = np.zeros_like(s)
         for z in self.zones:
@@ -115,8 +133,54 @@ class Cave:
             den += w
         return num / np.maximum(den, 1e-6)
 
+    def zone_raw(self, s, key, default=0.0):
+        """Wert der Zone, in der s liegt (ohne Überblendung; vor der ersten/nach der letzten Zone deren Wert)."""
+        s = np.asarray(s, dtype=np.float64)
+        if self.loop:
+            s = np.mod(s, self.L)
+        out = np.full_like(s, float(self.zones[0].get(key, default)))
+        for z in self.zones:
+            out = np.where(s >= z["from"], float(z.get(key, default)), out)
+        return out
+
+    def is_open(self, s):
+        """offene Schlucht unter freiem Himmel (Zone "open": 1) statt Höhle."""
+        return self.zone_raw(s, "open", 0.0) > 0.5
+
+    def spans_closed(self):
+        """Abschnitte [von, bis] der Hinfahrt (0…L) unter der Erde."""
+        s = np.arange(0, self.L + 1e-6, 1.0)
+        closed = ~self.is_open(s)
+        spans, start = [], None
+        for si, c in zip(s, closed):
+            if c and start is None:
+                start = si
+            if not c and start is not None:
+                spans.append([float(start), float(si)])
+                start = None
+        if start is not None:
+            spans.append([float(start), float(self.L)])
+        return spans
+
     def _centerline(self):
         c = self.cfg["path"]
+        if self.loop:
+            # geschlossene Linie: Radius mit Fourier-Wellen, auf die Länge L skaliert
+            th = np.linspace(0, 2 * math.pi, 20001)
+            r = np.ones_like(th)
+            for amp, k, ph in c.get("lobes", [[0.25, 2, 0.4], [0.12, 3, 1.3], [0.05, 5, 0.2]]):
+                r += amp * np.cos(k * th + ph)
+            x, z = r * np.cos(th), r * np.sin(th)
+            seg = np.hypot(np.diff(x), np.diff(z))
+            per = seg.sum()
+            x, z = x * self.L / per, z * self.L / per
+            s = np.concatenate([[0], np.cumsum(seg * self.L / per)])
+            tx, tz = np.gradient(x), np.gradient(z)
+            if c.get("clockwise", False):
+                x, z, tx, tz = x[::-1], z[::-1], -tx[::-1], -tz[::-1]
+            x, z = x - x[0], z - z[0]
+            self._s, self._x, self._z, self._tx, self._tz = s, x, z, tx, tz
+            return
         s0, s1 = -self.back - 20, self.L + self.end + 20
         s = np.arange(s0, s1 + 1e-6, 0.5)
         h = np.full_like(s, math.radians(c.get("heading_deg", 20)))
@@ -135,6 +199,8 @@ class Cave:
     def frame(self, s):
         """Punkt der Hinfahrt, Richtung und linke Normale bei s."""
         s = np.asarray(s, dtype=np.float64)
+        if self.loop:
+            s = np.mod(s, self.L)
         x = np.interp(s, self._s, self._x)
         z = np.interp(s, self._s, self._z)
         tx = np.interp(s, self._s, self._tx)
@@ -159,9 +225,24 @@ class Cave:
         fl, fr, fh = self.mod(s)
         lx = -W * np.sign(c) * np.abs(c) ** (2 / p)          # t klein → rechts (−lx), dann Decke, dann links
         lx = lx * np.where(lx > 0, fl, fr)
-        ly = np.where(sn >= 0, H * fh, DEPTH) * np.sign(sn) * np.abs(sn) ** (2 / p)
+        D = self.zone_value(s, "depth", self.depth)
+        ly = np.where(sn >= 0, H * fh, D) * np.sign(sn) * np.abs(sn) ** (2 / p)
         bank = (np.abs(lx) > Wc) & (ly < bank_h)
-        ly = np.where(bank, bank_h, ly)
+        # Ufer: vom Rand der Fahrrinne über 4 m schräg zum Sims hinauf (statt senkrechter Stufe)
+        ramp = smoothstep(Wc, Wc + 4.0, np.abs(lx))
+        ly = np.where(bank, np.maximum(ly, ly + (bank_h - ly) * ramp), ly)
+        # Schlucht (offen): Decke weg, statt dessen Felskante (Plateau) nach aussen; die Wände bleiben senkrecht
+        op = self.is_open(s)
+        if np.any(op):
+            R = self.zone_value(s, "rim", 45.0)
+            rise = self.zone_value(s, "rim_rise", 8.0)
+            u = np.abs(c) ** (2 / p)                         # 0 Mitte … 1 Wand
+            ceil = op & (sn > 0) & (u < 0.93)
+            frac = u / 0.93
+            side = np.where(c > 0, -1.0, 1.0)              # c > 0 → rechts (−lx)
+            Wside = W * np.where(side > 0, fl, fr)
+            lx = np.where(ceil, side * (Wside + R * (1 - frac)), lx)
+            ly = np.where(ceil, H * fh + rise * np.clip(1 - frac, 0, 1) ** 0.7, ly)
         return lx, ly, W, H, Wc, bank
 
     def t_even(self, s, n):
@@ -179,7 +260,12 @@ class Cave:
     def mod(self, s):
         """unregelmässige Höhle: linke/rechte Wand und Decke schwanken entlang der Strecke (Faktoren)."""
         s = np.asarray(s, dtype=np.float64)
-        q = np.stack([s * 0.011, np.zeros_like(s), np.zeros_like(s)], -1)
+        if self.loop:
+            ang = 2 * math.pi * s / self.L
+            rr = self.L * 0.011 / (2 * math.pi)
+            q = np.stack([rr * np.cos(ang), rr * np.sin(ang), np.zeros_like(s)], -1)
+        else:
+            q = np.stack([s * 0.011, np.zeros_like(s), np.zeros_like(s)], -1)
         fl = 1 + 0.17 * fbm(q, 3, self.seed + 31)
         fr = 1 + 0.17 * fbm(q, 3, self.seed + 33)
         fh = 1 + 0.22 * fbm(q * 0.8, 3, self.seed + 35)
@@ -219,7 +305,41 @@ class Cave:
         if fine:
             bump = bump + fbm(base * 0.9, 2, self.seed + 23) * 0.06
         pts[..., 1] = np.where(bank, pts[..., 1] + bump, pts[..., 1])
+        # Grund: wellige Mulden und Rippen, unter der Fahrrinne nie flacher als 1,6 m
+        uw = smoothstep(-0.8, -2.2, ly)
+        pts[..., 1] = pts[..., 1] + self.floor_dv(base, fine) * uw
+        pts[..., 1] = np.where(uw > 0.5, np.minimum(pts[..., 1], -1.6), pts[..., 1])
         return pts, bank, ly
+
+    def floor_dv(self, base, fine=False):
+        """Höhenabweichung des Grunds (m) an Weltpunkten (…, 3)."""
+        dv = fbm(base * np.array([0.035, 0.0, 0.035]), 3, self.seed + 61) * 1.7
+        dv = dv + fbm(base * np.array([0.22, 0.0, 0.22]), 3, self.seed + 63) * 0.35
+        if fine:
+            dv = dv + fbm(base * np.array([1.4, 0.0, 1.4]), 2, self.seed + 65) * 0.07
+        return dv
+
+    def floor_y(self, x, z, s):
+        """Höhe des Grunds an einem Punkt (grob, für Steine)."""
+        D = float(self.zone_value(s, "depth", self.depth))
+        dv = float(self.floor_dv(np.array([x, 0.0, z])))
+        return min(-D + dv, -1.6)
+
+    def underwater(self, rgb, P, light=None):
+        """Farbe unter Wasser: Absorption auf dem Weg hinab und zurück, etwas Streulicht."""
+        if self.clarity <= 0:
+            return rgb
+        depth = np.clip(-P[..., 1], 0, None)[..., None]
+        T = np.exp(-self.absorb * depth * 1.7)
+        return rgb * T + self.inscatter * (1 - T)
+
+    def caustic(self, P):
+        """Lichtnetz auf dem Grund (0…1), zwei verschobene Schichten."""
+        q = P * np.array([0.55, 0.0, 0.55])
+        warp = fbm(q * 0.5, 2, 91)[..., None] * np.array([1.0, 0.0, 1.0])
+        a = 1 - np.abs(vnoise3(q + warp, 93))
+        b = 1 - np.abs(vnoise3(q * 1.37 + 3.1 - warp, 95))
+        return np.clip(a ** 7 + b ** 7, 0, 1)
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -232,6 +352,9 @@ def lamps_for(cave):
     s = -cave.back + 12
     side = 1
     while s < cave.L + cave.end - 8:
+        if cave.is_open(s):                                  # Schlucht unter freiem Himmel: keine Strahler
+            s += 10
+            continue
         spacing = float(cave.zone_value(s, "lamp_spacing", 30))
         col = np.array([cave.zone_value(s, k) for k in ("lamp_r", "lamp_g", "lamp_b")])
         power = float(cave.zone_value(s, "lamp_power", 1.0))
@@ -257,9 +380,35 @@ def lamps_for(cave):
                       "cone": 0.15, "s": s})
         # zweiter, schwächerer Strahler quer über die Rinne auf die andere Wand (füllt das Gewölbe)
         lamps.append({"pos": pos + np.array([0, 0.2, 0]), "dir": np.array([-out[0] * 0.7, 0.7, -out[2] * 0.7]),
-                      "color": col, "power": power * 0.15 * (W + H) ** 2 * 0.22, "cone": -0.2, "s": s})
+                      "color": col, "power": power * 0.15 * (W + H) ** 2 * 0.22, "cone": -0.2, "s": s, "fill": True})
         side = -side
         s += spacing * (0.8 + 0.4 * rng.random())
+    # Unterwasserstrahler (klares Wasser): an der Wand knapp unter der Oberfläche, schräg nach unten auf den Grund
+    if cave.clarity > 0:
+        uw = cave.cfg.get("water", {})
+        sp = float(uw.get("lamp_spacing", 34))
+        ucol = np.array(uw.get("lamp_color", [0.55, 0.92, 1.0]))
+        upow = float(uw.get("lamp_power", 220))
+        s = -cave.back + 20
+        side = -1
+        while s < cave.L + cave.end - 12:
+            if cave.is_open(s):
+                s += 10
+                continue
+            x, z, tx, tz, nx, nz = cave.frame(s)
+            Wl, Wr, _ = cave.walls(np.array([s]))
+            W = float(Wl[0]) if side > 0 else float(Wr[0])
+            Wc = float(cave.zone_value(s, "channel", 1e3))
+            lat = side * (min(W, Wc) - 2.6)
+            cx = float(x) + cave.offset * float(nx)
+            cz = float(z) + cave.offset * float(nz)
+            pos = np.array([cx + lat * float(nx), -1.1, cz + lat * float(nz)])
+            inward = -np.array([side * float(nx), 0.0, side * float(nz)])
+            d = inward * 0.55 + np.array([0, -0.83, 0])
+            lamps.append({"pos": pos, "dir": d / np.linalg.norm(d), "color": ucol,
+                          "power": upow * (0.85 + 0.3 * rng.random()), "cone": -0.1, "s": s, "underwater": True})
+            side = -side
+            s += sp * (0.8 + 0.4 * rng.random())
     # Akzente je Zone (z. B. farbige Fluter auf Tropfsteingruppen)
     for z in cave.zones:
         for acc in z.get("accents", []):
@@ -298,6 +447,39 @@ def illuminate(P, N, lamps, ambient, wrap=0.0):
     return out.reshape(*shape, 3)
 
 
+def daylight(cave, P, N, S):
+    """Tageslicht in offenen Abschnitten (und als Streulicht ein Stück in die Höhle): Sonne mit dem Schatten der
+    gegenüberliegenden Felskante (im Querschnitt gerechnet), Himmelslicht nach Öffnung."""
+    dl = cave.cfg.get("daylight")
+    if not dl:
+        return 0.0
+    openb = cave.zone_value(S, "open", 0.0)                  # weich: Streulicht hinter dem Portal
+    if np.all(openb <= 1e-3):
+        return 0.0
+    az, el = math.radians(dl.get("sun_az", 235)), math.radians(dl.get("sun_el", 52))
+    Ls = np.array([math.sin(az) * math.cos(el), math.sin(el), -math.cos(az) * math.cos(el)])
+    sun = np.array(dl.get("sun", [2.2, 2.05, 1.8]))
+    sky = np.array(dl.get("sky", [0.30, 0.42, 0.62]))
+    x, z, tx, tz, nx, nz = cave.frame(S)
+    cx, cz = x + cave.offset * nx, z + cave.offset * nz
+    lx = (P[..., 0] - cx) * nx + (P[..., 2] - cz) * nz
+    y = P[..., 1]
+    H = cave.zone_value(S, "h")
+    Wl, Wr, Hm = cave.walls(S)
+    sl = Ls[0] * nx + Ls[2] * nz                             # Sonne seitlich (positiv = links)
+    sv = Ls[1]
+    wall = np.where(sl > 0, Wl, -Wr)
+    k = np.where(np.abs(sl) > 1e-3, (wall - lx) / np.where(np.abs(sl) > 1e-3, sl, 1.0), 1e9)
+    top = Hm
+    shadow = (k > 0) & (y + k * sv < top) & (y < top - 0.5)   # k = Weg entlang der Sonnenrichtung bis zur Kante
+    ndl = np.clip(np.einsum("...i,i->...", N, Ls), 0, 1)
+    op = cave.is_open(S).astype(float)
+    sunlit = ndl * (~shadow) * op
+    depth_view = np.clip(0.35 + 0.65 * np.clip(y / np.maximum(H, 1), 0, 1), 0, 1)
+    skyv = np.clip(0.45 + 0.55 * N[..., 1], 0, 1) * depth_view * openb
+    return sunlit[..., None] * sun + skyv[..., None] * sky
+
+
 def tonemap(rgb):
     x = 1 - np.exp(-rgb * 1.3)
     x = np.clip(x, 0, 1)
@@ -318,6 +500,13 @@ def rock_albedo(P, ly, bank, cave, s):
     wl = 1.2 + 0.9 * fbm(P * np.array([0.12, 0.0, 0.12]), 3, 53)
     wet = 1 - smoothstep(wl - 0.5, wl + 0.5, ly)
     col = col * (1 - 0.3 * wet[..., None])
+    if cave.clarity > 0:
+        sandy = smoothstep(-1.3, -2.4, ly)
+        rip = 0.5 + 0.5 * np.sin((P[..., 0] * 0.8 + P[..., 2] * 0.55) * 2.4 + fbm(P * 0.2, 2, 55) * 3.0)
+        sand = np.array([0.82, 0.78, 0.68]) * (0.86 + 0.14 * rip)[..., None] * (0.9 + 0.2 * fbm(P * 0.9, 2, 57))[..., None]
+        peb = smoothstep(0.25, 0.45, vnoise3(P * 2.6, 59)) * smoothstep(-0.2, 0.3, fbm(P * 0.12, 2, 58))
+        sand = sand * (1 - 0.45 * peb[..., None]) + np.array([0.45, 0.42, 0.38]) * 0.45 * peb[..., None]
+        col = col * (1 - sandy[..., None]) + sand * sandy[..., None]
     bank_col = np.array([0.52, 0.47, 0.40]) * (0.85 + 0.3 * fbm(P * 0.6, 2, 51))[..., None]
     col = np.where(bank[..., None], bank_col, col)
     return np.clip(col, 0, 1)
@@ -358,7 +547,8 @@ def ring_count(cave, s_list):
 def build_tube(cave, out_dir, lamps):
     s_start = -cave.back
     s_end = cave.L + cave.end
-    rings = np.arange(s_start, s_end + 1e-6, RING_DS)
+    rings = (np.linspace(0, cave.L, int(round(cave.L / RING_DS)) + 1) if cave.loop
+             else np.arange(s_start, s_end + 1e-6, RING_DS))
     n_r = len(rings)
     meshes = []
     tex_dir = out_dir
@@ -386,8 +576,12 @@ def build_tube(cave, out_dir, lamps):
         rows, cols = len(ss), len(t)
         idx = np.arange(rows * cols).reshape(rows, cols)
         q0, q1, q2, q3 = idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]
-        faces = np.concatenate([np.stack([q0, q1, q2], -1).reshape(-1, 3),
-                                np.stack([q0, q2, q3], -1).reshape(-1, 3)])
+        opr = cave.is_open(ss)
+        cross = (T[:, :-1] < 0.5) & (T[:, 1:] >= 0.5)
+        keep = ~((opr[:-1] & opr[1:])[:, None] & (cross[:-1] | cross[1:]))
+        keep = keep & (opr[:-1] == opr[1:])[:, None]          # Übergang Schlucht ↔ Höhle: eigene Felswand (portal_faces)
+        faces = np.concatenate([np.stack([q0, q1, q2], -1)[keep].reshape(-1, 3),
+                                np.stack([q0, q2, q3], -1)[keep].reshape(-1, 3)])
         # Wicklung: Normale muss zur Achse zeigen (wir schauen von innen)
         fn = np.cross(verts[faces[:, 1]] - verts[faces[:, 0]], verts[faces[:, 2]] - verts[faces[:, 0]])
         x, z, tx, tz, nx, nz = cave.frame(ss[len(ss) // 2])
@@ -398,7 +592,7 @@ def build_tube(cave, out_dir, lamps):
             faces = faces[:, [0, 2, 1]]
         # Textur in feiner Auflösung: Licht × Gestein
         tw = int(math.ceil((ss[-1] - ss[0]) / TEXEL)) + 1
-        th = min(int(math.ceil(per / TEXEL)), 2048)
+        th = min(int(math.ceil(per / TEXEL)), TEX_MAX)
         su = np.linspace(ss[0], ss[-1], tw)
         tv = np.linspace(0, 1, th)
         SU = np.repeat(su[:, None], th, 1)
@@ -414,10 +608,23 @@ def build_tube(cave, out_dir, lamps):
         to_c = np.stack([Cx - P[..., 0], 5.0 - P[..., 1], Cz - P[..., 2]], -1)
         flip = np.einsum("...i,...i->...", N, to_c) < 0
         N = np.where(flip[..., None], -N, N)
-        light = illuminate(P, N, lamps, ambient) * cave.exposure
+        light = (illuminate(P, N, lamps, ambient) + daylight(cave, P, N, SU)) * cave.exposure
+        if cave.clarity > 0:
+            uwm = smoothstep(-1.0, -2.0, P[..., 1]) * np.clip(N[..., 1], 0, 1)
+            light = light * (1 + cave.caustics * 1.4 * (cave.caustic(P) * uwm)[..., None])
         Hs = cave.zone_value(SU, "h")
         alb = rock_albedo(P, lyy, bnk, cave, SU)
-        rgb = alb * light + glowworms(P, lyy, Hs, cave, SU)
+        opn = cave.is_open(SU)
+        if np.any(opn):
+            # Schlucht: Pflanzen auf Kanten und Simsen, Moos in feuchten Rissen, Dschungel auf dem Plateau
+            n1 = fbm(P * 0.09, 3, 101)
+            ledge = smoothstep(0.35, 0.7, N[..., 1]) * smoothstep(1.0, 3.0, lyy)
+            plateau = smoothstep(Hs - 1.5, Hs + 0.5, lyy) * smoothstep(0.35, 0.65, N[..., 1])   # nur flach
+            moss = smoothstep(0.15, 0.45, n1) * smoothstep(0.5, 4.0, lyy) * 0.6
+            veg = np.clip(np.maximum.reduce([ledge * smoothstep(-0.2, 0.2, n1 + 0.3), plateau, moss]), 0, 1) * opn
+            green = np.array([0.18, 0.32, 0.11]) * (0.75 + 0.5 * vnoise3(P * 0.7, 103) * 0.5 + 0.25)[..., None]
+            alb = alb * (1 - veg[..., None]) + green * veg[..., None]
+        rgb = cave.underwater(alb * light, P) + glowworms(P, lyy, Hs, cave, SU)
         img = (tonemap(rgb) * 255).astype(np.uint8)
         # Bild: x = t (um den Querschnitt), y = s; USD v = 1 oben → v = t, u = s
         im = Image.fromarray(np.transpose(img, (1, 0, 2))[::-1])     # Zeilen = t (oben t = 1), Spalten = s
@@ -425,18 +632,87 @@ def build_tube(cave, out_dir, lamps):
         im.save(tex_dir / f"{name}.jpg", quality=84)
         meshes.append({"name": name, "verts": verts, "faces": faces, "uv": uv, "tex": f"{name}.jpg"})
         ci += 1
+    return meshes + portal_faces(cave, rings, lamps, out_dir, ambient)
+
+
+def portal_faces(cave, rings, lamps, out_dir, ambient):
+    """Felswand am Höhlenmund: Querschnitt der Schlucht (samt Kanten, oben gerade geschlossen) mit dem Querschnitt der
+    Höhle als Loch, in der Ebene zwischen dem letzten offenen und dem ersten geschlossenen Ring."""
+    import mapbox_earcut as earcut
+    meshes = []
+    opn = cave.is_open(rings)
+    n = 480
+    for k in np.nonzero(opn[:-1] != opn[1:])[0]:
+        s_open, s_closed = (rings[k], rings[k + 1]) if opn[k] else (rings[k + 1], rings[k])
+        t_o = cave.t_even(np.array([s_open]), n)[0][:-1]
+        t_c = cave.t_even(np.array([s_closed]), n)[0][:-1]
+        Po, _, _ = cave.surface(np.full_like(t_o, s_open), t_o)
+        Pc, _, _ = cave.surface(np.full_like(t_c, s_closed), t_c)
+        sm = 0.5 * (s_open + s_closed)
+        x, z, tx, tz, nx, nz = cave.frame(sm)
+        C = np.array([float(x), 0.0, float(z)])
+        nvec = np.array([float(nx), 0.0, float(nz)])
+        tvec = np.array([float(tx), 0.0, float(tz)])
+        def loc(P):
+            return np.stack([(P - C) @ nvec, P[:, 1]], -1)
+        A, B = loc(Po), loc(Pc)
+        # Aussenrand: Rechteck um Schlucht samt Kanten (hinter den Felswänden liegt es im Berg und bleibt unsichtbar);
+        # so umschliesst es den Höhlenmund auch dort, wo die Höhle breiter ist als die Schlucht
+        x0 = min(A[:, 0].min(), B[:, 0].min() - 4)
+        x1 = max(A[:, 0].max(), B[:, 0].max() + 4)
+        y0 = min(A[:, 1].min(), B[:, 1].min()) - 1.0
+        y1 = max(A[:, 1].max(), B[:, 1].max() + 4)
+        nb = 24
+        top = np.stack([np.linspace(x1, x0, nb), np.full(nb, y1)], -1)
+        left = np.stack([np.full(nb, x0), np.linspace(y1, y0, nb)], -1)
+        bot = np.stack([np.linspace(x0, x1, nb), np.full(nb, y0)], -1)
+        right = np.stack([np.full(nb, x1), np.linspace(y0, y1, nb)], -1)
+        Ar = np.vstack([top[:-1], left[:-1], bot[:-1], right[:-1]])
+        verts2 = np.vstack([Ar, B])
+        idx = np.asarray(earcut.triangulate_float64(verts2, np.array([len(Ar), len(Ar) + len(B)], dtype=np.uint32)))
+        if len(idx) == 0:
+            continue
+        faces = idx.reshape(-1, 3)
+        Ar3 = C[None, :] + Ar[:, 0:1] * nvec[None, :]
+        Ar3[:, 1] = Ar[:, 1]
+        V = np.vstack([Ar3, Pc])
+        # sichtbar von der offenen Seite
+        to_open = -tvec if s_open < s_closed else tvec
+        fn = np.cross(V[faces[:, 1]] - V[faces[:, 0]], V[faces[:, 2]] - V[faces[:, 0]])
+        if np.mean(fn @ to_open > 0) < 0.5:
+            faces = faces[:, [0, 2, 1]]
+        lo, hi = verts2.min(axis=0), verts2.max(axis=0)
+        uv = (verts2 - lo) / np.maximum(hi - lo, 1e-6)
+        size = 1024
+        gu, gv = np.meshgrid(np.linspace(0, 1, size), np.linspace(1, 0, size))
+        lat = lo[0] + gu * (hi[0] - lo[0])
+        up = lo[1] + gv * (hi[1] - lo[1])
+        P = C[None, None, :] + lat[..., None] * nvec[None, None, :]
+        P[..., 1] = up
+        N = np.tile(to_open, (size, size, 1)) + np.stack([vnoise3(P * 0.3, 111), vnoise3(P * 0.3, 113) * 0.5,
+                                                         vnoise3(P * 0.3, 115)], -1) * 0.45
+        N /= np.linalg.norm(N, axis=-1, keepdims=True)
+        Sg = np.full(P.shape[:-1], float(s_open))
+        light = (illuminate(P, N, lamps, ambient) + daylight(cave, P, N, Sg)) * cave.exposure
+        alb = rock_albedo(P, up, np.zeros_like(up, bool), cave, Sg)
+        moss = smoothstep(0.1, 0.5, fbm(P * 0.08, 3, 117)) * 0.5
+        alb = alb * (1 - moss[..., None]) + np.array([0.18, 0.30, 0.11]) * moss[..., None]
+        img = tonemap(cave.underwater(alb * light, P))
+        name = f"portal_{int(round(sm)):05d}"
+        Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8)).save(out_dir / f"{name}.jpg", quality=86)
+        meshes.append({"name": name, "verts": V, "faces": faces, "uv": uv, "tex": f"{name}.jpg"})
     return meshes
 
 
 def end_caps(cave, lamps):
     """Scheiben an beiden Enden: Tageslicht-Portal hinten, Felswand mit Wasserfall vorne."""
     caps = []
-    for which, s in (("portal", -cave.back), ("fall", cave.L + cave.end)):
+    start_kind = "fall" if cave.is_open(-cave.back) else "portal"   # Schlucht beginnt an einem Wasserfall
+    for which, s, sign in ((start_kind, -cave.back, -1), ("fall", cave.L + cave.end, 1)):
         t = np.linspace(0, 1, 160, endpoint=False)
         pts, _, _ = cave.surface(np.full_like(t, s), t)
         x, z, tx, tz, nx, nz = cave.frame(s)
         c = pts.mean(axis=0)
-        sign = -1 if which == "portal" else 1
         # leicht nach aussen gewölbt (Nische)
         c = c + np.array([float(tx), 0, float(tz)]) * sign * 6.0
         verts = np.vstack([c[None, :], pts])
@@ -445,7 +721,7 @@ def end_caps(cave, lamps):
         inward_dir = -np.array([float(tx), 0, float(tz)]) * sign
         if np.mean(fn @ inward_dir > 0) < 0.5:
             faces = faces[:, [0, 2, 1]]
-        caps.append({"which": which, "verts": verts, "faces": faces, "center": c, "s": s,
+        caps.append({"which": which, "sign": sign, "verts": verts, "faces": faces, "center": c, "s": s,
                      "t": np.array([float(tx), 0, float(tz)]), "n": np.array([float(nx), 0, float(nz)])})
     return caps
 
@@ -481,10 +757,12 @@ def cap_textures(cave, caps, out_dir, lamps):
             img = img * (1 - m_leaf[..., None]) + leaves * m_leaf[..., None]
             img = np.clip(img, 0, 1) ** (1 / 1.1)
         else:
-            N = np.tile(-cap["t"], (size, size, 1))
+            N = np.tile(-cap["sign"] * cap["t"], (size, size, 1))
             N = N + np.stack([vnoise3(P * 0.8, 67), vnoise3(P * 0.8, 69), vnoise3(P * 0.8, 71)], -1) * 0.4
             N /= np.linalg.norm(N, axis=-1, keepdims=True)
-            light = illuminate(P, N, lamps, cave.cfg.get("ambient", [0.05, 0.045, 0.04])) * cave.exposure
+            Sg = np.full(P.shape[:-1], float(cap["s"]))
+            light = (illuminate(P, N, lamps, cave.cfg.get("ambient", [0.05, 0.045, 0.04]))
+                     + daylight(cave, P, N, Sg)) * cave.exposure
             alb = rock_albedo(P, upg, np.zeros_like(upg, bool), cave, cap["s"])
             img = tonemap(alb * light)
             # Wasserfall: Band in der Mitte, von oben bis zum Wasser, weisse Fäden
@@ -495,7 +773,7 @@ def cap_textures(cave, caps, out_dir, lamps):
             white = np.array([0.88, 0.94, 1.0]) * threads[..., None]
             img = img * (1 - band[..., None]) + white * band[..., None]
         im = Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8))
-        name = f"cap_{cap['which']}"
+        name = f"cap_{cap['which']}_{'start' if cap['sign'] < 0 else 'end'}"
         im.save(out_dir / f"{name}.jpg", quality=86)
         meshes.append({"name": name, "verts": v, "faces": cap["faces"], "uv": uv, "tex": f"{name}.jpg"})
     return meshes
@@ -505,6 +783,10 @@ PROFILES = {
     # (Anteil der Länge, Anteil des Radius); "tip": Spitze am Ende
     "tite": ([(0, 1.0), (0.3, 0.62), (0.62, 0.32), (0.88, 0.1)], True),
     "mite": ([(0, 1.0), (0.25, 0.78), (0.55, 0.55), (0.8, 0.4), (0.94, 0.24)], True),
+    "crown": ([(0, 0.35), (0.15, 0.85), (0.45, 1.0), (0.75, 0.8), (0.93, 0.4)], True),
+    "trunk": ([(0, 1.0), (1.0, 0.7)], False),
+    "tower": ([(0, 1.0), (0.2, 0.9), (0.45, 0.78), (0.7, 0.58), (0.86, 0.4), (0.96, 0.18)], True),
+    "rock": ([(0, 0.85), (0.25, 1.0), (0.55, 0.92), (0.8, 0.62), (0.95, 0.25)], True),
     "col": ([(0, 1.0), (0.1, 0.78), (0.28, 0.58), (0.5, 0.52), (0.72, 0.6), (0.9, 0.8), (1.0, 1.05)], False),
 }
 
@@ -595,13 +877,44 @@ def cone(base, axis, length, radius, sides=7, rng=None):
     return pts, faces, np.array(hgt), np.array(ang)
 
 
+def vegetation(cave, s, rng, items):
+    """Schlucht: Bäume (Krone auf Stamm) auf den Felskanten und Karsttürme dahinter, je 3-m-Schritt."""
+    x, z, tx, tz, nx, nz = cave.frame(s)
+    Wl, Wr, Hm = cave.walls(np.array([s]))
+    R = float(cave.zone_value(s, "rim", 45.0))
+    rise = float(cave.zone_value(s, "rim_rise", 8.0))
+    H = float(Hm[0])
+    for _ in range(rng.poisson(float(cave.zone_value(s, "trees", 2.0)))):
+        side = rng.choice([-1, 1])
+        Ws = float(Wl[0]) if side > 0 else float(Wr[0])
+        d_out = 1.5 + rng.random() * (R - 3)
+        lat = cave.offset + side * (Ws + d_out)
+        ss = s + rng.random() * 3
+        xx, zz, *_r = cave.frame(ss)
+        y = H + rise * (d_out / R) ** 0.7 - 1.2
+        base = np.array([float(xx) + lat * float(nx), y, float(zz) + lat * float(nz)])
+        h = 6 + rng.random() * 12 * (1.3 if d_out < 6 else 1.0)
+        trunk = h * (0.35 + 0.15 * rng.random())
+        items.append(("trunk", base, np.array([0, 1.0, 0]), trunk + 0.5, 0.25 + 0.03 * h))
+        items.append(("crown", base + np.array([0, trunk, 0]), np.array([0, 1.0, 0]), h - trunk + 1.0,
+                      2.0 + 0.28 * h * (0.7 + 0.6 * rng.random())))
+    if rng.random() < float(cave.zone_value(s, "towers", 0.05)):
+        side = rng.choice([-1, 1])
+        Ws = float(Wl[0]) if side > 0 else float(Wr[0])
+        lat = cave.offset + side * (Ws + R + 25 + rng.random() * 160)
+        base = np.array([float(x) + lat * float(nx), H - 5, float(z) + lat * float(nz)])
+        items.append(("tower", base, np.array([0, 1.0, 0]), 45 + rng.random() * 110, 22 + rng.random() * 30))
+
+
 def speleothems(cave, lamps, out_dir):
     """Stalaktiten, Stalagmiten und Säulen; alle Kegel in einem Mesh mit Atlas (je Kegel eine Kachel 8×16)."""
     rng = np.random.default_rng(cave.seed + 7)
     items = []
     s = -cave.back + 10
     while s < cave.L + cave.end - 10:
-        dens = float(cave.zone_value(s, "stalactites", 0.0))
+        dens = 0.0 if cave.is_open(s) else float(cave.zone_value(s, "stalactites", 0.0))
+        if cave.is_open(s):
+            vegetation(cave, s, rng, items)
         bank_d = float(cave.zone_value(s, "stalagmites", 0.0))
         cols = float(cave.zone_value(s, "columns", 0.0))
         Wl_, Wr_, H_ = cave.walls(np.array([s]))
@@ -648,7 +961,47 @@ def speleothems(cave, lamps, out_dir):
                 hgt = max(4.0, ptop[0][1] * 0.95)
                 r = 1.2 + rng.random() * 1.6
                 items.append(("col", base, np.array([0, 1.0, 0]), hgt, r))
+        if cave.clarity > 0:
+            Wl_, Wr_, _ = cave.walls(np.array([s]))
+            Wmin = float(min(Wl_[0], Wr_[0])) - 3.0
+            for _ in range(rng.poisson(float(cave.zone_value(s, "floor_rocks", 1.0)) * 3)):
+                ss = s + rng.random() * 3
+                x, z, tx, tz, nx, nz = cave.frame(ss)
+                la = (rng.random() * 2 - 1) * Wmin                    # seitlich zur Höhlenachse
+                px = float(x) + (cave.offset + la) * float(nx)
+                pz = float(z) + (cave.offset + la) * float(nz)
+                fy = cave.floor_y(px, pz, ss)
+                r = rng.choice([0.35, 0.7, 1.2, 2.0], p=[0.4, 0.3, 0.2, 0.1]) * (0.7 + 0.6 * rng.random())
+                top_max = -1.25 if abs(la) < 9.5 else -0.25         # über der Fahrrinne Platz für Boot und Blätter
+                hgt = min(r * (0.7 + 0.5 * rng.random()), top_max - fy + 0.3)
+                if hgt < 0.25:
+                    continue
+                items.append(("rock", np.array([px, fy - 0.3, pz]), np.array([0, 1.0, 0]), hgt + 0.3, r))
+            for _ in range(rng.poisson(float(cave.zone_value(s, "sunken", 0.0)) * 3)):
+                ss = s + rng.random() * 3
+                x, z, tx, tz, nx, nz = cave.frame(ss)
+                la = (rng.random() * 2 - 1) * Wmin
+                px = float(x) + (cave.offset + la) * float(nx)
+                pz = float(z) + (cave.offset + la) * float(nz)
+                fy = cave.floor_y(px, pz, ss)
+                top_max = -1.3 if abs(la) < 9.5 else -0.4
+                ln = min((1.0 + 3.0 * rng.random()), top_max - fy)
+                if ln < 0.6:
+                    continue
+                items.append(("mite", np.array([px, fy - 0.2, pz]), np.array([0, 1.0, 0]), ln + 0.2,
+                              ln * (0.25 + 0.12 * rng.random()) + 0.3))
         s += 3.0
+    # Lage entlang der Strecke je Objekt (für Tageslicht und Zonen)
+    if items:
+        B = np.array([it[1] for it in items])
+        cs = cave._s[::4]
+        cx, cz = cave._x[::4], cave._z[::4]
+        item_s = np.empty(len(B))
+        for a in range(0, len(B), 512):
+            d2 = (B[a:a + 512, 0:1] - cx[None, :]) ** 2 + (B[a:a + 512, 2:3] - cz[None, :]) ** 2
+            item_s[a:a + 512] = cs[np.argmin(d2, axis=1)]
+    else:
+        item_s = np.zeros(0)
     # Mesh + Atlas
     tile_w, tile_h = 8, 16
     per_row = 1024 // tile_w
@@ -662,7 +1015,7 @@ def speleothems(cave, lamps, out_dir):
         if kind == "col":
             pts, faces, hgt, ang = lathe("col", base - axis * 0.5, axis, ln + 1.0, r, 10, rng)
         else:
-            pts, faces, hgt, ang = lathe(kind, base, axis, ln, r, 7, rng)
+            pts, faces, hgt, ang = lathe(kind, base, axis, ln, r, 12 if kind == "tower" else 7, rng)
         tx0 = (i % per_row) * tile_w
         ty0 = (i // per_row) * tile_h
         u = (tx0 + 0.5 + ang * (tile_w - 1)) / 1024
@@ -679,10 +1032,14 @@ def speleothems(cave, lamps, out_dir):
         ww = np.cross(axis, uu)
         dirs = (np.cos(2 * math.pi * ga)[..., None] * uu + np.sin(2 * math.pi * ga)[..., None] * ww)
         Pc = Pc + dirs * rr[..., None]
-        light = illuminate(Pc, dirs, lamps, ambient, wrap=0.1) * cave.exposure
-        tone = np.array([0.66, 0.58, 0.47]) if kind != "tite" else np.array([0.74, 0.67, 0.56])
+        Sc = np.full(Pc.shape[:-1], float(item_s[i]))
+        light = (illuminate(Pc, dirs, lamps, ambient, wrap=0.1) + daylight(cave, Pc, dirs, Sc)) * cave.exposure
+        tone = {"tite": np.array([0.74, 0.67, 0.56]), "rock": np.array([0.55, 0.52, 0.47]),
+                "crown": np.array([0.16, 0.30, 0.10]) * (0.8 + 0.4 * ((i * 7919) % 97) / 97),
+                "trunk": np.array([0.30, 0.24, 0.18]),
+                "tower": np.array([0.40, 0.44, 0.34])}.get(kind, np.array([0.66, 0.58, 0.47]))
         tone = tone * (0.85 + 0.15 * np.sin(gh * 12 + i)[..., None])
-        atlas[ty0:ty0 + tile_h, tx0:tx0 + tile_w] = tonemap(tone * light)
+        atlas[ty0:ty0 + tile_h, tx0:tx0 + tile_w] = tonemap(cave.underwater(tone * light, Pc))
         V.append(pts)
         F.append(faces + off)
         UV.append(np.stack([u, v], -1))
@@ -700,7 +1057,7 @@ def lamp_fixtures(lamps, out_dir):
     V, F, UV = [], [], []
     cols = []
     off = 0
-    for L in lamps[::2]:
+    for L in [L for L in lamps if not L.get("fill") and "accent" not in L]:
         p = L["pos"]
         s = 0.22
         cube = np.array([[x, y, z] for x in (-s, s) for y in (-s * 0.6, s * 0.6) for z in (-s, s)]) + p
@@ -739,14 +1096,17 @@ def water_tint(cave, lamps, out_dir, bounds, px_m=1.0):
         d2 = (X - p[0]) ** 2 + (Z - p[2]) ** 2
         acc += (L["power"] * 0.0035 / (d2 + 30.0))[..., None] * L["color"][None, None, :]
     # Wasserfall-Gischt
-    xf, zf, txf, tzf, nxf, nzf = cave.frame(cave.L + cave.end - 6)
-    cxf = float(xf) + cave.offset * float(nxf)
-    czf = float(zf) + cave.offset * float(nzf)
-    foam = np.exp(-((X - cxf) ** 2 + (Z - czf) ** 2) / (2 * 9.0 ** 2))
+    foam = np.zeros_like(X)
+    ends = [cave.L + cave.end - 6] + ([-cave.back + 6] if cave.is_open(-cave.back) else [])
+    for se in ends:
+        xf, zf, txf, tzf, nxf, nzf = cave.frame(se)
+        cxf = float(xf) + cave.offset * float(nxf)
+        czf = float(zf) + cave.offset * float(nzf)
+        foam = np.maximum(foam, np.exp(-((X - cxf) ** 2 + (Z - czf) ** 2) / (2 * 9.0 ** 2)))
     foam *= 0.6 + 0.4 * vnoise3(np.stack([X * 0.7, Z * 0.7, 0 * X], -1), 91)
     inten = acc.max(axis=-1)
     color = acc / np.maximum(inten[..., None], 1e-6)
-    a = np.clip(1 - np.exp(-inten * 1.2), 0, 0.85)
+    a = np.clip(1 - np.exp(-inten * 1.2), 0, 0.42 if cave.clarity > 0 else 0.85)   # klares Wasser: Grund bleibt sichtbar
     # leichte Wellen in der Spiegelung
     ripple = 0.75 + 0.25 * vnoise3(np.stack([X * 0.9, Z * 0.25, 0 * X], -1), 93)
     a = a * ripple
@@ -855,7 +1215,7 @@ def render_previews(meshes, out_dir, cave, n=4, size=(960, 540), name="preview-s
         os.environ.setdefault(k, v)
     import pyrender
     import trimesh
-    scene = pyrender.Scene(bg_color=[0.02, 0.02, 0.02, 1.0], ambient_light=[1.0, 1.0, 1.0])
+    scene = pyrender.Scene(bg_color=[0.52, 0.68, 0.9, 1.0], ambient_light=[1.0, 1.0, 1.0])   # Himmel über der Schlucht
     for m in meshes:
         tex = Image.open(out_dir / m["tex"]).convert("RGB")
         smp = pyrender.Sampler(magFilter=0x2601, minFilter=0x2703)    # GL_LINEAR, GL_LINEAR_MIPMAP_LINEAR
@@ -875,7 +1235,9 @@ def render_previews(meshes, out_dir, cave, n=4, size=(960, 540), name="preview-s
     wv = np.array([[b[0], 0.0, b[1]], [b[0], 0.0, b[3]], [b[2], 0.0, b[3]], [b[2], 0.0, b[1]]], np.float32)
     wuv = np.array([[0, 1], [0, 0], [1, 0], [1, 1]], np.float32)
     wmat = pyrender.MetallicRoughnessMaterial(baseColorTexture=pyrender.Texture(source=wimg, source_channels="RGB"),
-                                               metallicFactor=0.0, roughnessFactor=1.0, doubleSided=True)
+                                               metallicFactor=0.0, roughnessFactor=1.0, doubleSided=True,
+                                               alphaMode="BLEND" if cave.clarity > 0 else "OPAQUE",
+                                               baseColorFactor=[1, 1, 1, 1 - 0.85 * cave.clarity])
     scene.add(pyrender.Mesh([pyrender.Primitive(positions=wv, indices=np.array([0, 1, 2, 0, 2, 3], np.uint32),
                                                 texcoord_0=wuv, material=wmat)]))
     cam = pyrender.PerspectiveCamera(yfov=math.radians(48), aspectRatio=size[0] / size[1], znear=0.3, zfar=3000)
@@ -911,14 +1273,12 @@ def main(area_file, preview_only=False):
     cid = area["id"]
     out = COURSES / cid
     out.mkdir(parents=True, exist_ok=True)
-    work = out / "scene-standard"
-    work.mkdir(exist_ok=True)
     cave = Cave(cfg)
     lamps = lamps_for(cave)
     print(f"{cid}: {len(lamps)} Strahler", flush=True)
 
     # Wege und Grenzen
-    s_path = np.arange(0, cave.L + 1e-6, 2.0)
+    s_path = np.arange(0, cave.L - 1.0, 2.0) if cave.loop else np.arange(0, cave.L + 1e-6, 2.0)
     x, z, *_ = cave.frame(s_path)
     path_xz = [[round(float(a), 2), round(float(b), 2)] for a, b in zip(x, z)]
     sa = np.arange(-cave.back, cave.L + cave.end, 2.0)
@@ -928,18 +1288,28 @@ def main(area_file, preview_only=False):
     bounds = [round(v, 1) for v in bounds]
     cave.tint_bounds = bounds
 
-    tube = build_tube(cave, work, lamps)
-    print(f"  Röhre: {len(tube)} Abschnitte", flush=True)
-    caps = cap_textures(cave, end_caps(cave, lamps), work, lamps)
-    spel, items = speleothems(cave, lamps, work)
-    print(f"  Tropfsteine: {len(items)}", flush=True)
-    fixtures = lamp_fixtures(lamps, work)
-    meshes = tube + caps + spel + fixtures
     water_tint(cave, lamps, out, bounds, px_m=float(cfg.get("tint_px_m", 1.0)))
-
-    ok, n_tris = write_usdz(meshes, work, out / "scene-standard.usdz")
-    size = (out / "scene-standard.usdz").stat().st_size / 1e6
-    print(f"  USDZ: ok={ok} {n_tris} Dreiecke, {size:.1f} MB", flush=True)
+    global TEXEL, VERT_DS, TEX_MAX, RING_DS
+    levels = [q for q in QUALITY if q in cfg.get("qualities", list(QUALITY))]
+    only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--quality=")]
+    if only:
+        levels = [q for q in levels if q in only]           # z. B. --quality=standard für einen schnellen Probelauf
+    preview_meshes = None
+    for level in levels:
+        TEXEL, VERT_DS, TEX_MAX, RING_DS = QUALITY[level]
+        work = out / f"scene-{level}"
+        work.mkdir(exist_ok=True)
+        tube = build_tube(cave, work, lamps)
+        caps = [] if cave.loop else cap_textures(cave, end_caps(cave, lamps), work, lamps)
+        spel, items = speleothems(cave, lamps, work)
+        fixtures = lamp_fixtures(lamps, work)
+        meshes = tube + caps + spel + fixtures
+        ok, n_tris = write_usdz(meshes, work, out / f"scene-{level}.usdz")
+        size = (out / f"scene-{level}.usdz").stat().st_size / 1e6
+        print(f"  {level}: {len(tube)} Abschnitte, {len(items)} Tropfsteine/Steine, {n_tris} Dreiecke, "
+              f"{size:.1f} MB, ok={ok}", flush=True)
+        if level == "standard" or preview_meshes is None:
+            preview_meshes, preview_work = meshes, work
 
     # Karten
     map_image(cave, bounds, 1024, path_xz, out / "minimap.jpg")
@@ -950,17 +1320,19 @@ def main(area_file, preview_only=False):
         "title": area["title"],
         "region": area["region"],
         "scene": f"{cid}/scene-{{quality}}.usdz",
-        "qualities": ["standard"],
+        "qualities": levels,
         "bundle_qualities": ["standard"],
         "one_way_m": round(cave.L, 1),
         "total_m": round(2 * cave.L, 1),
-        "turns": 1,
-        "return_offset_m": float(cfg.get("return_offset_m", 10.0)),
-        "turn_radius_m": float(cfg.get("turn_radius_m", 10.0)),
+        **({"turns": 0, "loop": True, "total_m": round(cave.L, 1)} if cave.loop else
+           {"turns": 1, "return_offset_m": float(cfg.get("return_offset_m", 10.0)),
+            "turn_radius_m": float(cfg.get("turn_radius_m", 10.0))}),
         "lake_level_m": 0.0,
         "path_xz": path_xz,
         "attribution": area.get("attribution", "Fiktive Höhle, prozedural erzeugt (RowCoach)"),
         "setting": "cave",
+        "water_clarity": round(cave.clarity, 2),
+        **({"cave_spans": cave.spans_closed()} if any(z.get("open") for z in cave.zones) else {}),
         "water_tint": {"image": f"{cid}/water_tint.jpg", "alpha": f"{cid}/water_tint_alpha.png",
                        "bounds_xz": bounds, "roughness": 0.3, "height_m": 0.05},
         "minimap": {"image": "minimap.jpg", "bounds_xz": bounds},
@@ -976,7 +1348,7 @@ def main(area_file, preview_only=False):
             if k in old:
                 course[k] = old[k]
     cj.write_text(json.dumps(course, ensure_ascii=False, indent=1))
-    files = render_previews(meshes, work, cave)
+    files = render_previews(preview_meshes, preview_work, cave)
     for f in files:
         f.rename(out / f.name)
     print(f"  Vorschau: {len(files)} Bilder", flush=True)

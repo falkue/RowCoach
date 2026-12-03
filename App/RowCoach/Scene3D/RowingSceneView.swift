@@ -39,7 +39,7 @@ struct RowingSceneView: View {
     private let sceneEnvironment: SceneEnvironment?
     /// tatsächliche Umgebung: Höhlen immer mit Höhlenlicht, sonst wie übergeben bzw. aus der Einstellung
     private var effectiveEnvironment: SceneEnvironment {
-        if course.isCave { return .cave }
+        if course.isCave && !course.hasDaylightSections { return .cave(waterClarity: course.resolvedWaterClarity) }
         return sceneEnvironment ?? SunSettings.environment(for: course)
     }
 
@@ -158,6 +158,7 @@ struct RowingSceneView: View {
         controller.setGates(gates)
         controller.setPaceLine(distance: paceLineDistance, course: course, laps: paceLineLaps)
         controller.setCreatures(course.creatures ?? [])
+        controller.setCaveSpans(course)
         if let trafficModel { controller.setTraffic(trafficModel) }
         if let raceFrame { controller.setRaceScene(raceFrame, course: course, laps: paceLineLaps) }
         sceneReady = true
@@ -186,6 +187,7 @@ struct RowingSceneView: View {
             controller.setGates(gates)
             controller.setPaceLine(distance: paceLineDistance, course: course, laps: paceLineLaps)
             controller.setCreatures(course.creatures ?? [])
+            controller.setCaveSpans(course)
             // Verkehr: hier nur setzen, wenn vorhanden. Der Wert stammt vom ersten Aufbau der Ansicht und ist nach dem
             // Warten auf `build` oft veraltet (nil), während `.task(id:)` unten schon das Modell der Fahrt gesetzt hat.
             if let trafficModel { controller.setTraffic(trafficModel) }

@@ -256,7 +256,14 @@ enum SunSettings {
 
     /// Himmel und Licht für eine Strecke. Sommernachmittag = genau die vorgerechnete Sonne.
     static func environment(for course: Course, preset: SunPreset = current, now: Date = Date()) -> SceneEnvironment {
-        if course.isCave { return .cave }
+        if course.isCave && !course.hasDaylightSections { return .cave(waterClarity: course.resolvedWaterClarity) }
+        if course.hasDaylightSections {
+            // Durchfahrt-Höhle: draussen Sonne und Himmel wie gewählt, klares Wasser; drinnen blendet der Controller
+            if preset.matchesBakedSun { return SceneEnvironment.summerSunny.withWaterClarity(course.resolvedWaterClarity) }
+            let loc = SolarPosition.location(of: course) ?? fallbackLocation
+            let pos = preset.position(latitude: loc.latitude, longitude: loc.longitude, now: now)
+            return SceneEnvironment.forSun(pos, name: label(preset)).withWaterClarity(course.resolvedWaterClarity)
+        }
         if preset.matchesBakedSun { return .summerSunny }
         let loc = SolarPosition.location(of: course) ?? fallbackLocation
         let pos = preset.position(latitude: loc.latitude, longitude: loc.longitude, now: now)

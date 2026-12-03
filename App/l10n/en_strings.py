@@ -2062,4 +2062,7 @@ EN = {
     'Lichtergrotte – unterirdischer Fluss durch den Kalkberg': 'Grotto of Lights – underground river through the limestone mountain',
     'Fiktive Tropfsteinhöhle': 'Imaginary dripstone cave',
     'angelehnt an befahrbare Flusshöhlen wie Kong Lor und Puerto Princesa': 'inspired by navigable river caves such as Kong Lor and Puerto Princesa',
+    'Lichtergrotte – ein Fluss durch den Kalkberg': 'Grotto of Lights – a river through the limestone mountain',
+    'Kristallgrotte – Rundkurs um den unterirdischen See': 'Crystal Grotto – a loop around the underground lake',
+    'Fiktive Höhle, prozedural erzeugt (RowCoach)': 'Imaginary cave, procedurally generated (RowCoach)',
 }

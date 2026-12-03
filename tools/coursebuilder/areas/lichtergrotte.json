@@ -1,22 +1,22 @@
 {
  "id": "lichtergrotte",
- "title": "Lichtergrotte – unterirdischer Fluss durch den Kalkberg",
+ "title": "Lichtergrotte – ein Fluss durch den Kalkberg",
  "region": "Fiktive Tropfsteinhöhle",
  "attribution": "Fiktive Höhle, prozedural erzeugt (RowCoach); angelehnt an befahrbare Flusshöhlen wie Kong Lor und Puerto Princesa",
  "description": {
-  "de": "Eine erfundene Flusshöhle: Vom Tageslicht des Eingangs geht es durch ausgeleuchtete Hallen, einen hohen Canyon und einen See unter einer Decke voller Glühwürmchen bis zum unterirdischen Wasserfall – und zurück ans Licht.",
-  "en": "An imaginary river cave: from the daylight of the entrance through lit halls, a tall canyon and a lake under a ceiling full of glow-worms to the underground waterfall – and back out into the light."
+  "de": "Eine erfundene Flusshöhle: Aus einer Kalkschlucht im Tageslicht rudert man in den Berg, durch ausgeleuchtete Hallen, einen hohen Canyon und einen See unter einer Decke voller Glühwürmchen – und auf der anderen Seite hinaus in eine Dschungelschlucht bis zum Wasserfall. Das Wasser ist glasklar.",
+  "en": "An imaginary river cave: from a sunlit limestone gorge into the mountain, through lit halls, a tall canyon and a lake under a ceiling full of glow-worms – and out on the other side into a jungle gorge up to the waterfall. The water is crystal clear."
  },
  "highlights": [
   {
    "name": {
-    "de": "Eingangshalle",
-    "en": "Entrance hall"
+    "de": "Höhleneingang",
+    "en": "Cave mouth"
    },
-   "side": "hinten",
+   "side": "vorne",
    "note": {
-    "de": "Tageslicht im Rücken",
-    "en": "daylight behind you"
+    "de": "der Fluss verschwindet im Berg",
+    "en": "the river vanishes into the mountain"
    }
   },
   {
@@ -54,20 +54,20 @@
   },
   {
    "name": {
-    "de": "Wasserfallhalle",
-    "en": "Waterfall hall"
+    "de": "Dschungelschlucht",
+    "en": "Jungle gorge"
    },
-   "side": "vorne",
+   "side": "beide",
    "note": {
-    "de": "Wende vor dem Wasserfall",
-    "en": "turn before the waterfall"
+    "de": "wieder Tageslicht, Wende am Wasserfall",
+    "en": "daylight again, turn at the waterfall"
    }
   }
  ],
  "cave": {
-  "one_way_m": 2400,
-  "back_m": 90,
-  "end_m": 75,
+  "one_way_m": 3600,
+  "back_m": 60,
+  "end_m": 80,
   "blend_m": 70,
   "axis_offset_m": 5.0,
   "return_offset_m": 10.0,
@@ -99,16 +99,43 @@
    ]
   },
   "preview_at": [
-   70,
-   820,
-   1230,
-   1620
+   420,
+   1700,
+   2250,
+   3050
   ],
   "zones": [
    {
+    "name": "Schlucht vor dem Berg",
+    "open": 1,
+    "p_top": 6.0,
+    "rim": 45,
+    "rim_rise": 10,
+    "channel": 19,
+    "bank_h": 0.5,
+    "rough": 3.4,
+    "lamp_spacing": 40,
+    "lamp_r": 1,
+    "lamp_g": 1,
+    "lamp_b": 1,
+    "lamp_power": 0,
+    "stalactites": 0,
+    "stalagmites": 0,
+    "columns": 0,
+    "depth": 3.2,
+    "floor_rocks": 0.56,
+    "sunken": 0.0,
+    "from": -60,
+    "to": 520,
+    "w": 24,
+    "h": 68,
+    "trees": 1.21,
+    "towers": 0.07
+   },
+   {
     "name": "Eingangshalle",
-    "from": -90,
-    "to": 260,
+    "from": 520,
+    "to": 820,
     "w": 30,
     "h": 26,
     "p_top": 2.3,
@@ -123,30 +150,14 @@
     "stalactites": 0.6,
     "stalagmites": 0.5,
     "columns": 0.02,
-    "accents": [
-     {
-      "s": -82,
-      "lat": 0,
-      "y": 14,
-      "dir": [
-       0,
-       -0.15,
-       1
-      ],
-      "color": [
-       0.75,
-       0.85,
-       1.0
-      ],
-      "power": 1600,
-      "cone": -0.6
-     }
-    ]
+    "depth": 3.5,
+    "floor_rocks": 0.35,
+    "sunken": 0.0
    },
    {
     "name": "Gang",
-    "from": 260,
-    "to": 590,
+    "from": 820,
+    "to": 1150,
     "w": 20,
     "h": 13,
     "p_top": 3.0,
@@ -156,12 +167,15 @@
     "lamp_g": 0.72,
     "lamp_b": 0.42,
     "lamp_power": 0.8,
-    "stalactites": 0.9
+    "stalactites": 0.9,
+    "depth": 3.2,
+    "floor_rocks": 0.28,
+    "sunken": 0.0
    },
    {
     "name": "Kathedrale",
-    "from": 590,
-    "to": 1060,
+    "from": 1150,
+    "to": 1620,
     "w": 54,
     "h": 52,
     "p_top": 2.0,
@@ -178,7 +192,7 @@
     "columns": 0.08,
     "accents": [
      {
-      "s": 760,
+      "s": 1320,
       "lat": 30,
       "y": 1.2,
       "dir": [
@@ -194,7 +208,7 @@
       "power": 1400
      },
      {
-      "s": 900,
+      "s": 1460,
       "lat": -32,
       "y": 1.2,
       "dir": [
@@ -210,7 +224,7 @@
       "power": 1400
      },
      {
-      "s": 990,
+      "s": 1550,
       "lat": 34,
       "y": 1.2,
       "dir": [
@@ -225,12 +239,15 @@
       ],
       "power": 1400
      }
-    ]
+    ],
+    "depth": 4.5,
+    "floor_rocks": 0.42,
+    "sunken": 0.36
    },
    {
     "name": "Canyon",
-    "from": 1060,
-    "to": 1390,
+    "from": 1620,
+    "to": 1950,
     "w": 17,
     "h": 40,
     "p_top": 4.5,
@@ -240,12 +257,15 @@
     "lamp_g": 0.85,
     "lamp_b": 0.95,
     "lamp_power": 1.1,
-    "stalactites": 0.3
+    "stalactites": 0.3,
+    "depth": 7.0,
+    "floor_rocks": 0.17,
+    "sunken": 0.0
    },
    {
     "name": "Glühwürmchensee",
-    "from": 1390,
-    "to": 1860,
+    "from": 1950,
+    "to": 2420,
     "w": 44,
     "h": 19,
     "p_top": 3.2,
@@ -256,12 +276,15 @@
     "lamp_b": 1.0,
     "lamp_power": 0.55,
     "stalactites": 0.5,
-    "glowworms": 1.0
+    "glowworms": 1.0,
+    "depth": 2.8,
+    "floor_rocks": 0.49,
+    "sunken": 0.3
    },
    {
     "name": "Gang",
-    "from": 1860,
-    "to": 2150,
+    "from": 2420,
+    "to": 2600,
     "w": 21,
     "h": 15,
     "p_top": 2.8,
@@ -271,12 +294,15 @@
     "lamp_g": 0.74,
     "lamp_b": 0.46,
     "lamp_power": 0.8,
-    "stalactites": 1.0
+    "stalactites": 1.0,
+    "depth": 3.2,
+    "floor_rocks": 0.28,
+    "sunken": 0.0
    },
    {
-    "name": "Wasserfallhalle",
-    "from": 2150,
-    "to": 2475,
+    "name": "Ausgangshalle",
+    "from": 2600,
+    "to": 2820,
     "w": 46,
     "h": 38,
     "p_top": 2.1,
@@ -291,27 +317,71 @@
     "stalactites": 1.2,
     "stalagmites": 1.4,
     "columns": 0.05,
-    "accents": [
-     {
-      "s": 2462,
-      "lat": 0,
-      "y": 1.0,
-      "dir": [
-       0,
-       0.5,
-       1
-      ],
-      "color": [
-       0.7,
-       0.85,
-       1.0
-      ],
-      "power": 2500,
-      "cone": -0.4
-     }
-    ]
+    "depth": 4.0,
+    "floor_rocks": 0.49,
+    "sunken": 0.24
+   },
+   {
+    "name": "Schlucht hinter dem Berg",
+    "open": 1,
+    "p_top": 6.0,
+    "rim": 45,
+    "rim_rise": 6,
+    "channel": 19,
+    "bank_h": 0.5,
+    "rough": 3.4,
+    "lamp_spacing": 40,
+    "lamp_r": 1,
+    "lamp_g": 1,
+    "lamp_b": 1,
+    "lamp_power": 0,
+    "stalactites": 0,
+    "stalagmites": 0,
+    "columns": 0,
+    "depth": 3.2,
+    "floor_rocks": 0.56,
+    "sunken": 0.0,
+    "from": 2820,
+    "to": 3700,
+    "w": 30,
+    "h": 52,
+    "trees": 1.65,
+    "towers": 0.1
    }
   ],
-  "exposure": 0.85
+  "exposure": 0.85,
+  "water": {
+   "clarity": 0.72,
+   "depth_m": 4.0,
+   "absorb": [
+    0.16,
+    0.055,
+    0.04
+   ],
+   "inscatter": [
+    0.004,
+    0.022,
+    0.026
+   ],
+   "caustics": 0.7
+  },
+  "qualities": [
+   "standard",
+   "hoch"
+  ],
+  "daylight": {
+   "sun_az": 205,
+   "sun_el": 56,
+   "sun": [
+    2.3,
+    2.15,
+    1.9
+   ],
+   "sky": [
+    0.3,
+    0.42,
+    0.62
+   ]
+  }
  }
 }

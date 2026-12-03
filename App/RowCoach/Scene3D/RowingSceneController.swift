@@ -190,6 +190,10 @@ final class RowingSceneController {
         material.metallic = .init(floatLiteral: 0)
         material.specular = .init(floatLiteral: 0.6)
         material.faceCulling = .none
+        // Klares Höhlenwasser: halbdurchsichtig, der im Kartenpaket gebaute Grund scheint durch
+        if env.waterOpacity < 1 {
+            material.blending = .transparent(opacity: .init(floatLiteral: max(env.waterOpacity, 0.05)))
+        }
         if env.waterWaveStrength > 0,
            let image = ProceduralTextures.waterNormalMap(strength: env.waterWaveStrength),
            let texture = try? await TextureResource(image: image, options: .init(semantic: .normal)) {
@@ -472,6 +476,66 @@ final class RowingSceneController {
     }
 
     /// Wesen der Strecke (course.json "creatures"); vor dem Laden der Landschaft setzen (Modell entsteht hier)
+    // MARK: - Höhle mit Tageslicht (Durchfahrt)
+
+    /// Abschnitte unter der Erde (Meter der Hinfahrt) und die Strecke zum Zuordnen der Bootsposition
+    private var caveSpans: [[Double]] = []
+    private var cavePath: [(x: Double, z: Double, s: Double)] = []
+    private var caveBlend: Float = -1
+    private var caveCheckTime: CFTimeInterval = 0
+
+    /// Durchfahrt-Höhle (course.json "cave_spans"): beim Ein- und Ausfahren Licht und Wasser weich zwischen Tag und
+    /// Höhle überblenden. Fels und Pflanzen sind unbeleuchtet (Licht eingerechnet); es ändern sich nur das Licht auf
+    /// Boot und Figur und das Wasser.
+    func setCaveSpans(_ course: Course) {
+        caveSpans = course.hasDaylightSections ? (course.caveSpans ?? []) : []
+        caveBlend = -1
+        cavePath = []
+        guard !caveSpans.isEmpty else { return }
+        var s = 0.0
+        var prev: (Double, Double)?
+        for (i, p) in course.pathXZ.enumerated() where p.count >= 2 {
+            if let q = prev { s += hypot(p[0] - q.0, p[1] - q.1) }
+            prev = (p[0], p[1])
+            if i % 4 == 0 { cavePath.append((p[0], p[1], s)) }
+        }
+    }
+
+    /// 0 = Tageslicht, 1 = tief in der Höhle (50 m Übergang hinter dem Portal)
+    private func caveFactor(x: Double, z: Double) -> Float {
+        guard !cavePath.isEmpty else { return 0 }
+        var best = Double.infinity, s = 0.0
+        for p in cavePath {
+            let d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z)
+            if d < best { best = d; s = p.s }
+        }
+        var f = 0.0
+        for span in caveSpans {
+            let inside = min(s - span[0], span[1] - s)       // Meter bis zum nächsten Portal (negativ = draussen)
+            f = max(f, min(max((inside + 10) / 60, 0), 1))
+        }
+        return Float(f)
+    }
+
+    private func updateCaveLight(now: CFTimeInterval) {
+        guard !caveSpans.isEmpty, now - caveCheckTime > 0.2 else { return }
+        caveCheckTime = now
+        let f = caveFactor(x: boatX, z: boatZ)
+        guard abs(f - caveBlend) > 0.01 else { return }
+        caveBlend = f
+        let day = environment, cave = SceneEnvironment.cave
+        func mix(_ a: SIMD3<Float>, _ b: SIMD3<Float>) -> SIMD3<Float> { a + (b - a) * f }
+        sun.light = DirectionalLightComponent(color: UIColor(rgb: mix(day.sunColor, cave.sunColor)),
+                                              intensity: day.sunIntensity + (cave.sunIntensity - day.sunIntensity) * f)
+        if let water, var model = water.components[ModelComponent.self],
+           var m = model.materials.first as? PhysicallyBasedMaterial {
+            m.baseColor = .init(tint: UIColor(rgb: mix(day.waterColor, cave.waterColor)), texture: m.baseColor.texture)
+            m.specular = .init(floatLiteral: 0.6 + (0.25 - 0.6) * f)   // in der Höhle kaum Himmelsspiegelung
+            model.materials[0] = m
+            water.components.set(model)
+        }
+    }
+
     func setCreatures(_ names: [String]) {
         nessie.enabled = names.contains("nessie")
     }
@@ -588,6 +652,7 @@ final class RowingSceneController {
         updatePaceLine(dt: dt, now: now)
         traffic.step(now: now, boatX: boatX, boatZ: boatZ, heading: boatHeading)   // Verkehr (Team L)
         nessie.step(dt: dt, boatX: boatX, boatZ: boatZ, heading: boatHeading)
+        updateCaveLight(now: now)
         raceRowers.step(dt: dt, now: now, eye: eye)
 
         updateStroke(dt: dt, now: now)

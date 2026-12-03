@@ -47,6 +47,8 @@ struct SceneEnvironment: Equatable, Sendable {
     var waterTileSize: Float
     /// Drift der Wellen in m/s (x = Ost, y = Süd), 0 = stehend
     var waterDrift: SIMD2<Float>
+    /// Deckkraft des Wassers (1 = undurchsichtig; klares Höhlenwasser: kleiner, der Grund scheint durch)
+    var waterOpacity: Float = 1
 
     // MARK: Dunst
     var hazeColor: SIMD3<Float>
@@ -130,6 +132,27 @@ struct SceneEnvironment: Equatable, Sendable {
         hazeDistance: 4000,
         hazeHeight: 550
     )
+
+    /// Höhle mit klarem Wasser (course.json "water_clarity"): Wasser halbdurchsichtig, glatter
+    static func cave(waterClarity: Double) -> SceneEnvironment {
+        var env = cave
+        let c = Float(min(max(waterClarity, 0), 0.9))
+        guard c > 0 else { return env }
+        env.name = "Höhle, klares Wasser"
+        env.waterOpacity = 1 - 0.85 * c
+        env.waterWaveStrength = 0.05
+        return env
+    }
+
+    /// Klares Wasser auch unter freiem Himmel (Schluchten einer Durchfahrt-Höhle)
+    func withWaterClarity(_ clarity: Double) -> SceneEnvironment {
+        let c = Float(min(max(clarity, 0), 0.9))
+        guard c > 0 else { return self }
+        var env = self
+        env.waterOpacity = 1 - 0.8 * c
+        env.waterColor = [0.02, 0.09, 0.10]
+        return env
+    }
 
     static func forSun(_ sun: SolarPosition, name: String? = nil) -> SceneEnvironment {
         forSun(azimuth: sun.azimuthDegrees, elevation: sun.elevationDegrees, name: name)

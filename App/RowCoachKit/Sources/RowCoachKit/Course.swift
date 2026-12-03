@@ -109,6 +109,17 @@ public struct Course: Codable, Equatable, Sendable, Identifiable {
     public var setting: String?
     /// Höhlenstrecke (`setting` == "cave")
     public var isCave: Bool { setting == "cave" }
+    /// Klares Wasser (optional, Höhlen): 0 = undurchsichtig wie bisher … 0,9 = fast durchsichtig; der Grund mit Sand,
+    /// Steinen und versunkenen Tropfsteinen ist dann im Kartenpaket gebaut und durch das Wasser zu sehen.
+    public var waterClarity: Double?
+    /// Höhle mit Tageslicht-Abschnitten (optional, cave.py mit offenen Schluchten): Abschnitte [von, bis] in Metern der
+    /// Hinfahrt, die unter der Erde liegen. Dort gilt Höhlenlicht, sonst Sonne und Himmel; dazwischen blendet die App
+    /// weich über. Fehlt das Feld bei einer Höhle, liegt die ganze Strecke unter der Erde.
+    public var caveSpans: [[Double]]?
+    /// Höhle mit Abschnitten unter freiem Himmel (Durchfahrt durch einen Berg)
+    public var hasDaylightSections: Bool { isCave && !(caveSpans ?? []).isEmpty }
+    /// `waterClarity` auf 0…0,9 begrenzt (0 ohne Angabe)
+    public var resolvedWaterClarity: Double { min(max(waterClarity ?? 0, 0), 0.9) }
 
     /// Farbe (`image`, RGB) und Deckkraft (`alpha`, Graustufen) einer Fläche knapp über dem Wasser, Pfade relativ zum
     /// Kartenordner wie `scene` (die Dateien liegen neben der Szene); Ausschnitt in Szenenkoordinaten
@@ -165,7 +176,7 @@ public struct Course: Codable, Equatable, Sendable, Identifiable {
         case traffic
         case description, highlights, bridges
         case waterTint = "water_tint"
-        case creatures, setting
+        case creatures, setting, waterClarity = "water_clarity", caveSpans = "cave_spans"
         case endBehavior = "end_behavior", returnOffsetM = "return_offset_m", turnRadiusM = "turn_radius_m"
         case oneWayM = "one_way_m", totalM = "total_m", originLV95 = "origin_lv95"
         case crs, origin
@@ -236,6 +247,9 @@ public struct Course: Codable, Equatable, Sendable, Identifiable {
         waterTint = try? c.decodeIfPresent(WaterTint.self, forKey: .waterTint)   // tolerant wie die Streckenseite
         creatures = try? c.decodeIfPresent([String].self, forKey: .creatures)
         setting = try? c.decodeIfPresent(String.self, forKey: .setting)
+        let clarity = try? c.decodeIfPresent(Double.self, forKey: .waterClarity)
+        waterClarity = clarity.flatMap { $0.isFinite ? $0 : nil }
+        caveSpans = (try? c.decodeIfPresent([[Double]].self, forKey: .caveSpans))?.filter { $0.count == 2 && $0[0] < $0[1] }
         // tolerant: unbekannte Werte (künftige Verhalten) gelten als fehlend, dann abgeleitet
         endBehavior = try? c.decodeIfPresent(EndBehavior.self, forKey: .endBehavior)
         let offset = try? c.decodeIfPresent(Double.self, forKey: .returnOffsetM)
