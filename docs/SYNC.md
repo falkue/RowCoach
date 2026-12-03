@@ -5,6 +5,18 @@ später. **Kostenlos, freiwillig, offline zuerst.** Die App funktioniert ohne Ko
 Anmeldung stellt sie keine einzige Anfrage an unseren Server (Ausnahme: der Streckenkatalog beim Laden einer Strecke,
 docs/STRECKEN-SERVER.md). Rennen (Abo) und Forschung sind eigene Bausteine; hier liegen nur ihre Grundlagen.
 
+## Keine Gesundheitsdaten in der Synchronisation (Falk 03.12.2026)
+
+Apple App Review Guideline 5.1.3 verbietet persönliche Gesundheitsdaten in iCloud; Apple Health gleicht sie selbst ab.
+Darum gehen nie zum Server: Puls je Probe, Pulszonen, RR-Abstände, Puls in Splits und Programmphasen, Pulsgurt,
+Aktivenergie (aus dem Körpergewicht geschätzt) – `WorkoutRecord.withoutHealthData()` in `AppSyncStore.ride(id:)` –,
+die Einstellungen `profile.maxHR`, `profile.restHR`, `profile.weightKg` (aus `SyncSettingsCatalog` entfernt) und im
+Schwellenprofil Herzprofil und Gesundheitsfragen (`ThresholdProfile.encodedForSync`; beim Übernehmen behält jedes
+Gerät seine eigenen, `merged(withRemote:)`). Fahrten anderer Geräte kommen ohne Puls an; die eigenen behalten ihn.
+Einmalige Bereinigung ab Build 9: `ICloudSyncController.syncNow` löscht beim ersten Abgleich je Gerät die Zone
+(`icloud.healthDataRemoved.v1`) und lädt danach alles ohne Gesundheitsdaten neu hoch. Tests:
+`SyncHealthFilterTests`.
+
 ## iCloud (CloudKit), seit 29.11.2026 in der Dev-Fassung; Firebase vorerst aus
 
 Entscheidung (Falk, 29.11.2026): Die kostenlose Synchronisation zwischen den eigenen Apple-Geräten läuft über die

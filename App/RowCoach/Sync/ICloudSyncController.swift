@@ -1,6 +1,7 @@
 import Foundation
 import CloudKit
 import Observation
+import os
 import SwiftData
 import RowCoachKit
 
@@ -130,9 +131,24 @@ final class ICloudSyncController {
 
     // MARK: Abgleich
 
+    /// Einmal je Gerät (Build 9): Daten in iCloud aus Fassungen, die noch Puls, Körpergewicht und Herzprofil
+    /// mitschickten, löschen; der folgende Abgleich lädt alles ohne Gesundheitsdaten neu hoch (jedes Gerät lädt dabei
+    /// alle Fahrten hoch, die es kennt).
+    static let healthPurgeKey = "icloud.healthDataRemoved.v1"
+    private static let log = Logger(subsystem: "com.falkue.RowCoach", category: "Sync")
+
     func syncNow() async {
         guard enabled, let engine = ensureEngine(), !isWorking else { return }
         isWorking = true
+        if !UserDefaults.standard.bool(forKey: Self.healthPurgeKey) {
+            do {
+                try await engine.deleteServerData()
+                UserDefaults.standard.set(true, forKey: Self.healthPurgeKey)
+                Self.log.notice("iCloud: alte Daten mit Gesundheitsdaten entfernt, lade neu hoch")
+            } catch {
+                Self.log.error("iCloud: Bereinigung fehlgeschlagen, nächster Versuch beim nächsten Abgleich")
+            }
+        }
         let outcome = await engine.sync()
         isWorking = false
         switch outcome {

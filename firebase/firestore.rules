@@ -80,7 +80,7 @@ service cloud.firestore {
     // ---------- Einstellungen ----------
 
     function settingsFields(doc) {
-      return doc == 'profile' ? ['rower', 'maxHR', 'restHR', 'best2k', 'weightKg', 'threshold']
+      return doc == 'profile' ? ['rower', 'best2k', 'threshold']  // ohne Gesundheitsdaten (03.12.2026)
         : doc == 'program' ? ['active']
         : doc == 'motivation' ? ['weeklyGoal', 'successLines', 'milestones', 'goalKind', 'goalMinutes', 'goalSince',
                                  'goalReviewDismissed', 'pauses', 'intention']

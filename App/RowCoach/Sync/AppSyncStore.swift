@@ -45,7 +45,8 @@ final class AppSyncStore: SyncLocalStore {
         }
     }
 
-    func ride(id: UUID) async -> WorkoutRecord? { store.item(id: id)?.record }
+    /// Fahrt für den Server: ohne Gesundheitsdaten (Puls & Co. bleiben auf dem Gerät und in Apple Health)
+    func ride(id: UUID) async -> WorkoutRecord? { store.item(id: id)?.record?.withoutHealthData() }
 
     func apply(inserts: [WorkoutRecord], effortUpdates: [UUID: WorkoutEffort?], deletions: [UUID]) async {
         isApplying = true

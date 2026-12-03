@@ -43,7 +43,7 @@ struct ICloudSyncSection: View {
         } header: {
             Text("iCloud-Synchronisation")
         } footer: {
-            Text("Fahrten, Profil und Einstellungen gleichen sich über deine private iCloud zwischen deinen Apple-Geräten ab. Nur du hast Zugriff, auch wir nicht.")
+            Text("Fahrten, Profil und Einstellungen gleichen sich über deine private iCloud zwischen deinen Apple-Geräten ab. Nur du hast Zugriff, auch wir nicht. Gesundheitsdaten wie Puls und Körpergewicht bleiben auf dem Gerät und in Apple Health.")
         }
         .confirmationDialog("Daten in iCloud löschen?", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("In iCloud löschen", role: .destructive) { Task { await sync.deleteICloudData() } }

@@ -421,8 +421,12 @@ public struct ThresholdProfile: Codable, Equatable, Sendable {
 
     /// Für die Synchronisation: höchstens `maxBytes` (Feldgrenze der Server-Regeln 16 000 Zeichen); fällt die
     /// Grenze, werden die ältesten nicht aktiven Schätzungen weggelassen (lokal bleibt der ganze Verlauf).
+    /// Fassung für die Synchronisation: ohne Herzprofil (Maximal-, Ruhe-, Schwellenpuls, Geburtsjahr) und ohne
+    /// Antworten der Gesundheitsfragen (Gesundheitsdaten bleiben auf dem Gerät, Falk 03.12.2026)
     public func encodedForSync(maxBytes: Int = 15_000) -> Data {
         var p = self
+        p.heart = HeartProfile()
+        p.healthScreen = nil
         var data = p.encoded()
         while data.count > maxBytes, let i = p.estimates.lastIndex(where: { $0.statusValue != .active }) {
             p.estimates.remove(at: i)
@@ -435,6 +439,9 @@ public struct ThresholdProfile: Codable, Equatable, Sendable {
     /// Fassung von dort; nur hier vorhandene ältere Schätzungen bleiben, aber nie als aktive)
     public func merged(withRemote remote: ThresholdProfile) -> ThresholdProfile {
         var out = remote
+        // Gesundheitsdaten kommen nie vom Server (dort nicht gespeichert): die eigenen behalten
+        out.heart = heart
+        out.healthScreen = healthScreen
         let remoteIds = Set(remote.estimates.map(\.id))
         let hasActive = remote.active != nil
         for var e in estimates where !remoteIds.contains(e.id) {

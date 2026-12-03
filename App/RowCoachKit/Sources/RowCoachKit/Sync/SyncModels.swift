@@ -303,10 +303,9 @@ public enum SyncSettingsCatalog {
     /// Darstellung, Strecken-Server) bleibt lokal.
     public static let keys: [SyncSettingKey] = [
         SyncSettingKey(RowerProfile.storageKey, profile, "rower", .json),
-        SyncSettingKey("profile.maxHR", profile, "maxHR", .int),
-        SyncSettingKey("profile.restHR", profile, "restHR", .int),
+        // Maximal- und Ruhepuls und Körpergewicht nicht (Gesundheitsdaten, Falk 03.12.2026, Guideline 5.1.3);
+        // ältere App-Fassungen senden sie noch – unbekannte Pfade ignoriert applySettings
         SyncSettingKey("profile.best2k", profile, "best2k", .double),
-        SyncSettingKey("profile.weightKg", profile, "weightKg", .double),
         // Schwellenprofil (docs/schwelle/SPEC.md; gekürzt auf die Feldgrenze, siehe ThresholdProfile.encodedForSync)
         SyncSettingKey("threshold.profile.v1", profile, "threshold", .json),
         SyncSettingKey("trainingProgram.active", program, "active", .json),

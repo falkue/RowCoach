@@ -260,7 +260,7 @@ final class SyncEngineTests: XCTestCase {
         let backend = InMemorySyncBackend()
         let device = Device("a", backend: backend, auth: NoopAuthProvider())
         do { let r0 = makeRecord(minutes: 5); device.store.records[r0.id] = r0 }
-        device.store.settings["profile/maxHR"] = "185"
+        device.store.settings["profile/best2k"] = "185"
         let outcome = await device.sync(0)
         XCTAssertEqual(outcome, .signedOut)
         await device.engine.noteLocalChanges()
@@ -402,13 +402,13 @@ final class SyncEngineTests: XCTestCase {
         let backend = InMemorySyncBackend()
         let auth = InMemoryAuthProvider(signedIn: googleUser)
         let a = Device("a", backend: backend, auth: auth), b = Device("b", backend: backend, auth: auth)
-        a.store.settings["profile/maxHR"] = "185"
+        a.store.settings["profile/rower"] = "185"
         a.store.settings["profile/best2k"] = "430"
         _ = await a.sync(0)
         _ = await b.sync(1)
-        XCTAssertEqual(b.store.settings["profile/maxHR"], "185")
-        // A ändert den Maximalpuls, B die Bestzeit – beides bleibt
-        a.store.settings["profile/maxHR"] = "190"
+        XCTAssertEqual(b.store.settings["profile/rower"], "185")
+        // A ändert die Figur, B die Bestzeit – beides bleibt
+        a.store.settings["profile/rower"] = "190"
         await a.engine.noteLocalChanges(now: Date(timeIntervalSince1970: 1_800_000_010))
         b.store.settings["profile/best2k"] = "425"
         await b.engine.noteLocalChanges(now: Date(timeIntervalSince1970: 1_800_000_011))
@@ -416,7 +416,7 @@ final class SyncEngineTests: XCTestCase {
         _ = await a.sync(21)
         _ = await b.sync(22)
         for d in [a, b] {
-            XCTAssertEqual(d.store.settings["profile/maxHR"], "190")
+            XCTAssertEqual(d.store.settings["profile/rower"], "190")
             XCTAssertEqual(d.store.settings["profile/best2k"], "425")
         }
         // gleiches Feld: spätere Änderung gewinnt, auch wenn sie zuerst hochgeladen wird
@@ -446,16 +446,16 @@ final class SyncEngineTests: XCTestCase {
         let backend = InMemorySyncBackend()
         let auth = InMemoryAuthProvider(signedIn: googleUser)
         let a = Device("a", backend: backend, auth: auth)
-        a.store.settings["profile/maxHR"] = "178"
+        a.store.settings["profile/best2k"] = "178"
         _ = await a.sync(0)
         // neues Gerät hat schon einen (älteren) Wert gespeichert, bevor es sich anmeldet
         let b = Device("b", backend: backend, auth: auth)
-        b.store.settings["profile/maxHR"] = "185"
-        b.store.settings["profile/restHR"] = "50"
+        b.store.settings["profile/best2k"] = "185"
+        b.store.settings["profile/rower"] = "50"
         let rb = report(await b.sync(1000))
-        XCTAssertEqual(b.store.settings["profile/maxHR"], "178", "der Server gewinnt beim ersten Abgleich")
-        XCTAssertEqual(rb.pushedSettings, 1) // nur restHR, das der Server nicht kannte
-        XCTAssertEqual(backend.storedSettings["profile"]?.fields["restHR"]?.value, "50")
+        XCTAssertEqual(b.store.settings["profile/best2k"], "178", "der Server gewinnt beim ersten Abgleich")
+        XCTAssertEqual(rb.pushedSettings, 1) // nur rower, das der Server nicht kannte
+        XCTAssertEqual(backend.storedSettings["profile"]?.fields["rower"]?.value, "50")
     }
 
     func testFailureMidwayRecoversWithoutDuplicates() async {
@@ -488,7 +488,7 @@ final class SyncEngineTests: XCTestCase {
         let a = Device("a", backend: backend, auth: auth)
         let r = makeRecord(minutes: 1)
         a.store.records[r.id] = r
-        a.store.settings["profile/maxHR"] = "185"
+        a.store.settings["profile/best2k"] = "185"
         _ = await a.sync(0)
         let yes = ConsentRecord(kind: .research, granted: true, textVersion: "research-2026-11", locale: "de",
                                 decidedAt: Date(timeIntervalSince1970: 1_800_000_000))
@@ -500,7 +500,7 @@ final class SyncEngineTests: XCTestCase {
         let export = try await a.engine.exportServerData()
         XCTAssertEqual(export.rides.map(\.id), [r.id])
         XCTAssertEqual(export.consents, [no])
-        XCTAssertEqual(export.settings["profile"]?.fields["maxHR"]?.value, "185")
+        XCTAssertEqual(export.settings["profile"]?.fields["best2k"]?.value, "185")
         let json = try export.jsonData()
         XCTAssertNoThrow(try JSONDecoder().decode(SyncExportProbe.self, from: json))
         try await a.engine.deleteServerData()
@@ -543,8 +543,7 @@ final class SyncEngineTests: XCTestCase {
             XCTAssertNil(k.field.range(of: "[^A-Za-z0-9]", options: .regularExpression), k.field)
         }
         // Firestore-Regeln: die Feldlisten dort müssen zum Katalog passen
-        XCTAssertEqual(SyncSettingsCatalog.fields(of: "profile"), ["rower", "maxHR", "restHR", "best2k", "weightKg",
-                                                                  "threshold"])
+        XCTAssertEqual(SyncSettingsCatalog.fields(of: "profile"), ["rower", "best2k", "threshold"])   // ohne Gesundheitsdaten
     }
 }
 
@@ -641,7 +640,7 @@ final class CloudKitSyncLogicTests: XCTestCase {
         let flag = Flag(false)
         let d = iCloudDevice("a", backend: backend, flag: flag, box: AccountBox(.available(accountKey: "icloudA")))
         do { let r0 = makeRecord(minutes: 2); d.store.records[r0.id] = r0 }
-        d.store.settings["profile/maxHR"] = "185"
+        d.store.settings["profile/best2k"] = "185"
         let outcome = await d.engine.sync(now: at(0))
         XCTAssertEqual(outcome, .disabled)
         await d.engine.noteLocalChanges(now: at(1))
@@ -698,7 +697,7 @@ final class CloudKitSyncLogicTests: XCTestCase {
         let d = iCloudDevice("a", backend: backend, flag: Flag(true), box: box)
         let r1 = makeRecord(minutes: 1)
         d.store.records[r1.id] = r1
-        d.store.settings["profile/maxHR"] = "185"
+        d.store.settings["profile/best2k"] = "185"
         do { let rep = report(await d.engine.sync(now: at(0))); XCTAssertEqual(rep.pushedRides, 1) }
         let ledgerA = d.store.ledgers["icloudA"]
         XCTAssertNotNil(ledgerA)
@@ -779,5 +778,47 @@ final class CloudKitSyncLogicTests: XCTestCase {
         let o2 = await a.sync(10)
         XCTAssertEqual(o2, .failed(.rateLimited(retryAfter: 30)))
         do { let rep = report(await a.sync(20)); XCTAssertEqual(rep.pushedRides, 1) }
+    }
+}
+
+/// Gesundheitsdaten bleiben aus der Synchronisation (Falk 03.12.2026, Guideline 5.1.3)
+final class SyncHealthFilterTests: XCTestCase {
+    func testRideWithoutHealthData() {
+        var r = makeRecord(minutes: 2, effort: WorkoutEffort(estimate: 6, userScore: 7))
+        r.header.device.heartRateSensorName = "Polar H10"
+        r.summary.activeCalories = 250
+        r.planPhases = [PlanPhaseResult(index: 0, kind: "work", label: "A", startTime: 0, endTime: 60,
+                                        startDistance: 0, endDistance: 250, averageStrokeRate: 22,
+                                        averageHeartRate: 150, completed: true)]
+        XCTAssertTrue(r.containsHealthData)
+        let s = r.withoutHealthData()
+        XCTAssertFalse(s.containsHealthData)
+        // Trainingsdaten bleiben
+        XCTAssertEqual(s.samples.count, r.samples.count)
+        XCTAssertEqual(s.samples.map(\.power), r.samples.map(\.power))
+        XCTAssertEqual(s.summary.distance, r.summary.distance)
+        XCTAssertEqual(s.summary.calories, r.summary.calories)
+        XCTAssertEqual(s.splits.map(\.duration), r.splits.map(\.duration))
+        XCTAssertEqual(s.effort, r.effort)
+        XCTAssertEqual(s.header.courseId, r.header.courseId)
+    }
+
+    func testHealthSettingsNotInCatalog() {
+        let paths = Set(SyncSettingsCatalog.keys.map(\.localKey))
+        for k in ["profile.maxHR", "profile.restHR", "profile.weightKg"] { XCTAssertFalse(paths.contains(k), k) }
+        XCTAssertTrue(paths.contains("profile.best2k"))
+    }
+
+    func testThresholdSyncWithoutHeartAndHealthScreen() throws {
+        let screen = HealthScreen(answeredAt: Date(timeIntervalSince1970: 1_800_000_000), answers: ["heart": false])
+        let local = ThresholdProfile(heart: HeartProfile(maxHR: 185, restHR: 50, lthr: 165, birthYear: 1975),
+                                     healthScreen: screen)
+        let sent = try XCTUnwrap(ThresholdProfile.decode(local.encodedForSync()))
+        XCTAssertEqual(sent.heart, HeartProfile())
+        XCTAssertNil(sent.healthScreen)
+        // Stand eines anderen Geräts übernehmen: eigene Gesundheitsdaten bleiben
+        let merged = local.merged(withRemote: sent)
+        XCTAssertEqual(merged.heart.maxHR, 185)
+        XCTAssertEqual(merged.healthScreen, screen)
     }
 }

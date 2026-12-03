@@ -1359,7 +1359,7 @@ EN = {
     # iCloud-Synchronisation (CloudKit, docs/SYNC.md „iCloud (CloudKit)“); Firebase-Konto nur noch für Rennen
     'iCloud-Synchronisation': 'iCloud sync',
     'Mit iCloud synchronisieren': 'Sync with iCloud',
-    'Fahrten, Profil und Einstellungen gleichen sich über deine private iCloud zwischen deinen Apple-Geräten ab. Nur du hast Zugriff, auch wir nicht.': 'Rows, profile and settings sync between your Apple devices through your private iCloud. Only you have access – not even we do.',
+    'Fahrten, Profil und Einstellungen gleichen sich über deine private iCloud zwischen deinen Apple-Geräten ab. Nur du hast Zugriff, auch wir nicht. Gesundheitsdaten wie Puls und Körpergewicht bleiben auf dem Gerät und in Apple Health.': 'Rows, profile and settings sync between your Apple devices through your private iCloud. Only you have access – not even we do. Health data such as heart rate and body weight stays on the device and in Apple Health.',
     'Daten in iCloud löschen': 'Delete data in iCloud',
     'Daten in iCloud löschen?': 'Delete data in iCloud?',
     'In iCloud löschen': 'Delete in iCloud',

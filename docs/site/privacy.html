@@ -30,7 +30,7 @@ plan in your <strong>private iCloud database</strong> (Apple CloudKit) so they a
 signed in with the same Apple ID. This data lives in your iCloud account with Apple and counts towards your iCloud
 storage; only you can access it — we as the developer can neither see nor analyse it. Apple's iCloud privacy terms
 apply. You can turn sync off at any time; “Delete data in iCloud” removes it from your iCloud while it stays on your
-devices. Unless you turn it on, RowCoach does not connect to iCloud.</p>
+devices. Unless you turn it on, RowCoach does not connect to iCloud. <strong>Health data is never synced:</strong> heart rate, heart-rate zones, body weight, your maximum and resting heart rate and your answers to the health questions stay on the device where they were recorded (and in Apple Health, if you allow it); rows reach your other devices without heart-rate data.</p>
 
 <h2>Data stored on your device</h2>
 <p>Your workouts, heart-rate data, profile values (such as maximum heart rate or your 2000 m time), training plans and
@@ -41,8 +41,7 @@ in your device backup (iCloud or computer) like the data of any other app, under
 <p>If you allow it, RowCoach writes each row to Apple Health as an indoor rowing workout (distance, energy, heart
 rate, effort and – if permitted – the course as a route) and reads workouts and heart rate to analyse your training.
 If you allow it, RowCoach also reads your body weight (read only, never written) to estimate the active energy of your
-rows; you can turn this off in the profile. The weight stays on your device; if you switch on iCloud sync, it is
-stored with your other profile values in your private iCloud (see “iCloud sync”).
+rows; you can turn this off in the profile. The weight stays on your device.
 This exchange happens on your device through Apple's HealthKit. RowCoach never passes Health data to third parties
 and never uses it for advertising. You can change or withdraw access at any time in the Health app.</p>
 
@@ -94,7 +93,7 @@ sie auf all deinen Apple-Geräten mit derselben Apple-ID gleich sind. Diese Date
 und zählen zu deinem iCloud-Speicher; nur du hast Zugriff, wir als Entwickler können sie weder sehen noch auswerten.
 Es gelten die Datenschutzbedingungen von Apple für iCloud. Ausschalten geht jederzeit; „Daten in iCloud löschen“
 entfernt sie aus deiner iCloud, auf deinen Geräten bleiben sie erhalten. Ohne Einschalten stellt RowCoach keine
-Verbindung zu iCloud her.</p>
+Verbindung zu iCloud her. <strong>Gesundheitsdaten werden nie synchronisiert:</strong> Puls, Pulszonen, Körpergewicht, Maximal- und Ruhepuls und deine Antworten auf die Gesundheitsfragen bleiben auf dem Gerät, auf dem sie entstanden sind (und, falls du es erlaubst, in Apple Health); Fahrten kommen ohne Pulsdaten auf deinen anderen Geräten an.</p>
 <h2>Daten auf deinem Gerät</h2>
 <p>Trainings, Pulsdaten, Profilwerte (z. B. Maximalpuls, 2000-m-Zeit), Trainingspläne und Einstellungen liegen nur
 auf deinem Gerät in der App. Sie werden mit der App gelöscht. Wie bei jeder App sind sie Teil deines Geräte-Backups
@@ -103,9 +102,7 @@ auf deinem Gerät in der App. Sie werden mit der App gelöscht. Wie bei jeder Ap
 <p>Wenn du es erlaubst, speichert RowCoach jede Fahrt als Training „Rudern (indoor)“ in Apple Health (Distanz,
 Energie, Puls, Anstrengung und – falls freigegeben – die Strecke als Route) und liest Trainings und Puls, um dein
 Training auszuwerten. Wenn du es erlaubst, liest RowCoach auch dein Körpergewicht (nur lesend, nie schreibend), um die
-aktive Energie deiner Fahrten zu schätzen; im Profil lässt sich das ausschalten. Das Gewicht bleibt auf deinem Gerät;
-schaltest du die iCloud-Synchronisation ein, liegt es wie die übrigen Profilwerte in deiner privaten iCloud (siehe
-„iCloud-Synchronisation“).
+aktive Energie deiner Fahrten zu schätzen; im Profil lässt sich das ausschalten. Das Gewicht bleibt auf deinem Gerät.
 Das geschieht auf deinem Gerät über HealthKit von Apple. RowCoach gibt Gesundheitsdaten nie an
 Dritte weiter und nutzt sie nie für Werbung. Den Zugriff änderst oder widerrufst du jederzeit in der App Health.</p>
 <h2>Bluetooth</h2>
