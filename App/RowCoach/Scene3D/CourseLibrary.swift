@@ -74,7 +74,17 @@ final class CourseLibrary {
          downloadsURL: URL? = CourseLibrary.defaultDownloadsURL) {
         self.baseURL = baseURL
         self.downloadsURL = downloadsURL
+        if let dl = downloadsURL, FileManager.default.fileExists(atPath: dl.path) { Self.excludeFromBackup(dl) }
         reload()
+    }
+
+    /// Geladene Strecken lassen sich jederzeit neu laden: nicht ins iCloud-/Geräte-Backup (Apple, iOS Data Storage
+    /// Guidelines; mehrere GB). Das Attribut gilt für den Ordner samt Inhalt.
+    static func excludeFromBackup(_ url: URL) {
+        var u = url
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? u.setResourceValues(values)
     }
 
     static var defaultDownloadsURL: URL? {
@@ -175,6 +185,7 @@ final class CourseLibrary {
     func storeCatalog(_ c: CourseCatalog) {
         guard let dl = downloadsURL else { return }
         try? FileManager.default.createDirectory(at: dl, withIntermediateDirectories: true)
+        Self.excludeFromBackup(dl)
         if let data = try? c.encoded() { try? data.write(to: dl.appendingPathComponent("catalog.json"), options: .atomic) }
         reload()
     }

@@ -2230,13 +2230,13 @@
         }
       }
     },
-    "Andere Rudergeräte mit Bluetooth FTMS (Beta): am Gerät Bluetooth einschalten und keine andere App verbinden.": {
+    "Andere Rudergeräte mit Bluetooth FTMS: am Gerät Bluetooth einschalten und keine andere App verbinden.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Other rowing machines with Bluetooth FTMS (beta): turn on Bluetooth on the machine and do not connect any other app."
+            "value": "Other rowing machines with Bluetooth FTMS: turn on Bluetooth on the machine and do not connect any other app."
           }
         }
       }
@@ -2314,6 +2314,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "finished"
+          }
+        }
+      }
+    },
+    "angelehnt an befahrbare Flusshöhlen wie Kong Lor und Puerto Princesa": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inspired by navigable river caves such as Kong Lor and Puerto Princesa"
           }
         }
       }
@@ -3249,17 +3260,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Get ready"
-          }
-        }
-      }
-    },
-    "bereit · Beta": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ready · beta"
           }
         }
       }
@@ -4265,17 +4265,6 @@
         }
       }
     },
-    "Dein Plan": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your plan"
-          }
-        }
-      }
-    },
     "DEIN PLAN": {
       "extractionState": "manual",
       "localizations": {
@@ -4283,6 +4272,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "YOUR PLAN"
+          }
+        }
+      }
+    },
+    "Dein Plan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your plan"
           }
         }
       }
@@ -4470,6 +4470,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demo running"
+          }
+        }
+      }
+    },
+    "Demo starten": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start demo"
           }
         }
       }
@@ -6577,6 +6588,17 @@
         }
       }
     },
+    "Fiktive Tropfsteinhöhle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imaginary dripstone cave"
+          }
+        }
+      }
+    },
     "Filter löschen": {
       "extractionState": "manual",
       "localizations": {
@@ -6830,6 +6852,17 @@
         }
       }
     },
+    "Freigaben in den Einstellungen öffnen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open permissions in Settings"
+          }
+        }
+      }
+    },
     "freigegeben": {
       "extractionState": "manual",
       "localizations": {
@@ -6962,24 +6995,24 @@
         }
       }
     },
-    "FTMS-Rudergerät (Beta)": {
+    "FTMS-Rudergerät": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "FTMS rowing machine (beta)"
+            "value": "FTMS rowing machine"
           }
         }
       }
     },
-    "FTMS-Rudergeräte werden in RowCoach als Beta unterstützt: mit echter Hardware noch ungetestet. Werte wie Tempo oder Watt rechnet die App aus, wenn das Gerät sie nicht sendet.": {
+    "FTMS-Rudergeräte unterstützt RowCoach über den Bluetoothstandard FTMS. Werte wie Tempo oder Watt rechnet die App aus, wenn das Gerät sie nicht sendet.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "FTMS rowing machines are supported as a beta: not yet tested with real hardware. If the machine does not send values such as pace or watts, the app calculates them."
+            "value": "RowCoach supports FTMS rowing machines through the Bluetooth FTMS standard. If the machine does not send values such as pace or watts, the app calculates them."
           }
         }
       }
@@ -8058,17 +8091,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Health data: %@"
-          }
-        }
-      }
-    },
-    "Health-Einstellungen öffnen": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Health settings"
           }
         }
       }
@@ -9219,17 +9241,6 @@
         }
       }
     },
-    "In der Mittagspause": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "At lunchtime"
-          }
-        }
-      }
-    },
     "in der Mittagspause": {
       "extractionState": "manual",
       "localizations": {
@@ -9237,6 +9248,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "at lunchtime"
+          }
+        }
+      }
+    },
+    "In der Mittagspause": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At lunchtime"
           }
         }
       }
@@ -9886,6 +9908,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "No race with this code."
+          }
+        }
+      }
+    },
+    "Kein Rudergerät verbunden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No rowing machine connected"
           }
         }
       }
@@ -10814,17 +10847,6 @@
         }
       }
     },
-    "leichter": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "lighter"
-          }
-        }
-      }
-    },
     "Leichter": {
       "extractionState": "manual",
       "localizations": {
@@ -10832,6 +10854,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lighter"
+          }
+        }
+      }
+    },
+    "leichter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lighter"
           }
         }
       }
@@ -11129,6 +11162,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last test: %@ on %@."
+          }
+        }
+      }
+    },
+    "Lichtergrotte – unterirdischer Fluss durch den Kalkberg": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grotto of Lights – underground river through the limestone mountain"
           }
         }
       }
@@ -11947,17 +11991,6 @@
         }
       }
     },
-    "mittel": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "moderate"
-          }
-        }
-      }
-    },
     "Mittel": {
       "extractionState": "manual",
       "localizations": {
@@ -11965,6 +11998,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Moderate"
+          }
+        }
+      }
+    },
+    "mittel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moderate"
           }
         }
       }
@@ -15567,6 +15611,17 @@
         }
       }
     },
+    "Rudergerät verbinden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect rowing machine"
+          }
+        }
+      }
+    },
     "Rudergerät verbindet …": {
       "extractionState": "manual",
       "localizations": {
@@ -16513,13 +16568,13 @@
         }
       }
     },
-    "Simulatorfahrten im Verlauf zeigen": {
+    "Simulatorfahrten für Plan und Kennzahlen zählen": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show simulator rows in history"
+            "value": "Count simulator rows for plan and metrics"
           }
         }
       }
@@ -17228,17 +17283,6 @@
         }
       }
     },
-    "sucht …": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "searching …"
-          }
-        }
-      }
-    },
     "Sucht …": {
       "extractionState": "manual",
       "localizations": {
@@ -17246,6 +17290,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Searching …"
+          }
+        }
+      }
+    },
+    "sucht …": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "searching …"
           }
         }
       }
@@ -18207,6 +18262,28 @@
         }
       }
     },
+    "Verbinde deinen Concept2 PM5 oder ein FTMS-Rudergerät – oder probiere die Fahrt mit einem simulierten Ruderer aus (Demo).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect your Concept2 PM5 or an FTMS rowing machine – or try the row with a simulated rower (demo)."
+          }
+        }
+      }
+    },
+    "Verbinde deinen Concept2 PM5 oder ein FTMS-Rudergerät, damit die Fahrt deine Schläge zeigt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect your Concept2 PM5 or an FTMS rowing machine so the row shows your strokes."
+          }
+        }
+      }
+    },
     "Verbinden": {
       "extractionState": "manual",
       "localizations": {
@@ -18578,17 +18655,6 @@
         }
       }
     },
-    "Vor dem Frühstück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Before breakfast"
-          }
-        }
-      }
-    },
     "vor dem Frühstück": {
       "extractionState": "manual",
       "localizations": {
@@ -18596,6 +18662,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "before breakfast"
+          }
+        }
+      }
+    },
+    "Vor dem Frühstück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before breakfast"
           }
         }
       }
@@ -18633,17 +18710,6 @@
         }
       }
     },
-    "Vorbei": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over"
-          }
-        }
-      }
-    },
     "vorbei": {
       "extractionState": "manual",
       "localizations": {
@@ -18651,6 +18717,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "over"
+          }
+        }
+      }
+    },
+    "Vorbei": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over"
           }
         }
       }
@@ -20332,17 +20409,6 @@
         }
       }
     },
-    "zurück": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "behind"
-          }
-        }
-      }
-    },
     "Zurück": {
       "extractionState": "manual",
       "localizations": {
@@ -20350,6 +20416,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        }
+      }
+    },
+    "zurück": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "behind"
           }
         }
       }

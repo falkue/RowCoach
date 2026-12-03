@@ -13,6 +13,9 @@ enum StartGate: Hashable {
     case daily
     /// puls-geführtes Programm ohne Puls
     case strap
+    /// kein Rudergerät verbunden und keine Demo (App-Review 29.11.2026: „Los“ ohne Gerät führte in eine stehende
+    /// Szene ohne Ausweg) – Demo anbieten
+    case rower
 }
 
 enum StartSafetySettings {

@@ -4,8 +4,9 @@ import RowCoachKit
 
 /// Einstellungen des Verlaufs
 enum HistorySettings {
-    /// Simulatorfahrten im Verlauf zeigen (Einstellungen → Entwickler; Standard aus). Beispieltrainings
-    /// (`-seedDemoHistory`) erscheinen immer.
+    /// Simulatorfahrten für Plan und Kennzahlen zählen (Einstellungen → Entwickler; Standard aus). Im Verlauf
+    /// erscheinen Demo-Fahrten seit Build 9 immer (mit Chip „Demo“), damit eine Probefahrt ohne Rudergerät sichtbar
+    /// bleibt (App-Review 29.11.2026: nach einer Demo-Fahrt stand sonst „Noch keine Fahrten“ da).
     static let showSimulatedKey = "history.showSimulated"
 }
 
@@ -16,17 +17,12 @@ struct HistoryView: View {
     @Query(sort: \StoredWorkout.startDate, order: .reverse) private var workouts: [StoredWorkout]
     @Environment(WorkoutRecovery.self) private var recovery
     @Environment(HomeModel.self) private var home
-    @AppStorage(HistorySettings.showSimulatedKey) private var showSimulated = false
-
     init() {}
 
-    /// Sichtbare Fahrten: Simulatorfahrten nur mit Schalter, Beispieltrainings immer
+    /// Sichtbare Fahrten: alle, auch Demo-Fahrten (Chip „Demo“; sie zählen weiter nicht für Kennzahlen und Plan)
     private var visible: [StoredWorkout] {
         _ = home.stats   // neu zeichnen, sobald die Kennzahlen (und damit die Herkunft) gelesen sind
-        return workouts.filter { w in
-            guard w.simulated, !showSimulated else { return true }
-            return home.session(id: w.id)?.origin == .demo
-        }
+        return workouts
     }
 
     var body: some View {

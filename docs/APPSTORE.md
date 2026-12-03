@@ -27,7 +27,7 @@ Zwei Targets in `App/project.yml` teilen sich alle Quellen. Die Schalter stehen 
   (teilt die Szene mit `anavilhanas-igapo`).
 - Coach-Stimme, Programme, Trainingspläne, Schwellentest und Zonen, Tempo-Linie, Verkehr auf dem Wasser, Figur/Boot/
   Flaggen, Statistik, Verlauf, Motivation, Bestzeiten und „Gegen meine Bestfahrt“ (Geisterboot, lokal).
-- Apple Health, Concept2 PM5, Bluetooth-FTMS-Rudergeräte (Beta), Pulsgurte.
+- Apple Health, Concept2 PM5, Bluetooth-FTMS-Rudergeräte, Pulsgurte.
 - **Demo ohne Rudergerät:** Geräte → „Ohne Rudergerät ausprobieren (Demo)“ (auch im ersten Start). Startet den
   eingebauten Simulator (`SimulatorDevice`). Demofahrten laufen mit der Gerätequelle Simulator und zählen deshalb nie
   in Statistik, Bestzeiten, Plan oder Apple Health (`TrainingSession.countsInStats`, `SessionController`,
@@ -166,11 +166,11 @@ YOUR DATA, ON YOUR DEVICE
 • Splits, stroke rate, watts, heart-rate zones, effort and history with weekly statistics and personal bests.
 • Every row is saved to Apple Health as an indoor rowing workout, with heart rate and – if you allow it – the
   course as a route. Active energy is estimated from your power and body weight (read from Apple Health).
-• No account, no ads, no tracking, no server. RowCoach collects no data.
+• No account, no ads, no tracking. RowCoach collects no data.
 
 DEVICES
 • Concept2 RowErg with PM5 via Bluetooth.
-• Other rowing machines with Bluetooth FTMS (beta).
+• Other rowing machines with Bluetooth FTMS.
 • Bluetooth heart-rate straps (Polar, Garmin, Wahoo and others).
 • No rowing machine at hand? Try the built-in demo rower.
 
@@ -191,7 +191,9 @@ First release.
 ### 4.5 App Review Notes
 ```
 RowCoach is a training app for indoor rowing machines (Concept2 PM5 and Bluetooth FTMS rowers) and Bluetooth
-heart-rate straps. No account or sign-in is needed, and the app makes no network requests.
+heart-rate straps. No account or sign-in is needed. Network use: course files from courses.rowcoach.uk (static files on
+Cloudflare R2, no user data sent) and, only if the user turns on "Sync with iCloud", the user's private CloudKit database.
+Full answers to the 29.11.2026 information request: .local/appstore-review/REVIEW-NOTES.md (not in git).
 
 Testing without hardware: open the device status at the top right (or the "Devices" step during first launch) and
 tap "Try without a rowing machine (demo)". A simulated rower then sends the same data a PM5 and a heart-rate strap
@@ -258,11 +260,11 @@ TRAINING
 DEINE DATEN BLEIBEN BEI DIR
 • Zwischenzeiten, Schlagzahl, Watt, Pulszonen, Belastung und Verlauf mit Wochenstatistik und persönlichen Bestzeiten.
 • Jede Fahrt wird in Apple Health als Indoor-Rudern gespeichert, mit Puls und – wenn du willst – der Strecke als Route. Die aktive Energie berechnet RowCoach aus deiner Leistung und deinem Körpergewicht (aus Apple Health).
-• Kein Konto, keine Werbung, kein Tracking, kein Server. RowCoach erfasst keine Daten.
+• Kein Konto, keine Werbung, kein Tracking. RowCoach erfasst keine Daten.
 
 GERÄTE
 • Concept2 RowErg mit PM5 über Bluetooth.
-• Andere Rudergeräte mit Bluetooth FTMS (Beta).
+• Andere Rudergeräte mit Bluetooth FTMS.
 • Bluetooth-Pulsgurte (Polar, Garmin, Wahoo und andere).
 • Kein Rudergerät zur Hand? Probier den eingebauten Demo-Modus aus.
 

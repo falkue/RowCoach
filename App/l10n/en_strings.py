@@ -143,7 +143,7 @@ EN = {
     'Status': 'Status',
     'Strecke als Route': 'Course as route',
     'Weitere Freigaben erteilen': 'Grant more permissions',
-    'Health-Einstellungen öffnen': 'Open Health settings',
+    'Freigaben in den Einstellungen öffnen': 'Open permissions in Settings',
     'Jede Fahrt als Training „Rudern (indoor)“ mit Puls, Distanz und – falls freigegeben – der Strecke als virtuelle Route. Dazu die Anstrengung (1–10) und der Vorschlag der App als geschätzte Anstrengung.':
         'Every row is saved as an “Indoor Rowing” workout with heart rate, distance and – if allowed – the course as a virtual route, plus your effort (1–10) and the app’s suggestion as estimated effort.',
     'RowCoach speichert jede Fahrt als Training „Rudern (indoor)“ mit Puls, Distanz und Strecke und fragt nach der Fahrt die Anstrengung ab.':
@@ -609,7 +609,7 @@ EN = {
     'Simulierten PM5 neu starten?': 'Restart the simulated PM5?',
     'Neu starten': 'Restart',
     'Startdistanz am PM5: %lld m': 'PM5 start distance: %lld m',
-    'Simulatorfahrten im Verlauf zeigen': 'Show simulator rows in history',
+    'Simulatorfahrten für Plan und Kennzahlen zählen': 'Count simulator rows for plan and metrics',
     'Entwickler (nur Debug-Build)': 'Developer (debug build only)',
     'Der Simulator liefert dieselben Daten wie PM5 und Pulsgurt. Solange er läuft, werden echte Geräte ignoriert.':
         'The simulator sends the same data as the PM5 and heart rate strap. While it runs, real devices are ignored.',
@@ -1459,10 +1459,9 @@ EN = {
     'Keine Verbindung. Der Abgleich läuft beim nächsten Mal.': 'No connection. Sync will run next time.',
     'Freiwillig und kostenlos. Ohne Konto bleibt alles auf diesem Gerät.': 'Optional and free. Without an account everything stays on this device.',
     # Rudergeräte mit Bluetooth FTMS (Beta), docs/geraete/UMSETZUNG.md
-    'FTMS-Rudergerät (Beta)': 'FTMS rowing machine (beta)',
-    'bereit · Beta': 'ready · beta',
-    'FTMS-Rudergeräte werden in RowCoach als Beta unterstützt: mit echter Hardware noch ungetestet. Werte wie Tempo oder Watt rechnet die App aus, wenn das Gerät sie nicht sendet.': 'FTMS rowing machines are supported as a beta: not yet tested with real hardware. If the machine does not send values such as pace or watts, the app calculates them.',
-    'Andere Rudergeräte mit Bluetooth FTMS (Beta): am Gerät Bluetooth einschalten und keine andere App verbinden.': 'Other rowing machines with Bluetooth FTMS (beta): turn on Bluetooth on the machine and do not connect any other app.',
+    'FTMS-Rudergerät': 'FTMS rowing machine',
+    'FTMS-Rudergeräte unterstützt RowCoach über den Bluetoothstandard FTMS. Werte wie Tempo oder Watt rechnet die App aus, wenn das Gerät sie nicht sendet.': 'RowCoach supports FTMS rowing machines through the Bluetooth FTMS standard. If the machine does not send values such as pace or watts, the app calculates them.',
+    'Andere Rudergeräte mit Bluetooth FTMS: am Gerät Bluetooth einschalten und keine andere App verbinden.': 'Other rowing machines with Bluetooth FTMS: turn on Bluetooth on the machine and do not connect any other app.',
     'Das Gerät bietet keinen Bluetooth-FTMS-Dienst an.': 'The device does not offer the Bluetooth FTMS service.',
     'Das Gerät sendet keine Ruderdaten (FTMS ohne Rower Data). Ist es ein Rudergerät?': 'The device sends no rowing data (FTMS without Rower Data). Is it a rowing machine?',
     'Ruder': 'Rower',
@@ -2055,4 +2054,12 @@ EN = {
     'Löschen': 'Delete',
     'Ruheenergie': 'Resting energy',
     'abgelehnt – in Health → Teilen → Apps → RowCoach „Ruheenergie“ erlauben': 'denied – allow “Resting Energy” in Health → Sharing → Apps → RowCoach',
+    'Kein Rudergerät verbunden': 'No rowing machine connected',
+    'Demo starten': 'Start demo',
+    'Rudergerät verbinden': 'Connect rowing machine',
+    'Verbinde deinen Concept2 PM5 oder ein FTMS-Rudergerät – oder probiere die Fahrt mit einem simulierten Ruderer aus (Demo).': 'Connect your Concept2 PM5 or an FTMS rowing machine – or try the row with a simulated rower (demo).',
+    'Verbinde deinen Concept2 PM5 oder ein FTMS-Rudergerät, damit die Fahrt deine Schläge zeigt.': 'Connect your Concept2 PM5 or an FTMS rowing machine so the row shows your strokes.',
+    'Lichtergrotte – unterirdischer Fluss durch den Kalkberg': 'Grotto of Lights – underground river through the limestone mountain',
+    'Fiktive Tropfsteinhöhle': 'Imaginary dripstone cave',
+    'angelehnt an befahrbare Flusshöhlen wie Kong Lor und Puerto Princesa': 'inspired by navigable river caves such as Kong Lor and Puerto Princesa',
 }

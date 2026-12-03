@@ -87,8 +87,8 @@ targetTemplates:
         ITSAppUsesNonExemptEncryption: false
         NSCameraUsageDescription: "RowCoach nimmt auf Wunsch nach dem Training ein Selfie auf; es bleibt bei der Fahrt auf deinem Gerät."
         NSBluetoothAlwaysUsageDescription: "RowCoach verbindet sich mit dem Rudergerät (Concept2-PM5 oder Bluetooth FTMS) und dem Pulsgurt."
-        NSHealthShareUsageDescription: "RowCoach liest Trainings, Puls und Körpergewicht, um deine Einheiten auszuwerten."
-        NSHealthUpdateUsageDescription: "RowCoach speichert deine Rudereinheiten als Training in Apple Health."
+        NSHealthShareUsageDescription: "RowCoach liest Trainings, Puls, Anstrengung, Trainingsrouten und Körpergewicht, um deine Einheiten auszuwerten und den Energieverbrauch zu schätzen."
+        NSHealthUpdateUsageDescription: "RowCoach speichert deine Rudereinheiten als Training in Apple Health (Distanz, Energie, Puls, Anstrengung und die Strecke als Route)."
         UIBackgroundModes: [bluetooth-central]
         # Startbildschirm in der Marke: Kobalt mit Bildmarke „Bahnen“ (Assets LaunchBackground, LaunchMark;
         # design/logo/bahnen/build_launch_mark.py)

@@ -45,13 +45,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "RowCoach liest Trainings, Puls und Körpergewicht, um deine Einheiten auszuwerten."
+            "value": "RowCoach liest Trainings, Puls, Anstrengung, Trainingsrouten und Körpergewicht, um deine Einheiten auszuwerten und den Energieverbrauch zu schätzen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "RowCoach reads workouts, heart rate and body weight to analyse your sessions."
+            "value": "RowCoach reads workouts, heart rate, effort, workout routes and body weight to analyse your sessions and estimate energy use."
           }
         }
       }
@@ -63,13 +63,13 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "RowCoach speichert deine Rudereinheiten als Training in Apple Health."
+            "value": "RowCoach speichert deine Rudereinheiten als Training in Apple Health (Distanz, Energie, Puls, Anstrengung und die Strecke als Route)."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "RowCoach saves your rowing sessions as workouts in Apple Health."
+            "value": "RowCoach saves your rowing sessions as workouts in Apple Health (distance, energy, heart rate, effort and the course as a route)."
           }
         }
       }

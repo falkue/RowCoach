@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Geräte als Sheet (hinter der Statusanzeige in Kopf bzw. Toolbar): Rudergerät (PM5 oder FTMS, Beta) und Pulsgurt
+/// Geräte als Sheet (hinter der Statusanzeige in Kopf bzw. Toolbar): Rudergerät (PM5 oder FTMS) und Pulsgurt
 /// suchen, verbinden, vergessen.
 struct DevicesSheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -43,7 +43,7 @@ struct DeviceConnectView: View {
                        state: devices.pm5State, detail: rowerDetail)
             if devices.rowerKind == .ftms, devices.pm5Name != nil {
                 DSBanner(systemImage: "info.circle",
-                         text: String(localized: "FTMS-Rudergeräte werden in RowCoach als Beta unterstützt: mit echter Hardware noch ungetestet. Werte wie Tempo oder Watt rechnet die App aus, wenn das Gerät sie nicht sendet."),
+                         text: String(localized: "FTMS-Rudergeräte unterstützt RowCoach über den Bluetoothstandard FTMS. Werte wie Tempo oder Watt rechnet die App aus, wenn das Gerät sie nicht sendet."),
                          tone: .hint)
             }
             deviceCard(kind: .heartRate, name: devices.strapName, state: devices.strapState,
@@ -55,7 +55,7 @@ struct DeviceConnectView: View {
             VStack(alignment: .leading, spacing: DS.Space.s) {
                 Text("So klappt es").font(.headline)
                 Label("PM5: im Monitor „Connect“ wählen, damit er sichtbar ist.", systemImage: "1.circle")
-                Label("Andere Rudergeräte mit Bluetooth FTMS (Beta): am Gerät Bluetooth einschalten und keine andere App verbinden.",
+                Label("Andere Rudergeräte mit Bluetooth FTMS: am Gerät Bluetooth einschalten und keine andere App verbinden.",
                       systemImage: "2.circle")
                 Label("Pulsgurt: anlegen und die Elektroden befeuchten.", systemImage: "3.circle")
                 Label("Den Gurt nicht zusätzlich in den Bluetooth-Einstellungen des Geräts koppeln.",
@@ -84,12 +84,12 @@ struct DeviceConnectView: View {
 
     private var rowerDetail: String? {
         guard devices.pm5State == .connected else { return nil }
-        return devices.rowerKind == .ftms ? String(localized: "bereit · Beta") : String(localized: "bereit")
+        return devices.rowerKind == .ftms ? String(localized: "bereit") : String(localized: "bereit")
     }
 
     /// Bezeichnung eines Rudergeräts nach Protokoll
     private func rowerTypeTitle(_ kind: DiscoveredDevice.Kind) -> String {
-        kind == .ftmsRower ? String(localized: "FTMS-Rudergerät (Beta)") : String(localized: "Rudergerät")
+        kind == .ftmsRower ? String(localized: "FTMS-Rudergerät") : String(localized: "Rudergerät")
     }
 
     private var strapDetail: String? {
@@ -165,10 +165,10 @@ struct DeviceConnectView: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(name ?? (kind == .pm5 ? String(localized: "Concept2 PM5")
-                              : kind == .ftmsRower ? String(localized: "FTMS-Rudergerät (Beta)") : String(localized: "Pulsgurt")))
+                              : kind == .ftmsRower ? String(localized: "FTMS-Rudergerät") : String(localized: "Pulsgurt")))
                     .font(.headline)
                 if kind == .ftmsRower, name != nil {
-                    Text("FTMS-Rudergerät (Beta)").font(.caption).foregroundStyle(Theme.text2)
+                    Text("FTMS-Rudergerät").font(.caption).foregroundStyle(Theme.text2)
                 }
                 HStack(spacing: 6) {
                     Circle().fill(state == .connected ? Theme.ok : Theme.text3).frame(width: 8, height: 8)

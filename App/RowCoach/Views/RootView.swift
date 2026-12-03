@@ -118,6 +118,7 @@ struct RootView: View {
     @State private var showDailyCheck = false
     @State private var showDailyCheckNo = false
     @State private var showStrapHint = false
+    @State private var showRowerHint = false
     @State private var showEasyAdvice = false
     @AppStorage(StartSafetySettings.doctorHintShownKey) private var doctorHintShown = false
     /// zählt hoch, wenn die App wieder aktiv wird (neuer Tag) oder das Profil bestätigt wurde
@@ -229,6 +230,26 @@ struct RootView: View {
             Text("Du hast eine Gesundheitsfrage mit Ja beantwortet. Sprich vor intensivem Training mit deiner Ärztin oder deinem Arzt.")
         }
         // puls-geführtes Programm ohne Pulssignal (docs/plans-new/puls.md); Ersatz-Tempo im HUD
+        .alert(Text("Kein Rudergerät verbunden"), isPresented: $showRowerHint) {
+            if AppEdition.demoModeAvailable {
+                Button("Demo starten") {
+                    devices.stopScan()
+                    simulator.start()
+                    gatePassed()
+                }
+            }
+            Button("Rudergerät verbinden") {
+                healthPending = nil
+                startGatesDone = []
+                router.showDevices = true
+            }
+            Button("Trotzdem starten") { gatePassed() }
+            Button("Abbrechen", role: .cancel) { healthPending = nil; startGatesDone = [] }
+        } message: {
+            Text(AppEdition.demoModeAvailable
+                 ? String(localized: "Verbinde deinen Concept2 PM5 oder ein FTMS-Rudergerät – oder probiere die Fahrt mit einem simulierten Ruderer aus (Demo).")
+                 : String(localized: "Verbinde deinen Concept2 PM5 oder ein FTMS-Rudergerät, damit die Fahrt deine Schläge zeigt."))
+        }
         .alert(Text("Ohne Pulsgurt"), isPresented: $showStrapHint) {
             Button("Trotzdem starten") { gatePassed() }
             Button("Pulsgurt verbinden") {
@@ -489,6 +510,14 @@ struct RootView: View {
             plan = nil
         }
         guard let course = courses.first(where: { $0.id == courseId }) ?? courses.first else { return }
+        // Kein Rudergerät und keine Demo: Demo anbieten bzw. verbinden (einmal je Startversuch)
+        if !startGatesDone.contains(.rower), devices.pm5State != .connected, !devices.simulatorActive,
+           !simulator.isRunning {
+            startGatesDone.insert(.rower)
+            healthPending = option
+            showRowerHint = true
+            return
+        }
         // Prüfungen vor dem Start (docs/schwelle/SPEC.md 9.1); jede Prüfung einmal je Startversuch
         if let plan, let gate = nextStartGate(plan) {
             startGatesDone.insert(gate)
@@ -500,6 +529,7 @@ struct RootView: View {
             case .daily:
                 showDailyCheck = true
             case .strap: showStrapHint = true
+            case .rower: showRowerHint = true
             }
             return
         }

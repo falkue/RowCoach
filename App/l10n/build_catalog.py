@@ -35,11 +35,11 @@ INFO_PLIST = {
         'RowCoach verbindet sich mit dem Rudergerät (Concept2-PM5 oder Bluetooth FTMS) und dem Pulsgurt.',
         'RowCoach connects to your rowing machine (Concept2 PM5 or Bluetooth FTMS) and your heart rate strap.'),
     'NSHealthShareUsageDescription': (
-        'RowCoach liest Trainings, Puls und Körpergewicht, um deine Einheiten auszuwerten.',
-        'RowCoach reads workouts, heart rate and body weight to analyse your sessions.'),
+        'RowCoach liest Trainings, Puls, Anstrengung, Trainingsrouten und Körpergewicht, um deine Einheiten auszuwerten und den Energieverbrauch zu schätzen.',
+        'RowCoach reads workouts, heart rate, effort, workout routes and body weight to analyse your sessions and estimate energy use.'),
     'NSHealthUpdateUsageDescription': (
-        'RowCoach speichert deine Rudereinheiten als Training in Apple Health.',
-        'RowCoach saves your rowing sessions as workouts in Apple Health.'),
+        'RowCoach speichert deine Rudereinheiten als Training in Apple Health (Distanz, Energie, Puls, Anstrengung und die Strecke als Route).',
+        'RowCoach saves your rowing sessions as workouts in Apple Health (distance, energy, heart rate, effort and the course as a route).'),
 }
 
 

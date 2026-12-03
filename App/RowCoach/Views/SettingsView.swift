@@ -180,8 +180,9 @@ struct SettingsView: View {
                         .foregroundStyle(Theme.link)
                 }
             }
-            Button("Health-Einstellungen öffnen") {
-                if let u = URL(string: "x-apple-health://") { openURL(u) }
+            // Einstellungen der App (dort „Health“ mit allen Freigaben); kein undokumentiertes URL-Schema
+            Button("Freigaben in den Einstellungen öffnen") {
+                if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
             }
             .foregroundStyle(Theme.link)
             if let e = health.lastError { Text(e).font(.footnote).foregroundStyle(Theme.bad) }
@@ -240,7 +241,7 @@ struct SettingsView: View {
                 Stepper("Startdistanz am PM5: \(Int(simulator.startDistance)) m",
                         value: $simulator.startDistance, in: 0...5000, step: 250)
             }
-            Toggle("Simulatorfahrten im Verlauf zeigen", isOn: $showSimulated)
+            Toggle("Simulatorfahrten für Plan und Kennzahlen zählen", isOn: $showSimulated)
             // Strecken-Server (bis Firebase steht, z. B. ein Testserver mit dist/courses von publish_catalog.py);
             // nur, wo Strecken-Downloads eingeschaltet sind (Dev-Fassung)
             if AppEdition.courseDownloadsEnabled {

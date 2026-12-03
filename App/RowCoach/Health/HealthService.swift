@@ -182,8 +182,9 @@ final class HealthService {
         [HKWorkoutType.workoutType(), hrType, energyType, basalType, distanceType, routeType, effortType]
     }
     private var readTypes: Set<HKObjectType> {
-        // Körpergewicht nur lesend (BodyWeightService); kein Schreibrecht
-        [HKWorkoutType.workoutType(), hrType, HKCharacteristicType(.dateOfBirth), routeType, effortType,
+        // Körpergewicht nur lesend (BodyWeightService); kein Schreibrecht. Geburtsdatum nicht mehr (wurde nie gelesen;
+        // nur anfragen, was die App nutzt – App-Review 03.12.2026)
+        [HKWorkoutType.workoutType(), hrType, routeType, effortType,
          estimatedEffortType, HKQuantityType(.bodyMass)]
     }
     /// Metadaten der Route: virtuell (aus der Strecke gerechnet, kein GPS) und Strecken-id
