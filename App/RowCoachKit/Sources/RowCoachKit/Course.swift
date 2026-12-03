@@ -103,6 +103,12 @@ public struct Course: Codable, Equatable, Sendable, Identifiable {
     /// Wesen im Wasser (optional, Spass): z. B. ["nessie"] auf Loch Ness – taucht hin und wieder neben dem Boot auf
     /// (App: NessieSystem.swift). Unbekannte Namen werden ignoriert.
     public var creatures: [String]?
+    /// Art der Szene (optional): "cave" = Höhle (tools/coursebuilder/cave.py) – Licht ist in die Texturen
+    /// eingerechnet, die App zeigt sie unbeleuchtet, mit Höhlenlicht und dunklem Wasser statt Sonne und Himmel.
+    /// Unbekannte Werte gelten als fehlend (Landschaft unter freiem Himmel).
+    public var setting: String?
+    /// Höhlenstrecke (`setting` == "cave")
+    public var isCave: Bool { setting == "cave" }
 
     /// Farbe (`image`, RGB) und Deckkraft (`alpha`, Graustufen) einer Fläche knapp über dem Wasser, Pfade relativ zum
     /// Kartenordner wie `scene` (die Dateien liegen neben der Szene); Ausschnitt in Szenenkoordinaten
@@ -159,7 +165,7 @@ public struct Course: Codable, Equatable, Sendable, Identifiable {
         case traffic
         case description, highlights, bridges
         case waterTint = "water_tint"
-        case creatures
+        case creatures, setting
         case endBehavior = "end_behavior", returnOffsetM = "return_offset_m", turnRadiusM = "turn_radius_m"
         case oneWayM = "one_way_m", totalM = "total_m", originLV95 = "origin_lv95"
         case crs, origin
@@ -229,6 +235,7 @@ public struct Course: Codable, Equatable, Sendable, Identifiable {
         bridges = try? c.decodeIfPresent([String].self, forKey: .bridges)
         waterTint = try? c.decodeIfPresent(WaterTint.self, forKey: .waterTint)   // tolerant wie die Streckenseite
         creatures = try? c.decodeIfPresent([String].self, forKey: .creatures)
+        setting = try? c.decodeIfPresent(String.self, forKey: .setting)
         // tolerant: unbekannte Werte (künftige Verhalten) gelten als fehlend, dann abgeleitet
         endBehavior = try? c.decodeIfPresent(EndBehavior.self, forKey: .endBehavior)
         let offset = try? c.decodeIfPresent(Double.self, forKey: .returnOffsetM)

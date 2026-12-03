@@ -216,7 +216,9 @@ final class RowingSceneController {
     /// gleichzeitig im Speicher liegen.
     /// `lightVariant`: Sonnenstand ≠ Bake-Sonne → Gebäude- und Brückentexturen ohne Sonnenschatten einsetzen
     /// (course.json "light_variants"); bei Qualität hoch werfen diese Meshes dann live Schatten.
-    func loadLandscape(from url: URL, lightVariant: LightVariantRequest? = nil) async throws {
+    /// `unlit`: Höhle (course.json "setting": "cave") – das Strahlerlicht steckt in den Texturen, alle Materialien
+    /// der Datei werden unbeleuchtet gezeichnet (sonst hellt die Szenenbeleuchtung den Fels zusätzlich auf).
+    func loadLandscape(from url: URL, lightVariant: LightVariantRequest? = nil, unlit: Bool = false) async throws {
         if loadedSceneURL == url && loadedLightVariant == lightVariant { return }
         landscape.children.removeAll()
         loadedSceneURL = nil
@@ -224,6 +226,11 @@ final class RowingSceneController {
         let entity = try await Entity(contentsOf: url)
         // Gebäude- und Geländeschatten sind auf der Spark vorgerechnet; live wirft nur das Boot Schatten.
         Self.disableShadowCasting(entity)
+        if unlit {
+            var converted = 0, kept = 0
+            Self.makeUnlit(entity, converted: &converted, kept: &kept)
+            Self.log.notice("Höhle: \(converted, privacy: .public) Materialien unbeleuchtet, \(kept, privacy: .public) unverändert")
+        }
         if let v = lightVariant {
             _ = await SkyRig.applyLightVariant(to: entity, folder: v.folder, groups: v.replaces,
                                                castShadows: quality == .hoch)
@@ -232,6 +239,26 @@ final class RowingSceneController {
         landscape.addChild(entity)
         loadedSceneURL = url
         loadedLightVariant = lightVariant
+    }
+
+    /// Ersetzt beleuchtete Materialien (UsdPreviewSurface → PhysicallyBasedMaterial) durch unbeleuchtete mit derselben
+    /// Grundfarb-Textur.
+    private static func makeUnlit(_ e: Entity, converted: inout Int, kept: inout Int) {
+        if var model = e.components[ModelComponent.self] {
+            model.materials = model.materials.map { m -> any RealityKit.Material in
+                guard let pbr = m as? PhysicallyBasedMaterial else { kept += 1; return m }
+                var u = UnlitMaterial()
+                if let tex = pbr.baseColor.texture {
+                    u.color = .init(tint: .white, texture: tex)
+                } else {
+                    u.color = .init(tint: pbr.baseColor.tint)
+                }
+                converted += 1
+                return u
+            }
+            e.components.set(model)
+        }
+        for child in e.children { makeUnlit(child, converted: &converted, kept: &kept) }
     }
 
     private static func disableShadowCasting(_ e: Entity) {

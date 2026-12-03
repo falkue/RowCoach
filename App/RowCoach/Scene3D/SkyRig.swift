@@ -256,6 +256,7 @@ enum SunSettings {
 
     /// Himmel und Licht für eine Strecke. Sommernachmittag = genau die vorgerechnete Sonne.
     static func environment(for course: Course, preset: SunPreset = current, now: Date = Date()) -> SceneEnvironment {
+        if course.isCave { return .cave }
         if preset.matchesBakedSun { return .summerSunny }
         let loc = SolarPosition.location(of: course) ?? fallbackLocation
         let pos = preset.position(latitude: loc.latitude, longitude: loc.longitude, now: now)

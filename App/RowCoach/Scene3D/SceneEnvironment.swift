@@ -99,6 +99,38 @@ struct SceneEnvironment: Equatable, Sendable {
         )
     }
 
+    /// Höhle (course.json "setting": "cave", cave.py): Fels und Tropfsteine sind unbeleuchtet mit eingerechnetem
+    /// Strahlerlicht. Diese Umgebung beleuchtet nur Boot und Figur (warmes Licht von schräg oben wie von den
+    /// Strahlern, dunkles Umgebungslicht) und macht das Wasser fast schwarz und glatt; Himmel, Wolken und Dunst
+    /// bleiben dunkel (sie liegen ohnehin hinter dem Fels). Die Lichtflecken der Strahler auf dem Wasser kommen
+    /// als zweite Wasserfarbe (water_tint) aus dem Kartenpaket.
+    static let cave = SceneEnvironment(
+        name: "Höhle",
+        skyZenith: [0.050, 0.044, 0.038],
+        skyHorizon: [0.085, 0.072, 0.058],
+        skyBelowHorizon: [0.030, 0.027, 0.024],
+        skyGradientExponent: 0.8,
+        skyGlowColor: [1.0, 0.85, 0.6],
+        skyGlowStrength: 0,
+        cirrusColor: [0, 0, 0],
+        cumulusLitColor: [0, 0, 0],
+        cumulusShadowColor: [0, 0, 0],
+        cloudOpacity: 0,
+        sunAzimuthDegrees: 200,
+        sunElevationDegrees: 62,
+        sunColor: [1.0, 0.84, 0.64],
+        sunIntensity: 1100,
+        waterColor: [0.008, 0.022, 0.026],
+        waterRoughness: 0.10,
+        waterWaveStrength: 0.08,
+        waterTileSize: 10,
+        waterDrift: [0.05, 0.02],
+        hazeColor: [0.06, 0.05, 0.045],
+        hazeOpacity: 0,
+        hazeDistance: 4000,
+        hazeHeight: 550
+    )
+
     static func forSun(_ sun: SolarPosition, name: String? = nil) -> SceneEnvironment {
         forSun(azimuth: sun.azimuthDegrees, elevation: sun.elevationDegrees, name: name)
     }

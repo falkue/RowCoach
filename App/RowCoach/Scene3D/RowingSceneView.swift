@@ -37,6 +37,11 @@ struct RowingSceneView: View {
 
     /// Himmel und Licht; nil = aus der Einstellung „Sonnenstand“ bzw. `-demoSun` (SunSettings)
     private let sceneEnvironment: SceneEnvironment?
+    /// tatsächliche Umgebung: Höhlen immer mit Höhlenlicht, sonst wie übergeben bzw. aus der Einstellung
+    private var effectiveEnvironment: SceneEnvironment {
+        if course.isCave { return .cave }
+        return sceneEnvironment ?? SunSettings.environment(for: course)
+    }
 
     init(course: Course, pose: TrackPose, strokeRate: Int, strokePhase: Double?,
          environment: SceneEnvironment? = nil, gates: [GateMarker] = [],
@@ -64,7 +69,7 @@ struct RowingSceneView: View {
     /// Licht-Variante ohne Sonnenschatten, wenn der Sonnenstand nicht der vorgerechneten Sonne entspricht
     private var lightVariant: LightVariantRequest? {
         let bakedSun = sceneEnvironment.map(\.matchesBakedSun) ?? SunSettings.current.matchesBakedSun
-        guard !bakedSun else { return nil }
+        guard !bakedSun, !course.isCave else { return nil }
         return effectiveLibrary.lightVariant(SunSettings.ambientVariant, for: course, quality: quality)
     }
 
@@ -137,7 +142,7 @@ struct RowingSceneView: View {
             ProgressView("3D-Szene wird vorbereitet …")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .task {
-                    let environment = sceneEnvironment ?? SunSettings.environment(for: course)
+                    let environment = effectiveEnvironment
                     rendererSky = await controller.build(environment: environment, quality: quality)
                     controller.prewarmRaceIfExpected()
                     rendererBuilt = true
@@ -162,7 +167,7 @@ struct RowingSceneView: View {
         RealityView { content in
             content.camera = .virtual
             let controller = self.controller
-            let environment = sceneEnvironment ?? SunSettings.environment(for: course)
+            let environment = effectiveEnvironment
             SkyRig.log.info("Sonne \(environment.name, privacy: .public): \(Double(environment.sunAzimuthDegrees))°/\(Double(environment.sunElevationDegrees))°")
             if let sky = await controller.build(environment: environment, quality: quality) {
                 content.environment = .skybox(sky)
@@ -263,7 +268,7 @@ struct RowingSceneView: View {
         controller.setQuality(quality)
         loadState = .loading
         do {
-            try await controller.loadLandscape(from: url, lightVariant: lightVariant)
+            try await controller.loadLandscape(from: url, lightVariant: lightVariant, unlit: course.isCave)
             // zweite Wasserfarbe (nur Strecken mit course.json "water_tint", Amazonas)
             await controller.setWaterTint(course.waterTint, sceneURL: url)
             if !Task.isCancelled { loadState = .loaded }
