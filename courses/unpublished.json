@@ -1,4 +1,14 @@
 {
-  "unpublished": ["toda-regatta", "tokyo-sumida", "otsu-seta"],
-  "reason": "GSI-Höhendaten (基盤地図情報) brauchen für 3D-Karten eine kostenlose Genehmigung nach Survey Act Art. 30 (docs/LIZENZEN-GEODATEN.md); bis dahin nicht öffentlich."
+ "unpublished": [
+  "toda-regatta",
+  "tokyo-sumida",
+  "otsu-seta",
+  "lichtergrotte",
+  "kristallgrotte"
+ ],
+ "reason": "GSI-Höhendaten (基盤地図情報) brauchen für 3D-Karten eine kostenlose Genehmigung nach Survey Act Art. 30 (docs/LIZENZEN-GEODATEN.md); bis dahin nicht öffentlich.",
+ "reasons": {
+  "toda-regatta, tokyo-sumida, otsu-seta": "GSI-Höhendaten (基盤地図情報) brauchen für 3D-Karten eine kostenlose Genehmigung nach Survey Act Art. 30 (docs/LIZENZEN-GEODATEN.md); bis dahin nicht öffentlich.",
+  "lichtergrotte, kristallgrotte": "Höhlen: erst veröffentlichen, wenn Build 10 (Höhlenlicht, klares Wasser) bei den Testern ist; ältere Builds zeigen sie ohne Höhlenlicht (Falk 05.12.2026)."
+ }
 }
