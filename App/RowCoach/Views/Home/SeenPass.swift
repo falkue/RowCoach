@@ -1,6 +1,22 @@
 import SwiftUI
 import RowCoachKit
 
+/// Kennzeichen „Höhle“ unten links auf dem Vorschaubild; Gewässer bleiben ohne (Normalfall, Falk 05.12.2026)
+struct CourseKindBadge: View {
+    let isCave: Bool
+
+    var body: some View {
+        if isCave {
+            Label(String(localized: "Höhle"), systemImage: "mountain.2.fill")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 8).padding(.vertical, 4)
+                .background(Color.black.opacity(0.6), in: Capsule())
+                .accessibilityLabel(Text("Höhlenstrecke"))
+        }
+    }
+}
+
 /// Seen-Pass: je Strecke eine Kachel mit Luftbild, Name, Region, Fahrten, km und Bestzeit. Ungefahrene Strecken
 /// heissen „noch offen“ – ohne Sperren, ohne Prozent-Sammelzwang (startscreen-gamification.md 3d).
 struct SeenPassTile: View {
@@ -21,6 +37,7 @@ struct SeenPassTile: View {
                 .frame(maxWidth: .infinity)
                 .clipped()
                 .overlay(alignment: .topLeading) { badge.padding(10) }
+                .overlay(alignment: .bottomLeading) { CourseKindBadge(isCave: course.isCave).padding(10) }
                 .overlay(alignment: .topTrailing) {
                     if isDownloaded {
                         Label(String(localized: "Geladen"), systemImage: "arrow.down.circle.fill")

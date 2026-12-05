@@ -69,10 +69,14 @@ public struct CourseCatalogEntry: Codable, Equatable, Sendable, Identifiable {
     public var bundled: Bool
     /// kleinste App-Version, die das Paketformat lesen kann (z. B. "0.2.0"), optional
     public var minAppVersion: String?
+    /// Umgebung wie in course.json (`"cave"` = Höhlenstrecke), fehlt bei Gewässern
+    public var setting: String?
+    public var isCave: Bool { setting == "cave" }
 
     public init(id: String, version: Int, title: String, region: String, country: String? = nil, city: String? = nil,
                 shape: String = "out_and_back", lengthM: Double, totalBytes: Int64, manifest: String,
-                preview: String? = nil, bundled: Bool = false, minAppVersion: String? = nil) {
+                preview: String? = nil, bundled: Bool = false, minAppVersion: String? = nil,
+                setting: String? = nil) {
         self.id = id
         self.version = version
         self.title = title
@@ -86,10 +90,11 @@ public struct CourseCatalogEntry: Codable, Equatable, Sendable, Identifiable {
         self.preview = preview
         self.bundled = bundled
         self.minAppVersion = minAppVersion
+        self.setting = setting
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, version, title, region, country, city, shape, manifest, preview, bundled
+        case id, version, title, region, country, city, shape, manifest, preview, bundled, setting
         case lengthM = "length_m", totalBytes = "total_bytes", minAppVersion = "min_app_version"
         case bytesByQuality = "bytes_by_quality"
     }
@@ -121,6 +126,7 @@ extension CourseCatalogEntry {
         var c = Course(id: id, title: title, region: region, oneWayM: leg, totalM: lengthM,
                        turns: s == .outAndBack ? 1 : 0, pathXZ: [], country: country, city: city)
         c.loop = s == .loop ? true : nil
+        c.setting = setting
         return c
     }
 }

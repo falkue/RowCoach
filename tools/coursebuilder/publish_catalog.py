@@ -130,6 +130,7 @@ def main() -> int:
             "length_m": course["total_m"], "total_bytes": sizes.get("standard", max(sizes.values(), default=0)),
             "bytes_by_quality": sizes, "manifest": f"packages/{rid}/manifest-{{quality}}.json",
             "preview": preview, "bundled": rid in bundled, "min_app_version": MIN_APP_VERSION,
+            **({"setting": course["setting"]} if course.get("setting") else {}),
         })
         print(f"{rid}: Version {version}, " + ", ".join(f"{q} {b / 1e6:.0f} MB" for q, b in sizes.items())
               + (" (Standardstrecke)" if rid in bundled else ""))

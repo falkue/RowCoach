@@ -16,11 +16,13 @@ struct CourseGridView: View {
     /// Filter nach Land und Streckenform (bleibt beim Wechsel der Tabs erhalten)
     @AppStorage("courseFilterCountry") private var filterCountry = ""
     @AppStorage("courseFilterShape") private var filterShape = ""
+    @AppStorage("courseFilterKind") private var filterKind = ""
 
     init() {}
 
     private var filter: CourseFilter {
-        CourseFilter(countryCode: filterCountry.isEmpty ? nil : filterCountry, shape: CourseShape(rawValue: filterShape))
+        CourseFilter(countryCode: filterCountry.isEmpty ? nil : filterCountry, shape: CourseShape(rawValue: filterShape),
+                     kind: CourseKind(rawValue: filterKind))
     }
 
     private var countryLocale: Locale { Locale(identifier: AppLanguage.code) }
@@ -112,7 +114,7 @@ struct CourseGridView: View {
                 if groups.isEmpty {
                     VStack(alignment: .leading, spacing: DS.Space.s) {
                         Text("Keine Strecke passt zum Filter.").font(.headline)
-                        Button("Filter zurücksetzen") { filterCountry = ""; filterShape = "" }
+                        Button("Filter zurücksetzen") { filterCountry = ""; filterShape = ""; filterKind = "" }
                             .buttonStyle(SecondaryButtonStyle(compact: true, fullWidth: false))
                     }
                     .dsCard(padding: DS.Space.m, cornerRadius: DS.Radius.tile)
@@ -195,6 +197,7 @@ private struct CatalogCourseTile: View {
             .overlay {
                 Image(systemName: "icloud.and.arrow.down").font(.largeTitle).foregroundStyle(.white.opacity(0.9))
             }
+            .overlay(alignment: .bottomLeading) { CourseKindBadge(isCave: entry.isCave).padding(10) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(HomeFormat.courseShort(entry.title)).font(.headline).lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -234,6 +237,9 @@ extension CourseGridView {
     fileprivate var filterBar: some View {
         let codes = Array(Set(courses.compactMap(\.countryCode))).sorted { countryName($0) < countryName($1) }
         let shapes = CourseShape.allCases.filter { s in courses.contains { $0.shape == s } }
+        // auch noch nicht geladene Strecken: Höhlen sind meist nur im Katalog
+        let everything = courses + library.catalogOnly.map(\.placeholderCourse)
+        let kinds = CourseKind.allCases.filter { k in everything.contains { $0.kind == k } }
         ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: DS.Space.s) {
             Menu {
@@ -260,8 +266,19 @@ extension CourseGridView {
                                active: !filterShape.isEmpty)
                 }
             }
+            if kinds.count > 1 {
+                Menu {
+                    Picker(selection: $filterKind) {
+                        Text("Alle Arten").tag("")
+                        ForEach(kinds) { k in Text(Self.kindTitle(k)).tag(k.rawValue) }
+                    } label: { EmptyView() }
+                } label: {
+                    filterChip(CourseKind(rawValue: filterKind).map(Self.kindTitle) ?? String(localized: "Alle Arten"),
+                               systemImage: "mountain.2", active: !filterKind.isEmpty)
+                }
+            }
             if filter.isActive {
-                Button { filterCountry = ""; filterShape = "" } label: {
+                Button { filterCountry = ""; filterShape = ""; filterKind = "" } label: {
                     Image(systemName: "xmark.circle.fill").font(.title3).foregroundStyle(Theme.text2)
                 }
                 .accessibilityLabel(Text("Filter zurücksetzen"))
@@ -277,6 +294,13 @@ extension CourseGridView {
         case .outAndBack: return String(localized: "Hin und zurück")
         case .loop: return String(localized: "Rundkurs")
         case .oneWay: return String(localized: "Eine Richtung")
+        }
+    }
+
+    static func kindTitle(_ k: CourseKind) -> String {
+        switch k {
+        case .water: return String(localized: "Gewässer")
+        case .cave: return String(localized: "Höhlen")
         }
     }
 
@@ -341,6 +365,7 @@ private struct CourseTile: View {
                 .frame(height: 160)
                 .frame(maxWidth: .infinity)
                 .clipped()
+                .overlay(alignment: .bottomLeading) { CourseKindBadge(isCave: course.isCave).padding(10) }
             VStack(alignment: .leading, spacing: 4) {
                 Text(course.titleText).font(.headline).lineLimit(2)
                 Text(course.regionText).font(.subheadline).foregroundStyle(Theme.text2)

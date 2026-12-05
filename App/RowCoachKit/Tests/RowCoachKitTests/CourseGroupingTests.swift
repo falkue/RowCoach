@@ -62,4 +62,23 @@ final class CourseGroupingTests: XCTestCase {
         XCTAssertEqual(CourseFilter(countryCode: "DE", shape: .outAndBack).apply(all).count, 0)
         XCTAssertFalse(CourseFilter().isActive)
     }
+
+    func testKindFilterAndCatalogSetting() throws {
+        var cave = course("c", "Cave", crs: "EPSG:2056", city: "Zürich")
+        cave.setting = "cave"
+        let lake = course("w", "Lake", crs: "EPSG:2056", city: "Zürich")
+        XCTAssertEqual([cave.kind, lake.kind], [.cave, .water])
+        XCTAssertEqual(CourseFilter(kind: .cave).apply([cave, lake]).map(\.id), ["c"])
+        XCTAssertEqual(CourseFilter(kind: .water).apply([cave, lake]).map(\.id), ["w"])
+        XCTAssertTrue(CourseFilter(kind: .cave).isActive)
+
+        let json = #"{"id":"k","version":1,"title":"K","region":"R","shape":"loop","length_m":2400,"total_bytes":1,"#
+            + #""manifest":"packages/k/manifest-{quality}.json","bundled":false,"setting":"cave"}"#
+        let entry = try JSONDecoder().decode(CourseCatalogEntry.self, from: Data(json.utf8))
+        XCTAssertTrue(entry.isCave)
+        XCTAssertEqual(entry.placeholderCourse.kind, .cave)
+        let plain = try JSONDecoder().decode(CourseCatalogEntry.self,
+                                             from: Data(json.replacingOccurrences(of: #","setting":"cave""#, with: "").utf8))
+        XCTAssertFalse(plain.isCave)
+    }
 }

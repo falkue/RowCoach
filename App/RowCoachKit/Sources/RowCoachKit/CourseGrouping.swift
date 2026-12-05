@@ -50,7 +50,15 @@ public enum CourseShape: String, CaseIterable, Sendable, Identifiable {
     public var id: String { rawValue }
 }
 
+/// Art einer Strecke: Gewässer unter freiem Himmel oder Höhle (Kennzeichen und Filter in der Streckenauswahl)
+public enum CourseKind: String, CaseIterable, Sendable, Identifiable {
+    case water, cave
+    public var id: String { rawValue }
+}
+
 extension Course {
+    public var kind: CourseKind { isCave ? .cave : .water }
+
     public var shape: CourseShape {
         if turns > 0 { return .outAndBack }
         return isLoop ? .loop : .oneWay
@@ -61,13 +69,16 @@ extension Course {
 public struct CourseFilter: Equatable, Sendable {
     public var countryCode: String?
     public var shape: CourseShape?
-    public init(countryCode: String? = nil, shape: CourseShape? = nil) {
+    public var kind: CourseKind?
+    public init(countryCode: String? = nil, shape: CourseShape? = nil, kind: CourseKind? = nil) {
         self.countryCode = countryCode
         self.shape = shape
+        self.kind = kind
     }
-    public var isActive: Bool { countryCode != nil || shape != nil }
+    public var isActive: Bool { countryCode != nil || shape != nil || kind != nil }
     public func matches(_ c: Course) -> Bool {
         (countryCode == nil || c.countryCode == countryCode) && (shape == nil || c.shape == shape)
+            && (kind == nil || c.kind == kind)
     }
     public func apply(_ courses: [Course]) -> [Course] { courses.filter(matches) }
 }
