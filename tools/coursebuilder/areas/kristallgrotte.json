@@ -145,7 +145,8 @@
     "columns": 0.04,
     "depth": 4.0,
     "floor_rocks": 0.35,
-    "sunken": 0.3
+    "sunken": 0.3,
+    "crystals": 1.6
    },
    {
     "name": "Doline",
@@ -190,7 +191,8 @@
     "stalactites": 1.2,
     "depth": 3.0,
     "floor_rocks": 0.3,
-    "sunken": 0.2
+    "sunken": 0.2,
+    "crystals": 0.25
    },
    {
     "name": "Kristallsee",
@@ -212,7 +214,8 @@
     "depth": 6.0,
     "floor_rocks": 0.25,
     "sunken": 0.6,
-    "glowworms": 0.5
+    "glowworms": 0.5,
+    "crystals": 0.8
    },
    {
     "name": "Orgelpfeifen",
@@ -230,7 +233,9 @@
     "stalactites": 1.6,
     "depth": 4.0,
     "floor_rocks": 0.3,
-    "sunken": 0.2
+    "sunken": 0.2,
+    "pipes": 1.0,
+    "crystals": 0.2
    },
    {
     "name": "Sintergang",
@@ -248,7 +253,8 @@
     "stalactites": 1.0,
     "depth": 3.2,
     "floor_rocks": 0.3,
-    "sunken": 0.2
+    "sunken": 0.2,
+    "crystals": 0.25
    },
    {
     "name": "Kristallhalle",
@@ -270,7 +276,8 @@
     "columns": 0.04,
     "depth": 4.0,
     "floor_rocks": 0.35,
-    "sunken": 0.3
+    "sunken": 0.3,
+    "crystals": 1.6
    }
   ]
  }

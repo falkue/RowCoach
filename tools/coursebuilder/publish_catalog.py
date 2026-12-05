@@ -117,7 +117,10 @@ def main() -> int:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(m, indent=1))
         preview = None
-        for name in ("overview.jpg", "minimap.jpg", "preview-standard-1.jpg"):
+        names = ("overview.jpg", "minimap.jpg", "preview-standard-1.jpg")
+        if course.get("setting") == "cave":          # Höhle: Bild aus der Höhle statt Karte
+            names = ("preview-standard-1.jpg",) + names[:2]
+        for name in names:
             if (cj.parent / name).exists():
                 (DIST / "previews").mkdir(parents=True, exist_ok=True)
                 place(cj.parent / name, DIST / "previews" / f"{rid}.jpg")

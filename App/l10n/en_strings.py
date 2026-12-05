@@ -279,7 +279,7 @@ EN = {
     'Höhle': 'Cave',
     'Höhlenstrecke': 'Cave course',
     'Alle Arten': 'All types',
-    'Gewässer': 'Open water',
+    'Offene Gewässer': 'Open water',
     'Höhlen': 'Caves',
     '%@ Rundkurs': '%@ loop',
     '%@ eine Richtung': '%@ one way',

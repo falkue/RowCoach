@@ -195,6 +195,26 @@ struct CourseMapPreview: View {
     }
 
     var body: some View {
+        // Höhlen: Bild aus der Höhle statt Karte (die Karte zeigt nur einen Strich im Fels, Simulatortest 05.12.2026)
+        if coverWithImage, course.isCave, let url = library.previewImageURL(for: course),
+           let photo = Self.photo(url) {
+            Image(uiImage: photo).resizable().scaledToFill()
+        } else {
+            mapCanvas
+        }
+    }
+
+    private static let photoCache = NSCache<NSString, UIImage>()
+
+    private static func photo(_ url: URL) -> UIImage? {
+        if let i = photoCache.object(forKey: url.path as NSString) { return i }
+        guard let i = UIImage(contentsOfFile: url.path) else { return nil }
+        photoCache.setObject(i, forKey: url.path as NSString)
+        return i
+    }
+
+    @ViewBuilder
+    private var mapCanvas: some View {
         let data = Self.data(for: course, library: library)
         let track = data.track, turnPoint = data.turnPoint, startHeading = data.startHeading
         let image = data.image, imageBounds = data.imageBounds

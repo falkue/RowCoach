@@ -299,7 +299,7 @@ extension CourseGridView {
 
     static func kindTitle(_ k: CourseKind) -> String {
         switch k {
-        case .water: return String(localized: "Gewässer")
+        case .water: return String(localized: "Offene Gewässer")
         case .cave: return String(localized: "Höhlen")
         }
     }

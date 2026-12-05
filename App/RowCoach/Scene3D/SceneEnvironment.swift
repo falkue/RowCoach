@@ -141,6 +141,8 @@ struct SceneEnvironment: Equatable, Sendable {
         env.name = "Höhle, klares Wasser"
         env.waterOpacity = 1 - 0.85 * c
         env.waterWaveStrength = 0.05
+        // klares Wasser ist unbeleuchtet (RowingSceneController.buildWater): Farbe = sichtbarer Farbschleier
+        env.waterColor = [0.03, 0.11, 0.12]
         return env
     }
 
@@ -149,8 +151,10 @@ struct SceneEnvironment: Equatable, Sendable {
         let c = Float(min(max(clarity, 0), 0.9))
         guard c > 0 else { return self }
         var env = self
-        env.waterOpacity = 1 - 0.8 * c
-        env.waterColor = [0.02, 0.09, 0.10]
+        env.waterOpacity = 1 - 0.85 * c
+        // unbeleuchtet: heller türkiser Schleier über dem eingerechneten, sonnigen Grund (Simulatortest 05.12.2026:
+        // beleuchtetes Wasser spiegelte den Himmel und wirkte undurchsichtig blaugrau)
+        env.waterColor = [0.34, 0.60, 0.60]
         return env
     }
 

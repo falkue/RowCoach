@@ -184,6 +184,20 @@ final class RowingSceneController {
     /// damit das Wellenmuster still steht). Die Wellen bewegen sich, indem das Viereck langsam driftet –
     /// das kostet nur eine Transformationsänderung pro Bild.
     private func buildWater(_ env: SceneEnvironment) async {
+        // Klares Höhlen-/Flusswasser: unbeleuchteter, halbdurchsichtiger Schleier. Licht und Kaustik sind im Grund
+        // eingerechnet; ein beleuchtetes Material spiegelte draussen den Himmel (undurchsichtig blaugrau) und wurde
+        // am Höhlenmund weiss (Simulatortest 05.12.2026).
+        if env.waterOpacity < 1 {
+            var unlit = UnlitMaterial(color: UIColor(rgb: env.waterColor))
+            unlit.blending = .transparent(opacity: .init(floatLiteral: max(env.waterOpacity, 0.05)))
+            unlit.faceCulling = .none
+            let entity = ModelEntity(mesh: Self.waterMesh(halfSize: 15_000, tile: env.waterTileSize),
+                                     materials: [unlit])
+            entity.name = "water"
+            root.addChild(entity)
+            water = entity
+            return
+        }
         var material = PhysicallyBasedMaterial()
         material.baseColor = .init(tint: UIColor(rgb: env.waterColor))
         material.roughness = .init(floatLiteral: env.waterRoughness)
@@ -482,6 +496,7 @@ final class RowingSceneController {
     private var caveSpans: [[Double]] = []
     private var cavePath: [(x: Double, z: Double, s: Double)] = []
     private var caveBlend: Float = -1
+    private var caveClarity: Double = 0
     private var caveCheckTime: CFTimeInterval = 0
 
     /// Durchfahrt-Höhle (course.json "cave_spans"): beim Ein- und Ausfahren Licht und Wasser weich zwischen Tag und
@@ -489,6 +504,7 @@ final class RowingSceneController {
     /// Boot und Figur und das Wasser.
     func setCaveSpans(_ course: Course) {
         caveSpans = course.hasDaylightSections ? (course.caveSpans ?? []) : []
+        caveClarity = course.resolvedWaterClarity
         caveBlend = -1
         cavePath = []
         guard !caveSpans.isEmpty else { return }
@@ -523,11 +539,18 @@ final class RowingSceneController {
         let f = caveFactor(x: boatX, z: boatZ)
         guard abs(f - caveBlend) > 0.01 else { return }
         caveBlend = f
-        let day = environment, cave = SceneEnvironment.cave
+        let day = environment, cave = SceneEnvironment.cave(waterClarity: caveClarity)
         func mix(_ a: SIMD3<Float>, _ b: SIMD3<Float>) -> SIMD3<Float> { a + (b - a) * f }
         sun.light = DirectionalLightComponent(color: UIColor(rgb: mix(day.sunColor, cave.sunColor)),
                                               intensity: day.sunIntensity + (cave.sunIntensity - day.sunIntensity) * f)
         if let water, var model = water.components[ModelComponent.self],
+           var u = model.materials.first as? UnlitMaterial {
+            u.color = .init(tint: UIColor(rgb: mix(day.waterColor, cave.waterColor)))
+            let o = day.waterOpacity + (cave.waterOpacity - day.waterOpacity) * f
+            u.blending = .transparent(opacity: .init(floatLiteral: max(o, 0.05)))
+            model.materials[0] = u
+            water.components.set(model)
+        } else if let water, var model = water.components[ModelComponent.self],
            var m = model.materials.first as? PhysicallyBasedMaterial {
             m.baseColor = .init(tint: UIColor(rgb: mix(day.waterColor, cave.waterColor)), texture: m.baseColor.texture)
             m.specular = .init(floatLiteral: 0.6 + (0.25 - 0.6) * f)   // in der Höhle kaum Himmelsspiegelung

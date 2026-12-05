@@ -517,7 +517,7 @@ def glowworms(P, ly, H, cave, s):
     dens = cave.zone_value(s, "glowworms", 0.0)
     if np.all(dens <= 0):
         return 0.0
-    cell = 0.5
+    cell = 0.9          # grössere, weichere Punkte: mit 0,5 m wurden sie nah an der Kamera zu Rechtecken
     q = np.floor(P / cell).astype(np.int64)
     rnd = _hash3(q[..., 0], q[..., 1], q[..., 2], 77) * 0.5 + 0.5
     # Punkt in der Zellmitte, weich auslaufend (gegen Streifen bei flachem Blick)
@@ -525,7 +525,7 @@ def glowworms(P, ly, H, cave, s):
     soft = np.clip(1 - np.sqrt(np.sum(fr * fr, axis=-1)) / 0.45, 0, 1) ** 1.5
     rnd2 = vnoise3(P * 0.15, 79) * 0.5 + 0.5                       # dichte und lichte Stellen
     top = smoothstep(0.35, 0.75, ly / np.maximum(H, 1))
-    p_on = 0.12 * dens * top * (0.3 + 1.4 * rnd2)
+    p_on = 0.3 * dens * top * (0.3 + 1.4 * rnd2)
     spots = (rnd > 1 - p_on) * soft * (0.55 + 0.45 * rnd2)
     return spots[..., None] * np.array([0.35, 0.95, 1.0]) * 1.6
 
@@ -588,7 +588,11 @@ def build_tube(cave, out_dir, lamps):
         center = np.array([float(x) + cave.offset * float(nx), 5.0, float(z) + cave.offset * float(nz)])
         fc = verts[faces].mean(axis=1)
         inward = np.einsum("ij,ij->i", fn, center - fc)
-        if np.mean(inward > 0) < 0.5:
+        # nur Wände knapp über dem Wasser zählen: In Schluchten zeigen die Plateaus nach oben (von der Achse weg) und
+        # waren in der Mehrheit – dann wurde der ganze Abschnitt umgedreht, RealityKit blendete die Wände aus
+        # (Simulatortest 05.12.2026: „schwebende Platten, Himmel darunter“)
+        wall = (fc[:, 1] > 0.5) & (fc[:, 1] < 8.0)
+        if np.mean(inward[wall] > 0 if wall.any() else inward > 0) < 0.5:
             faces = faces[:, [0, 2, 1]]
         # Textur in feiner Auflösung: Licht × Gestein
         tw = int(math.ceil((ss[-1] - ss[0]) / TEXEL)) + 1
@@ -606,8 +610,12 @@ def build_tube(cave, out_dir, lamps):
         Cx = np.interp(SU, cave._s, cave._x)
         Cz = np.interp(SU, cave._s, cave._z)
         to_c = np.stack([Cx - P[..., 0], 5.0 - P[..., 1], Cz - P[..., 2]], -1)
-        flip = np.einsum("...i,...i->...", N, to_c) < 0
-        N = np.where(flip[..., None], -N, N)
+        # ein Vorzeichen für den ganzen Abschnitt (die Parametrisierung ist überall gleich orientiert), bestimmt an den
+        # Wänden über dem Wasser; je Punkt gedreht zeigten die Plateaus der Schlucht nach unten (dunkel)
+        dots = np.einsum("...i,...i->...", N, to_c)
+        wallm = (P[..., 1] > 0.5) & (P[..., 1] < 8.0)
+        if np.mean(dots[wallm] < 0 if wallm.any() else dots < 0) > 0.5:
+            N = -N
         light = (illuminate(P, N, lamps, ambient) + daylight(cave, P, N, SU)) * cave.exposure
         if cave.clarity > 0:
             uwm = smoothstep(-1.0, -2.0, P[..., 1]) * np.clip(N[..., 1], 0, 1)
@@ -737,7 +745,7 @@ def cap_textures(cave, caps, out_dir, lamps):
         u = (lat - lat.min()) / max(np.ptp(lat), 1e-6)
         w = (up - up.min()) / max(np.ptp(up), 1e-6)
         uv = np.stack([u, w], -1)
-        size = 512
+        size = 1024
         gu, gv = np.meshgrid(np.linspace(0, 1, size), np.linspace(1, 0, size))
         latg = lat.min() + gu * np.ptp(lat)
         upg = up.min() + gv * np.ptp(up)
@@ -788,6 +796,10 @@ PROFILES = {
     "tower": ([(0, 1.0), (0.2, 0.9), (0.45, 0.78), (0.7, 0.58), (0.86, 0.4), (0.96, 0.18)], True),
     "rock": ([(0, 0.85), (0.25, 1.0), (0.55, 0.92), (0.8, 0.62), (0.95, 0.25)], True),
     "col": ([(0, 1.0), (0.1, 0.78), (0.28, 0.58), (0.5, 0.52), (0.72, 0.6), (0.9, 0.8), (1.0, 1.05)], False),
+    # Kristall: sechseckiges Prisma mit Spitze (ohne Wackeln, damit die Flächen glatt bleiben)
+    "xtal": ([(0, 0.9), (0.72, 1.0), (0.82, 0.82)], True),
+    # Orgelpfeife: schlanke Sinterröhre an der Wand, hängend, unten abgerundet
+    "pipe": ([(0, 1.0), (0.5, 0.92), (0.88, 0.8), (0.97, 0.45)], True),
 }
 
 
@@ -961,6 +973,55 @@ def speleothems(cave, lamps, out_dir):
                 hgt = max(4.0, ptop[0][1] * 0.95)
                 r = 1.2 + rng.random() * 1.6
                 items.append(("col", base, np.array([0, 1.0, 0]), hgt, r))
+        xt = 0.0 if cave.is_open(s) else float(cave.zone_value(s, "crystals", 0.0))
+        for _ in range(rng.poisson(xt * 1.2)):
+            # Kristallgruppe auf dem Ufer oder an der Wand knapp über dem Wasser
+            ss = s + rng.random() * 3
+            x, z, tx, tz, nx, nz = cave.frame(ss)
+            side = rng.choice([-1, 1])
+            if Wc < W - 4 and rng.random() < 0.6:
+                lat_rel = Wc + 1.0 + rng.random() * (W - Wc - 3.5)
+                bank_h = float(cave.zone_value(ss, "bank_h", 0.6))
+                c0 = np.array([float(x) + (cave.offset + side * lat_rel) * float(nx), bank_h - 0.15,
+                               float(z) + (cave.offset + side * lat_rel) * float(nz)])
+                out = np.array([0.0, 1.0, 0.0])
+            else:
+                t = (0.27 if side < 0 else 0.73) + (rng.random() - 0.5) * 0.06
+                pw, _, _ = cave.surface(np.array([ss]), np.array([t]))
+                c0 = pw[0]
+                inward = np.array([float(x) - c0[0], 0.0, float(z) - c0[2]])
+                inward /= max(np.linalg.norm(inward), 1e-6)
+                c0 = c0 - inward * 0.5            # Fuss in der Wand verankert (sonst schweben sie vor rauen Wänden)
+                out = inward * 0.8 + np.array([0, 0.6, 0])
+                if c0[1] < 0.3:
+                    continue
+            for _ in range(5 + rng.integers(0, 9)):
+                d = out + rng.normal(0, 0.45, 3)
+                d[1] = abs(d[1]) + 0.25
+                d /= np.linalg.norm(d)
+                ln = rng.choice([0.5, 1.0, 1.8, 2.8], p=[0.35, 0.35, 0.2, 0.1]) * (0.7 + 0.6 * rng.random())
+                b = c0 + rng.normal(0, 0.3, 3) * np.array([1, 0.15, 1]) - d * 0.3
+                items.append(("xtal", b, d, ln, ln * (0.12 + 0.06 * rng.random())))
+        pp = 0.0 if cave.is_open(s) else float(cave.zone_value(s, "pipes", 0.0))
+        if pp > 0:
+            for side in (-1, 1):
+                # Reihe nebeneinander hängender Röhren an der oberen Wand, unterschiedlich lang
+                if rng.random() > pp * 0.9:
+                    continue
+                for j in range(4 + rng.integers(0, 6)):
+                    ss = s + j * 0.55 + rng.random() * 0.2
+                    x, z, tx, tz, nx, nz = cave.frame(ss)
+                    t = (0.36 if side < 0 else 0.64) + (rng.random() - 0.5) * 0.03
+                    pw, _, lyw = cave.surface(np.array([ss]), np.array([t]))
+                    top = pw[0]
+                    inward = np.array([float(x) - top[0], 0.0, float(z) - top[2]])
+                    inward /= max(np.linalg.norm(inward), 1e-6)
+                    r = 0.28 + 0.3 * rng.random()
+                    top = top + inward * (1.2 + r)
+                    ln = min(top[1] - 1.5, (3.0 + 9.0 * rng.random()) * (0.6 + 0.4 * math.sin(j * 1.3 + s) ** 2))
+                    if ln < 2.0:
+                        continue
+                    items.append(("pipe", top + np.array([0, 0.5, 0]), np.array([0, -1.0, 0]), ln + 0.5, r))
         if cave.clarity > 0:
             Wl_, Wr_, _ = cave.walls(np.array([s]))
             Wmin = float(min(Wl_[0], Wr_[0])) - 3.0
@@ -1014,6 +1075,10 @@ def speleothems(cave, lamps, out_dir):
     for i, (kind, base, axis, ln, r) in enumerate(items):
         if kind == "col":
             pts, faces, hgt, ang = lathe("col", base - axis * 0.5, axis, ln + 1.0, r, 10, rng)
+        elif kind == "xtal":
+            pts, faces, hgt, ang = lathe(kind, base, axis, ln, r, 6, None)
+        elif kind == "pipe":
+            pts, faces, hgt, ang = lathe(kind, base, axis, ln, r, 9, rng)
         else:
             pts, faces, hgt, ang = lathe(kind, base, axis, ln, r, 12 if kind == "tower" else 7, rng)
         tx0 = (i % per_row) * tile_w
@@ -1037,9 +1102,20 @@ def speleothems(cave, lamps, out_dir):
         tone = {"tite": np.array([0.74, 0.67, 0.56]), "rock": np.array([0.55, 0.52, 0.47]),
                 "crown": np.array([0.16, 0.30, 0.10]) * (0.8 + 0.4 * ((i * 7919) % 97) / 97),
                 "trunk": np.array([0.30, 0.24, 0.18]),
-                "tower": np.array([0.40, 0.44, 0.34])}.get(kind, np.array([0.66, 0.58, 0.47]))
-        tone = tone * (0.85 + 0.15 * np.sin(gh * 12 + i)[..., None])
-        atlas[ty0:ty0 + tile_h, tx0:tx0 + tile_w] = tonemap(cave.underwater(tone * light, Pc))
+                "tower": np.array([0.40, 0.44, 0.34]),
+                "xtal": np.array([0.86, 0.93, 1.0]),
+                "pipe": np.array([0.86, 0.80, 0.68])}.get(kind, np.array([0.66, 0.58, 0.47]))
+        if kind == "xtal":
+            # Kristall: harte helle Kanten je Fläche, innen leicht leuchtend (Lichtbrechung), Spitze am hellsten
+            facet = 0.75 + 0.25 * np.cos(2 * math.pi * ga * 6)
+            tone = tone * facet[..., None]
+            rgb = tone * light + np.array([0.20, 0.30, 0.42]) * (0.5 + 0.8 * gh)[..., None]
+        else:
+            tone = tone * (0.85 + 0.15 * np.sin(gh * 12 + i)[..., None])
+            if kind == "pipe":
+                tone = tone * (0.9 + 0.1 * np.cos(2 * math.pi * ga * 3))[..., None]
+            rgb = tone * light
+        atlas[ty0:ty0 + tile_h, tx0:tx0 + tile_w] = tonemap(cave.underwater(rgb, Pc))
         V.append(pts)
         F.append(faces + off)
         UV.append(np.stack([u, v], -1))
@@ -1220,7 +1296,7 @@ def render_previews(meshes, out_dir, cave, n=4, size=(960, 540), name="preview-s
         tex = Image.open(out_dir / m["tex"]).convert("RGB")
         smp = pyrender.Sampler(magFilter=0x2601, minFilter=0x2703)    # GL_LINEAR, GL_LINEAR_MIPMAP_LINEAR
         mat = pyrender.MetallicRoughnessMaterial(baseColorTexture=pyrender.Texture(source=tex, source_channels="RGB", sampler=smp),
-                                                  metallicFactor=0.0, roughnessFactor=1.0, doubleSided=True)
+                                                  metallicFactor=0.0, roughnessFactor=1.0, doubleSided=False)   # wie RealityKit: Rückseiten unsichtbar
         tm = trimesh.Trimesh(m["verts"], m["faces"], process=False)
         prim = pyrender.Mesh([pyrender.Primitive(positions=m["verts"].astype(np.float32),
                                                  indices=m["faces"].astype(np.uint32),

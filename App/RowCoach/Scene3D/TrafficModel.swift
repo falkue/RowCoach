@@ -85,6 +85,11 @@ final class TrafficModel {
 
     /// nil, wenn der Verkehr ausgeschaltet ist
     static func make(course: Course, paceTarget: Double?, best2k: Double) -> TrafficModel? {
+        // Höhlen: keine Schiffe und keine anderen Ruderboote (Simulatortest 05.12.2026: Segelboot im Fluss)
+        if course.isCave {
+            log.info("Verkehr aus (Höhlenstrecke)")
+            return nil
+        }
         guard let density = TrafficSettings.density else {
             log.info("Verkehr aus (Einstellung „Andere Boote auf dem Wasser“)")
             return nil
