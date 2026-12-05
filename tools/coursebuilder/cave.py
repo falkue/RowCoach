@@ -669,7 +669,10 @@ def portal_faces(cave, rings, lamps, out_dir, ambient):
         x0 = min(A[:, 0].min(), B[:, 0].min() - 4)
         x1 = max(A[:, 0].max(), B[:, 0].max() + 4)
         y0 = min(A[:, 1].min(), B[:, 1].min()) - 1.0
-        y1 = max(A[:, 1].max(), B[:, 1].max() + 4)
+        # oben auf Höhe der Schluchtwand abschliessen, nicht auf der Höhe der ansteigenden Plateaus: sonst ragte ein
+        # glatter Block über die Kante in den Himmel (Nachtest 05.12.2026)
+        _, _, Hm = cave.walls(np.array([s_open]))
+        y1 = max(float(Hm[0]) + 1.5, B[:, 1].max() + 4)
         nb = 24
         top = np.stack([np.linspace(x1, x0, nb), np.full(nb, y1)], -1)
         left = np.stack([np.full(nb, x0), np.linspace(y1, y0, nb)], -1)
@@ -979,7 +982,9 @@ def speleothems(cave, lamps, out_dir):
             ss = s + rng.random() * 3
             x, z, tx, tz, nx, nz = cave.frame(ss)
             side = rng.choice([-1, 1])
-            if Wc < W - 4 and rng.random() < 0.6:
+            if Wc >= W - 4:
+                continue                          # nur auf Ufern: an rauen Wänden schwebten sie (Nachtest 05.12.2026)
+            if True:
                 lat_rel = Wc + 1.0 + rng.random() * (W - Wc - 3.5)
                 bank_h = float(cave.zone_value(ss, "bank_h", 0.6))
                 c0 = np.array([float(x) + (cave.offset + side * lat_rel) * float(nx), bank_h - 0.15,
