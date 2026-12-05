@@ -121,6 +121,25 @@ public struct PlanEngine: Sendable {
     /// Phasen, die per Knopf übersprungen wurden (Auswertung: nicht geschafft)
     public private(set) var skipped: Set<Int> = []
 
+    /// Langsame, angepasste Geschwindigkeitsglättung nur für die Restzeit (m/s); nil vor dem ersten Messwert.
+    /// Zeitkonstante zu Beginn einer Phase und kurz vor ihrem Ende kurz, sonst lang (Falk 05.12.2026: Restzeit
+    /// soll nicht mit jedem Schlag vor- und zurückspringen, das Ende aber trotzdem treffen).
+    public private(set) var etaSpeed: Double?
+    /// Grenzen der Zeitkonstante von `etaSpeed` (s)
+    public var etaTauMin: Double = 4
+    public var etaTauMax: Double = 30
+    /// Korrekturgeschwindigkeit der angezeigten Restzeit (s pro s Trainingsuhr): weit weg vom Ende / letzte Minute
+    public var etaSlewFar: Double = 0.3
+    public var etaSlewNear: Double = 1.0
+    /// Zeitkonstante, mit der grössere Abweichungen der Anzeige abgebaut werden (s)
+    public var etaCatchUpTau: Double = 20
+    /// Trainingsuhr seit Beginn der laufenden Phase, in der `etaSpeed` gelernt hat (s)
+    private var etaPhaseTime: Double = 0
+    /// angezeigte Restzeit des Trainings (s): läuft gleichmässig ab und übernimmt Korrekturen langsam
+    private var shownRemaining: Double?
+    /// Phase, für die `shownRemaining` gilt
+    private var shownIndex = -1
+
     private var lastActive: Double?
     private var lastElapsed: Double?
     /// geschätzte Dauer je Phase (Gewicht für den Gesamtfortschritt)
@@ -167,6 +186,20 @@ public struct PlanEngine: Sendable {
             } else if v > 0.3 {
                 speedEstimate = v
             }
+            // Restzeit-Geschwindigkeit: nicht in Pausen (Stillstand) und nicht ohne Fahrt
+            if !phases[index].countsWallTime, v > 0.3 {
+                var secondsLeft = Double.infinity
+                if let len = phases[index].distanceM {
+                    secondsLeft = max(phaseStartDistance + len - newDistance, 0) / (etaSpeed ?? v)
+                }
+                etaPhaseTime += dt
+                let tau = min(max(min(etaPhaseTime / 2, secondsLeft / 4), etaTauMin), etaTauMax)
+                if let e = etaSpeed {
+                    etaSpeed = e + (v - e) * (1 - exp(-dt / tau))
+                } else {
+                    etaSpeed = v
+                }
+            }
         }
 
         // Phasenwechsel (auch mehrere in einem Schritt)
@@ -193,7 +226,39 @@ public struct PlanEngine: Sendable {
             finished = true
             index = max(phases.count - 1, 0)
         }
+        stepShown(dt: dt)
         return status
+    }
+
+    /// Angezeigte Restzeit nachführen: zählt mit der Trainingsuhr herunter und nähert sich der Schätzung mit
+    /// `etaSlewFar` (letzte Minute `etaSlewNear`) s/s an, grössere Abweichungen anteilig (`etaCatchUpTau`);
+    /// Abweichungen bis 1 s bleiben stehen. Neue Phase oder
+    /// grosse Abweichung (Phase übersprungen, deutlich anderes Tempo): sofort übernehmen.
+    private mutating func stepShown(dt: Double) {
+        let raw = rawStatus()
+        if raw.finished {
+            shownRemaining = 0
+            shownIndex = index
+            return
+        }
+        let target = raw.estimatedRemaining
+        guard let shown = shownRemaining, shownIndex == index else {
+            shownRemaining = target
+            shownIndex = index
+            return
+        }
+        let predicted = max(shown - dt, 0)
+        let err = target - predicted
+        if abs(err) > max(15, 0.15 * target) {
+            shownRemaining = target
+        } else if abs(err) <= 1 {
+            shownRemaining = predicted
+        } else {
+            // mindestens die feste Rate, bei grösseren Abweichungen anteilig (Lücke halbiert sich in ~14 s)
+            let gap = abs(err) - 1
+            let rate = max(target < 60 ? etaSlewNear : etaSlewFar, gap / etaCatchUpTau)
+            shownRemaining = max(predicted + (err > 0 ? 1 : -1) * min(gap, rate * dt), 0)
+        }
     }
 
     /// Testteil vorzeitig beenden (docs/schwelle/SPEC.md 3.1/3.2/3.5): Rampe nicht mehr gehalten (`endOnFailure`),
@@ -264,6 +329,7 @@ public struct PlanEngine: Sendable {
         phaseStartTime = endTime
         phaseStartDistance = endDistance
         index += 1
+        etaPhaseTime = 0
     }
 
     // MARK: Ausgang
@@ -274,7 +340,24 @@ public struct PlanEngine: Sendable {
         return p.estimatedSpeed(best2k: best2k)
     }
 
+    /// Geschwindigkeit für die Restzeit: langsamer Mittelwert, sonst geglätteter Messwert, sonst Zieltempo der Phase
+    private func etaPredictionSpeed(_ p: WorkoutPhase) -> Double {
+        if let s = etaSpeed { return s }
+        return predictionSpeed(p)
+    }
+
+    /// Stand mit der angezeigten (ruhigen) Restzeit; direkt nach einem Sprung (überspringen) bis zum nächsten
+    /// `update` die rohe Schätzung
     public var status: PlanStatus {
+        var s = rawStatus()
+        if !s.finished, shownIndex == index, let shown = shownRemaining {
+            s.estimatedRemaining = shown
+        }
+        return s
+    }
+
+    /// Stand mit der rohen Restzeit-Schätzung
+    private func rawStatus() -> PlanStatus {
         guard !phases.isEmpty else {
             return PlanStatus(phaseIndex: 0, phaseCount: 0, phase: nil, nextPhase: nil, phaseProgress: 1,
                               remainingTime: nil, remainingDistance: nil, secondsToChange: nil,
@@ -306,7 +389,8 @@ public struct PlanEngine: Sendable {
             let r = max(phaseStartDistance + len - distance, 0)
             remDist = r
             progress = len > 0 ? 1 - r / len : 1
-            toChange = speed > 0.3 ? r / speed : nil
+            let eta = etaPredictionSpeed(p)
+            toChange = eta > 0.3 ? r / eta : nil
             changeAt = phaseStartDistance + len
             exact = true
         }
