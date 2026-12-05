@@ -1,5 +1,6 @@
 import SwiftUI
 import Charts
+import SwiftData
 import RowCoachKit
 
 // „Kennzahlen“ einer Fahrt (design/metriken/v3/a1-grundlage-*.png, a2-intervalle-*.png; Begründungen in

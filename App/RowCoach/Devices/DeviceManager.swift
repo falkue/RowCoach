@@ -180,7 +180,7 @@ final class DeviceManager: NSObject {
             count(label + String(format: " 0x%04X", pc.rawValue))
             onPM5Message?(m, date)
         } catch {
-            lastError = String(localized: "\(label): \(error)")
+            lastError = String(localized: "\(label): \(String(describing: error))")
         }
     }
 
@@ -193,7 +193,7 @@ final class DeviceManager: NSObject {
             count("\(label) FTMS 0x2AD1")
             onFTMSData?(d, date)
         } catch {
-            lastError = String(localized: "\(label): \(error)")
+            lastError = String(localized: "\(label): \(String(describing: error))")
         }
     }
 

@@ -41,7 +41,7 @@ final class RaceImpostors {
     static let bandHazeMix: [Float] = [0.15, 0.42, 0.65]
     static let bandOpacity: [Float] = [0.78, 0.62, 0.48]
     static let baseColor = SIMD3<Float>(0.26, 0.31, 0.38)
-    static let defaultHaze = SIMD3<Float>(0.74, 0.80, 0.87)
+    nonisolated static let defaultHaze = SIMD3<Float>(0.74, 0.80, 0.87)   // Standardwert im init (nicht isoliert)
 
     // Form (Meter; x = quer zur Fahrtrichtung, y = hoch, f = entlang der Fahrtrichtung)
     /// Figur von hinten: Sockel, Schultern, Kopf (abgerundet, keine Spitze)

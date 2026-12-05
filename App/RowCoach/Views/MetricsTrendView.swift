@@ -1,5 +1,6 @@
 import SwiftUI
 import Charts
+import SwiftData
 import RowCoachKit
 
 // „Kennzahlen im Verlauf“ (design/metriken/v3/b-verlauf-*.png; docs/design/metriken-*-review.md): Zeitraum 4 Wochen,
