@@ -12,6 +12,7 @@ struct RowCoachApp: App {
     @State private var library: CourseLibrary
     @State private var downloads: CourseDownloads
     @State private var recovery: WorkoutRecovery
+    @State private var hrRestorer: HealthHeartRateRestorer
     @Environment(\.scenePhase) private var scenePhase
     private let container: ModelContainer
 
@@ -24,6 +25,8 @@ struct RowCoachApp: App {
         _ = ThresholdStore.shared
         let container = WorkoutStore.makeContainer()
         let store = WorkoutStore(container: container)
+        let hrRestorer = HealthHeartRateRestorer(health: health, store: store)
+        _hrRestorer = State(initialValue: hrRestorer)
         let checkpoints = CheckpointStore()
         let session = SessionController(devices: devices, health: health, store: store, checkpoints: checkpoints)
         // Unterbrochene Fahrt (Akku leer, App beendet, Absturz)? Sicherungspunkt übernehmen, bevor eine neue Fahrt startet.
@@ -76,6 +79,8 @@ struct RowCoachApp: App {
                     await recovery.run(backfill: UserDefaults.standard.bool(forKey: "backfillHealth"))
                     // Körpergewicht aus Apple Health (nur wenn verbunden; docs/HEALTH.md)
                     await BodyWeightService.shared.refresh(health: health)
+                    // Puls aus Apple Health für Fahrten mit einem anderen Geräte-Abgleich nacharbeiten
+                    await hrRestorer.run()
                     // Testbetrieb: `-healthReport 1` schreibt Freigaben und RowCoach-Trainings ins Protokoll
                     if UserDefaults.standard.bool(forKey: "healthReport") { await health.logReport() }
                 }
@@ -93,6 +98,7 @@ struct RowCoachApp: App {
                         SyncController.shared.appBecameActive()
                         #endif
                         ICloudSyncController.shared.appBecameActive()
+                        Task { await hrRestorer.run() }
                     }
                 }
                 #if EDITION_FULL

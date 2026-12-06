@@ -699,14 +699,50 @@ final class HealthService {
         }
     }
 
-    /// Das Training in Health, das zu dieser Fahrt gehört: gleiche externe ID (nachgetragen) oder Start auf ±2 min.
-    private func matchingWorkout(for record: WorkoutRecord, in workouts: [HKWorkout]) -> HKWorkout? {
-        let id = record.id.uuidString
-        if let w = workouts.first(where: { ($0.metadata?[HKMetadataKeyExternalUUID] as? String) == id }) { return w }
+    // MARK: Puls aus Health für Fahrten anderer Geräte
+
+    /// Pulswerte aus Apple Health für eine Fahrt (z. B. auf dem iPad gerudert, hier aus iCloud ohne Puls angekommen).
+    /// nil: Health nicht verbunden, kein passendes Training von RowCoach oder Abfrage fehlgeschlagen; [] = Training
+    /// gefunden, aber ohne Puls. Liest nur, schreibt nichts.
+    func heartRates(for record: WorkoutRecord) async -> [HeartRatePoint]? {
+        refreshStatus()
+        guard status == .authorized else { return nil }
         let start = record.header.startDate
-        return workouts
-            .filter { abs($0.startDate.timeIntervalSince(start)) <= 120 }
-            .min { abs($0.startDate.timeIntervalSince(start)) < abs($1.startDate.timeIntervalSince(start)) }
+        var end = record.header.endDate
+        if end <= start { end = start.addingTimeInterval(max(record.summary.totalDuration, 1)) }
+        do {
+            let existing = try await workoutsFromThisApp(overlapping: start.addingTimeInterval(-5 * 60),
+                                                         end.addingTimeInterval(5 * 60))
+            guard let w = matchingWorkout(for: record, in: existing) else { return nil }
+            let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                HKQuery.predicateForObjects(from: HKSource.default()),
+                HKQuery.predicateForSamples(withStart: w.startDate.addingTimeInterval(-10),
+                                            end: w.endDate.addingTimeInterval(10)),
+            ])
+            let descriptor = HKSampleQueryDescriptor(predicates: [.quantitySample(type: hrType, predicate: predicate)],
+                                                     sortDescriptors: [SortDescriptor(\.startDate)])
+            let bpm = HKUnit.count().unitDivided(by: .minute())
+            let samples = try await descriptor.result(for: store)
+            healthLog.info("Puls aus Health: \(samples.count, privacy: .public) Werte für \(record.id.uuidString, privacy: .public)")
+            return samples.map { HeartRatePoint(date: $0.startDate, bpm: Int($0.quantity.doubleValue(for: bpm).rounded())) }
+        } catch {
+            healthLog.error("Puls aus Health: Abfrage fehlgeschlagen: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+    }
+
+    /// Das Training in Health, das zu dieser Fahrt gehört: gleiche externe ID oder nachgetragene Trainings-ID
+    /// (oder Start auf ±2 min mit 50 % Überlappung) – über `HealthWorkoutMatcher`.
+    private func matchingWorkout(for record: WorkoutRecord, in workouts: [HKWorkout]) -> HKWorkout? {
+        let candidates = workouts.map(Self.candidate)
+        guard let best = HealthWorkoutMatcher.bestMatch(for: record, in: candidates) else { return nil }
+        return workouts.first { $0.uuid.uuidString == best.id }
+    }
+
+    private static func candidate(_ w: HKWorkout) -> HealthWorkoutCandidate {
+        HealthWorkoutCandidate(id: w.uuid.uuidString, start: w.startDate, end: w.endDate,
+                               externalId: w.metadata?[HKMetadataKeyExternalUUID] as? String,
+                               recordId: w.metadata?[effortRecordKey] as? String)
     }
 
     /// Route nur schreiben, wenn das Training noch keine hat (nie doppelt).

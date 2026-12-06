@@ -62,13 +62,15 @@ final class WorkoutStore {
         persist()
     }
 
-    /// Training im Verlauf ersetzen (gleiche ID), z. B. nach einer neuen Belastung: JSON und Listenfelder.
-    /// Nur die Belastungsfelder ändern sich in der Liste; Zeit, Distanz usw. bleiben wie gespeichert.
+    /// Training im Verlauf ersetzen (gleiche ID), z. B. nach einer neuen Belastung oder einem nachträglich
+    /// ergänzten Puls aus Apple Health: JSON und Listenfelder.
+    /// Nur Belastung und Durchschnittspuls ändern sich in der Liste; Zeit, Distanz usw. bleiben wie gespeichert.
     func updateRecord(_ item: StoredWorkout, _ record: WorkoutRecord) {
         guard record.id == item.id, let data = try? record.jsonData() else { return }
         item.payload = data
         item.effortScore = record.effort?.userScore
         item.effortEstimate = record.effort?.estimate
+        item.averageHeartRate = record.summary.averageHeartRate
         persist()
     }
 
