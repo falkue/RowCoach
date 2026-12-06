@@ -40,8 +40,11 @@ final class SceneRendererView: UIView {
     private let dome: Entity?
     private var link: CADisplayLink?
     private var lastTimestamp: CFTimeInterval?
-    /// höchstens drei Bilder gleichzeitig unterwegs (sonst staut sich bei langsamer GPU die Warteschlange)
-    private let inFlight = DispatchSemaphore(value: 3)
+    /// höchstens drei Bilder gleichzeitig unterwegs (sonst staut sich bei langsamer GPU die Warteschlange).
+    /// Startwert 0 und drei `signal()` in `init`: libdispatch beendet die App (SIGTRAP „Semaphore object deallocated
+    /// while in use“), wenn eine Semaphore mit einem Wert unter ihrem Startwert freigegeben wird – so geschehen in
+    /// Build 12 nach „Beenden und speichern“, als beim Abbau der Szene Bilder unterwegs waren, deren onComplete nie kam.
+    private let inFlight = DispatchSemaphore(value: 0)
 
     init(controller: RowingSceneController, skybox: EnvironmentResource?, skyImage: CGImage?) {
         self.controller = controller
@@ -53,6 +56,7 @@ final class SceneRendererView: UIView {
         self.renderer = renderer
         self.dome = skyImage.flatMap { SkyDome.make(image: $0) }
         super.init(frame: .zero)
+        for _ in 0..<3 { inFlight.signal() }
         isOpaque = true
         backgroundColor = .black
         metalLayer.device = device
